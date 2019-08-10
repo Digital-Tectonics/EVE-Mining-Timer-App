@@ -1,0 +1,43 @@
+# Android
+# Build your Android project with Gradle.
+# Add steps that test, sign, and distribute the APK, save build artifacts, and more:
+# https://docs.microsoft.com/azure/devops/pipelines/languages/android
+
+pool:
+  vmImage: 'macOS 10.13'
+
+
+steps:
+- task: Gradle@2
+  inputs:
+   workingDirectory: ''
+   gradleWrapperFile: 'gradlew'
+   gradleOptions: '-Xmx3072m'
+   javaHomeOption: 'JDKVersion'
+   jdkVersionOption: '1.8'
+   jdkArchitectureOption: 'x64'
+   publishJUnitResults: false
+   testResultsFiles: '**/TEST-*.xml'
+   tasks: 'assembleRelease'
+
+- task: AndroidSigning@3
+  inputs:
+    apkFiles: '**/*.apk'
+    apksignerKeystoreFile: 'production.keystore'
+    apksignerKeystorePassword: 'blue12'
+    apksignerKeystoreAlias: 'key0'
+    apksignerKeyPassword: 'iskisk'
+    apksignerArguments: '--out $(Build.SourcesDirectory)/app/build/outputs/apk/release/timer-app.release.apk'
+
+- task: CopyFiles@2
+  inputs:
+   SourceFolder: $(Build.SourcesDirectory)
+   contents: '**/*.release.apk'
+   targetFolder: '$(build.artifactStagingDirectory)'
+   overWrite: true
+
+- task: PublishBuildArtifacts@1
+  inputs:
+    PathtoPublish: '$(Build.ArtifactStagingDirectory)/app/build/outputs/apk/release/'
+    ArtifactName: 'apks'
+    publishLocation: 'Container'
