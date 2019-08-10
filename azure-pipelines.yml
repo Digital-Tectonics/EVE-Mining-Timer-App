@@ -26,7 +26,7 @@ steps:
     apksignerKeystoreFile: 'production.keystore'
     apksignerKeystorePassword: 'blue12'
     apksignerKeystoreAlias: 'key0'
-    apksignerKeyPassword: 'iskisk'
+    apksignerKeyPassword: 'blue12'
     apksignerArguments: '--out $(Build.SourcesDirectory)/app/build/outputs/apk/release/timer-app.release.apk'
 
 - task: CopyFiles@2
