@@ -1,0 +1,121 @@
+package com.digital_tectonics.eveminingtimer.util
+
+import android.app.*
+import android.content.Context
+import android.content.Intent
+import android.graphics.Color
+import android.media.RingtoneManager
+import android.net.Uri
+import android.os.Build
+import androidx.core.app.NotificationCompat
+import com.digital_tectonics.eveminingtimer.AppConstants
+import com.digital_tectonics.eveminingtimer.MainActivity
+import com.digital_tectonics.eveminingtimer.R
+import com.digital_tectonics.eveminingtimer.notification.TimerNotificationActionReceiver
+import java.text.SimpleDateFormat
+import java.util.*
+
+/**
+ * NotificationHelper
+ *
+ * @author Daniel Randall on 5/10/2019
+ */
+class NotificationUtil {
+    companion object {
+        private const val CHANNEL_ID_TIMER = "com.digital_tectonics.timer"
+        private const val CHANNEL_NAME_TIMER = "EVE Mining Timer"
+        private const val TIMER_ID = 0
+
+        fun showTimerExpired(context: Context) {
+            val startIntent = Intent(context, TimerNotificationActionReceiver::class.java)
+            startIntent.action = AppConstants.ACTION_START
+            val startPendingIntent = PendingIntent.getBroadcast(context, 0, startIntent, PendingIntent.FLAG_UPDATE_CURRENT)
+            
+            val notificationBuilder = getBasicNotificationBuilder(context, CHANNEL_ID_TIMER, true)
+            notificationBuilder.setContentTitle(context.getString(R.string.mining_cycle_complete))
+                    .setContentText(context.getString(R.string.start_mining_again))
+                    .setContentIntent(getPendingIntentWithStack(context, MainActivity::class.java))
+                    .addAction(R.drawable.eve_mining_icon_base, AppConstants.ACTION_START, startPendingIntent)
+
+            val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            notificationManager.createNotificationChannel(CHANNEL_ID_TIMER, CHANNEL_NAME_TIMER, true)
+
+            notificationManager.notify(TIMER_ID, notificationBuilder.build())
+        }
+
+        fun showTimerRunning(context: Context, wakeUpTime: Long){
+            val stopIntent = Intent(context, TimerNotificationActionReceiver::class.java)
+            stopIntent.action = AppConstants.ACTION_STOP
+            val stopPendingIntent = PendingIntent.getBroadcast(context, 0, stopIntent, PendingIntent.FLAG_UPDATE_CURRENT)
+            val emptyIntent = Intent(context, TimerNotificationActionReceiver::class.java)
+            emptyIntent.action = AppConstants.ACTION_EMPTY
+            val emptyPendingIntent = PendingIntent.getBroadcast(context, 0, emptyIntent, PendingIntent.FLAG_UPDATE_CURRENT)
+
+            val dateFormat = SimpleDateFormat.getTimeInstance(SimpleDateFormat.SHORT)
+
+            val nBuilder = getBasicNotificationBuilder(context, CHANNEL_ID_TIMER, true)
+            nBuilder.setContentTitle("Timer is Running.")
+                    .setContentText("End: ${dateFormat.format(Date(wakeUpTime))}")
+                    .setContentIntent(getPendingIntentWithStack(context, MainActivity::class.java))
+                    .setOngoing(true)
+                    .addAction(R.drawable.ic_stop, context.getString(R.string.stop), stopPendingIntent)
+//                    .addAction(R.drawable.ic_efficiency_24dp, context.getString(R.string.empty), emptyPendingIntent)
+
+            val notificationBuilder = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            notificationBuilder.createNotificationChannel(CHANNEL_ID_TIMER, CHANNEL_NAME_TIMER, true)
+
+            notificationBuilder.notify(TIMER_ID, nBuilder.build())
+        }
+
+        fun hideTimerNotification(context: Context){
+            val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            notificationManager.cancel(TIMER_ID)
+        }
+
+        private fun getBasicNotificationBuilder(context: Context, channelId: String, playSound: Boolean): NotificationCompat.Builder {
+            val notificationSound: Uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+            val notificationBuilder = NotificationCompat.Builder(context, channelId)
+                    .setSmallIcon(R.drawable.eve_mining_icon_base)
+                    .setColor(Color.BLACK)
+                    .setAutoCancel(true)
+                    .setDefaults(0)
+            if (playSound) notificationBuilder.setSound(notificationSound)
+
+            return notificationBuilder
+        }
+
+        private fun <T> getPendingIntentWithStack(context: Context, javaClass: Class<T>): PendingIntent {
+            val resultIntent = Intent(context, javaClass)
+            resultIntent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+
+            val stackBuilder = TaskStackBuilder.create(context)
+            stackBuilder.addParentStack(javaClass)
+            stackBuilder.addNextIntent(resultIntent)
+
+            return stackBuilder.getPendingIntent(0, PendingIntent.FLAG_UPDATE_CURRENT )
+        }
+
+        private fun NotificationManager.createNotificationChannel(channelId: String, channelName: String, playSound: Boolean) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                val channelImportance = if (playSound) NotificationManager.IMPORTANCE_DEFAULT else NotificationManager.IMPORTANCE_DEFAULT
+                val nChannel = NotificationChannel(channelId, channelName, channelImportance)
+                nChannel.enableLights(true)
+                nChannel.lightColor = Color.BLUE
+                nChannel.lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+                this.createNotificationChannel(nChannel)
+            }
+        }
+
+        fun createNotificationChannel(context: Context, importance: Int, showBadge: Boolean, name: String, description: String) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                val channelId = "${context.packageName}-$name"
+                val channel = NotificationChannel(channelId, name, importance)
+                channel.description = description
+                channel.setShowBadge(showBadge)
+
+                val notificationManager = context.getSystemService(NotificationManager::class.java)
+                notificationManager.createNotificationChannel(channel)
+            }
+        }
+    }
+}

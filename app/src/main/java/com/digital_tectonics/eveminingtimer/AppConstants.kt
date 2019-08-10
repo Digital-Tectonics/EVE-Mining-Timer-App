@@ -1,0 +1,30 @@
+package com.digital_tectonics.eveminingtimer
+
+/**
+ * AppConstants
+ *
+ * @author Daniel Randall on 5/10/2019
+ */
+class AppConstants {
+    companion object {
+        private val TAG: String = AppConstants::class.java.simpleName
+
+        const val APP_URL = "https://play.google.com/store/apps/details?id=com.digital_tectonics.eveminingtimer"
+        const val MARKET_BASE_URL = "https://market.fuzzwork.co.uk/aggregates/"
+
+        // Extra Tags
+        const val TWITCH = "TWITCH"
+        const val DISCORD = "DISCORD"
+
+        // Ads
+        const val ADS_SHOWN = "adsDisplayed"
+        const val AD_PAUSE = "AdPause"
+        const val AD_INTERVAL = 30000L
+
+        // Notification
+        const val ACTION_START = "action_start"
+        const val ACTION_STOP = "action_stop"
+        const val ACTION_PAUSE = "action_pause"
+        const val ACTION_EMPTY = "action_empty_cargohold"
+    }
+}

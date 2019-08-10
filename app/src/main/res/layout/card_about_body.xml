@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/card_about_body"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:layout_marginLeft="@dimen/activity_horizontal_margin"
+	android:layout_marginTop="@dimen/dimen_common_small"
+	android:layout_marginRight="@dimen/activity_horizontal_margin"
+	android:layout_marginBottom="32dp">
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="vertical">
+
+		<TextView
+			android:id="@+id/tvCardAbout2Title"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:padding="@dimen/dimen_common"
+			android:text="@string/about_card2_title"
+			android:textColor="@color/colorAccent"
+			android:textStyle="bold" />
+
+		<View
+			android:id="@+id/viewCardAboutDivider"
+			android:layout_width="match_parent"
+			android:layout_height="1dp"
+			android:background="#EEEEEE" />
+
+		<TextView
+			android:id="@+id/tvCardAboutShop"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_gravity="center_vertical"
+			android:background="?android:selectableItemBackground"
+			android:clickable="true"
+			android:drawableStart="@drawable/ic_shop_black_24dp"
+			android:drawablePadding="@dimen/dimen_common"
+			android:drawableTint="@color/gray"
+			android:focusable="true"
+			android:gravity="center_vertical"
+			android:padding="@dimen/dimen_common"
+			android:text="@string/about_google_play"
+			android:textStyle="italic" />
+
+		<TextView
+			android:id="@+id/tvCardAboutEmail"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_gravity="center_vertical"
+			android:background="?android:selectableItemBackground"
+			android:clickable="true"
+			android:drawableStart="@drawable/ic_email_black_24dp"
+			android:drawablePadding="@dimen/dimen_common"
+			android:drawableTint="@color/gray"
+			android:gravity="center_vertical"
+			android:padding="@dimen/dimen_common"
+			android:text="@string/about_email"
+			android:textStyle="italic" />
+
+
+		<TextView
+			android:id="@+id/tvCardAboutWebsite"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_gravity="center_vertical"
+			android:background="?android:selectableItemBackground"
+			android:clickable="true"
+			android:drawableStart="@drawable/ic_web_black_24dp"
+			android:drawablePadding="@dimen/dimen_common"
+			android:drawableTint="@color/gray"
+			android:gravity="center_vertical"
+			android:padding="@dimen/dimen_common"
+			android:text="@string/about_website"
+			android:textStyle="italic" />
+
+		<TextView
+			android:id="@+id/tvCardAboutSourceLicenses"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_gravity="center_vertical"
+			android:background="?android:selectableItemBackground"
+			android:clickable="true"
+			android:drawableStart="@drawable/ic_copyright_black_24dp"
+			android:drawablePadding="@dimen/dimen_common"
+			android:drawableTint="@color/gray"
+			android:gravity="center_vertical"
+			android:padding="@dimen/dimen_common"
+			android:text="@string/about_source_licenses"
+			android:textStyle="italic"
+			tools:visibility="gone" />
+
+	</LinearLayout>
+</com.google.android.material.card.MaterialCardView>

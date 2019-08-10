@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="TitledInputView">
+        <attr name="viewTitle" format="string"/>
+        <attr name="valueDefault" format="string"/>
+        <attr name="valueUnit" format="string"/>
+        <attr name="wholeNumbers" format="boolean"/>
+        <attr name="invertColors" format="boolean"/>
+    </declare-styleable>
+</resources>

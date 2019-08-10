@@ -1,0 +1,54 @@
+package com.digital_tectonics.eveminingtimer
+
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+import android.util.Log
+import android.view.View
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
+
+/**
+ * WebActivity
+ *
+ * @author Daniel Randall on 9/22/18.
+ */
+class WebActivity : AppCompatActivity() {
+    private val TAG: String = WebActivity::class.java.simpleName
+    private val webpageUrl = "http://digital-tectonics.com/Eve-Miner-privacy_policy.html"
+    private val twitchUrl = "https://www.twitch.tv/digital_tectonics"
+    private val discordUrl = "https://discordapp.com/invite/tnvEKnS"
+    private lateinit var webBrowser: WebView
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_web)
+        var destinationUrl = webpageUrl
+        var destinationLabel = "Privacy Policy"
+
+        Log.d(TAG, "Intent Extras: ${intent.extras}")
+        val isDiscord = intent.getBooleanExtra("DISCORD", false)
+        if (isDiscord) {
+            destinationUrl = discordUrl
+            destinationLabel = "Discord"
+        }
+        val isTwitch = intent.getBooleanExtra("TWITCH", false)
+        if (isTwitch) {
+            destinationUrl = twitchUrl
+            destinationLabel = "Twitch"
+        }
+        AnalyticsUtil.sendAnswersEvent("WebActivity", destinationLabel, "Opened")
+
+        webBrowser = findViewById<WebView>(R.id.webView)
+        webBrowser.loadUrl(destinationUrl) // Loads the Website to the Screen
+        webBrowser.setLayerType(View.LAYER_TYPE_SOFTWARE, null) // Hardware accelerated canvas rendering is not supported in Chromium WebView
+
+        webBrowser.webViewClient = object : WebViewClient() {
+            override fun shouldOverrideUrlLoading(view: WebView?, url: String?): Boolean {
+                view?.loadUrl(url)
+                return true
+            }
+        }
+//        webBrowser.loadUrl(destinationUrl)
+    }
+}

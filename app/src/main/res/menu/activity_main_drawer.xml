@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	tools:showIn="navigation_view">
+
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_timer"
+            android:icon="@drawable/ic_timer_24dp"
+            android:title="@string/action_timer" />
+        <item
+            android:id="@+id/nav_timer_setup"
+            android:icon="@drawable/ic_menu_manage"
+            android:title="@string/action_setup" />
+        <item
+            android:id="@+id/nav_efficiency_score"
+            android:icon="@drawable/ic_efficiency_24dp"
+            android:title="@string/action_efficiency" />
+        <item
+            android:id="@+id/nav_settings"
+            android:icon="@drawable/ic_settings"
+            android:title="@string/action_settings" />
+	    <item
+		    android:id="@+id/nav_store"
+		    android:icon="@drawable/ic_shopping_cart_24dp"
+		    android:title="@string/action_store" />
+        <item
+            android:id="@+id/nav_rewards"
+            android:icon="@drawable/ic_rewards_24dp"
+            android:title="@string/action_rewards" />
+    </group>
+
+    <item
+        android:title="@string/cat_communicate"
+        android:visible="true">
+        <menu>
+            <item
+                android:id="@+id/nav_rate_app"
+                android:icon="@drawable/ic_rate_review_24dp"
+                android:title="@string/action_rate_app" />
+            <item
+                android:id="@+id/nav_view_twitch"
+                android:icon="@drawable/ic_twitch_24dp"
+                android:title="@string/action_view_twitch" />
+            <item
+                android:id="@+id/nav_feedback"
+                android:icon="@drawable/ic_feedback_24dp"
+                android:title="@string/action_feedback" />
+        </menu>
+    </item>
+
+	<group>
+			<item
+				android:id="@+id/nav_about"
+				android:icon="@drawable/ic_about_black_24dp"
+				android:title="@string/action_about" />
+	</group>
+
+    <item
+        android:title="@string/cat_communicate"
+        android:visible="false">
+        <menu>
+            <item
+                android:id="@+id/nav_share"
+                android:icon="@drawable/ic_menu_share"
+                android:title="Share" />
+            <item
+                android:id="@+id/nav_send"
+                android:icon="@drawable/ic_menu_send"
+                android:title="Send" />
+            <item
+                android:id="@+id/nav_join_discord"
+                android:icon="@drawable/ic_discord_logo_24dp"
+                android:title="@string/action_join_discord" />
+        </menu>
+    </item>
+
+</menu>

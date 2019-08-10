@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.preference.EditTextPreference
+        android:defaultValue="2"
+        android:key="etMiningLaserCount"
+        android:selectAllOnFocus="true"
+        android:singleLine="true"
+        android:numeric="integer"
+        android:title="@string/number_mining_lasers" />
+    <androidx.preference.EditTextPreference
+        android:defaultValue="200"
+        android:key="etCycleTime"
+        android:selectAllOnFocus="true"
+        android:singleLine="true"
+        android:title="@string/cycle_time" />
+    <androidx.preference.CheckBoxPreference
+        android:defaultValue="true"
+        android:key="check_box_IceMining"
+        android:title="@string/ice_mining" />
+    <androidx.preference.EditTextPreference
+        android:defaultValue="1000"
+        android:key="etMiningLaserYield"
+        android:selectAllOnFocus="true"
+        android:singleLine="true"
+        android:numeric="integer"
+        android:title="@string/laser_yield"
+        android:visibility="gone" />
+    <androidx.preference.EditTextPreference
+        android:defaultValue="5000"
+        android:key="etCargoholdVolume"
+        android:selectAllOnFocus="true"
+        android:singleLine="true"
+        android:numeric="integer"
+        android:title="@string/cargo_hold_or_ore_hold" />
+</androidx.preference.PreferenceScreen>

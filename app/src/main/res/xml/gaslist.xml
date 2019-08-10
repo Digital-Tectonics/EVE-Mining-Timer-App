@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gases>
+    <gas name="C28" size="" typeId="30375" />
+    <gas name="C32" size="" typeId="30376" />
+    <gas name="C50" size="" typeId="30370" />
+    <gas name="C60" size="" typeId="30371" />
+    <gas name="C70" size="" typeId="30372" />
+    <gas name="C72" size="" typeId="30373" />
+    <gas name="C84" size="" typeId="30374" />
+    <gas name="C320" size="" typeId="30377" />
+    <gas name="C540" size="" typeId="30378" />
+    <gas name="Amber_Cytoserocin" size="" typeId="25268" />
+    <gas name="Amber_Mykoserocin" size="" typeId="28694" />
+    <gas name="Azure_Cytoserocin" size="" typeId="25279" />
+    <gas name="Azure_Mykoserocin" size="" typeId="28695" />
+    <gas name="Celadon_Cytoserocin" size="" typeId="25275" />
+    <gas name="Celadon_Mykoserocin" size="" typeId="28696" />
+    <gas name="Golden_Cytoserocin" size="" typeId="25273" />
+    <gas name="Golden_Mykoserocin" size="" typeId="28697" />
+    <gas name="Lime_Cytoserocin" size="" typeId="25277" />
+    <gas name="Lime_Mykoserocin" size="" typeId="28698" />
+    <gas name="Malachite_Cytoserocin" size="" typeId="25276" />
+    <gas name="Malachite_Mykoserocin" size="" typeId="28699" />
+    <gas name="Vermillion_Cytoserocin" size="" typeId="25278" />
+    <gas name="Vermillion_Mykoserocin" size="" typeId="28700" />
+    <gas name="Viridian_Cytoserocin" size="" typeId="25274" />
+    <gas name="Viridian_Mykoserocin" size="" typeId="28701" />
+</gases>

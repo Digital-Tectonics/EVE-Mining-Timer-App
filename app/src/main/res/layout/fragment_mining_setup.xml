@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:custom="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_marginBottom="8dp"
+    android:layout_marginTop="8dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.digital_tectonics.eveminingtimer.ui.TitledInputView
+            android:id="@+id/etMiningLaserCount"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:layout_marginStart="16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            custom:valueDefault="2"
+            custom:viewTitle="@string/mining_laser_count" />
+
+        <com.digital_tectonics.eveminingtimer.ui.TitledInputView
+            android:id="@+id/etMiningCycleTime"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:layout_marginStart="16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/etMiningLaserCount"
+            custom:valueDefault="200"
+            custom:valueUnit="@string/sec"
+            custom:viewTitle="@string/cycle_time"
+            custom:wholeNumbers="false" />
+
+        <CheckBox
+            android:id="@+id/cbIceMining"
+            style="@style/InputValueText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:checked="true"
+            android:text="@string/ice_mining"
+            android:textSize="18sp"
+            android:theme="@style/CheckBoxStyle"
+            app:layout_constraintEnd_toStartOf="@+id/guidelineCenter"
+            app:layout_constraintHorizontal_bias="0.50"
+            app:layout_constraintStart_toStartOf="@+id/etMiningCycleTime"
+            app:layout_constraintTop_toBottomOf="@+id/etMiningCycleTime" />
+
+        <CheckBox
+            android:id="@+id/cbDroneMining"
+            style="@style/InputValueText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:layout_marginStart="4dp"
+            android:checked="false"
+            android:text="@string/drone_mining"
+            android:textSize="16sp"
+            android:theme="@style/CheckBoxStyle"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.50"
+            app:layout_constraintStart_toEndOf="@+id/guidelineCenter"
+            app:layout_constraintTop_toBottomOf="@+id/etMiningCycleTime" />
+
+        <com.digital_tectonics.eveminingtimer.ui.TitledInputView
+            android:id="@+id/etMiningYield"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:layout_marginStart="16dp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/cbIceMining"
+            custom:valueDefault="1000"
+            custom:valueUnit="@string/m3"
+            custom:viewTitle="@string/laser_yield" />
+
+        <com.digital_tectonics.eveminingtimer.ui.TitledInputView
+            android:id="@+id/etDroneSpeed"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:layout_marginStart="16dp"
+            android:visibility="visible"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/etMiningYield"
+            custom:valueDefault="500"
+            custom:valueUnit="@string/m_sec"
+            custom:viewTitle="@string/drone_speed" />
+
+        <com.digital_tectonics.eveminingtimer.ui.TitledInputView
+            android:id="@+id/etTargetRadius"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:layout_marginStart="16dp"
+            android:visibility="visible"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/etDroneSpeed"
+            custom:valueDefault="100"
+            custom:valueUnit="@string/meters"
+            custom:viewTitle="@string/rock_radius" />
+
+        <com.digital_tectonics.eveminingtimer.ui.TitledInputView
+            android:id="@+id/etTargetDistance"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:layout_marginStart="16dp"
+            android:visibility="visible"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/etTargetRadius"
+            custom:valueDefault="1000"
+            custom:valueUnit="@string/meters"
+            custom:viewTitle="@string/target_distance" />
+
+        <com.digital_tectonics.eveminingtimer.ui.TitledInputView
+            android:id="@+id/etCargoholdVolume"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:layout_marginStart="16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/etTargetDistance"
+            custom:valueDefault="5000"
+            custom:valueUnit="@string/m3"
+            custom:viewTitle="@string/hold_size" />
+
+        <Button
+            android:id="@+id/saveBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@color/colorAccent"
+            android:paddingEnd="16dp"
+            android:paddingStart="16dp"
+            android:text="@string/calculate_timer"
+            android:textAllCaps="true"
+            android:textAppearance="@style/TextAppearance.AppCompat.Medium.Inverse"
+            android:textColor="@android:color/white"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/etCargoholdVolume" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guidelineCenter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.5" />
+
+        <androidx.constraintlayout.widget.Group
+            android:id="@+id/groupDroneData"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:constraint_referenced_ids="etDroneSpeed,etTargetRadius,etTargetDistance" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

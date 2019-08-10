@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="Mercoxit">40</item>
+    <item name="Arkonor">16</item>
+    <item name="Bistot">16</item>
+    <item name="Crokite">16</item>
+    <item name="Spodumain">16</item>
+    <item name="Dark_Ochre">8</item>
+    <item name="Gneiss">5</item>
+    <item name="Hedbergite">3</item>
+    <item name="Hemorphite">3</item>
+    <item name="Jaspet">2</item>
+    <item name="Kernite">1.2</item>
+    <item name="Omber">0.6</item>
+    <item name="Plagioclase">0.35</item>
+    <item name="Pyroxeres">0.3</item>
+    <item name="Scordite">0.15</item>
+    <item name="Veldspar">0.1</item>
+</resources>

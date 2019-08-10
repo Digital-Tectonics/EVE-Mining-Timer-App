@@ -1,0 +1,29 @@
+package com.digital_tectonics.eveminingtimer.util
+
+import com.crashlytics.android.answers.Answers
+import com.crashlytics.android.answers.CustomEvent
+import com.digital_tectonics.eveminingtimer.BuildConfig
+
+/**
+ * AnalyticsUtil
+ *
+ * @author Daniel Randall on 3/30/2019
+ */
+class AnalyticsUtil {
+    companion object {
+        private val TAG: String = AnalyticsUtil::class.java.simpleName
+
+        /**
+         * Checks for Debug state and then sends and Answer's customLog with 1 attribute
+         */
+        fun sendAnswersEvent(eventName: String, attrName: String, attrData: String) {
+            if (!BuildConfig.DEBUG) {
+                Answers.getInstance().logCustom(CustomEvent(eventName)
+                        .putCustomAttribute(attrName, attrData))
+            }
+        }
+        //TODO: Add a func that has a state for handling logs while in debug
+
+        //TODO: Add a func that has the ability to handle multiple CustomAttributes
+    }
+}

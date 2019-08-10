@@ -1,0 +1,136 @@
+package com.digital_tectonics.eveminingtimer.manager;
+
+import android.app.Activity;
+import android.util.Log;
+
+import androidx.annotation.NonNull;
+
+import com.digital_tectonics.eveminingtimer.BuildConfig;
+import com.digital_tectonics.eveminingtimer.R;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
+import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * RemoteConfigManager
+ *
+ * @author Daniel Randall on 11/7/18.
+ */
+public class RemoteConfigManager {
+	private static final String TAG = RemoteConfigManager.class.getSimpleName();
+	private static RemoteConfigManager instance = null;
+	private static final String ALL = "all";
+	private static final int fetchDelayMilliseconds = 10000;
+	private FirebaseRemoteConfig remoteConfigFirebase;
+
+	private RemoteConfigManager() { }
+
+	public static RemoteConfigManager getInstance() {
+		if (instance == null) {
+			synchronized (RemoteConfigManager.class) {
+				if (instance == null) {
+					instance = new RemoteConfigManager();
+					instance.initialize();
+				}
+			}
+		}
+		return instance;
+	}
+
+	/**
+	 * Setup Remote Config Firebase
+	 */
+	private void initialize() {
+		remoteConfigFirebase = FirebaseRemoteConfig.getInstance();
+	}
+
+	/**
+	 * Fetch the RemoteConfig file from Firebase
+	 * Notes: cacheExpirationSeconds is set to cacheExpiration here, indicating the next fetch request
+	 * will use fetch data from the Remote Config service, rather than cached parameter values,
+	 * if cached parameter values are more than cacheExpiration seconds old.
+	 *
+	 * @param activity  Firebase RemoteConfig needs an active Activity
+	 */
+	public void fetchRemoteConfigData(Activity activity) {
+		long fetchTimeout = 43200L; // this is the default that Firebase uses
+		FirebaseRemoteConfigSettings configSettings;
+		configSettings = new FirebaseRemoteConfigSettings.Builder().build();
+
+		remoteConfigFirebase.setConfigSettings(configSettings);
+		remoteConfigFirebase.setDefaults(R.xml.remote_config_defaults);
+		remoteConfigFirebase.fetch(fetchTimeout).addOnCompleteListener(activity, new OnCompleteListener<Void>() {
+			@Override
+			public void onComplete(@NonNull Task<Void> task) {
+				if (task.isSuccessful()) {
+					// After config data is successfully fetched, it must be activated before newly fetchedvalues are returned.
+					boolean success = remoteConfigFirebase.activateFetched();
+					Log.d(TAG, "Activate Fetch: " + success);
+				} else {
+					Log.d(TAG, "Fetch: Failed");
+				}
+			}
+		});
+	}
+
+	/**
+	 * This is the most flexible way to transfer the data of the RemoteConfig
+	 *
+	 * @return  remoteConfigFirebase as a whole
+	 */
+	public FirebaseRemoteConfig getRemoteConfigFirebase() { return remoteConfigFirebase; }
+
+	/**
+	 * Due to Firebase RemoteConfig not providing a function for getInt() we created one here
+	 * @param key   String from the Firebase RemoteConfig
+	 * @param defaultValue  To prevent a hardcoded default value this asks for a NonNull value
+	 * @return  int
+	 * @exception  NumberFormatException if the build is DEBUG and the {@code String}
+	 *             does not contain a parsable {@code int}.
+	 */
+	@SuppressWarnings("JavadocReference")
+	public int getInt(String key, @NonNull int defaultValue) throws NumberFormatException {
+		String var = getRemoteConfigFirebase().getString(key);
+		if (var != null && !var.isEmpty()) {
+			Log.d(TAG, var);
+			int keyInt;
+			try {
+				keyInt = Integer.parseInt(var);
+				return keyInt;
+			} catch (NumberFormatException error){
+				if (BuildConfig.DEBUG) {
+					throw new NumberFormatException(error.getMessage());
+				} else {
+					return defaultValue;
+				}
+			}
+		}
+		return defaultValue;
+	}
+
+	public List<String> getList(String key) {
+		List<String> list = new ArrayList<>();
+		String remoteValue = remoteConfigFirebase.getString(key);
+		if (remoteValue != null && !remoteValue.isEmpty()) {
+			String[] values = remoteValue.split("[,]");
+			for (String value : values) {
+				if (value != null && !value.trim().isEmpty()) {
+					list.add(value.trim());
+				}
+			}
+		}
+		return list;
+	}
+
+	public boolean getBoolean(String remoteConfigKey) {
+		return remoteConfigFirebase.getBoolean(remoteConfigKey);
+	}
+
+	public String getString(String remoteConfigKey) {
+		return remoteConfigFirebase.getString(remoteConfigKey);
+	}
+}

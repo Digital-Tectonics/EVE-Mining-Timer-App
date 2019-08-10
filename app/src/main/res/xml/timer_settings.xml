@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+	<CheckBoxPreference
+		android:key="ALERT_ON_CYCLE"
+		android:summary="Check if after each Cycle to alarm."
+		android:title="Alert on Cycle"
+		android:defaultValue="false" />
+	<CheckBoxPreference
+        android:key="CARGO_RESET_ON_STOP"
+        android:summary="Check if on timer reset empty cargo hold."
+        android:title="Cargo Hold Reset"
+        android:defaultValue="false" />
+    <CheckBoxPreference
+        android:key="INSTRUCTION_TEXT"
+        android:summary="Check if you want instructional text for countdown displayed."
+        android:title="Instructional Text"
+        android:defaultValue="true" />
+</PreferenceScreen>

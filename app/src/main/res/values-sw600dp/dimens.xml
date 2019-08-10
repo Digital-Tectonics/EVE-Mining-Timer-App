@@ -1,0 +1,5 @@
+<resources>
+    <!-- Changes for 7" tablets and up. -->
+    <dimen name="view_timer_max_size">408dp</dimen>
+    <dimen name="view_timer_margin">32dp</dimen>
+</resources>

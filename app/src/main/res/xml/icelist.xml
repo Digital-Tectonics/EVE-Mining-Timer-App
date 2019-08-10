@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ices>
+    <ice name="Clear_Icicle" size="1000" typeId="16262" />
+    <ice name="White_Glaze" size="1000" typeId="16265" />
+    <ice name="Blue_Ice" size="1000" typeId="16264" />
+    <ice name="Glacial_Mass" size="1000" typeId="16263" />
+    <ice name="Enriched_Clear_Icicle" size="1000" typeId="17978" />
+    <ice name="Pristine_White_Glaze" size="1000" typeId="17976" />
+    <ice name="Thick_Blue_Ice" size="1000" typeId="17975" />
+    <ice name="Smooth_Glacial_Mass" size="1000" typeId="17977" />
+    <ice name="Glare_Crust" size="1000" typeId="16266" />
+    <ice name="Dark_Glitter" size="1000" typeId="16267" />
+    <ice name="Gelidus" size="1000" typeId="16268" />
+    <ice name="Krystallos" size="1000" typeId="16269" />
+</ices>

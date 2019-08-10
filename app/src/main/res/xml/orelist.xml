@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ores>
+    <ore name="Veldspar" size="0.1"/>
+    <ore name="Scordite" size="0.15"/>
+    <ore name="Pyroxeres" size="0.3"/>
+    <ore name="Plagioclase" size="0.35"/>
+    <ore name="Omber" size="0.6"/>
+    <ore name="Kernite" size="1.2"/>
+    <ore name="Jaspet" size="2"/>
+    <ore name="Hemorphite" size="3"/>
+    <ore name="Hedbergite" size="3"/>
+    <ore name="Gneiss" size="5"/>
+    <ore name="Dark Ochre" size="8"/>
+    <ore name="Spodumain" size="16"/>
+    <ore name="Crokite" size="16"/>
+    <ore name="Bistot" size="16"/>
+    <ore name="Arkonor" size="16"/>
+    <ore name="Mercoxit" size="40"/>
+</ores>

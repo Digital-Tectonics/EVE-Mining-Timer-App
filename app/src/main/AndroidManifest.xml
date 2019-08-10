@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.digital_tectonics.eveminingtimer">
+
+    <!-- Internet Permissions -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+	<!-- Permission Required for Applovin -->
+	<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+
+    <!-- Timer / Alarm Permissions -->
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM"/>
+
+    <!-- Tablet -->
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+    <supports-screens
+        android:smallScreens="true"
+        android:normalScreens="true"
+        android:largeScreens="true"
+        android:xlargeScreens="true" />
+
+    <application
+        android:name=".EVEMiningTimerApplication"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+        <activity
+            android:name=".MainActivity"
+            android:label="@string/app_name"
+            android:theme="@style/AppTheme.Launcher"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".WebActivity"
+            android:label="@string/privacy_policy"
+            android:theme="@style/AppTheme"
+            android:screenOrientation="portrait"
+            android:parentActivityName=".MainActivity"/>
+
+        <activity
+            android:name="com.applovin.adview.AppLovinInterstitialActivity"
+            android:configChanges="orientation|screenSize"/>
+        <activity
+            android:name="com.applovin.adview.AppLovinConfirmationActivity"
+            android:configChanges="orientation|screenSize"/>
+
+        <meta-data
+            android:name="applovin.sdk.key"
+            android:value="BokwCSoTKP7RxUdbUAMA66G59k-_cN11JNbfc_87TJ4T8gWHluRyeAvtndHx1AA_EeqqUo3LG1UXlZfcpDSQEi" />
+        <meta-data
+            android:name="io.fabric.ApiKey"
+            android:value="${api_key_crashlytics}" />
+
+		<!-- Register the Alarm Receiver -->
+		<receiver android:name=".AlarmReceiver"
+			android:enabled="true"/>
+		<receiver android:name="notification.TimerNotificationActionReceiver"
+			android:enabled="true"/>
+	</application>
+
+</manifest>

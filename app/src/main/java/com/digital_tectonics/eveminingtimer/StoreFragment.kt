@@ -1,0 +1,139 @@
+package com.digital_tectonics.eveminingtimer
+
+import android.os.Bundle
+import android.util.Log
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import com.android.billingclient.api.*
+import com.digital_tectonics.eveminingtimer.adapter.ProductsAdapter
+import kotlinx.android.synthetic.main.fragment_store.*
+
+/**
+ * StoreFragment
+ *
+ * Questions: https://github.com/googlesamples/android-play-billing/blob/master/TrivialDriveKotlin/app/src/main/java/com/kotlin/trivialdrive/billingrepo/BillingRepository.kt
+ *
+ * @author Daniel Randall on 5/11/2019
+ */
+class StoreFragment : Fragment(), PurchasesUpdatedListener {
+    companion object {
+        val TAG: String = StoreFragment::class.java.simpleName
+        val skuList = listOf("no_more_ads_1.99")
+    }
+    lateinit var billingClient: BillingClient
+    lateinit var productsAdapter: ProductsAdapter
+
+    override fun onPurchasesUpdated(billingResult: BillingResult?, purchases: MutableList<Purchase>?) {
+        Log.d(TAG, "onPurchasesUpdated: $billingResult & $purchases")
+    }
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+        if (activity is MainActivity) {
+            (activity as MainActivity).setNavBarTitle(R.string.action_store)
+        }
+        setupBillingClient()
+        return inflater.inflate(R.layout.fragment_store, container, false)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        Log.d(TAG, "onViewCreated")
+        loadProducts()
+    }
+
+    private fun setupBillingClient() {
+        billingClient = context?.let {
+            BillingClient
+                    .newBuilder(it)
+                    .setListener(this)
+                    .build()
+        }!!
+
+        billingClient.startConnection(object : BillingClientStateListener {
+            /**
+             * This is the callback for when connection to the Play [BillingClient] has been successfully
+             * established. It might make sense to get [SkuDetails] and [Purchases][Purchase] at this point.
+             */
+            override fun onBillingSetupFinished(billingResult: BillingResult?) {
+                when (billingResult?.responseCode) {
+                    BillingClient.BillingResponseCode.OK -> {
+                        Log.d(TAG, "onBillingSetupFinished successfully")
+                        println("BILLING | startConnection | RESULT OK")
+//                        querySkuDetailsAsync(BillingClient.SkuType.INAPP, GameSku.INAPP_SKUS)
+//                        querySkuDetailsAsync(BillingClient.SkuType.SUBS, GameSku.SUBS_SKUS)
+//                        queryPurchasesAsync()
+                    }
+                    BillingClient.BillingResponseCode.BILLING_UNAVAILABLE -> {
+                        //Some apps may choose to make decisions based on this knowledge.
+                        Log.d(TAG, billingResult.debugMessage)
+                    }
+                    else -> {
+                        //do nothing. Someone else will connect it through retry policy.
+                        //May choose to send to server though
+                        Log.d(TAG, billingResult?.debugMessage)
+                    }
+                }
+            }
+            /**
+             * This method is called when the app has inadvertently disconnected from the [BillingClient].
+             * An attempt should be made to reconnect using a retry policy. Note the distinction between
+             * [endConnection][BillingClient.endConnection] and disconnected:
+             * - disconnected means it's okay to try reconnecting.
+             * - endConnection means the [playStoreBillingClient] must be re-instantiated and then start
+             *   a new connection because a [BillingClient] instance is invalid after endConnection has
+             *   been called.
+             **/
+            override fun onBillingServiceDisconnected() {
+                println("BILLING | onBillingServiceDisconnected | DISCONNECTED")
+                Log.d(TAG, "onBillingServiceDisconnected")
+//                connectToPlayBillingService()
+            }
+        })
+    }
+
+//    private fun connectToPlayBillingService(): Boolean {
+//        Log.d(TAG, "connectToPlayBillingService")
+//        if (!billingClient.isReady) {
+//            billingClient.startConnection(this)
+//            return true
+//        }
+//        return false
+//    }
+
+    private fun loadProducts() {
+        if (billingClient.isReady) {
+            val params = SkuDetailsParams
+                    .newBuilder()
+                    .setSkusList(skuList)
+                    .setType(BillingClient.SkuType.INAPP)
+                    .build()
+            billingClient.querySkuDetailsAsync(params) { billingResult, skuDetailsList ->
+                when (billingResult.responseCode) {
+                    BillingClient.BillingResponseCode.OK -> {
+                        println("querySkuDetailsAsync, responseCode: $billingResult.responseCode")
+                        initProductAdapter(skuDetailsList)
+                    }
+                    else -> {
+                        println("Can't querySkuDetailsAsync, responseCode: $billingResult.responseCode")
+                        Log.e(TAG, billingResult.debugMessage)
+                    }
+                }
+            }
+        } else {
+            println("Billing Client not ready")
+        }
+    }
+
+    private fun initProductAdapter(skuDetailsList: List<SkuDetails>) {
+        productsAdapter = ProductsAdapter(skuDetailsList) {
+            val billingFlowParams = BillingFlowParams
+                    .newBuilder()
+                    .setSkuDetails(it)
+                    .build()
+            billingClient.launchBillingFlow(activity, billingFlowParams)
+        }
+        rcvProducts.adapter = productsAdapter
+    }
+}
