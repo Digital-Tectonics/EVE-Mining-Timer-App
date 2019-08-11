@@ -63,7 +63,7 @@ open class SkuDetailsAdapter : RecyclerView.Adapter<SkuDetailsAdapter.SkuDetails
 
         fun bind(item: AugmentedSkuDetails?) {
             item?.apply {
-                itemView?.apply {
+                itemView.apply {
                     val name = title?.substring(0, title.indexOf("("))
                     sku_title.text = name
                     sku_description.text = description
@@ -83,7 +83,7 @@ open class SkuDetailsAdapter : RecyclerView.Adapter<SkuDetailsAdapter.SkuDetails
                     sku_title.setTextColor(res.getColor(R.color.textColor))
                     sku_description.setTextColor(res.getColor(R.color.textColor))
                     sku_price.setTextColor(res.getColor(R.color.textColor))
-                    sku_image.setColorFilter(null)
+                    sku_image.colorFilter = null
                 }
             } else {
                 itemView.apply {

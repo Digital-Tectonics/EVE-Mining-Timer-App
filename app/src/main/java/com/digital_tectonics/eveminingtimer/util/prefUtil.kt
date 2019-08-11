@@ -109,11 +109,10 @@ class PrefUtil {
             val miningLaserCount: Int = preferences.getInt(LASER_COUNT, 2)
             val miningLaserYield: Int = preferences.getInt(LASER_YIELD_VOLUME, 1000)
             val miningLaserCycleTime: Long = preferences.getLong(LASER_CYCLE_TIME, 200000)
-            var nonFullCycleCount: Int
-            if (miningOutputVolume / (miningLaserCount * miningLaserYield) < 1) {
-                nonFullCycleCount = 1
+            val nonFullCycleCount: Int = if (miningOutputVolume / (miningLaserCount * miningLaserYield) < 1) {
+                1
             } else {
-                nonFullCycleCount = (miningOutputVolume / (miningLaserCount * miningLaserYield))
+                (miningOutputVolume / (miningLaserCount * miningLaserYield))
             }
             Log.d(TAG, nonFullCycleCount.toString())
             return arrayOf((miningLaserCycleTime * nonFullCycleCount), miningLaserCycleTime)
