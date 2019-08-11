@@ -19,6 +19,7 @@ import com.google.android.gms.ads.reward.RewardedVideoAd;
  */
 public class AdMobManager {
     private static final String TAG = AdMobManager.class.getSimpleName();
+    private boolean isAdShown = true;
     private boolean isAdReady = false;
     private AdView currentAdView;
     private RewardedVideoAd rewardedVideoAd;
@@ -39,7 +40,8 @@ public class AdMobManager {
         mAdListener = new AdListener() {
             @Override
             public void onAdLoaded() {
-                if(currentAdView != null) {
+                if(currentAdView != null && isAdShown) {
+                	Log.d(TAG, "Ad to be shown");
                     currentAdView.setVisibility(View.VISIBLE);
                 }
             }
@@ -47,10 +49,10 @@ public class AdMobManager {
             @Override
             public void onAdFailedToLoad(int errorCode) {
                 // Code to be executed when an ad request fails.
-                Log.e(TAG, "onAdFailedToLoad Error: " + String.valueOf(errorCode));
+                Log.e(TAG, "onAdFailedToLoad Error: " + errorCode);
                 requestAd();
                 if (!BuildConfig.DEBUG) {
-                    Crashlytics.log(TAG + " AdView Error: " + String.valueOf(errorCode));
+                    Crashlytics.log(TAG + " AdView Error: " + errorCode);
                 }
             }
 
@@ -100,6 +102,10 @@ public class AdMobManager {
         }
         currentAdView = adView;
         adView.setAdListener(mAdListener);
+    }
+
+    public void toogleShowingAds(boolean willShow) {
+    	isAdShown = willShow;
     }
 
     public RewardedVideoAd getRewardedVideoAd() {

@@ -10,9 +10,6 @@ import androidx.appcompat.app.AlertDialog
 import android.view.View
 import android.widget.RatingBar
 import android.widget.TextView
-import com.crashlytics.android.answers.Answers
-import com.crashlytics.android.answers.CustomEvent
-import com.digital_tectonics.eveminingtimer.BuildConfig
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil

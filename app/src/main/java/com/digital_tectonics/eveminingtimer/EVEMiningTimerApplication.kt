@@ -8,7 +8,6 @@ import com.crashlytics.android.answers.Answers
 import com.crashlytics.android.answers.CustomEvent
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import com.google.android.gms.ads.MobileAds
-import com.applovin.sdk.AppLovinSdk
 import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
 import com.digital_tectonics.eveminingtimer.util.NotificationUtil
 import io.fabric.sdk.android.Fabric
@@ -42,7 +41,7 @@ class EVEMiningTimerApplication : Application() {
         // Setup Remote Config Firebase
         RemoteConfigManager.getInstance()
 
-        AppLovinSdk.initializeSdk(this)
+//        AppLovinSdk.initializeSdk(this)
         PrefUtil.setUserAppUses(applicationContext)
 
 //        NotificationUtil.createNotificationChannel(this,

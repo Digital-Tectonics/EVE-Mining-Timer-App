@@ -134,6 +134,10 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     handleMainAdView(true)
                     setFragment(StoreFragment(), StoreFragment.TAG)
                 }
+                R.id.nav_donation -> {
+                    handleMainAdView(true)
+                    setFragment(StoreFragment(), StoreFragment.TAG)
+                }
                 R.id.nav_rewards -> {
                     handleMainAdView(true)
                     setFragment(RewardFragment(), RewardFragment.TAG)
@@ -286,12 +290,15 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             } else {
                 mainAdView.visibility = View.VISIBLE
             }
+            AdMobManager.getInstance().toogleShowingAds(!willHide)
         } else {
+            AdMobManager.getInstance().toogleShowingAds(false)
             mainAdView.visibility = View.GONE
         }
     }
 
     override fun onFragmentInteraction(rewardType: String?) {
+        Log.d(TAG, "Reward: $rewardType")
         isShowingAds = false
         val timeCount = System.currentTimeMillis() + 1000 * 3600
         val editor = PreferenceManager.getDefaultSharedPreferences(this).edit()

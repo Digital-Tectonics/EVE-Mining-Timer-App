@@ -150,6 +150,7 @@ class RewardFragment : Fragment() , RewardedVideoAdListener {
         } else {
             Log.d(TAG, "No Listener")
         }
+        AdMobManager.getInstance().toogleShowingAds(false)
     }
 
     override fun onRewardedVideoStarted() {
@@ -166,7 +167,7 @@ class RewardFragment : Fragment() , RewardedVideoAdListener {
             Answers.getInstance().logCustom(CustomEvent("RewardAdError")
                     .putCustomAttribute("ErrorLoading", error))
         } else {
-            Log.e(TAG, "Error: " + error)
+            Log.e(TAG, "Error: $error")
         }
         requestNewRewardAd()
     }

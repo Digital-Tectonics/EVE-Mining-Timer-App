@@ -6,7 +6,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 	<!-- Permission Required for Applovin -->
-	<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+	<!--<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />-->
 
     <!-- Timer / Alarm Permissions -->
     <uses-permission android:name="com.android.alarm.permission.SET_ALARM"/>
@@ -46,12 +46,12 @@
             android:screenOrientation="portrait"
             android:parentActivityName=".MainActivity"/>
 
-        <activity
-            android:name="com.applovin.adview.AppLovinInterstitialActivity"
-            android:configChanges="orientation|screenSize"/>
-        <activity
-            android:name="com.applovin.adview.AppLovinConfirmationActivity"
-            android:configChanges="orientation|screenSize"/>
+        <!--<activity-->
+            <!--android:name="com.applovin.adview.AppLovinInterstitialActivity"-->
+            <!--android:configChanges="orientation|screenSize"/>-->
+        <!--<activity-->
+            <!--android:name="com.applovin.adview.AppLovinConfirmationActivity"-->
+            <!--android:configChanges="orientation|screenSize"/>-->
 
         <meta-data
             android:name="applovin.sdk.key"
@@ -59,6 +59,9 @@
         <meta-data
             android:name="io.fabric.ApiKey"
             android:value="${api_key_crashlytics}" />
+	    <meta-data
+		    android:name="com.google.android.gms.ads.APPLICATION_ID"
+		    android:value="${api_key_admob}"/>
 
 		<!-- Register the Alarm Receiver -->
 		<receiver android:name=".AlarmReceiver"

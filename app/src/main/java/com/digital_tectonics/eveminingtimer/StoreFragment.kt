@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.android.billingclient.api.*
 import com.digital_tectonics.eveminingtimer.adapter.ProductsAdapter
+import kotlinx.android.synthetic.main.activity_main.view.*
 import kotlinx.android.synthetic.main.fragment_store.*
 
 /**
@@ -47,6 +48,7 @@ class StoreFragment : Fragment(), PurchasesUpdatedListener {
         billingClient = context?.let {
             BillingClient
                     .newBuilder(it)
+                    .enablePendingPurchases()
                     .setListener(this)
                     .build()
         }!!
@@ -61,6 +63,7 @@ class StoreFragment : Fragment(), PurchasesUpdatedListener {
                     BillingClient.BillingResponseCode.OK -> {
                         Log.d(TAG, "onBillingSetupFinished successfully")
                         println("BILLING | startConnection | RESULT OK")
+                        loadProducts()
 //                        querySkuDetailsAsync(BillingClient.SkuType.INAPP, GameSku.INAPP_SKUS)
 //                        querySkuDetailsAsync(BillingClient.SkuType.SUBS, GameSku.SUBS_SKUS)
 //                        queryPurchasesAsync()
@@ -104,6 +107,7 @@ class StoreFragment : Fragment(), PurchasesUpdatedListener {
 
     private fun loadProducts() {
         if (billingClient.isReady) {
+            Log.d(TAG, "Billing Ready")
             val params = SkuDetailsParams
                     .newBuilder()
                     .setSkusList(skuList)
