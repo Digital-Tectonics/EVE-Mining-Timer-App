@@ -5,7 +5,25 @@
              android:layout_height="match_parent"
              android:background="@android:color/transparent">
 
-    <TextView
+	<ScrollView
+		android:id="@+id/scroll_about"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:layout_marginTop="?attr/actionBarSize">
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:orientation="vertical">
+
+			<include layout="@layout/card_about_top" />
+
+			<include layout="@layout/card_about_body" />
+
+		</LinearLayout>
+	</ScrollView>
+
+	<TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|center"
@@ -14,25 +32,7 @@
         android:textColor="@color/gray_very_light"
         android:textSize="12sp" />
 
-    <ScrollView
-        android:id="@+id/scroll_about"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_marginTop="?attr/actionBarSize">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
-
-            <include layout="@layout/card_about_top" />
-
-            <include layout="@layout/card_about_body" />
-
-        </LinearLayout>
-    </ScrollView>
-
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
+	<com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabAboutShare"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

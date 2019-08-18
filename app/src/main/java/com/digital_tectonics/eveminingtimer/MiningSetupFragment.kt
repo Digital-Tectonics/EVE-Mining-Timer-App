@@ -123,7 +123,7 @@ class MiningSetupFragment : Fragment() {
                     Log.d(TAG, "Drone Mining: " + cbDroneMining.isChecked)
                 }
                 closeKeyboard()
-                (activity as MainActivity).setFragment(MiningTimerFragment(), "MiningTimerFragment", R.id.nav_timer)
+                (activity as MainActivity).setFragment(MiningTimerFragment(), MiningTimerFragment.TAG, R.id.nav_timer)
             } else {
                 val snackbar = Snackbar.make(view, R.string.something_is_off_check_your_setup, Snackbar.LENGTH_LONG)
                 snackbar.show()
@@ -186,10 +186,7 @@ class MiningSetupFragment : Fragment() {
     private fun closeKeyboard() {
         val focusedView = view?.findFocus()
         if (focusedView != null) {
-            val imm = activity?.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager?
-            if (imm != null) {
-                imm.hideSoftInputFromWindow(focusedView.windowToken, 0)
-            }
+            (activity?.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager?)?.hideSoftInputFromWindow(focusedView.windowToken, 0)
         }
     }
 }

@@ -13,7 +13,7 @@
     <color name="light_gray">#d4d4d4</color>
     <color name="blue">#17A1E6</color>
     <color name="dark_blue">#056496</color>
-    <color name="darker_green">#29b95e</color>
+    <color name="darker_green">#29B95E</color>
     <color name="red">@android:color/holo_red_light</color>
     <color name="pink">#ff4081</color>
     <color name="purple">#303f9f</color>

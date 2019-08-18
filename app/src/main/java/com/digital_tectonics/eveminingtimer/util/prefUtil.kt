@@ -4,6 +4,7 @@ import android.content.Context
 import android.preference.PreferenceManager
 import android.text.format.DateUtils
 import android.util.Log
+import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.model.DroneData
 import com.digital_tectonics.eveminingtimer.model.MiningTarget
 import com.digital_tectonics.eveminingtimer.model.ShipData
@@ -24,6 +25,19 @@ class PrefUtil {
         private const val SECONDS_REMAINING_ID = "com.digital_tectonics.eveminingtimer.seconds_remaining"
         private const val PREVIOUS_TIMER_LENGTH_SECONDS_ID = "com.digital_tectonics.eveminingtimer.previous_timer_length_seconds"
         private const val TIMER_FINISHES_SECONDS_ID = "com.digital_tectonics.eveminingtimer.timer_finishes_seconds"
+
+        // Version
+        fun getVersionName(context: Context) : String {
+            return try {
+                val manager = context.packageManager
+                val info = manager.getPackageInfo(context.packageName, 0)
+                val version = info.versionName
+                context.getString(R.string.about_version, version)
+            } catch (e: Exception) {
+                e.printStackTrace()
+                ""
+            }
+        }
 
         const val STORED_SHIPS = "STORED_SHIPS"
         // Ship Values
@@ -166,19 +180,19 @@ class PrefUtil {
          * Returning a String vs the Object
          * TODO: Look for a better way / ability to return null?
          */
-        fun getShipData(context: Context): String {
+        fun getShipData(context: Context): String? {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
             val storageIndex = preferences.getInt(CURRENT_SHIP_INDEX, 0)
             val json = preferences.getString(STORED_SHIPS, "")
-            if (json.isNotEmpty()) {
+            return if (json.isNotEmpty()) {
                 val shipList = Gson().fromJson(json, Array<ShipData>::class.java).toList()
-                return Gson().toJson(shipList[storageIndex])
+                Gson().toJson(shipList[storageIndex])
             } else {
-                return json
+                json
             }
         }
 
-        fun getStoredShips(context: Context) : String {
+        fun getStoredShips(context: Context) : String? {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
             return preferences.getString(STORED_SHIPS, "")
         }
@@ -193,10 +207,10 @@ class PrefUtil {
         fun getDroneData(context: Context): DroneData {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
             val json = preferences.getString(DRONE_DATA, "")
-            if (json.isEmpty()) {
-                return DroneData(60000L,500)
+            return if (json.isEmpty()) {
+                DroneData(60000L,500)
             } else {
-                return Gson().fromJson(json, DroneData::class.java)
+                Gson().fromJson(json, DroneData::class.java)
             }
         }
 

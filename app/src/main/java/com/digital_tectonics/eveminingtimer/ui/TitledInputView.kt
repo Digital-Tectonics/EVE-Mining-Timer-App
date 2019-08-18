@@ -1,7 +1,6 @@
 package com.digital_tectonics.eveminingtimer.ui
 
 import android.content.Context
-import android.content.res.ColorStateList
 import androidx.constraintlayout.widget.ConstraintLayout
 import android.text.InputType
 import android.util.AttributeSet
@@ -17,7 +16,9 @@ import kotlinx.android.synthetic.main.input_titled.view.*
  * @author Daniel Randall on 6/16/18.
  */
 class TitledInputView(context: Context, attrs: AttributeSet?) : ConstraintLayout(context, attrs) {
-    private val TAG: String = TitledInputView::class.java.simpleName
+    companion object {
+        private val TAG: String = TitledInputView::class.java.simpleName
+    }
     private var mValueDefault: String
     private var mTextColor: Int = resources.getColor(R.color.white)
 

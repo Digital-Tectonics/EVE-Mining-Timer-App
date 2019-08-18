@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto">
+	<item
+		android:icon="@drawable/ic_options_menu_white"
+		android:orderInCategory="100"
+		android:title=""
+		app:showAsAction="always">
+	<menu>
+		<item
+			android:id="@+id/action_mining_target"
+			android:title="@string/mining_target" />
+		<item
+			android:id="@+id/action_drones_mining"
+			android:title="@string/drone_mining" />
+		<item
+			android:id="@+id/action_cargo_hold"
+			android:title="@string/cargo_hold" />
+		<item
+			android:id="@+id/action_remove_ads"
+			android:title="@string/remove_ads" />
+	</menu>
+	</item>
+</menu>

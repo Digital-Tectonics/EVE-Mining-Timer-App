@@ -6,9 +6,8 @@ package com.digital_tectonics.eveminingtimer.util
  * @author Daniel Randall on 3/16/2019
  */
 class DroneMath {
-    private val TAG: String = DroneMath::class.java.simpleName
-
     companion object {
+        private val TAG: String = DroneMath::class.java.simpleName
         private const val TARGET_DISTANCE_ROUND_TRIP_FACTOR = 0.48
         private const val DRONE_FLIGHT_RADIUS = 200
 

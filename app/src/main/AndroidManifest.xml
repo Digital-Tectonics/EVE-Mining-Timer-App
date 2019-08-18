@@ -63,6 +63,11 @@
 		    android:name="com.google.android.gms.ads.APPLICATION_ID"
 		    android:value="${api_key_admob}"/>
 
+	    <activity
+		    android:name="com.google.android.gms.ads.AdActivity"
+		    android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"
+		    android:theme="@android:style/Theme.Translucent" />
+
 		<!-- Register the Alarm Receiver -->
 		<receiver android:name=".AlarmReceiver"
 			android:enabled="true"/>

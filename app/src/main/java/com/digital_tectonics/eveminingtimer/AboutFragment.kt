@@ -6,11 +6,13 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.AnimationUtils
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import com.digital_tectonics.eveminingtimer.manager.CompanyDataManager
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
+import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 
 /**
@@ -28,17 +30,19 @@ class AboutFragment : Fragment(), View.OnClickListener {
             (activity as MainActivity).setNavBarTitle(R.string.action_about)
         }
         val view = inflater.inflate(R.layout.fragment_about, container, false)
-//        val animation = AnimationUtils.loadAnimation(this, R.anim.anim_about_card_show)
+        val animation = AnimationUtils.loadAnimation(context, R.anim.card_about_show)
         val scrollAbout = view.findViewById<ScrollView>(R.id.scroll_about)
-//        scrollAbout.startAnimation(animation)
+        scrollAbout.startAnimation(animation)
 
         val tvCardAboutShop = view.findViewById<TextView>(R.id.tvCardAboutShop)
         val tvCardAboutEmail = view.findViewById<TextView>(R.id.tvCardAboutEmail)
         val tvCardAboutWebsite = view.findViewById<TextView>(R.id.tvCardAboutWebsite)
+        val tvCardAboutPrivacyPolicy = view.findViewById<TextView>(R.id.tvCardAboutPrivacyPolicy)
         val tvCardAboutSourceLicenses = view.findViewById<TextView>(R.id.tvCardAboutSourceLicenses)
         tvCardAboutShop.setOnClickListener(this)
         tvCardAboutEmail.setOnClickListener(this)
         tvCardAboutWebsite.setOnClickListener(this)
+        tvCardAboutPrivacyPolicy.setOnClickListener(this)
         tvCardAboutSourceLicenses.setOnClickListener(this)
 
         val fab = view.findViewById<FloatingActionButton>(R.id.fabAboutShare)
@@ -48,18 +52,17 @@ class AboutFragment : Fragment(), View.OnClickListener {
 //        alphaAnimation.duration = 300
 //        alphaAnimation.startOffset = 600
 
-        val tvAboutVersion =  view.findViewById<TextView>(R.id.tv_about_version)
-//        tvAboutVersion.text = (context?.let { AppUtils.getVersionName(it) })
+        val tvAboutVersion = view.findViewById<TextView>(R.id.tvAboutVersion)
+        tvAboutVersion.text = context?.let { PrefUtil.getVersionName(it) }
 //        tvAboutVersion.startAnimation(alphaAnimation)
 
         return view
     }
 
     override fun onClick(view: View) {
-        val intent = Intent()
-
         when (view.id) {
             R.id.tvCardAboutShop -> {
+                val intent = Intent()
                 intent.data = Uri.parse(AppConstants.APP_URL)
                 intent.action = Intent.ACTION_VIEW
                 startActivity(intent)
@@ -67,6 +70,19 @@ class AboutFragment : Fragment(), View.OnClickListener {
 
             R.id.tvCardAboutEmail -> {
                 CompanyDataManager.emailCompany(context)
+            }
+
+            R.id.tvCardAboutWebsite -> {
+                val intent = Intent()
+                intent.data = Uri.parse(getString(R.string.company_website))
+                intent.action = Intent.ACTION_VIEW
+                startActivity(intent)
+            }
+
+            R.id.tvCardAboutPrivacyPolicy -> {
+                val intent = Intent(context, WebActivity::class.java)
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                startActivity(intent)
             }
 
 //            R.id.tvCardAboutSourceLicenses -> {
@@ -80,13 +96,8 @@ class AboutFragment : Fragment(), View.OnClickListener {
 //                dialog.show()
 //            }
 
-            R.id.tvCardAboutWebsite -> {
-                intent.data = Uri.parse(getString(R.string.company_website))
-                intent.action = Intent.ACTION_VIEW
-                startActivity(intent)
-            }
-
             R.id.fabAboutShare -> {
+                val intent = Intent()
                 intent.action = Intent.ACTION_SEND
                 intent.putExtra(Intent.EXTRA_TEXT, getString(R.string.app_designed_by))
                 intent.type = "text/plain"

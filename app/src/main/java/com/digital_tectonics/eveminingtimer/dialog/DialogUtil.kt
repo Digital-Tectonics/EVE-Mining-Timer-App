@@ -8,6 +8,7 @@ import android.content.Intent
 import android.net.Uri
 import androidx.appcompat.app.AlertDialog
 import android.view.View
+import android.view.Window
 import android.widget.RatingBar
 import android.widget.TextView
 import com.digital_tectonics.eveminingtimer.R
@@ -55,6 +56,7 @@ class DialogUtil {
 
         fun showAppRatingDialog(context: Context) {
             val dialog = Dialog(context)
+            dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
             dialog.setContentView(R.layout.dialog_user_review)
             val ratingBar = dialog.findViewById<RatingBar>(R.id.rbRate)
             ratingBar.setOnTouchListener { v, event ->

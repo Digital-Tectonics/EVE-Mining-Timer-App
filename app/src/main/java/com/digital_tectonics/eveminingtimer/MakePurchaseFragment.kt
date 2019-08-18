@@ -25,7 +25,6 @@ class MakePurchaseFragment : Fragment() {
     companion object {
         val TAG = MakePurchaseFragment::class.java.simpleName
     }
-
     private lateinit var billingViewModel: BillingViewModel
 
     override fun onCreateView(
@@ -80,6 +79,6 @@ class MakePurchaseFragment : Fragment() {
 
     private fun onPurchase(view: View, item: AugmentedSkuDetails) {
         billingViewModel.makePurchase(activity as Activity, item)
-        Log.d(TAG, "starting purchase flow for SkuDetail:\n ${item}")
+        Log.d(TAG, "starting purchase flow for SkuDetail:\n $item")
     }
 }

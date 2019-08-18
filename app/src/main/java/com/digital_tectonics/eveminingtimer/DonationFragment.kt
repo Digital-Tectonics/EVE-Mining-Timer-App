@@ -6,25 +6,32 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.RecyclerView
 import com.android.billingclient.api.*
 import com.digital_tectonics.eveminingtimer.adapter.ProductsAdapter
-import kotlinx.android.synthetic.main.activity_main.view.*
-import kotlinx.android.synthetic.main.fragment_store.*
 
 /**
- * StoreFragment
+ * DonationFragment
  *
  * Questions: https://github.com/googlesamples/android-play-billing/blob/master/TrivialDriveKotlin/app/src/main/java/com/kotlin/trivialdrive/billingrepo/BillingRepository.kt
  *
  * @author Daniel Randall on 5/11/2019
  */
-class StoreFragment : Fragment(), PurchasesUpdatedListener {
+class DonationFragment : Fragment(), PurchasesUpdatedListener {
     companion object {
-        val TAG: String = StoreFragment::class.java.simpleName
-        val skuList = listOf("no_more_ads_1.99")
+        val TAG: String = DonationFragment::class.java.simpleName
+//        val skuList = listOf("no_more_ads_1.99")
+//        val skuList = listOf("donation_1.99","donation_4.99","donation_9.99","donation_19.99")
+        val skuList = listOf("donation_002","donation_005","donation_010","donation_020")
     }
     lateinit var billingClient: BillingClient
     lateinit var productsAdapter: ProductsAdapter
+    lateinit var rcvIAPList: RecyclerView
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setupBillingClient()
+    }
 
     override fun onPurchasesUpdated(billingResult: BillingResult?, purchases: MutableList<Purchase>?) {
         Log.d(TAG, "onPurchasesUpdated: $billingResult & $purchases")
@@ -32,10 +39,12 @@ class StoreFragment : Fragment(), PurchasesUpdatedListener {
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         if (activity is MainActivity) {
-            (activity as MainActivity).setNavBarTitle(R.string.action_store)
+            (activity as MainActivity).setNavBarTitle(R.string.action_donations)
         }
-        setupBillingClient()
-        return inflater.inflate(R.layout.fragment_store, container, false)
+        val view = inflater.inflate(R.layout.fragment_donation, container, false)
+        rcvIAPList = view.findViewById(R.id.rcvProducts)
+        initProductAdapter(listOf())
+        return view
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -64,6 +73,7 @@ class StoreFragment : Fragment(), PurchasesUpdatedListener {
                         Log.d(TAG, "onBillingSetupFinished successfully")
                         println("BILLING | startConnection | RESULT OK")
                         loadProducts()
+//                        querySkuDetailsAsync(BillingClient.SkuType.INAPP, GameSku.INAPP_SKUS)
 //                        querySkuDetailsAsync(BillingClient.SkuType.INAPP, GameSku.INAPP_SKUS)
 //                        querySkuDetailsAsync(BillingClient.SkuType.SUBS, GameSku.SUBS_SKUS)
 //                        queryPurchasesAsync()
@@ -116,11 +126,11 @@ class StoreFragment : Fragment(), PurchasesUpdatedListener {
             billingClient.querySkuDetailsAsync(params) { billingResult, skuDetailsList ->
                 when (billingResult.responseCode) {
                     BillingClient.BillingResponseCode.OK -> {
-                        println("querySkuDetailsAsync, responseCode: $billingResult.responseCode")
+                        println("querySkuDetailsAsync, responseCode: " + billingResult.responseCode)
                         initProductAdapter(skuDetailsList)
                     }
                     else -> {
-                        println("Can't querySkuDetailsAsync, responseCode: $billingResult.responseCode")
+                        println("Can't querySkuDetailsAsync, responseCode: " + billingResult.responseCode)
                         Log.e(TAG, billingResult.debugMessage)
                     }
                 }
@@ -131,13 +141,18 @@ class StoreFragment : Fragment(), PurchasesUpdatedListener {
     }
 
     private fun initProductAdapter(skuDetailsList: List<SkuDetails>) {
-        productsAdapter = ProductsAdapter(skuDetailsList) {
-            val billingFlowParams = BillingFlowParams
-                    .newBuilder()
-                    .setSkuDetails(it)
-                    .build()
-            billingClient.launchBillingFlow(activity, billingFlowParams)
+        if (skuDetailsList.isNotEmpty()) {
+            Log.d(TAG, "SKU Update")
+            productsAdapter.setData(skuDetailsList)
+        } else {
+            productsAdapter = ProductsAdapter(skuDetailsList) {
+                val billingFlowParams = BillingFlowParams
+                        .newBuilder()
+                        .setSkuDetails(it)
+                        .build()
+                billingClient.launchBillingFlow(activity, billingFlowParams)
+            }
+            rcvIAPList.adapter = productsAdapter
         }
-        rcvProducts.adapter = productsAdapter
     }
 }
