@@ -11,7 +11,8 @@
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
 		android:background="?android:selectableItemBackgroundBorderless"
-		android:clickable="true">
+		android:clickable="true"
+		android:focusable="true">
 
 		<ImageView
 			android:id="@+id/img_card_about_1"
@@ -39,7 +40,7 @@
 				android:textStyle="bold" />
 
 			<TextView
-				android:id="@+id/tv_about_version"
+				android:id="@+id/tvAboutVersion"
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
 				android:layout_below="@id/tv_card_about_1_1"

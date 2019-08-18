@@ -1,5 +1,6 @@
 package com.digital_tectonics.eveminingtimer
 
+import android.annotation.SuppressLint
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
@@ -11,10 +12,7 @@ import android.os.CountDownTimer
 import androidx.fragment.app.Fragment
 import androidx.appcompat.app.AlertDialog
 import android.util.Log
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
-import android.view.WindowManager
+import android.view.*
 import com.crashlytics.android.answers.Answers
 import com.crashlytics.android.answers.CustomEvent
 import com.digital_tectonics.eveminingtimer.dialog.DialogUtil
@@ -81,6 +79,11 @@ class MiningTimerFragment : Fragment() {
     private var timerFinishDateTime: Long = 0
     private var currentMiningCycleTime: Long = 0
 
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setHasOptionsMenu(true)
+    }
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         val view = inflater.inflate(R.layout.fragment_mining_timer, container, false)
         if (activity is MainActivity) {
@@ -114,86 +117,19 @@ class MiningTimerFragment : Fragment() {
             btnMiningDrone.setOnClickListener { v ->
                 Log.d(TAG, "Mining Drone Update Tapped")
                 // TODO: Preset Dialog with current values and allow them to be updated
-                val customView = layoutInflater.inflate(R.layout.mining_drone_info, null)
-                val updateDialog = AlertDialog.Builder(context!!)
-                        .setTitle(R.string.update_drones)
-                        .setView(customView)
-                        .setNegativeButton(android.R.string.cancel, null)
-                        .setPositiveButton(R.string.update) { dialog, which ->
-                            AnalyticsUtil.sendAnswersEvent("TimerDroneUpdate", "Update", "Clicked")
-                            val droneInfo = context?.let { PrefUtil.getDroneData(it) }!!
-                            val newCycleTime = DroneMath.getDroneCycleTime(droneInfo.droneCycleTime, customView.etTargetDistance.getIntValue(), customView.etRockRadius.getIntValue(), droneInfo.droneSpeed)
-                            Log.d(TAG, "New Cycle Time: $newCycleTime")
-                            context?.let { PrefUtil.updateCycleTimerWithDroneData(newCycleTime.toLong(), droneInfo, it) }!!
-                            if (isTimerRunning) {
-                                timerCountDown.cancel()
-                            }
-                            onTimerFinished()
-                        }
-                        .create()
-                updateDialog.show()
+                setupMiningDroneDialog()
             }
         }
 
         btnMiningTarget.setOnClickListener { v ->
             Log.d(TAG, "Mining Target Update Tapped")
             // TODO: Preset Dialog with current values and allow them to be updated
-            val customView = layoutInflater.inflate(R.layout.mining_target_info, null)
-            var titleStringId = R.string.add_target
-            // TODO: Research why following is not Kotlin compile friendly
-//            if (::currentMiningTarget.isInitialized) {
-//                titleStringId = R.string.update_target
-//            }
-            if (currentMiningTarget.targetId != -1) {
-                titleStringId = R.string.update_target
-            }
-            val positiveButtonListener = { dialog: DialogInterface, which: Int ->
-                AnalyticsUtil.sendAnswersEvent("MiningTargetUpdate", "Update", "Clicked")
-                val miningTargetInfo = context?.let { PrefUtil.getMiningTargetData(it) }!!
-                miningTargetInfo.targetId = 0
-                miningTargetInfo.targetCapacity = customView.etTargetCapacity.getIntValue()
-                miningTargetInfo.targetCurrentCapacity = miningTargetInfo.targetCapacity
-                miningTargetInfo.targetRadiusSize = customView.etTargetRadius.getIntValue()
-                currentMiningTarget = miningTargetInfo
-                // val newCycleTime = DroneMath.getDroneCycleTime(droneInfo.droneCycleTime, customView.etTargetDistance.getIntValue(), customView.etTargetRadius.getIntValue(), droneInfo.droneSpeed)
-                context?.let { PrefUtil.setMiningTargetData(miningTargetInfo, it) }!!
-                if (isTimerRunning) {
-                    timerCountDown.cancel()
-                }
-                onTimerFinished()
-            }
-            DialogUtil.createAlertDialogCustomView(context!!, titleStringId, customView, R.string.update, positiveButtonListener)
+            setupMiningTargetDialog()
         }
 
         progressHoldPercentage.setOnClickListener { v ->
             Log.d(TAG, "Cargo Hold Tapped")
-            if (!context?.let { PrefUtil.isCargoHoldReset(it) }!! && progressHoldPercentage.progress > 0) {
-                // If user doesn't want the cargo hold reset on timer do it on tap
-                val customView = CargoHoldManagementView(context!!, null)
-                customView.setCurrentVolume(currentCargoHoldUsage)
-                val neutralButtonListener = { dialog: DialogInterface, which: Int ->
-                    currentCargoHoldUsage = 0
-                    progressHoldPercentage.progress = currentCargoHoldUsage
-                    Log.d(TAG, "Percentage: " + ((currentCargoHoldUsage / progressHoldPercentage.max.toDouble() * 100).toInt()))
-                    tvHoldPercentage.text = getString(R.string.x_percent, ((currentCargoHoldUsage / progressHoldPercentage.max.toDouble() * 100).toInt()).toString())
-                }
-                val positiveButtonListener = { dialog: DialogInterface, which: Int ->
-                    AnalyticsUtil.sendAnswersEvent("CargoHoldUpdate", "Update", "Clicked")
-                    customView.setUpdatedVolume(-1)
-                    if (customView.isValidate()) {
-                        // TODO: Look at refactoring the follow cargohold process into a fun
-                        currentCargoHoldUsage = customView.getUpdatedVolume()
-                        progressHoldPercentage.progress = currentCargoHoldUsage
-                        Log.d(TAG, "Percentage: " + ((currentCargoHoldUsage / progressHoldPercentage.max.toDouble() * 100).toInt()))
-                        tvHoldPercentage.text = getString(R.string.x_percent, ((currentCargoHoldUsage / progressHoldPercentage.max.toDouble() * 100).toInt()).toString())
-                        // TODO: Look at updating Timer
-                    }
-                }
-                DialogUtil.createAlertDialog3OptionCustomView(context!!, R.string.cargo_hold_management, customView,
-                        R.string.empty, neutralButtonListener, R.string.update, positiveButtonListener)
-            } else {
-                Log.d(TAG, "Cargohold Reset on Set true or Cargohold empty")
-            }
+            setupCargoHoldManagerDialog()
 
             // TODO: Track the preference
             AnalyticsUtil.sendAnswersEvent("CargoHoldProgress", "Reset", "Clicked")
@@ -263,6 +199,25 @@ class MiningTimerFragment : Fragment() {
         super.onSaveInstanceState(state)
         state.putLong(CURRENT_MINING_CYCLE_TIME, currentMiningCycleTime)
         state.putInt(PrefUtil.CARGO_HOLD_USAGE, currentCargoHoldUsage)
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
+        super.onCreateOptionsMenu(menu, inflater)
+        menu.clear()
+        inflater.inflate(R.menu.mining_timer, menu)
+//        optionsMenu = menu
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        when (item.itemId) {
+            R.id.action_mining_target -> setupMiningTargetDialog()
+            R.id.action_drones_mining -> setupMiningDroneDialog()
+            R.id.action_cargo_hold -> setupCargoHoldManagerDialog()
+            R.id.action_remove_ads -> (activity as MainActivity).setFragment(RewardFragment(), RewardFragment.TAG)
+        }
+        AnalyticsUtil.sendAnswersEvent("Timer Menu", "Action", item.title.toString())
+
+        return false
     }
 
     private fun initTimer() {
@@ -479,6 +434,7 @@ class MiningTimerFragment : Fragment() {
         startTimer()
     }
 
+    @SuppressLint("RestrictedApi")
     private fun updateButtons() {
         Log.d(TAG, "isTimerRunning: $isTimerRunning")
         if(isTimerRunning) {
@@ -533,5 +489,84 @@ class MiningTimerFragment : Fragment() {
                 (activity as MainActivity).window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             }
         }
+    }
+
+    private fun setupCargoHoldManagerDialog() {
+        if (!context?.let { PrefUtil.isCargoHoldReset(it) }!! && progressHoldPercentage.progress > 0) {
+            // If user doesn't want the cargo hold reset on timer do it on tap
+            val customView = CargoHoldManagementView(context!!, null)
+            customView.setCurrentVolume(currentCargoHoldUsage)
+            val neutralButtonListener = { dialog: DialogInterface, which: Int ->
+                currentCargoHoldUsage = 0
+                progressHoldPercentage.progress = currentCargoHoldUsage
+                Log.d(TAG, "Percentage: " + ((currentCargoHoldUsage / progressHoldPercentage.max.toDouble() * 100).toInt()))
+                tvHoldPercentage.text = getString(R.string.x_percent, ((currentCargoHoldUsage / progressHoldPercentage.max.toDouble() * 100).toInt()).toString())
+            }
+            val positiveButtonListener = { dialog: DialogInterface, which: Int ->
+                AnalyticsUtil.sendAnswersEvent("CargoHoldUpdate", "Update", "Clicked")
+                customView.setUpdatedVolume(-1)
+                if (customView.isValidate()) {
+                    // TODO: Look at refactoring the follow cargohold process into a fun
+                    currentCargoHoldUsage = customView.getUpdatedVolume()
+                    progressHoldPercentage.progress = currentCargoHoldUsage
+                    Log.d(TAG, "Percentage: " + ((currentCargoHoldUsage / progressHoldPercentage.max.toDouble() * 100).toInt()))
+                    tvHoldPercentage.text = getString(R.string.x_percent, ((currentCargoHoldUsage / progressHoldPercentage.max.toDouble() * 100).toInt()).toString())
+                    // TODO: Look at updating Timer
+                }
+            }
+            DialogUtil.createAlertDialog3OptionCustomView(context!!, R.string.cargo_hold_management, customView,
+                    R.string.empty, neutralButtonListener, R.string.update, positiveButtonListener)
+        } else {
+            Log.d(TAG, "Cargohold Reset on Set true or Cargohold empty")
+        }
+    }
+
+    private fun setupMiningTargetDialog() {
+        val customView = layoutInflater.inflate(R.layout.mining_target_info, null)
+        var titleStringId = R.string.add_target
+        // TODO: Research why following is not Kotlin compile friendly
+//            if (::currentMiningTarget.isInitialized) {
+//                titleStringId = R.string.update_target
+//            }
+        if (currentMiningTarget.targetId != -1) {
+            titleStringId = R.string.update_target
+        }
+        val positiveButtonListener = { dialog: DialogInterface, which: Int ->
+            AnalyticsUtil.sendAnswersEvent("MiningTargetUpdate", "Update", "Clicked")
+            val miningTargetInfo = context?.let { PrefUtil.getMiningTargetData(it) }!!
+            miningTargetInfo.targetId = 0
+            miningTargetInfo.targetCapacity = customView.etTargetCapacity.getIntValue()
+            miningTargetInfo.targetCurrentCapacity = miningTargetInfo.targetCapacity
+            miningTargetInfo.targetRadiusSize = customView.etTargetRadius.getIntValue()
+            currentMiningTarget = miningTargetInfo
+            // val newCycleTime = DroneMath.getDroneCycleTime(droneInfo.droneCycleTime, customView.etTargetDistance.getIntValue(), customView.etTargetRadius.getIntValue(), droneInfo.droneSpeed)
+            context?.let { PrefUtil.setMiningTargetData(miningTargetInfo, it) }!!
+            if (isTimerRunning) {
+                timerCountDown.cancel()
+            }
+            onTimerFinished()
+        }
+        DialogUtil.createAlertDialogCustomView(context!!, titleStringId, customView, R.string.update, positiveButtonListener)
+    }
+
+    private fun setupMiningDroneDialog() {
+        val customView = layoutInflater.inflate(R.layout.mining_drone_info, null)
+        val updateDialog = AlertDialog.Builder(context!!)
+                .setTitle(R.string.update_drones)
+                .setView(customView)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.update) { dialog, which ->
+                    AnalyticsUtil.sendAnswersEvent("TimerDroneUpdate", "Update", "Clicked")
+                    val droneInfo = context?.let { PrefUtil.getDroneData(it) }!!
+                    val newCycleTime = DroneMath.getDroneCycleTime(droneInfo.droneCycleTime, customView.etTargetDistance.getIntValue(), customView.etRockRadius.getIntValue(), droneInfo.droneSpeed)
+                    Log.d(TAG, "New Cycle Time: $newCycleTime")
+                    context?.let { PrefUtil.updateCycleTimerWithDroneData(newCycleTime.toLong(), droneInfo, it) }!!
+                    if (isTimerRunning) {
+                        timerCountDown.cancel()
+                    }
+                    onTimerFinished()
+                }
+                .create()
+        updateDialog.show()
     }
 }

@@ -11,8 +11,7 @@ import android.view.ViewGroup
 import com.crashlytics.android.answers.Answers
 import com.crashlytics.android.answers.CustomEvent
 import kotlinx.android.synthetic.main.fragment_settings.*
-import android.content.pm.PackageManager
-import android.util.Log
+import com.digital_tectonics.eveminingtimer.util.PrefUtil
 
 /**
  * SettingsFragment
@@ -23,7 +22,6 @@ class SettingsFragment : Fragment() {
     companion object {
         val TAG: String = SettingsFragment::class.java.simpleName
     }
-    private lateinit var versionName: String
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceStaste: Bundle?): View? {
         if (activity is MainActivity) {
@@ -37,26 +35,11 @@ class SettingsFragment : Fragment() {
         val ftBaseFragment = activity?.fragmentManager?.beginTransaction() // Begin the transaction
         ftBaseFragment?.add(R.id.settingsContainer, SettingsControlFragment())?.commit()
 
-        btnPrivacyPolicy.setOnClickListener{
-            val intent = Intent(context, WebActivity::class.java)
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            startActivity(intent)
-        }
         btnReset.setOnClickListener{
             fullClearAppData()
         }
 
-        try {
-            val pInfo = context?.packageManager?.getPackageInfo(context?.packageName, 0)
-            if (pInfo != null) {
-                versionName = pInfo.versionName
-                tvVersionName.text = versionName
-                Log.d("MyApp", "Version Name : $versionName\n")
-            }
-        } catch (e: PackageManager.NameNotFoundException) {
-            e.printStackTrace()
-            Log.d("MyApp", "PackageManager Catch : $e")
-        }
+        tvVersionName.text = context?.let { PrefUtil.getVersionName(it) }
     }
 
     /**

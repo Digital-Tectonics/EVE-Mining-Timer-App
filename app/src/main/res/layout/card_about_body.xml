@@ -58,7 +58,8 @@
 			android:gravity="center_vertical"
 			android:padding="@dimen/dimen_common"
 			android:text="@string/about_email"
-			android:textStyle="italic" />
+			android:textStyle="italic"
+			android:focusable="true" />
 
 
 		<TextView
@@ -74,7 +75,24 @@
 			android:gravity="center_vertical"
 			android:padding="@dimen/dimen_common"
 			android:text="@string/about_website"
-			android:textStyle="italic" />
+			android:textStyle="italic"
+			android:focusable="true" />
+
+		<TextView
+			android:id="@+id/tvCardAboutPrivacyPolicy"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_gravity="center_vertical"
+			android:background="?android:selectableItemBackground"
+			android:clickable="true"
+			android:drawableStart="@drawable/ic_privacy_black_24dp"
+			android:drawablePadding="@dimen/dimen_common"
+			android:drawableTint="@color/gray"
+			android:gravity="center_vertical"
+			android:padding="@dimen/dimen_common"
+			android:text="@string/privacy_policy"
+			android:textStyle="italic"
+			android:focusable="true" />
 
 		<TextView
 			android:id="@+id/tvCardAboutSourceLicenses"
@@ -90,7 +108,8 @@
 			android:padding="@dimen/dimen_common"
 			android:text="@string/about_source_licenses"
 			android:textStyle="italic"
-			tools:visibility="gone" />
+			android:visibility="gone"
+			android:focusable="true" />
 
 	</LinearLayout>
 </com.google.android.material.card.MaterialCardView>

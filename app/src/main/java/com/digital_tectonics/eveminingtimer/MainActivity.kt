@@ -14,9 +14,8 @@ import androidx.fragment.app.Fragment
 import androidx.core.view.GravityCompat
 import android.util.Log
 import android.view.*
+import androidx.appcompat.widget.Toolbar
 import com.digital_tectonics.eveminingtimer.dialog.DialogUtil
-import com.digital_tectonics.eveminingtimer.interfaces.OnBackPressedHandler
-import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
 import com.digital_tectonics.eveminingtimer.manager.AdMobManager
 import com.digital_tectonics.eveminingtimer.manager.CompanyDataManager
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
@@ -49,16 +48,17 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         setTheme(R.style.AppTheme)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-
+        setSupportActionBar(findViewById<Toolbar>(R.id.toolbar))
 //        val toggle = ActionBarDrawerToggle(
 //                this, drawer_layout, toolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close)
 //        drawer_layout.addDrawerListener(toggle)
 //        toggle.syncState()
 
-        val isStoreShown = RemoteConfigManager.getInstance().getBoolean("isStoreShown")
-        if (!isStoreShown) {
-            val menuStore = nav_view.menu.findItem(R.id.nav_store)
-            menuStore.isVisible = false
+//        val isDonationShown = RemoteConfigManager.getInstance().getBoolean("isDonationShown")
+        val isDonationShown = true
+        if (isDonationShown) {
+            val menuStore = nav_view.menu.findItem(R.id.nav_donation)
+            menuStore.isVisible = true
         }
         nav_view.setNavigationItemSelectedListener(this@MainActivity)
         currentlySelectedMenuItem = nav_view.menu.getItem(0).itemId
@@ -130,13 +130,9 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     handleMainAdView(true)
                     setFragment(SettingsFragment(), SettingsFragment.TAG)
                 }
-                R.id.nav_store -> {
-                    handleMainAdView(true)
-                    setFragment(StoreFragment(), StoreFragment.TAG)
-                }
                 R.id.nav_donation -> {
                     handleMainAdView(true)
-                    setFragment(StoreFragment(), StoreFragment.TAG)
+                    setFragment(DonationFragment(), DonationFragment.TAG)
                 }
                 R.id.nav_rewards -> {
                     handleMainAdView(true)
