@@ -7,6 +7,7 @@ import androidx.cardview.widget.CardView
 import androidx.recyclerview.widget.RecyclerView
 import com.android.billingclient.api.SkuDetails
 import com.digital_tectonics.eveminingtimer.R
+import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 
 /**
  * ProductsAdapter
@@ -24,7 +25,10 @@ class ProductsAdapter(private var list: List<SkuDetails>, private val onProductC
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ProductsAdapter.ViewHolder {
         val cardView = LayoutInflater.from(parent.context).inflate(R.layout.product_item, parent, false) as CardView
         val viewHolder = ViewHolder(cardView)
-        cardView.setOnClickListener { onProductClicked(list[viewHolder.adapterPosition]) }
+        cardView.setOnClickListener {
+            onProductClicked(list[viewHolder.adapterPosition])
+            AnalyticsUtil.sendAnswersEvent("Donation", "Clicked", list[viewHolder.adapterPosition].title)
+        }
         return viewHolder
     }
 
