@@ -150,7 +150,7 @@ class RewardFragment : Fragment() , RewardedVideoAdListener {
         } else {
             Log.d(TAG, "No Listener")
         }
-        AdMobManager.getInstance().toogleShowingAds(false)
+        AdMobManager.getInstance().toggleShowingAds(false)
     }
 
     override fun onRewardedVideoStarted() {

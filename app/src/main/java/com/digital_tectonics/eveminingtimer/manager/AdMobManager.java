@@ -4,8 +4,8 @@ import android.app.Activity;
 import android.util.Log;
 import android.view.View;
 
-import com.crashlytics.android.Crashlytics;
 import com.digital_tectonics.eveminingtimer.BuildConfig;
+import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil;
 import com.google.android.gms.ads.AdListener;
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
@@ -50,10 +50,9 @@ public class AdMobManager {
             public void onAdFailedToLoad(int errorCode) {
                 // Code to be executed when an ad request fails.
                 Log.e(TAG, "onAdFailedToLoad Error: " + errorCode);
+	            AnalyticsUtil.sendAnswersEvent("onAdFailedToLoad", "Error", String.valueOf(errorCode));
+	            currentAdView.setVisibility(View.GONE);
                 requestAd();
-                if (!BuildConfig.DEBUG) {
-                    Crashlytics.log(TAG + " AdView Error: " + errorCode);
-                }
             }
 
             @Override
@@ -104,7 +103,7 @@ public class AdMobManager {
         adView.setAdListener(mAdListener);
     }
 
-    public void toogleShowingAds(boolean willShow) {
+    public void toggleShowingAds(boolean willShow) {
     	isAdShown = willShow;
     }
 

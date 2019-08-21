@@ -15,8 +15,9 @@ class AnalyticsUtil {
 
         /**
          * Checks for Debug state and then sends and Answer's customLog with 1 attribute
+         * @JvmStatic is needed to allow Java to utilize the static function
          */
-        fun sendAnswersEvent(eventName: String, attrName: String, attrData: String) {
+        @JvmStatic fun sendAnswersEvent(eventName: String, attrName: String, attrData: String) {
             if (!BuildConfig.DEBUG) {
                 Answers.getInstance().logCustom(CustomEvent(eventName)
                         .putCustomAttribute(attrName, attrData))

@@ -18,6 +18,7 @@ import androidx.appcompat.widget.Toolbar
 import com.digital_tectonics.eveminingtimer.dialog.DialogUtil
 import com.digital_tectonics.eveminingtimer.manager.AdMobManager
 import com.digital_tectonics.eveminingtimer.manager.CompanyDataManager
+import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import com.google.android.gms.ads.AdRequest
@@ -54,8 +55,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 //        drawer_layout.addDrawerListener(toggle)
 //        toggle.syncState()
 
-//        val isDonationShown = RemoteConfigManager.getInstance().getBoolean("isDonationShown")
-        val isDonationShown = true
+        val isDonationShown = RemoteConfigManager.getInstance().getBoolean("isDonationShown")
         if (isDonationShown) {
             val menuStore = nav_view.menu.findItem(R.id.nav_donation)
             menuStore.isVisible = true
@@ -286,9 +286,9 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             } else {
                 mainAdView.visibility = View.VISIBLE
             }
-            AdMobManager.getInstance().toogleShowingAds(!willHide)
+            AdMobManager.getInstance().toggleShowingAds(!willHide)
         } else {
-            AdMobManager.getInstance().toogleShowingAds(false)
+            AdMobManager.getInstance().toggleShowingAds(false)
             mainAdView.visibility = View.GONE
         }
     }
