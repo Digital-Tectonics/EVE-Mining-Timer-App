@@ -286,9 +286,9 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             } else {
                 mainAdView.visibility = View.VISIBLE
             }
-            AdMobManager.getInstance().toogleShowingAds(!willHide)
+            AdMobManager.getInstance().toggleShowingAds(!willHide)
         } else {
-            AdMobManager.getInstance().toogleShowingAds(false)
+            AdMobManager.getInstance().toggleShowingAds(false)
             mainAdView.visibility = View.GONE
         }
     }

@@ -103,7 +103,7 @@ public class AdMobManager {
         adView.setAdListener(mAdListener);
     }
 
-    public void toogleShowingAds(boolean willShow) {
+    public void toggleShowingAds(boolean willShow) {
     	isAdShown = willShow;
     }
 
