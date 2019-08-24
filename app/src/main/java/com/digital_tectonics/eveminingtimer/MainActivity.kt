@@ -321,7 +321,9 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             } catch (error : UninitializedPropertyAccessException) {
                 setFragment(MiningTimerFragment(), MiningTimerFragment.TAG)
             }
-            nav_view.menu.findItem(R.id.nav_timer).isChecked = true
+            val menuItem = nav_view.menu.findItem(R.id.nav_timer)
+            menuItem.isChecked = true
+            currentlySelectedMenuItem = menuItem.itemId
         }
     }
 }
