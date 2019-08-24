@@ -1,9 +1,9 @@
 <resources>
     <string name="app_name">EVE Mining Timer</string>
     <!-- Company Info -->
-	<string name="company_name">Digital Tectonics</string>
-	<string name="company_website">http://digital-tectonics.com/</string>
-	<string name="company_email">digitaltectonicsinfo@gmail.com</string>
+	<string name="company_name" translatable="false">Digital Tectonics</string>
+	<string name="company_website" translatable="false">http://digital-tectonics.com/</string>
+	<string name="company_email" translatable="false">digitaltectonicsinfo@gmail.com</string>
 	<string name="app_designed_by">Designed by Digital Tectonics</string>
 
     <!-- Inputs -->
@@ -34,12 +34,12 @@
     <string name="tap_to_refresh">Tap To Refresh</string>
 
     <!-- Test / Default -->
-    <string name="zero_time">0:00</string>
-    <string name="zero_percent">0%</string>
+    <string name="zero_time" translatable="false">0:00</string>
+    <string name="zero_percent" translatable="false">0%</string>
 
     <!-- String Forms -->
-    <string name="x_percent">%s%%</string>
-    <string name="x_m3">%s m3</string>
+    <string name="x_percent" translatable="false">%s%%</string>
+    <string name="x_m3" translatable="false">%s m3</string>
 
     <!-- Hints -->
     <string name="sec">sec</string>
@@ -126,7 +126,8 @@
 	<!-- String related to About -->
 	<string name="title_activity_about">About</string>
 	<string name="about_version">Version: %s</string>
-	<string name="about_email_intent">Feedback: Mining Market Helper</string>
+	<string name="about_email_intent">Feedback: EVE Mining Timer</string>
+	<!--<string name="about_email_intent">Feedback: Mining Market Helper</string>-->
 	<string name="about_not_found_email">Not found email app</string>
 	<string name="about_card1_title">Mining Market Helper</string>
 	<string name="about_card_top_message">Hey, glad to see you!</string>
