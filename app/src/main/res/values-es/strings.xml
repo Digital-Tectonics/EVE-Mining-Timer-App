@@ -10,13 +10,14 @@
     <string name="ice_mining">¿Minería de hielo?</string>
     <string name="drone_mining">Drone de minería</string>
     <string name="laser_yield">Rendimiento del láser</string>
+	<string name="drone_count">Conteo del drone</string>
+	<string name="drone_yield">Rendimiento del drone</string>
     <string name="drone_speed">Velocidad del Drone</string>
     <string name="target_capacity">Capacidad</string>
     <string name="rock_radius">Radio de la roca</string>
     <string name="target_distance">Distancia</string>
     <string name="hold_size">Tamaño de la bodega</string>
     <string name="cargo_hold_or_ore_hold">Bodega de carga / retención</string>
-    <string name="drone_yield">Rendimiento del drone</string>
     <string name="currently_used">Utilizado</string>
 
     <string name="calculate_timer">Calcular tiempo</string>
@@ -104,9 +105,8 @@
     <string name="something_is_off_check_your_setup">Algo se encuentra apagado, verifica tu configuración</string>
 
     <!-- Copyright Notice -->
-    <string name="ccp_copyright_notice">EVE Online and the EVE logo are the registered trademarks of CCP hf. All rights are reserved worldwide. All other trademarks are the property of their respective owners. EVE Online, the EVE logo, EVE and all associated logos and designs are the intellectual property of CCP hf. All artwork, screenshots, characters, vehicles, storylines, world facts or other recognizable features of the intellectual property relating to these trademarks are likewise the intellectual property of CCP hf. CCP hf. has granted permission to Digital Tectonics to use EVE Online and all associated logos and designs for promotional and information purposes on its website but does not endorse, and is not in any way affiliated with, Digital Tectonics. CCP is in no way responsible for the content on or functioning of this mobile app, nor can it be liable for any damage arising from the use of this mobile app.</string>
 
-    <!-- Misc -->
+	<!-- Misc -->
     <string name="unknown">Desconocido</string>
 
 	<!-- Long Text -->
@@ -133,4 +133,8 @@
     <string name="hello_blank_fragment">Hola fragment en blanco</string>
 	<string name="fun_products">Productos divertidios</string>
 	<string name="fun_subscriptions">Suscripciones divertidas</string>
+	<string name="donation">Donacion</string>
+	<string name="empty_cargo_hold">Vaciar bodega de carga</string>
+	<string name="drone_duration">Duración</string>
+	<string name="using_mining_lasers">Using Mining Lasers</string>
 </resources>

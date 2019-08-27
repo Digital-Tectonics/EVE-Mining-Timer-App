@@ -7,19 +7,22 @@
 	<string name="app_designed_by">Designed by Digital Tectonics</string>
 
     <!-- Inputs -->
+	<string name="using_mining_lasers">Using Mining Lasers</string>
     <string name="number_mining_lasers">Number of Mining Lasers</string>
     <string name="mining_laser_count">Mining Laser Count</string>
     <string name="cycle_time">Cycle Time</string>
     <string name="ice_mining">Ice Mining?</string>
     <string name="drone_mining">Drone Mining</string>
     <string name="laser_yield">Laser Yield</string>
+	<string name="drone_count">Drone Count</string>
+	<string name="drone_duration">Duration</string>
+	<string name="drone_yield">Drone Yield</string>
     <string name="drone_speed">Drone Speed</string>
     <string name="target_capacity">Capacity</string>
     <string name="rock_radius">Rock Radius</string>
     <string name="target_distance">Distance</string>
     <string name="hold_size">Hold Size</string>
     <string name="cargo_hold_or_ore_hold">Cargo Hold / Ore Hold</string>
-    <string name="drone_yield">Drone Yield</string>
     <string name="currently_used">Currently Used</string>
 
     <string name="calculate_timer">Calculate Timer</string>
@@ -113,12 +116,14 @@
 
     <!-- Snackbar Message -->
     <string name="something_is_off_check_your_setup">Something is off, check your setup</string>
+	<string name="empty_cargo_hold">Empty Cargo Hold</string>
 
     <!-- Copyright Notice -->
-    <string name="ccp_copyright_notice">EVE Online and the EVE logo are the registered trademarks of CCP hf. All rights are reserved worldwide. All other trademarks are the property of their respective owners. EVE Online, the EVE logo, EVE and all associated logos and designs are the intellectual property of CCP hf. All artwork, screenshots, characters, vehicles, storylines, world facts or other recognizable features of the intellectual property relating to these trademarks are likewise the intellectual property of CCP hf. CCP hf. has granted permission to Digital Tectonics to use EVE Online and all associated logos and designs for promotional and information purposes on its website but does not endorse, and is not in any way affiliated with, Digital Tectonics. CCP is in no way responsible for the content on or functioning of this mobile app, nor can it be liable for any damage arising from the use of this mobile app.</string>
+    <string name="ccp_copyright_notice" translatable="false">EVE Online and the EVE logo are the registered trademarks of CCP hf. All rights are reserved worldwide. All other trademarks are the property of their respective owners. EVE Online, the EVE logo, EVE and all associated logos and designs are the intellectual property of CCP hf. All artwork, screenshots, characters, vehicles, storylines, world facts or other recognizable features of the intellectual property relating to these trademarks are likewise the intellectual property of CCP hf. CCP hf. has granted permission to Digital Tectonics to use EVE Online and all associated logos and designs for promotional and information purposes on its website but does not endorse, and is not in any way affiliated with, Digital Tectonics. CCP is in no way responsible for the content on or functioning of this mobile app, nor can it be liable for any damage arising from the use of this mobile app.</string>
 
     <!-- Misc -->
     <string name="unknown">Unknown</string>
+	<string name="donation">Donation</string>
 
 	<!-- Long Text -->
 	<string name="donation_text">If you are moved to donate to the development of this app here are some options:</string>

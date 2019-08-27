@@ -33,7 +33,7 @@ class ProductsAdapter(private var list: List<SkuDetails>, private val onProductC
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.iapName.text = "Donation"
+        holder.iapName.setText(R.string.donation)
         holder.iapPrice.text = list[position].price
     }
 

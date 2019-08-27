@@ -31,6 +31,7 @@ import com.google.android.gms.ads.AdRequest
 class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener, RewardFragment.OnFragmentInteractionListener {
     companion object {
         private val TAG: String = MainActivity::class.java.simpleName
+        private const val timeInterval: Long = 1000L
     }
     private var isShowingAds: Boolean = true
     private var isAdTimerRunning : Boolean = false
@@ -81,7 +82,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         preferences = PreferenceManager.getDefaultSharedPreferences(this@MainActivity)
 
         val ftBaseFragment = supportFragmentManager.beginTransaction() // Begin the transaction
-        if (preferences.getInt(PrefUtil.CARGO_HOLD_VOLUME, -1) == -1) {
+        if (preferences.getString(PrefUtil.STORED_SHIP, "").isEmpty()) {
             ftBaseFragment.add(R.id.fragmentContainer, MiningSetupFragment(), MiningSetupFragment.TAG)
             currentlySelectedMenuItem = nav_view.menu.findItem(R.id.nav_timer_setup).itemId
             nav_view.menu.findItem(R.id.nav_timer_setup).isChecked = true
@@ -249,12 +250,12 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     }
 
     private fun startAdTimer() {
-        timerCountDown = object : CountDownTimer(AppConstants.AD_INTERVAL, 1000) {
+        timerCountDown = object : CountDownTimer(AppConstants.AD_INTERVAL, timeInterval) {
             override fun onFinish() = onAdTimerFinished()
 
             override fun onTick(millisUntilFinished: Long) {
                 if (isTimerRunning) {
-                    timerAdCount - 1000
+                    timerAdCount - timeInterval
                 } else {
                     this.cancel()
                 }

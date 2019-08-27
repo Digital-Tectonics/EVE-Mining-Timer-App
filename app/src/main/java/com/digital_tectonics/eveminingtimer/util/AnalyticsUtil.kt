@@ -1,5 +1,6 @@
 package com.digital_tectonics.eveminingtimer.util
 
+import android.util.Log
 import com.crashlytics.android.answers.Answers
 import com.crashlytics.android.answers.CustomEvent
 import com.digital_tectonics.eveminingtimer.BuildConfig
@@ -21,6 +22,8 @@ class AnalyticsUtil {
             if (!BuildConfig.DEBUG) {
                 Answers.getInstance().logCustom(CustomEvent(eventName)
                         .putCustomAttribute(attrName, attrData))
+            } else {
+                Log.d(TAG, "Analytics: $eventName")
             }
         }
         //TODO: Add a func that has a state for handling logs while in debug

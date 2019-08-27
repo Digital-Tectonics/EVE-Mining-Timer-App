@@ -20,18 +20,21 @@ class CircleProgressView @JvmOverloads constructor(
         attrs: AttributeSet? = null,
         defStyleAttr: Int = 0
 ) : View(context, attrs, defStyleAttr)  {
-    private val TAG: String = CircleProgressView::class.java.simpleName
+    companion object {
+        private val TAG: String = CircleProgressView::class.java.simpleName
+    }
     private var viewBounds = RectF()
     private var backgroundPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private var progressPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private var progressSecondaryPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private var linePaint = Paint()
-    var maxValue: Int = 100
+    private var maxValue: Float = 100f
     private var progress: Int = 0
     private var primeSweepAngle: Float = 0f
     private var secondaryProgress: Int = 0
     private var secondSweepAngle: Float = 0f
     private var progressSections: Int = 3
+    private val circleRotation: Float = 360f
 
     init {
         val strokeWidth = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 28f, resources.displayMetrics)
@@ -76,9 +79,21 @@ class CircleProgressView @JvmOverloads constructor(
         canvas.save()
         for(i in 1..progressSections) {
             canvas.drawLine(width / 2f - linePaint.strokeWidth / 2f, 8f, width / 2f - linePaint.strokeWidth / 2f, backgroundPaint.strokeWidth * 2f, linePaint)
-            canvas.rotate(360f / progressSections, width / 2f, height / 2f)
+            canvas.rotate(circleRotation / progressSections, width / 2f, height / 2f)
         }
         canvas.restore()
+    }
+
+    fun getMaxValue() : Int {
+        return maxValue.toInt()
+    }
+
+    fun setMaxValue(value: Int) {
+        maxValue = value.toFloat()
+    }
+
+    fun setMaxValue(value: Long) {
+        maxValue = (value / 1000L).toFloat()
     }
 
     fun getProgress(): Int {
@@ -88,10 +103,10 @@ class CircleProgressView @JvmOverloads constructor(
     fun setProgress(value: Int) {
         if (value > progress) {
             progress = value
-            primeSweepAngle = (progress.toFloat() / maxValue.toFloat()) * 360f
+            primeSweepAngle = (progress.toFloat() / maxValue) * circleRotation
             invalidate()
         }
-        Log.d(TAG, "progress: " + progress)
+        Log.d(TAG, "progress: $progress")
     }
 
     fun getSecondaryProgress(): Int {
@@ -101,10 +116,10 @@ class CircleProgressView @JvmOverloads constructor(
     fun setSecondaryProgress(value: Int) {
         if (value > secondaryProgress) {
             secondaryProgress = value
-            secondSweepAngle = (secondaryProgress.toFloat() / maxValue.toFloat()) * 360f
+            secondSweepAngle = (secondaryProgress.toFloat() / maxValue) * circleRotation
             invalidate()
         }
-        Log.d(TAG, "progress: " + progress)
+        Log.d(TAG, "progress: $progress")
     }
 
     fun setSections(count : Int) {
@@ -112,6 +127,9 @@ class CircleProgressView @JvmOverloads constructor(
         invalidate()
     }
 
+    fun getSections() : Int {
+        return progressSections
+    }
 
     fun softReset() {
         progress = 0

@@ -19,40 +19,45 @@ class TitledInputView(context: Context, attrs: AttributeSet?) : ConstraintLayout
     companion object {
         private val TAG: String = TitledInputView::class.java.simpleName
     }
-    private var mValueDefault: String
-    private var mTextColor: Int = resources.getColor(R.color.white)
+    private var valueDefault: String
+    private var textColor: Int = resources.getColor(R.color.white)
+    private var valueCanBeZero: Boolean = false
 
     init {
         LayoutInflater.from(context).inflate(R.layout.input_titled, this, true)
         val attrs = context.theme.obtainStyledAttributes(attrs, R.styleable.TitledInputView, 0, 0)
         try {
             val mViewTitle = attrs.getString(R.styleable.TitledInputView_viewTitle)
-            mValueDefault = attrs.getString(R.styleable.TitledInputView_valueDefault)
+            valueDefault = attrs.getString(R.styleable.TitledInputView_valueDefault)
             val mInputType = attrs.getBoolean(R.styleable.TitledInputView_wholeNumbers, true)
             val mColorDisplay = attrs.getBoolean(R.styleable.TitledInputView_invertColors, false)
             tvTitle.text = mViewTitle
-            etInput.setText(mValueDefault)
+            etInput.setText(valueDefault)
             if(!mInputType) {
                 etInput.inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
             }
             etInput.setOnFocusChangeListener { view, b ->
-                if(view.isFocused && tvTitle.currentTextColor != mTextColor) {
-                    tvTitle.setTextColor(mTextColor)
+                if(view.isFocused && tvTitle.currentTextColor != textColor) {
+                    tvTitle.setTextColor(textColor)
                 } else {
                     validateValue()
                 }
             }
             if (mColorDisplay) {
-                mTextColor = resources.getColor(R.color.black)
-                tvTitle.setTextColor(mTextColor)
-                etInput.setTextColor(mTextColor)
+                textColor = resources.getColor(R.color.black)
+                tvTitle.setTextColor(textColor)
+                etInput.setTextColor(textColor)
                 // TODO: Set the Color Tint to change the underline color
-                tvInputUnit.setTextColor(mTextColor)
+                tvInputUnit.setTextColor(textColor)
             }
             val mValueUnits = attrs.getString(R.styleable.TitledInputView_valueUnit)
             if(mValueUnits != null) {
                 tvInputUnit.text = mValueUnits
                 tvInputUnit.visibility = View.VISIBLE
+            }
+            val attrCanBeZero = attrs.getBoolean(R.styleable.TitledInputView_canBeZero, false)
+            if (attrCanBeZero) {
+                valueCanBeZero = true
             }
         } finally {
             attrs.recycle();
@@ -61,7 +66,7 @@ class TitledInputView(context: Context, attrs: AttributeSet?) : ConstraintLayout
 
     private fun validateValue() {
         if(etInput.text.toString() == "0" || etInput.text.toString().isEmpty() || etInput.text.length > 6) {
-            etInput.setText(mValueDefault)
+            etInput.setText(valueDefault)
         }
     }
 

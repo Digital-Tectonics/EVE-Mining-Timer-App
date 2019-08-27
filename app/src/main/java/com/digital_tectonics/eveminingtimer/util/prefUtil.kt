@@ -39,6 +39,7 @@ class PrefUtil {
             }
         }
 
+        const val STORED_SHIP = "STORED_SHIP"
         const val STORED_SHIPS = "STORED_SHIPS"
         // Ship Values
         const val CURRENT_SHIP_INDEX = "CURRENT_SHIP_INDEX"
@@ -47,7 +48,9 @@ class PrefUtil {
 
         // Calc Values
         const val CARGO_HOLD_VOLUME = "CARGO_HOLD_VOLUME"
+        const val LASER_MINING = "LASER_MINING"
         const val DRONE_MINING = "DRONE_MINING"
+        const val DRONE_COUNT = "DRONE_COUNT"
         const val MINING_TARGET_DATA = "MINING_TARGET_DATA"
         const val DRONE_DATA = "DRONE_DATA"
         const val LASER_COUNT = "LASER_COUNT"
@@ -107,10 +110,6 @@ class PrefUtil {
             return getTimerLength(context)
         }
 
-        fun getDroneMiningStatus(context: Context): Boolean {
-            return PreferenceManager.getDefaultSharedPreferences(context).getBoolean(DRONE_MINING, false)
-        }
-
         fun getTimerLength(context: Context): Array<Long> {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
             var miningOutputVolume: Int
@@ -164,13 +163,6 @@ class PrefUtil {
             editor.apply()
         }
 
-        fun updateCycleTimerWithDroneData(cycleTime: Long, droneInfo: DroneData, context: Context) {
-            val editor = PreferenceManager.getDefaultSharedPreferences(context).edit()
-            editor.putString(DRONE_DATA, Gson().toJson(droneInfo))
-            editor.putLong(LASER_CYCLE_TIME, cycleTime)
-            editor.apply()
-        }
-
         fun getCargoHoldVolume(context: Context): Int {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
             return preferences.getInt(CARGO_HOLD_VOLUME, 5000)
@@ -180,18 +172,31 @@ class PrefUtil {
          * Returning a String vs the Object
          * TODO: Look for a better way / ability to return null?
          */
-        fun getShipData(context: Context): String? {
+        fun getShipData(context: Context): ShipData? {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
-            val storageIndex = preferences.getInt(CURRENT_SHIP_INDEX, 0)
-            val json = preferences.getString(STORED_SHIPS, "")
+//            val storageIndex = preferences.getInt(CURRENT_SHIP_INDEX, 0)
+            val json = preferences.getString(STORED_SHIP, "")
             return if (json.isNotEmpty()) {
-                val shipList = Gson().fromJson(json, Array<ShipData>::class.java).toList()
-                Gson().toJson(shipList[storageIndex])
+                Gson().fromJson(json, ShipData::class.java)
             } else {
-                json
+                // TODO: Fix this
+                ShipData("", preferences.getInt(LASER_COUNT, 2), preferences.getBoolean(ICE_MINING, false),
+                        preferences.getInt(LASER_YIELD_VOLUME, 1000), preferences.getLong(LASER_CYCLE_TIME, 200000),
+                        preferences.getInt(CARGO_HOLD_VOLUME, 5000), false, 0, null
+                        )
             }
+//            val json = preferences.getString(STORED_SHIPS, "")
+//            return if (json.isNotEmpty()) {
+//                val shipList = Gson().fromJson(json, Array<ShipData>::class.java).toList()
+//                Gson().toJson(shipList[storageIndex])
+//            } else {
+//                json
+//            }
         }
 
+        /**
+         * For Multiple Ship Storage
+         */
         fun getStoredShips(context: Context) : String? {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
             return preferences.getString(STORED_SHIPS, "")
@@ -208,7 +213,7 @@ class PrefUtil {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
             val json = preferences.getString(DRONE_DATA, "")
             return if (json.isEmpty()) {
-                DroneData(60000L,500)
+                DroneData(60000L,33F, 500)
             } else {
                 Gson().fromJson(json, DroneData::class.java)
             }
@@ -231,7 +236,7 @@ class PrefUtil {
                 editor.apply()
                 // Setup MiningTarget Data
                 val targetVolume = preferences.getInt(CARGO_HOLD_VOLUME, 5000)
-                return MiningTarget(-1,1, targetVolume, targetVolume,100)
+                return MiningTarget(-1,1, targetVolume, targetVolume,100, 1000)
             } else {
                 return Gson().fromJson(json, MiningTarget::class.java)
             }
