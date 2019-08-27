@@ -325,7 +325,7 @@ class MiningTimerFragment : Fragment() {
                             }
                         }
                     }
-                    if (shipData.isDroneMining) {
+                    if (shipData.isDroneMining && shipData.droneCount > 0) {
                         currentMiningDroneCycleTime -= counterInterval
                         if (currentMiningDroneCycleTime <= 0) {
                             Log.d(TAG, "Current Cargo Hold: $currentCargoHoldUsage")
@@ -382,7 +382,9 @@ class MiningTimerFragment : Fragment() {
         miningLaserCycleTime = if (shipData.laserCount > 0) { shipData.laserCycleTime } else { 0 }
         longestMiningCycleTime = calculateLongestMiningCycleTime()
         currentMiningLaserCycleTime = miningLaserCycleTime
-        currentMiningDroneCycleTime = shipData.droneData?.calculateTrueCycleTime(currentMiningTarget)!!
+        if (shipData.droneCount > 0) {
+            currentMiningDroneCycleTime = shipData.droneData?.calculateTrueCycleTime(currentMiningTarget)!!
+        }
         loadProgressCountDown()
         timerFinishDateTime = System.currentTimeMillis() + timerLengthSeconds
         Log.d(TAG, "Finish Time: $timerFinishDateTime")
@@ -420,7 +422,7 @@ class MiningTimerFragment : Fragment() {
         var timing = 0L
         if (shipData.laserCount > 0) {
             timing = shipData.laserCycleTime * (shipData.cargoHoldVolume / (shipData.laserCount * shipData.laserYieldVolume)) // (miningOutputVolume / (miningLaserCount * miningLaserYield))
-        } else {
+        } else if (shipData.droneCount > 0) {
             timing = (shipData.droneData?.calculateTrueCycleTime(currentMiningTarget)!! * (shipData.cargoHoldVolume / (shipData.droneCount * shipData.droneData?.droneYieldSize!!))).toLong()
         }
         return timing
@@ -430,7 +432,7 @@ class MiningTimerFragment : Fragment() {
         var cycleLength: Long = 0
         if (shipData.laserCount > 0) {
             cycleLength = shipData.laserCycleTime
-        } else if (shipData.isDroneMining) {
+        } else if (shipData.isDroneMining && shipData.droneCount > 0) {
             cycleLength = shipData.droneData?.calculateTrueCycleTime(currentMiningTarget)!!
         }
         return cycleLength
