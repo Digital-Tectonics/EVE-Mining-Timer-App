@@ -28,7 +28,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|center"
         android:padding="@dimen/dimen_common_small"
-        android:text="@string/app_designed_by"
+        android:text="@string/app_designed_by_x"
         android:textColor="@color/gray_very_light"
         android:textSize="12sp" />
 

@@ -29,5 +29,14 @@ class CompanyDataManager {
                         .show()
             }
         }
+
+        fun emailCompanyIntent(context: Context?) : Intent {
+            val intent = Intent(Intent.ACTION_SENDTO)
+            intent.data = Uri.parse("mailto:") // only email apps should handle this
+            intent.putExtra(Intent.EXTRA_EMAIL, context?.getString(R.string.company_email))
+            intent.putExtra(Intent.EXTRA_SUBJECT, context?.getString(R.string.about_email_intent))
+
+            return intent
+        }
     }
 }

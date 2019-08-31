@@ -22,6 +22,7 @@ import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import com.google.android.gms.ads.AdRequest
+import com.digital_tectonics.about.AboutFragment
 
 /**
  * MainActivity
@@ -31,7 +32,7 @@ import com.google.android.gms.ads.AdRequest
 class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener, RewardFragment.OnFragmentInteractionListener {
     companion object {
         private val TAG: String = MainActivity::class.java.simpleName
-        private const val timeInterval: Long = 1000L
+        const val timeInterval: Long = 1000L
     }
     private var isShowingAds: Boolean = true
     private var isAdTimerRunning : Boolean = false
@@ -169,7 +170,12 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 }
                 R.id.nav_about -> {
                     handleMainAdView(true)
-                    setFragment(AboutFragment(), AboutFragment.TAG)
+                    setFragment(AboutFragment.newInstance(getDrawable(R.mipmap.ic_launcher_round), getString(R.string.company_name),
+                            getString(R.string.company_website), applicationContext?.let { PrefUtil.getVersionName(it) },
+                            AppConstants.APP_STORE_URL, Intent(applicationContext, WebActivity::class.java),
+                            CompanyDataManager.emailCompanyIntent(applicationContext)
+                            ), AboutFragment.TAG)
+                    setNavBarTitle(R.string.action_about)
                 }
             }
         }

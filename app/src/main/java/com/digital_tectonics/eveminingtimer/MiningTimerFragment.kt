@@ -155,7 +155,7 @@ class MiningTimerFragment : Fragment() {
         super.onResume()
         if (shipData.isDroneMining) {
             btnMiningDrone.visibility = View.VISIBLE
-            individualMiningDroneCycleYield = shipData.droneData?.droneYieldSize!!.toInt()
+            individualMiningDroneCycleYield = (shipData.droneData?.droneYieldSize?.toInt() ?: 0)
             totalMiningDroneCycleYield = shipData.droneCount * individualMiningDroneCycleYield
         } else {
             btnMiningDrone.visibility = View.GONE
@@ -230,7 +230,7 @@ class MiningTimerFragment : Fragment() {
             R.id.action_cargo_hold -> setupCargoHoldManagerDialog()
             R.id.action_remove_ads -> (activity as MainActivity).setFragment(RewardFragment(), RewardFragment.TAG)
         }
-        AnalyticsUtil.sendAnswersEvent("Timer Menu", "Action", item.title.toString())
+        AnalyticsUtil.sendAnswersEvent("Timer Menu", "Action", item.itemId.toString())
 
         return false
     }
@@ -320,7 +320,7 @@ class MiningTimerFragment : Fragment() {
                             if (currentMiningTarget.targetCurrentCapacity < 1) {
                                 isAlarming = true
                             }
-                            if (context?.let { PrefUtil.getAlertOnCycle(it) }!!) {
+                            if (context?.let { PrefUtil.getAlertOnCycle(it) } ?: false) {
                                 playAlarmSound()
                             }
                         }
@@ -382,8 +382,8 @@ class MiningTimerFragment : Fragment() {
         miningLaserCycleTime = if (shipData.laserCount > 0) { shipData.laserCycleTime } else { 0 }
         longestMiningCycleTime = calculateLongestMiningCycleTime()
         currentMiningLaserCycleTime = miningLaserCycleTime
-        if (shipData.droneCount > 0) {
-            currentMiningDroneCycleTime = shipData.droneData?.calculateTrueCycleTime(currentMiningTarget)!!
+        if (shipData.isDroneMining && shipData.droneCount > 0) {
+            currentMiningDroneCycleTime = shipData.droneData?.calculateTrueCycleTime(currentMiningTarget) ?: 0
         }
         loadProgressCountDown()
         timerFinishDateTime = System.currentTimeMillis() + timerLengthSeconds

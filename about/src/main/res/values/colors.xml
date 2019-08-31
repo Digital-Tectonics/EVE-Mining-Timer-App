@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<color name="colorAccent">@android:color/holo_green_light</color>
+
+	<color name="gray">@android:color/darker_gray</color>
+	<color name="gray_light">#d4d4d4</color>
+	<color name="gray_very_light">#E0E0E0</color>
+</resources>

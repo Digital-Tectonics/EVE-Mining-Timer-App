@@ -9,7 +9,7 @@ class AppConstants {
     companion object {
         private val TAG: String = AppConstants::class.java.simpleName
 
-        const val APP_URL = "https://play.google.com/store/apps/details?id=com.digital_tectonics.eveminingtimer"
+        const val APP_STORE_URL = "https://play.google.com/store/apps/details?id=com.digital_tectonics.eveminingtimer"
         const val MARKET_BASE_URL = "https://market.fuzzwork.co.uk/aggregates/"
 
         // Extra Tags

@@ -32,24 +32,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="1.0" />
-<!--
-    <me.zhanghai.android.materialprogressbar.MaterialProgressBar
-        android:id="@+id/progressCountdown"
-        style="@style/MaterialProgressBarWithBackground"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        android:layout_marginEnd="8dp"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="8dp"
-        android:minHeight="306dp"
-        android:minWidth="306dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        custom:mpb_showProgressBackground="true" />
--->
+
     <com.digital_tectonics.eveminingtimer.ui.CircleProgressView
         android:id="@+id/progressCountdown"
         android:layout_width="match_parent"

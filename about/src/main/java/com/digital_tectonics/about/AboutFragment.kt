@@ -1,18 +1,17 @@
-package com.digital_tectonics.eveminingtimer
+package com.digital_tectonics.about
 
 import android.content.Intent
+import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.AnimationUtils
+import android.widget.ImageView
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.fragment.app.Fragment
-import com.digital_tectonics.eveminingtimer.manager.CompanyDataManager
-import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
-import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 
 /**
@@ -23,12 +22,41 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton
 class AboutFragment : Fragment(), View.OnClickListener {
     companion object {
         val TAG: String = AboutFragment::class.java.simpleName
+        const val ARG_COMPANY = "ARG_COMPANY"
+        const val ARG_COMPANY_URL = "ARG_COMPANY_URL"
+        const val ARG_VERSION = "VERSION"
+        const val ARG_MARKET_URL = "URL"
+
+        /**
+         *
+         */
+        fun newInstance(appIcon: Drawable?, companyName: String, urlCompany: String, version: String?, urlMarket: String,
+                        privacyPolicyIntent: Intent, emailIntent: Intent): AboutFragment {
+            val fragment = AboutFragment()
+
+            fragment.setAppIcon(appIcon)
+            fragment.intentPrivacyPolicy = privacyPolicyIntent
+            fragment.intentEmail = emailIntent
+            val bundle = Bundle().apply {
+                putString(ARG_COMPANY, companyName)
+                putString(ARG_COMPANY_URL, urlCompany)
+                putString(ARG_VERSION, version)
+                putString(ARG_MARKET_URL, urlMarket)
+            }
+
+            fragment.arguments = bundle
+
+            return fragment
+        }
     }
+    private var appIcon: Drawable? = null
+    var intentPrivacyPolicy: Intent = Intent()
+    var intentEmail: Intent = Intent()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        if (activity is MainActivity) {
-            (activity as MainActivity).setNavBarTitle(R.string.action_about)
-        }
+//        if (activity is MainActivity) {
+//            (activity as MainActivity).setNavBarTitle(R.string.action_about)
+//        }
         val view = inflater.inflate(R.layout.fragment_about, container, false)
         val animation = AnimationUtils.loadAnimation(context, R.anim.card_about_show)
         val scrollAbout = view.findViewById<ScrollView>(R.id.scroll_about)
@@ -45,6 +73,8 @@ class AboutFragment : Fragment(), View.OnClickListener {
         tvCardAboutPrivacyPolicy.setOnClickListener(this)
         tvCardAboutSourceLicenses.setOnClickListener(this)
 
+        val appIconView = view.findViewById<ImageView>(R.id.imgCardAbout)
+        appIconView.setImageDrawable(appIcon)
         val fab = view.findViewById<FloatingActionButton>(R.id.fabAboutShare)
         fab.setOnClickListener(this)
 
@@ -53,36 +83,34 @@ class AboutFragment : Fragment(), View.OnClickListener {
 //        alphaAnimation.startOffset = 600
 
         val tvAboutVersion = view.findViewById<TextView>(R.id.tvAboutVersion)
-        tvAboutVersion.text = context?.let { PrefUtil.getVersionName(it) }
+        tvAboutVersion.text = arguments?.getString(ARG_VERSION)
 //        tvAboutVersion.startAnimation(alphaAnimation)
 
         return view
     }
 
     override fun onClick(view: View) {
+        var selectedIntent = Intent()
         when (view.id) {
-            R.id.tvCardAboutShop -> {
-                val intent = Intent()
-                intent.data = Uri.parse(AppConstants.APP_URL)
-                intent.action = Intent.ACTION_VIEW
-                startActivity(intent)
+            R.id.tvCardAboutShop -> { // Rate App on Google Play Store
+                selectedIntent.data = Uri.parse(arguments?.getString(ARG_MARKET_URL))
+                selectedIntent.action = Intent.ACTION_VIEW
             }
 
             R.id.tvCardAboutEmail -> {
-                CompanyDataManager.emailCompany(context)
+                // TODO: More refactoring here to allow a better dynamic output
+                selectedIntent = intentEmail
             }
 
             R.id.tvCardAboutWebsite -> {
-                val intent = Intent()
-                intent.data = Uri.parse(getString(R.string.company_website))
-                intent.action = Intent.ACTION_VIEW
-                startActivity(intent)
+                selectedIntent.data = Uri.parse(arguments?.getString(ARG_COMPANY_URL))
+                selectedIntent.action = Intent.ACTION_VIEW
             }
 
             R.id.tvCardAboutPrivacyPolicy -> {
-                val intent = Intent(context, WebActivity::class.java)
-                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                startActivity(intent)
+//                val intent = Intent(context, WebActivity::class.java)
+                selectedIntent = intentPrivacyPolicy
+                selectedIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
 
 //            R.id.tvCardAboutSourceLicenses -> {
@@ -97,13 +125,17 @@ class AboutFragment : Fragment(), View.OnClickListener {
 //            }
 
             R.id.fabAboutShare -> {
-                val intent = Intent()
-                intent.action = Intent.ACTION_SEND
-                intent.putExtra(Intent.EXTRA_TEXT, getString(R.string.app_designed_by))
-                intent.type = "text/plain"
-                startActivity(Intent.createChooser(intent, getString(R.string.share_with)))
+                selectedIntent.action = Intent.ACTION_SEND
+                selectedIntent.putExtra(Intent.EXTRA_TEXT, getString(R.string.app_designed_by_x, arguments?.getString(ARG_COMPANY)))
+                selectedIntent.type = "text/plain"
+                selectedIntent = Intent.createChooser(selectedIntent, getString(R.string.share_with))
             }
         }
-        AnalyticsUtil.sendAnswersEvent(TAG, "Destination", view.id.toString())
+        startActivity(selectedIntent)
+//        AnalyticsUtil.sendAnswersEvent(TAG, "Destination", view.id.toString())
+    }
+
+    fun setAppIcon(icon: Drawable?) {
+        this.appIcon = icon
     }
 }
