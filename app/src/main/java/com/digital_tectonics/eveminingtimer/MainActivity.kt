@@ -173,7 +173,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     setFragment(AboutFragment.newInstance(getDrawable(R.mipmap.ic_launcher_round), getString(R.string.company_name),
                             getString(R.string.company_website), applicationContext?.let { PrefUtil.getVersionName(it) },
                             AppConstants.APP_STORE_URL, Intent(applicationContext, WebActivity::class.java),
-                            CompanyDataManager.emailCompanyIntent(applicationContext)
+                            CompanyDataManager.emailCompanyIntent(applicationContext), AnalyticsUtil.getAnswerInstance()
                             ), AboutFragment.TAG)
                     setNavBarTitle(R.string.action_about)
                 }

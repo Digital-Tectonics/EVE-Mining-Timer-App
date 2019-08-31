@@ -7,11 +7,14 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.AlphaAnimation
 import android.view.animation.AnimationUtils
 import android.widget.ImageView
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.fragment.app.Fragment
+import com.crashlytics.android.answers.Answers
+import com.crashlytics.android.answers.CustomEvent
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 
 /**
@@ -31,7 +34,7 @@ class AboutFragment : Fragment(), View.OnClickListener {
          *
          */
         fun newInstance(appIcon: Drawable?, companyName: String, urlCompany: String, version: String?, urlMarket: String,
-                        privacyPolicyIntent: Intent, emailIntent: Intent): AboutFragment {
+                        privacyPolicyIntent: Intent, emailIntent: Intent, answers: Answers?): AboutFragment {
             val fragment = AboutFragment()
 
             fragment.setAppIcon(appIcon)
@@ -43,8 +46,9 @@ class AboutFragment : Fragment(), View.OnClickListener {
                 putString(ARG_VERSION, version)
                 putString(ARG_MARKET_URL, urlMarket)
             }
-
             fragment.arguments = bundle
+
+            fragment.answersInstance = answers
 
             return fragment
         }
@@ -52,11 +56,9 @@ class AboutFragment : Fragment(), View.OnClickListener {
     private var appIcon: Drawable? = null
     var intentPrivacyPolicy: Intent = Intent()
     var intentEmail: Intent = Intent()
+    var answersInstance: Answers? = null
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-//        if (activity is MainActivity) {
-//            (activity as MainActivity).setNavBarTitle(R.string.action_about)
-//        }
         val view = inflater.inflate(R.layout.fragment_about, container, false)
         val animation = AnimationUtils.loadAnimation(context, R.anim.card_about_show)
         val scrollAbout = view.findViewById<ScrollView>(R.id.scroll_about)
@@ -78,13 +80,16 @@ class AboutFragment : Fragment(), View.OnClickListener {
         val fab = view.findViewById<FloatingActionButton>(R.id.fabAboutShare)
         fab.setOnClickListener(this)
 
-//        val alphaAnimation = AlphaAnimation(0.0f, 1.0f)
-//        alphaAnimation.duration = 300
-//        alphaAnimation.startOffset = 600
+        val alphaAnimation = AlphaAnimation(0.0f, 1.0f)
+        alphaAnimation.duration = 300
+        alphaAnimation.startOffset = 600
 
         val tvAboutVersion = view.findViewById<TextView>(R.id.tvAboutVersion)
         tvAboutVersion.text = arguments?.getString(ARG_VERSION)
-//        tvAboutVersion.startAnimation(alphaAnimation)
+        tvAboutVersion.startAnimation(alphaAnimation)
+
+        val tvDesignedBy = view.findViewById<TextView>(R.id.tvDesignedBy)
+        tvDesignedBy.text = getString(R.string.app_designed_by_x, arguments?.getString(ARG_COMPANY))
 
         return view
     }
@@ -132,7 +137,8 @@ class AboutFragment : Fragment(), View.OnClickListener {
             }
         }
         startActivity(selectedIntent)
-//        AnalyticsUtil.sendAnswersEvent(TAG, "Destination", view.id.toString())
+        answersInstance?.logCustom(CustomEvent(TAG).putCustomAttribute("Destination", view.id.toString()))
+//                sendAnswersEvent(TAG, "Destination", view.id.toString())
     }
 
     fun setAppIcon(icon: Drawable?) {

@@ -26,6 +26,13 @@ class AnalyticsUtil {
                 Log.d(TAG, "Analytics: $eventName")
             }
         }
+
+        fun getAnswerInstance(): Answers? {
+            if (!BuildConfig.DEBUG) {
+               return Answers.getInstance()
+            }
+            return null
+        }
         //TODO: Add a func that has a state for handling logs while in debug
 
         //TODO: Add a func that has the ability to handle multiple CustomAttributes
