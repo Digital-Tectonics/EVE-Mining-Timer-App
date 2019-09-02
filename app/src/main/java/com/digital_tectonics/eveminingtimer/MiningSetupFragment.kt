@@ -133,14 +133,11 @@ class MiningSetupFragment : Fragment() {
                     shipMiningCycleTime = etMiningCycleTime.getLongValue()
                 }
                 editor.putLong(PrefUtil.LASER_CYCLE_TIME, shipMiningCycleTime)
-                var shipMiningYield = 0
-                if (cbIceMining.isChecked) {
-                    shipMiningYield = 1000
-                } else {
-                    shipMiningYield = etMiningYield.getIntValue()
+                val shipMiningYield = if (cbIceMining.isChecked) { 1000 } else {
+                    etMiningYield.getIntValue()
                 }
                 // All Ship Stats
-                val shipSetupInfo = ShipData("", shipLaserCount, cbIceMining.isChecked, shipMiningYield, shipMiningCycleTime,
+                val shipSetupInfo = ShipData(0,"", shipLaserCount, cbIceMining.isChecked, shipMiningYield, shipMiningCycleTime,
                         etCargoholdVolume.getIntValue(), cbDroneMining.isChecked, etDroneCount.getIntValue(), droneInfo)
                 editor.putString(PrefUtil.STORED_SHIP, Gson().toJson(shipSetupInfo))
                 editor.apply()
@@ -157,6 +154,7 @@ class MiningSetupFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
+        // TODO: Update this to use the ShipData
         val preferences = PreferenceManager.getDefaultSharedPreferences(context)
         // TODO: Get Saved State of all Checkboxes
         if (preferences.contains(PrefUtil.LASER_CYCLE_TIME)) {

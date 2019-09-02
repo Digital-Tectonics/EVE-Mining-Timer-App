@@ -5,6 +5,10 @@
 		<value>true</value>
 	</entry>
 	<entry>
+		<key>isHomeShown</key>
+		<value>false</value>
+	</entry>
+	<entry>
 		<key>isStoreShown</key>
 		<value>false</value>
 	</entry>

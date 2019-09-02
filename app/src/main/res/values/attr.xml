@@ -8,4 +8,9 @@
 	    <attr name="canBeZero" format="boolean" />
         <attr name="invertColors" format="boolean"/>
     </declare-styleable>
+
+	<declare-styleable name="ShipSummaryView">
+		<attr name="typeId" format="string"/>
+		<attr name="shipName" format="string"/>
+	</declare-styleable>
 </resources>

@@ -15,6 +15,10 @@
     <dimen name="view_timer_max_size">302dp</dimen>
     <dimen name="view_timer_margin">8dp</dimen>
 
+	<!-- Cards -->
+	<dimen name="card_title_margin">16dp</dimen>
+	<dimen name="card_button_margin">8dp</dimen>
+
 	<!-- InAppPurchases -->
 	<dimen name="margin_std">16dp</dimen>
 	<dimen name="margin_std_half">8dp</dimen>

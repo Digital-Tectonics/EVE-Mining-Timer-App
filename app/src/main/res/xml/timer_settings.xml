@@ -6,6 +6,11 @@
 		android:title="Alert on Cycle"
 		android:defaultValue="false" />
 	<CheckBoxPreference
+		android:key="MINING_TARGET_CAPACITY_CHECK"
+		android:summary="Check Capacity of Mining Target while mining."
+		android:title="Check Mining Target Capacity"
+		android:defaultValue="false" />
+	<CheckBoxPreference
         android:key="CARGO_RESET_ON_STOP"
         android:summary="Check if on timer reset empty cargo hold."
         android:title="Cargo Hold Reset"

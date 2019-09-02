@@ -1,7 +1,5 @@
 <resources>
     <string name="app_name">EVE Mining Timer</string>
-    <!-- Company Info -->
-	<string name="app_designed_by">Diseñado por Digital Tectonics</string>
 
     <!-- Inputs -->
     <string name="number_mining_lasers">Número de láseres de minería</string>
@@ -103,6 +101,7 @@
 
     <!-- Snackbar Message -->
     <string name="something_is_off_check_your_setup">Algo se encuentra apagado, verifica tu configuración</string>
+	<string name="mining_target_empty">Objetivo minero Vaciar</string>
 
     <!-- Copyright Notice -->
 
@@ -125,6 +124,9 @@
 	<string name="about_website">Visita nuestro sitio web</string>
 	<string name="privacy_policy">Política de privacidad</string>
 	<string name="about_source_licenses">Licencias Open source</string>
+
+	<!-- Preferences -->
+	<string name="mining_target_capacity_check_desc">Check Capacity of Mining Target while mining.</string>
 
     <!-- ContentDescription -->
     <string name="mining_target_desc">Objetivo para mineros láser o drones</string>

@@ -9,6 +9,7 @@ import com.google.gson.annotations.SerializedName
  * @author Daniel Randall on 3/20/19.
  */
 data class ShipData (
+        @SerializedName(PrefUtil.ITEM_ID) var shipItemId: Int,
         @SerializedName(PrefUtil.SHIP_NAME) var shipName: String,
         @SerializedName(PrefUtil.LASER_COUNT) var laserCount: Int,
         @SerializedName(PrefUtil.ICE_MINING) var isIceMining: Boolean,

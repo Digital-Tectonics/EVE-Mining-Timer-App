@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:layout_margin="@dimen/activity_horizontal_margin"
+	android:background="@color/white">
+
+	<ImageView
+		android:id="@+id/imgShipCard"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_alignParentTop="true"
+		android:adjustViewBounds="true"
+		android:scaleType="centerCrop"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintTop_toTopOf="parent"
+		app:srcCompat="@drawable/material_design_1" />
+
+	<TextView
+		android:id="@+id/tvShipName"
+		style="@style/TextAppearance.AppCompat.Large"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_alignBottom="@id/imgShipCard"
+		android:layout_margin="@dimen/card_title_margin"
+		android:layout_marginStart="8dp"
+		android:layout_marginBottom="8dp"
+		android:text="@string/ship_name"
+		android:textColor="@color/white"
+		app:layout_constraintBottom_toBottomOf="@+id/imgShipCard"
+		app:layout_constraintStart_toStartOf="parent" />
+
+	<ImageView
+		android:id="@+id/imgFavorite"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="2dp"
+		android:layout_marginBottom="2dp"
+		android:layout_weight="1"
+		android:background="?attr/selectableItemBackgroundBorderless"
+		android:clickable="true"
+		android:padding="8dp"
+		android:src="@drawable/ic_favorite_border_black_24dp"
+		app:layout_constraintBottom_toBottomOf="parent"
+		app:layout_constraintEnd_toStartOf="@+id/imgBookmark"
+		app:layout_constraintHorizontal_bias="0.5"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintTop_toBottomOf="@+id/imgShipCard" />
+
+	<ImageView
+		android:id="@+id/imgBookmark"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="2dp"
+		android:layout_marginBottom="2dp"
+		android:layout_weight="1"
+		android:background="?attr/selectableItemBackgroundBorderless"
+		android:clickable="true"
+		android:padding="8dp"
+		android:src="@drawable/ic_bookmark_border_black_24dp"
+		app:layout_constraintBottom_toBottomOf="parent"
+		app:layout_constraintEnd_toStartOf="@+id/imgShare"
+		app:layout_constraintHorizontal_bias="0.5"
+		app:layout_constraintStart_toEndOf="@+id/imgFavorite"
+		app:layout_constraintTop_toBottomOf="@+id/imgShipCard" />
+
+	<ImageView
+		android:id="@+id/imgShare"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="2dp"
+		android:layout_marginBottom="2dp"
+		android:layout_weight="1"
+		android:background="?attr/selectableItemBackgroundBorderless"
+		android:clickable="true"
+		android:padding="8dp"
+		android:src="@drawable/ic_share_black_24dp"
+		android:visibility="visible"
+		app:layout_constraintBottom_toBottomOf="parent"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintHorizontal_bias="0.5"
+		app:layout_constraintStart_toEndOf="@+id/imgBookmark"
+		app:layout_constraintTop_toBottomOf="@+id/imgShipCard" />
+</androidx.constraintlayout.widget.ConstraintLayout>

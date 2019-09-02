@@ -84,6 +84,7 @@ class MiningTimerFragment : Fragment() {
     // TODO: Make these Floats
     private var individualMiningDroneCycleYield: Int = 0
     private var totalMiningDroneCycleYield: Int = 0
+    private var isCheckingMiningTargetCapacity = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -187,6 +188,7 @@ class MiningTimerFragment : Fragment() {
         }!!
         tvHoldPercentage.text = "${calculateHoldPercentage()}%"
         Log.d(TAG, "Progress: " + progressHoldPercentage.progress + " Max: " + progressHoldPercentage.max)
+        isCheckingMiningTargetCapacity = context?.let { PrefUtil.isMiningTargetCapacityCheck(it) } ?: false
     }
 
     override fun onPause() {
@@ -488,23 +490,34 @@ class MiningTimerFragment : Fragment() {
 
     /**
      * Calculates the amount of yield to add to the Cargo Hold and adds it
+     * Does check @see isCheckingMiningTargetCapacity value
      */
     fun calculateMiningCollectionOnCycle(individualCycleYield: Int, totalCycleYield: Int) {
-        if (currentMiningTarget.targetCurrentCapacity <= individualCycleYield) {
-            currentCargoHoldUsage += currentMiningTarget.targetCurrentCapacity
-            currentMiningTarget.targetCurrentCapacity = 0
-            //TODO: Update Target (btnMiningTarget) to indicate it is empty
-        } else {
-            for (index in 1..(totalCycleYield / individualCycleYield)) {
-                if (currentMiningTarget.targetCurrentCapacity <= individualCycleYield) {
-                    currentCargoHoldUsage += currentMiningTarget.targetCurrentCapacity
-                    currentMiningTarget.targetCurrentCapacity = 0
-                    break
-                } else {
-                    currentMiningTarget.targetCurrentCapacity -= individualCycleYield
-                    currentCargoHoldUsage += individualCycleYield
+        if (isCheckingMiningTargetCapacity) {
+            if (currentMiningTarget.targetCurrentCapacity <= individualCycleYield) {
+                currentCargoHoldUsage += currentMiningTarget.targetCurrentCapacity
+                currentMiningTarget.targetCurrentCapacity = 0
+                //TODO: Update Target (btnMiningTarget) to indicate it is empty
+            } else {
+                for (index in 1..(totalCycleYield / individualCycleYield)) {
+                    if (currentMiningTarget.targetCurrentCapacity <= individualCycleYield) {
+                        currentCargoHoldUsage += currentMiningTarget.targetCurrentCapacity
+                        currentMiningTarget.targetCurrentCapacity = 0
+                        break
+                    } else {
+                        currentMiningTarget.targetCurrentCapacity -= individualCycleYield
+                        currentCargoHoldUsage += individualCycleYield
+                    }
                 }
             }
+        } else {
+            currentCargoHoldUsage += totalCycleYield
+        }
+        if (currentCargoHoldUsage > shipData.cargoHoldVolume) {
+            currentCargoHoldUsage = shipData.cargoHoldVolume
+        }
+        if (isCheckingMiningTargetCapacity && currentMiningTarget.targetCurrentCapacity <= 0) {
+            view?.let { Snackbar.make(it, R.string.mining_target_empty, Snackbar.LENGTH_LONG).show() }
         }
         Log.d(TAG, "Updated Cargo Hold: $currentCargoHoldUsage")
         progressHoldPercentage.progress = currentCargoHoldUsage
@@ -587,8 +600,7 @@ class MiningTimerFragment : Fragment() {
             DialogUtil.createAlertDialog3OptionCustomView(context!!, R.string.cargo_hold_management, customView,
                     R.string.empty, neutralButtonListener, R.string.update, positiveButtonListener)
         } else if (progressHoldPercentage.progress == 0) {
-            val snackbar = view?.let { Snackbar.make(it, R.string.empty_cargo_hold, Snackbar.LENGTH_LONG) }
-            snackbar?.show()
+            view?.let { Snackbar.make(it, R.string.empty_cargo_hold, Snackbar.LENGTH_LONG).show() }
             AnalyticsUtil.sendAnswersEvent("Cargo hold Management", "Volume", "Empty")
         } else {
             Log.d(TAG, "Cargohold Reset on Set true or Cargohold empty")
@@ -604,6 +616,10 @@ class MiningTimerFragment : Fragment() {
 //            }
         if (currentMiningTarget.targetId != -1) {
             titleStringId = R.string.update_target
+        }
+        when (isCheckingMiningTargetCapacity) {
+            false -> customView.tvTargetCapacityCheckWarning.visibility = View.VISIBLE
+            true -> customView.tvTargetCapacityCheckWarning.visibility = View.GONE
         }
         val positiveButtonListener = { dialog: DialogInterface, which: Int ->
             AnalyticsUtil.sendAnswersEvent("MiningTargetUpdate", "Update", "Clicked")

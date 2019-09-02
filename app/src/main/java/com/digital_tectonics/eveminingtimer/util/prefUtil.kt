@@ -43,6 +43,7 @@ class PrefUtil {
         const val STORED_SHIPS = "STORED_SHIPS"
         // Ship Values
         const val CURRENT_SHIP_INDEX = "CURRENT_SHIP_INDEX"
+        const val ITEM_ID = "ITEM_ID"
         const val SHIP_NAME = "SHIP_NAME"
         const val ICE_MINING = "ICE_MINING"
 
@@ -59,6 +60,7 @@ class PrefUtil {
         const val CARGO_HOLD_USAGE = "CARGO_HOLD_USAGE"
 
         // Settings
+        const val MINING_TARGET_CAPACITY_CHECK = "MINING_TARGET_CAPACITY_CHECK"
         const val CARGO_RESET_ON_STOP = "CARGO_RESET_ON_STOP"
         const val ALERT_ON_CYCLE = "ALERT_ON_CYCLE"
 
@@ -180,7 +182,7 @@ class PrefUtil {
                 Gson().fromJson(json, ShipData::class.java)
             } else {
                 // TODO: Fix this
-                ShipData("", preferences.getInt(LASER_COUNT, 2), preferences.getBoolean(ICE_MINING, false),
+                ShipData(0, "", preferences.getInt(LASER_COUNT, 2), preferences.getBoolean(ICE_MINING, false),
                         preferences.getInt(LASER_YIELD_VOLUME, 1000), preferences.getLong(LASER_CYCLE_TIME, 200000),
                         preferences.getInt(CARGO_HOLD_VOLUME, 5000), false, 0, null
                         )
@@ -259,9 +261,17 @@ class PrefUtil {
             return preferences.getBoolean(ALERT_ON_CYCLE, false)
         }
 
+        /**
+         * When to ignore Mining Target Capacity
+         */
+        fun isMiningTargetCapacityCheck(context: Context): Boolean {
+            val preferences = PreferenceManager.getDefaultSharedPreferences(context)
+            return preferences.getBoolean(MINING_TARGET_CAPACITY_CHECK, false)
+        }
+
         fun isCargoHoldReset(context: Context): Boolean {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
-            return preferences.getBoolean(CARGO_RESET_ON_STOP, true)
+            return preferences.getBoolean(CARGO_RESET_ON_STOP, false)
         }
     }
 }

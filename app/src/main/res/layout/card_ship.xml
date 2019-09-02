@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:layout_marginLeft="@dimen/activity_horizontal_margin"
+	android:layout_marginTop="@dimen/dimen_common_small"
+	android:layout_marginRight="@dimen/activity_horizontal_margin"
+	android:layout_marginBottom="@dimen/dimen_common_small"
+	android:background="?attr/selectableItemBackground"
+	android:foreground="?attr/selectableItemBackground">
+
+	<RelativeLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content">
+
+		<ImageView
+			android:id="@+id/imgShipCard"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_alignParentTop="true"
+			android:adjustViewBounds="true"
+			android:scaleType="centerCrop"
+			app:srcCompat="@drawable/material_design_1" />
+
+		<TextView
+			android:id="@+id/tvShipName"
+			style="@style/TextAppearance.AppCompat.Large"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_alignBottom="@id/imgShipCard"
+			android:layout_margin="@dimen/card_title_margin"
+			android:text="@string/ship_name"
+			android:textColor="@color/white" />
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_below="@id/imgShipCard"
+			android:orientation="horizontal"
+			android:padding="@dimen/card_button_margin">
+
+			<ImageView
+				android:id="@+id/imgFavorite"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:layout_weight="1"
+				android:background="?attr/selectableItemBackgroundBorderless"
+				android:clickable="true"
+				android:padding="8dp"
+				android:src="@drawable/ic_favorite_border_black_24dp" />
+
+			<ImageView
+				android:id="@+id/imgBookmark"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:layout_weight="1"
+				android:background="?attr/selectableItemBackgroundBorderless"
+				android:clickable="true"
+				android:padding="8dp"
+				android:src="@drawable/ic_bookmark_border_black_24dp" />
+
+			<ImageView
+				android:id="@+id/imgShare"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:layout_weight="1"
+				android:background="?attr/selectableItemBackgroundBorderless"
+				android:clickable="true"
+				android:padding="8dp"
+				android:src="@drawable/ic_share_black_24dp"
+				android:visibility="gone" />
+		</LinearLayout>
+
+	</RelativeLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -44,7 +44,8 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     private lateinit var timerCountDown: CountDownTimer
     private var isTimerRunning: Boolean = false
     private lateinit var ringTone: Ringtone
-    private var currentlySelectedMenuItem: Int = 0
+    private var highlightOnStartMenuIndex: Int = 1
+    private var currentlySelectedMenuItemId: Int = 0
     private lateinit var timerFragment: MiningTimerFragment
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -57,14 +58,19 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 //        drawer_layout.addDrawerListener(toggle)
 //        toggle.syncState()
 
+        val isHomeShown = RemoteConfigManager.getInstance().getBoolean("isHomeShown")
+        if (isHomeShown) {
+            nav_view.menu.findItem(R.id.nav_donation).isVisible = true
+            highlightOnStartMenuIndex = 0
+        }
         val isDonationShown = RemoteConfigManager.getInstance().getBoolean("isDonationShown")
         if (isDonationShown) {
-            val menuStore = nav_view.menu.findItem(R.id.nav_donation)
-            menuStore.isVisible = true
+            nav_view.menu.findItem(R.id.nav_donation).isVisible = true
         }
         nav_view.setNavigationItemSelectedListener(this@MainActivity)
-        currentlySelectedMenuItem = nav_view.menu.getItem(0).itemId
-        nav_view.menu.getItem(0).isChecked = true
+        // TODO: Remove Index control for dynamic control
+        currentlySelectedMenuItemId = nav_view.menu.getItem(highlightOnStartMenuIndex).itemId
+        nav_view.menu.getItem(highlightOnStartMenuIndex).isChecked = true
         nav_view.getHeaderView(0).setOnClickListener { v ->
             CompanyDataManager.emailCompany(this@MainActivity)
         }
@@ -85,7 +91,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         val ftBaseFragment = supportFragmentManager.beginTransaction() // Begin the transaction
         if (preferences.getString(PrefUtil.STORED_SHIP, "").isEmpty()) {
             ftBaseFragment.add(R.id.fragmentContainer, MiningSetupFragment(), MiningSetupFragment.TAG)
-            currentlySelectedMenuItem = nav_view.menu.findItem(R.id.nav_timer_setup).itemId
+            currentlySelectedMenuItemId = nav_view.menu.findItem(R.id.nav_timer_setup).itemId
             nav_view.menu.findItem(R.id.nav_timer_setup).isChecked = true
         } else if (supportFragmentManager.backStackEntryCount <= 0) {
             timerFragment = MiningTimerFragment()
@@ -108,10 +114,19 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
         AnalyticsUtil.sendAnswersEvent("LeftNav", "Clicked", "Opened")
         var hasSwitchFrag = false
-        if (item.itemId != currentlySelectedMenuItem) {
+        if (item.itemId != currentlySelectedMenuItemId) {
             hasSwitchFrag = true
 
             when (item.itemId) {
+                R.id.nav_home -> {
+                    handleMainAdView(true)
+                    try {
+                        setFragment(HomeFragment(), HomeFragment.TAG)
+                    } catch (error : UninitializedPropertyAccessException) {
+
+                    }
+                    setNavBarTitle(HomeFragment.TITLE)
+                }
                 R.id.nav_timer -> {
                     handleMainAdView(false)
                     try {
@@ -181,7 +196,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         }
         AnalyticsUtil.sendAnswersEvent("LeftNav", "Destination", item.title.toString())
         if (hasSwitchFrag) {
-            currentlySelectedMenuItem = item.itemId
+            currentlySelectedMenuItemId = item.itemId
             drawer_layout.closeDrawers()
             return true
         }
@@ -220,7 +235,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     fun setFragment(target : Fragment, tag : String, leftNavId : Int) {
         if (leftNavId != 0) {
             nav_view.setCheckedItem(leftNavId)
-            currentlySelectedMenuItem = leftNavId
+            currentlySelectedMenuItemId = leftNavId
             // This maybe need to convert to a switch statement as the app grows
             if (leftNavId == R.id.nav_timer) {
                 handleMainAdView(false)
@@ -233,8 +248,9 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         ftLeftNav.commit()
     }
 
-    fun setNavBarTitle(titleId: Int) {
-        setNavBarTitle(getString(titleId))
+    fun setNavBarTitle(titleId: Int?) {
+        val titleString = titleId?.let { getString(it) }?: ""
+        setNavBarTitle(titleString)
     }
 
     fun setNavBarTitle(titleText: String) {
@@ -330,7 +346,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             }
             val menuItem = nav_view.menu.findItem(R.id.nav_timer)
             menuItem.isChecked = true
-            currentlySelectedMenuItem = menuItem.itemId
+            currentlySelectedMenuItemId = menuItem.itemId
         }
     }
 }
