@@ -7,7 +7,6 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-//import com.android.billingclient.api.BillingClient
 import com.crashlytics.android.answers.Answers
 import com.crashlytics.android.answers.CustomEvent
 import com.digital_tectonics.eveminingtimer.manager.AdMobManager
@@ -25,7 +24,6 @@ class RewardFragment : Fragment() , RewardedVideoAdListener {
     companion object {
         val TAG: String = RewardFragment::class.java.simpleName
     }
-//    private lateinit var billingClient: BillingClient
     private lateinit var rewardedVideoAd: RewardedVideoAd
 
     private var mListener: OnFragmentInteractionListener? = null
@@ -78,18 +76,6 @@ class RewardFragment : Fragment() , RewardedVideoAdListener {
 
     override fun onResume() {
         super.onResume()
-//        billingClient = BillingClient.newBuilder(context!!).setListener(this).build()
-//        billingClient.startConnection(object : BillingClientStateListener {
-//            override fun onBillingSetupFinished(@BillingClient.BillingResponse billingResponseCode: Int) {
-//                if (billingResponseCode == BillingClient.BillingResponse.OK) {
-//                    // The billing client is ready. You can query purchases here.
-//                }
-//            }
-//            override fun onBillingServiceDisconnected() {
-//                // Try to restart the connection on the next request to
-//                // Google Play by calling the startConnection() method.
-//            }
-//        })
         if (rewardedVideoAd.isLoaded) {
             rewardedVideoAd.resume(activity)
         } else {

@@ -14,6 +14,13 @@ class AnalyticsUtil {
     companion object {
         private val TAG: String = AnalyticsUtil::class.java.simpleName
 
+        fun getAnswerInstance(): Answers? {
+            if (!BuildConfig.DEBUG) {
+                return Answers.getInstance()
+            }
+            return null
+        }
+
         /**
          * Checks for Debug state and then sends and Answer's customLog with 1 attribute
          * @JvmStatic is needed to allow Java to utilize the static function
@@ -27,12 +34,6 @@ class AnalyticsUtil {
             }
         }
 
-        fun getAnswerInstance(): Answers? {
-            if (!BuildConfig.DEBUG) {
-               return Answers.getInstance()
-            }
-            return null
-        }
         //TODO: Add a func that has a state for handling logs while in debug
 
         //TODO: Add a func that has the ability to handle multiple CustomAttributes

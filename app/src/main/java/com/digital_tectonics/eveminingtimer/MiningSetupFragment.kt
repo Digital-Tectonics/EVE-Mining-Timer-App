@@ -108,12 +108,7 @@ class MiningSetupFragment : Fragment() {
 
         val saveBtn: Button = view.findViewById(R.id.saveBtn)
         saveBtn.setOnClickListener {
-            if (!BuildConfig.DEBUG) {
-                Answers.getInstance().logCustom(CustomEvent("Calculate Button")
-                        .putCustomAttribute("Calculate Button Tapped", view::class.java.simpleName))
-            } else {
-                Log.d(TAG, "Settings Calculating")
-            }
+            AnalyticsUtil.sendAnswersEvent("Calculate Button", "Calculate Button Tapped", view::class.java.simpleName)
             if (validate()) {
                 var shipLaserCount = etMiningLaserCount.getIntValue()
                 var shipMiningCycleTime = etMiningCycleTime.getLongValue()
@@ -203,6 +198,12 @@ class MiningSetupFragment : Fragment() {
             }
         }
         // TODO: Add Mining Drone Input Check Logic
+        if (cbDroneMining.isChecked) {
+            if (etDroneCount.getIntValue() > 5) {
+                etDroneCount.setTitleColor(warningColorId)
+                return false
+            }
+        }
         if (!cbLaserMining.isChecked && !cbDroneMining.isChecked) {
             return false
         }

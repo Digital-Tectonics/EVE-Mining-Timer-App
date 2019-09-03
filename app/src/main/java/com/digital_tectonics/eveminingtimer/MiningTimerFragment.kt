@@ -232,7 +232,7 @@ class MiningTimerFragment : Fragment() {
             R.id.action_cargo_hold -> setupCargoHoldManagerDialog()
             R.id.action_remove_ads -> (activity as MainActivity).setFragment(RewardFragment(), RewardFragment.TAG)
         }
-        AnalyticsUtil.sendAnswersEvent("Timer Menu", "Action", item.itemId.toString())
+        AnalyticsUtil.sendAnswersEvent("Timer Menu", "Action", item.title.toString())
 
         return false
     }
@@ -407,7 +407,6 @@ class MiningTimerFragment : Fragment() {
         val secondsStr = secondsInMinuteUntilFinished.toString()
         tvCountDown?.text = "$minutesUntilFinished:${if (secondsStr.length == 2) secondsStr else "0$secondsStr"}"
         progressCountdown?.setProgress((timerLengthSeconds / 1000 - secondsRemaining).toInt())
-//        progressCountdown.secondaryProgress = (timerLengthSeconds - secondsRemaining).toInt()
     }
 
     private fun updateFinalCycleUI() {

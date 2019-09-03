@@ -123,12 +123,12 @@ class CircleProgressView @JvmOverloads constructor(
     }
 
     fun setSections(count : Int) {
-        progressSections = count
+        progressSections = if (count > 0) { count } else { 1 }
         invalidate()
     }
 
     fun getSections() : Int {
-        return progressSections
+        return if (progressSections > 0) { progressSections } else { 1 }
     }
 
     fun softReset() {
