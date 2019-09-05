@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-	<!-- Preference Keys -->
-	<string name="mining_target_capacity_check_key" translatable="false">MINING_TARGET_CAPACITY_CHECK></string>
-</resources>
