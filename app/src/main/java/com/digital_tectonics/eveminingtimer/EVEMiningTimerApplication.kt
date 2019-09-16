@@ -9,6 +9,7 @@ import com.crashlytics.android.answers.CustomEvent
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import com.google.android.gms.ads.MobileAds
 import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
+import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.NotificationUtil
 import io.fabric.sdk.android.Fabric
 
@@ -33,8 +34,7 @@ class EVEMiningTimerApplication : Application() {
             // Actual ca-app-pub-2172108039355131~5570035461
             MobileAds.initialize(this, "ca-app-pub-2172108039355131~5570035461")
             Fabric.with(this, Crashlytics())
-            Answers.getInstance().logCustom(CustomEvent("Opened App")
-                    .putCustomAttribute("AppUsage", "Opened"))
+            AnalyticsUtil.sendAnswersEvent("Opened App", "AppUsage", "Opened")
             Answers.getInstance().logCustom(CustomEvent("Device Type")
                     .putCustomAttribute("Tablet", isTablet().toString()))
         }

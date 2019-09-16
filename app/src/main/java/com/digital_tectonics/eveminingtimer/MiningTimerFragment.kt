@@ -45,7 +45,7 @@ class MiningTimerFragment : Fragment() {
         const val counterInterval: Long = 1000
         private var defaultTextColor: Int = 0
         private var alertTextColor: Int = 0
-        private var timerLengthSeconds: Long = 0
+        private var timerLengthMilliSeconds: Long = 0
         private var secondsRemaining: Long = 0
         private var longestMiningCycleTime: Long = -1
         private var miningLaserCycleTime: Long = 40900
@@ -205,7 +205,7 @@ class MiningTimerFragment : Fragment() {
 
         Log.d(TAG, "SecondsRemaining: $secondsRemaining")
         context?.let {
-            PrefUtil.setPreviousTimerLengthSeconds(timerLengthSeconds, it)
+            PrefUtil.setPreviousTimerLengthSeconds(timerLengthMilliSeconds, it)
             PrefUtil.setSecondsRemaining(secondsRemaining, it)
             PrefUtil.setTimerFinishDateTime(timerFinishDateTime, it)
         }
@@ -242,7 +242,11 @@ class MiningTimerFragment : Fragment() {
         //if the length was changed in settings while it was backgrounded
         if (!isTimerRunning) {
             Log.d(TAG, "Set New Timer")
-            setNewTimerLength()
+            try {
+                setNewTimerLength()
+            } catch(ex : NullPointerException) {
+                AnalyticsUtil.sendAnswersEvent(TAG, "New Timer", "Failed")
+            }
         } else {
             setPreviousTimerLength()
         }
@@ -251,7 +255,7 @@ class MiningTimerFragment : Fragment() {
             Log.d(TAG, "Finish: " + PrefUtil.getTimerFinishDateTime(activity!!.baseContext) + " System: " + System.currentTimeMillis())
             (PrefUtil.getTimerFinishDateTime(activity!!.baseContext) - System.currentTimeMillis()) / 1000L
         } else {
-            timerLengthSeconds / 1000
+            timerLengthMilliSeconds / 1000
         }
         //TODO: change secondsRemaining according to where the background timer stopped
 
@@ -359,8 +363,8 @@ class MiningTimerFragment : Fragment() {
         //if the length was changed when the timer was running
         setNewTimerLength()
 
-        PrefUtil.setSecondsRemaining(timerLengthSeconds, activity!!.baseContext)
-        secondsRemaining = timerLengthSeconds / 1000
+        PrefUtil.setSecondsRemaining(timerLengthMilliSeconds, activity!!.baseContext)
+        secondsRemaining = timerLengthMilliSeconds / 1000
 
         // Refill the Mining Target
         currentMiningTarget.targetCurrentCapacity = currentMiningTarget.targetCapacity
@@ -373,14 +377,15 @@ class MiningTimerFragment : Fragment() {
             longestMiningCycleTime = calculateLongestMiningCycleTime()
         }
         if (progressCountdown != null) {
-            progressCountdown.setMaxValue(timerLengthSeconds)
+            progressCountdown.setMaxValue(timerLengthMilliSeconds)
             // TimerData used the information needed
-            progressCountdown.setSections((timerLengthSeconds / longestMiningCycleTime).toInt())
+            Log.d(TAG, "Section Count: $timerLengthMilliSeconds")
+            progressCountdown.setSections((timerLengthMilliSeconds / longestMiningCycleTime).toInt())
         }
     }
 
     private fun setNewTimerLength() {
-        timerLengthSeconds = calculateMiningTimerLength()
+        timerLengthMilliSeconds = calculateMiningTimerLength();
         miningLaserCycleTime = if (shipData.laserCount > 0) { shipData.laserCycleTime } else { 0 }
         longestMiningCycleTime = calculateLongestMiningCycleTime()
         currentMiningLaserCycleTime = miningLaserCycleTime
@@ -388,14 +393,14 @@ class MiningTimerFragment : Fragment() {
             currentMiningDroneCycleTime = shipData.droneData?.calculateTrueCycleTime(currentMiningTarget) ?: 0
         }
         loadProgressCountDown()
-        timerFinishDateTime = System.currentTimeMillis() + timerLengthSeconds
+        timerFinishDateTime = System.currentTimeMillis() + timerLengthMilliSeconds
         Log.d(TAG, "Finish Time: $timerFinishDateTime")
-        AnalyticsUtil.sendAnswersEvent("Timer", "Length", (timerLengthSeconds / progressCountdown.getSections() / 1000).toString())
+        AnalyticsUtil.sendAnswersEvent("Timer", "Length", (timerLengthMilliSeconds / progressCountdown.getSections() / 1000).toString())
     }
 
     private fun setPreviousTimerLength() {
         Log.d(TAG, "PreviousTimer")
-        timerLengthSeconds = PrefUtil.getPreviousTimerLengthSeconds(activity!!.baseContext) * 1000
+        timerLengthMilliSeconds = PrefUtil.getPreviousTimerLengthMilliSeconds(activity!!.baseContext)
         loadProgressCountDown()
         Log.d(TAG, "Hold: " + progressHoldPercentage.progress)
         progressHoldPercentage.progress = currentCargoHoldUsage
@@ -406,7 +411,7 @@ class MiningTimerFragment : Fragment() {
         val secondsInMinuteUntilFinished = secondsRemaining - minutesUntilFinished * 60
         val secondsStr = secondsInMinuteUntilFinished.toString()
         tvCountDown?.text = "$minutesUntilFinished:${if (secondsStr.length == 2) secondsStr else "0$secondsStr"}"
-        progressCountdown?.setProgress((timerLengthSeconds / 1000 - secondsRemaining).toInt())
+        progressCountdown?.setProgress((timerLengthMilliSeconds / 1000 - secondsRemaining).toInt())
     }
 
     private fun updateFinalCycleUI() {
@@ -414,8 +419,8 @@ class MiningTimerFragment : Fragment() {
         val secondsInMinuteUntilFinished = secondsRemaining - minutesUntilFinished * 60
         val secondsStr = secondsInMinuteUntilFinished.toString()
         tvCountDown?.text = "$minutesUntilFinished:${if (secondsStr.length == 2) secondsStr else "0$secondsStr"}"
-        progressCountdown?.setSecondaryProgress((timerLengthSeconds / 1000 - secondsRemaining).toInt())
-//        progress_countdown.progress = ((timerLengthSeconds / (miningLaserCycleTime / 1000L)) * cargoHoldTimeRemaining / 1000).toInt()
+        progressCountdown?.setSecondaryProgress((timerLengthMilliSeconds / 1000 - secondsRemaining).toInt())
+//        progress_countdown.progress = ((timerLengthMilliSeconds / (miningLaserCycleTime / 1000L)) * cargoHoldTimeRemaining / 1000).toInt()
     }
 
     // TODO: Look into moving this to an Int

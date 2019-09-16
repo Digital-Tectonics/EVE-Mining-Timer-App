@@ -47,8 +47,7 @@
             <item
                 android:id="@+id/nav_view_twitch"
                 android:icon="@drawable/ic_twitch_24dp"
-                android:title="@string/action_view_twitch"
-	            android:visible="false"/>
+                android:title="@string/action_view_twitch"/>
             <item
                 android:id="@+id/nav_feedback"
                 android:icon="@drawable/ic_feedback_24dp"

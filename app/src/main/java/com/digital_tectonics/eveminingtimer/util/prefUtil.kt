@@ -143,7 +143,7 @@ class PrefUtil {
             editor.apply()
         }
 
-        fun getPreviousTimerLengthSeconds(context: Context): Long {
+        fun getPreviousTimerLengthMilliSeconds(context: Context): Long {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
             return preferences.getLong(PREVIOUS_TIMER_LENGTH_SECONDS_ID, 0)
         }

@@ -16,7 +16,7 @@ import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 class WebActivity : AppCompatActivity() {
     private val TAG: String = WebActivity::class.java.simpleName
     private val webpageUrl = "http://digital-tectonics.com/Eve-Miner-privacy_policy.html"
-    private val twitchUrl = "https://www.twitch.tv/digital_tectonics"
+    private val twitchUrl = "https://m.twitch.tv/digital_tectonics"
     private val discordUrl = "https://discordapp.com/invite/tnvEKnS"
     private lateinit var webBrowser: WebView
 

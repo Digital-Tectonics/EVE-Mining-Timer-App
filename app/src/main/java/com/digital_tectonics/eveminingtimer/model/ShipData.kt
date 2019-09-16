@@ -17,6 +17,6 @@ data class ShipData (
         @SerializedName(PrefUtil.LASER_CYCLE_TIME) var laserCycleTime: Long,
         @SerializedName(PrefUtil.CARGO_HOLD_VOLUME) var cargoHoldVolume: Int,
         @SerializedName(PrefUtil.DRONE_MINING) var isDroneMining: Boolean,
-        @SerializedName(PrefUtil.DRONE_COUNT) var droneCount: Int,
+        @SerializedName(PrefUtil.DRONE_COUNT) var droneCount: Int = 0,
         var droneData: DroneData?
 )
