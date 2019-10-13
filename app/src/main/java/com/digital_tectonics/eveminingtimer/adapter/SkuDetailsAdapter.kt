@@ -1,10 +1,11 @@
-package com.digital_tectonics.eveminingtimer
+package com.digital_tectonics.eveminingtimer.adapter
 
 import android.content.res.Resources
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.billingrepo.localdb.AugmentedSkuDetails
 import kotlinx.android.synthetic.main.inventory_item.view.sku_description
 import kotlinx.android.synthetic.main.inventory_item.view.sku_image

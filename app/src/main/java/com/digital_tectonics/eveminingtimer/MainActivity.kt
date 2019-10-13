@@ -132,7 +132,8 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     try {
                         setFragment(timerFragment, MiningTimerFragment.TAG)
                     } catch (error : UninitializedPropertyAccessException) {
-                        setFragment(MiningTimerFragment(), MiningTimerFragment.TAG)
+                        timerFragment = MiningTimerFragment()
+                        setFragment(timerFragment, MiningTimerFragment.TAG)
                     }
                 }
                 R.id.nav_timer_setup -> {

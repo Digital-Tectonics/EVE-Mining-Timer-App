@@ -26,6 +26,7 @@ class MiningDroneUpdateDialog : AppCompatDialogFragment() {
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         customView = layoutInflater.inflate(R.layout.mining_drone_info, null)
+        // TODO: Remove !!
         return AlertDialog.Builder(context!!)
                 .setTitle(R.string.update_drones)
                 .setView(customView)

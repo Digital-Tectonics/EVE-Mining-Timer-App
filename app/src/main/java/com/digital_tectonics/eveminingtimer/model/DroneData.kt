@@ -13,7 +13,7 @@ data class DroneData (
         @SerializedName("droneYieldSize") var droneYieldSize: Float,
         @SerializedName("droneSpeed") var droneSpeed: Int
 ) {
-    fun calculateTrueCycleTime(miningTarget: MiningTarget): Long {
+    fun calculateTrueCycleTime(miningTarget: MiningTarget): Long? {
         return (droneCycleTime + (1000L * ((miningTarget.targetDistance - DroneMath.DRONE_FLIGHT_RADIUS + (3.14 * DroneMath.TARGET_DISTANCE_ROUND_TRIP_FACTOR * miningTarget.targetRadiusSize)) / droneSpeed))).toLong()
     }
 }

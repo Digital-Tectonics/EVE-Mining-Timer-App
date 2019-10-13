@@ -27,19 +27,19 @@ android {
         applicationId "com.digital_tectonics.eveminingtimer"
         minSdkVersion 21
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 56
-        versionName "1.1.4.4"
+        versionCode 57
+        versionName "1.1.4.5"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
         release {
-            manifestPlaceholders = [api_key_admob: "ca-app-pub-2172108039355131~5570035461", api_key_crashlytics: "92775dd92bbc43f1d6f58afc10caaf2b192beb26"]
+            manifestPlaceholders = [api_key_admob: "ca-app-pub-2172108039355131~5570035461", api_key_crashlytics: "92775dd92bbc43f1d6f58afc10caaf2b192beb26", api_key_applovin: "BokwCSoTKP7RxUdbUAMA66G59k-_cN11JNbfc_87TJ4T8gWHluRyeAvtndHx1AA_EeqqUo3LG1UXlZfcpDSQEi"]
 //            minifyEnabled true
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
         debug {
-            manifestPlaceholders = [api_key_admob: "ca-app-pub-3940256099942544~3347511713", api_key_crashlytics: "92775dd92bbc43f1d6f58afc10caaf2b192beb26"]
+            manifestPlaceholders = [api_key_admob: "ca-app-pub-3940256099942544~3347511713", api_key_crashlytics: "92775dd92bbc43f1d6f58afc10caaf2b192beb26", api_key_applovin: "BokwCSoTKP7RxUdbUAMA66G59k-_cN11JNbfc_87TJ4T8gWHluRyeAvtndHx1AA_EeqqUo3LG1UXlZfcpDSQEi"]
             minifyEnabled false
         }
     }
@@ -62,7 +62,7 @@ dependencies {
     implementation 'com.google.android.gms:play-services-ads:18.1.1'
     implementation 'com.google.firebase:firebase-core:17.0.1'
     implementation 'com.google.firebase:firebase-config:18.0.0'
-    implementation 'com.google.code.gson:gson:2.7'
+    implementation 'com.google.code.gson:gson:2.8.5'
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.2.0" -- //
     implementation 'com.android.billingclient:billing:2.0.0'
     implementation 'androidx.lifecycle:lifecycle-extensions:2.0.0'

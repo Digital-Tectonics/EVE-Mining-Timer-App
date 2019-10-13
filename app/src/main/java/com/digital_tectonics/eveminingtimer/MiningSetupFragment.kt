@@ -12,8 +12,6 @@ import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
 import android.widget.Button
 import android.widget.CheckBox
-import com.crashlytics.android.answers.Answers
-import com.crashlytics.android.answers.CustomEvent
 import com.digital_tectonics.eveminingtimer.model.DroneData
 import com.digital_tectonics.eveminingtimer.model.MiningTarget
 import com.digital_tectonics.eveminingtimer.model.ShipData
@@ -101,7 +99,7 @@ class MiningSetupFragment : Fragment() {
 
         // Check if there is saved data for Drone Mining
         if (cbDroneMining.isChecked) {
-            val droneInfo = context?.let { PrefUtil.getDroneData(it) }!!
+            val droneInfo = context?.let { PrefUtil.getDroneData(it) } ?: DroneData(330000L, 1000f, 200)
             etDroneDuration.updateInputValue((droneInfo.droneCycleTime / 1000L).toString())
             etDroneSpeed.updateInputValue(droneInfo.droneSpeed.toString())
         }

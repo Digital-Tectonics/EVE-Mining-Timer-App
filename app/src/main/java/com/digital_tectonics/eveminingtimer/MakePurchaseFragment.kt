@@ -12,6 +12,7 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.digital_tectonics.eveminingtimer.adapter.SkuDetailsAdapter
 import com.digital_tectonics.eveminingtimer.billingrepo.localdb.AugmentedSkuDetails
 import com.digital_tectonics.eveminingtimer.viewmodels.BillingViewModel
 import kotlinx.android.synthetic.main.fragment_make_purchase.view.*

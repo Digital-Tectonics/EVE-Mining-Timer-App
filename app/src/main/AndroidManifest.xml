@@ -56,7 +56,7 @@
 
         <meta-data
             android:name="applovin.sdk.key"
-            android:value="BokwCSoTKP7RxUdbUAMA66G59k-_cN11JNbfc_87TJ4T8gWHluRyeAvtndHx1AA_EeqqUo3LG1UXlZfcpDSQEi" />
+            android:value="${api_key_applovin}" />
         <meta-data
             android:name="io.fabric.ApiKey"
             android:value="${api_key_crashlytics}" />

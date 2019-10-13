@@ -143,9 +143,13 @@ class PrefUtil {
             editor.apply()
         }
 
-        fun getPreviousTimerLengthMilliSeconds(context: Context): Long {
-            val preferences = PreferenceManager.getDefaultSharedPreferences(context)
-            return preferences.getLong(PREVIOUS_TIMER_LENGTH_SECONDS_ID, 0)
+        fun getPreviousTimerLengthMilliSeconds(context: Context?): Long {
+            return if (context != null) {
+                val preferences = PreferenceManager.getDefaultSharedPreferences(context)
+                preferences.getLong(PREVIOUS_TIMER_LENGTH_SECONDS_ID, 0L)
+            } else {
+                0L
+            }
         }
 
         fun setPreviousTimerLengthSeconds(seconds: Long, context: Context) {
@@ -231,16 +235,16 @@ class PrefUtil {
         fun getMiningTargetData(context: Context): MiningTarget {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
             val json = preferences.getString(MINING_TARGET_DATA, "")
-            if (json.isEmpty()) {
+            return if (json.isEmpty()) {
                 // Due to the Update CARGO_RESET_ON_STOP should default false
                 val editor = PreferenceManager.getDefaultSharedPreferences(context).edit()
                 editor.putBoolean(CARGO_RESET_ON_STOP, false)
                 editor.apply()
                 // Setup MiningTarget Data
                 val targetVolume = preferences.getInt(CARGO_HOLD_VOLUME, 5000)
-                return MiningTarget(-1,1, targetVolume, targetVolume,100, 1000)
+                MiningTarget(-1,1, targetVolume, targetVolume,100, 1000)
             } else {
-                return Gson().fromJson(json, MiningTarget::class.java)
+                Gson().fromJson(json, MiningTarget::class.java)
             }
         }
 
