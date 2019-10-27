@@ -37,7 +37,7 @@ class RewardFragment : Fragment() , RewardedVideoAdListener {
         fun onFragmentInteraction(rewardType: String?)
     }
 
-    override fun onAttach(context: Context?) {
+    override fun onAttach(context: Context) {
         super.onAttach(context)
         if (context is OnFragmentInteractionListener) {
             mListener = context
@@ -52,7 +52,7 @@ class RewardFragment : Fragment() , RewardedVideoAdListener {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        rewardedVideoAd = AdMobManager.getInstance().getRewardedVideoAd()
+        rewardedVideoAd = AdMobManager.getInstance().rewardedVideoAd
         rewardedVideoAd.rewardedVideoAdListener = this
 
         if (!rewardedVideoAd.isLoaded) {

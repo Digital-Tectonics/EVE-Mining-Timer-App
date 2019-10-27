@@ -96,4 +96,8 @@ class TitledInputView(context: Context, attrs: AttributeSet?) : ConstraintLayout
         validateValue()
         return (etInput.text.toString().toFloat() * 1000L).toLong()
     }
+
+    override fun setEnabled(enabled : Boolean) {
+        etInput.isEnabled = enabled
+    }
 }

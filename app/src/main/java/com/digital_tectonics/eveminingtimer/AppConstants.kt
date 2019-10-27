@@ -12,6 +12,15 @@ class AppConstants {
         const val APP_STORE_URL = "https://play.google.com/store/apps/details?id=com.digital_tectonics.eveminingtimer"
         const val MARKET_BASE_URL = "https://market.fuzzwork.co.uk/aggregates/"
 
+        // Ship Data
+        const val MAX_MINING_LASERS = 8
+        const val MAX_MINING_LASER_CYCLE_TIME = 200000L
+        const val MIN_MINING_LASER_CYCLE_TIME = 2000L
+        const val MIN_MINING_LASER_YIELD = 10
+        const val MAX_CARGO_HOLD_VOLUME = 2100000
+        const val MIN_CARGO_HOLD_VOLUME = 10
+        const val MAX_DRONES = 5
+
         // Extra Tags
         const val TWITCH = "TWITCH"
         const val DISCORD = "DISCORD"

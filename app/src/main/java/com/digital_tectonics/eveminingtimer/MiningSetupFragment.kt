@@ -12,12 +12,16 @@ import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
 import android.widget.Button
 import android.widget.CheckBox
+import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProviders
+import com.digital_tectonics.eveminingtimer.databinding.FragmentMiningSetupBinding
 import com.digital_tectonics.eveminingtimer.model.DroneData
 import com.digital_tectonics.eveminingtimer.model.MiningTarget
 import com.digital_tectonics.eveminingtimer.model.ShipData
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.DroneMath
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
+import com.digital_tectonics.eveminingtimer.viewmodels.SetupViewModel
 import com.google.gson.Gson
 import kotlinx.android.synthetic.main.fragment_mining_setup.*
 
@@ -36,37 +40,60 @@ class MiningSetupFragment : Fragment() {
     }
 
     private var warningColorId = R.color.red
-    private lateinit var shipData: ShipData
+    private lateinit var fragmentMiningSetupBinding: FragmentMiningSetupBinding
     private lateinit var cbLaserMining: CheckBox
     private lateinit var cbIceMining: CheckBox
     private lateinit var cbDroneMining: CheckBox
+    private val setupViewModel: SetupViewModel by lazy { ViewModelProviders.of(this).get(SetupViewModel::class.java) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        shipData = context?.let { PrefUtil.getShipData(it) }!!
+        setupViewModel.setShipData(context?.let { PrefUtil.getShipData(it) } ?: HomeFragment.Retriever)
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         if (activity is MainActivity) {
             (activity as MainActivity).setNavBarTitle(R.string.action_setup)
         }
-        return inflater.inflate(R.layout.fragment_mining_setup, container, false)
+        fragmentMiningSetupBinding = FragmentMiningSetupBinding.inflate(inflater, container, false).apply {
+            viewmodel = setupViewModel
+        }
+        return fragmentMiningSetupBinding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         // TODO: Check to see if the user is colorBlind
-        cbLaserMining = view.findViewById(R.id.cbMiningLaser)
-        cbLaserMining.setOnCheckedChangeListener { _, isChecked ->
-            if (!isChecked) {
-                groupLaserData.visibility = View.GONE
+        cbLaserMining = fragmentMiningSetupBinding.cbMiningLaser
+        cbIceMining = fragmentMiningSetupBinding.cbIceMining
+        cbDroneMining = fragmentMiningSetupBinding.cbDroneMining
+        setupViewModel.laserMiningState.observe(this, Observer { isVisible ->
+            if (isVisible) {
+                if (!cbIceMining.isChecked) {
+                    fragmentMiningSetupBinding.etMiningYield.visibility = View.VISIBLE
+                }
+                fragmentMiningSetupBinding.groupLaserData.visibility = View.VISIBLE
             } else {
-                groupLaserData.visibility = View.VISIBLE
+                if (!cbIceMining.isChecked) {
+                    fragmentMiningSetupBinding.etMiningYield.visibility = View.GONE
+                }
+                fragmentMiningSetupBinding.groupLaserData.visibility = View.GONE
             }
-        }
-        cbIceMining = view.findViewById(R.id.cbIceMining)
-        cbIceMining.setOnCheckedChangeListener { _, isChecked ->
-            if (!isChecked) {
-                etMiningYield.visibility = View.VISIBLE
+        })
+
+        setupViewModel.iceMiningState.observe(this, Observer { isVisible ->
+            if (isVisible) {
+                etMiningYield.isEnabled = false
+                etMiningYield.visibility = View.GONE
+                etDroneYield.visibility = View.GONE
+                etDroneCount.updateInputValue("1")
+                etDroneYield.updateInputValue("1000")
+                etDroneDuration.updateInputValue("330")
+                etDroneSpeed.updateInputValue("200")
+            } else {
+                if (cbLaserMining.isChecked) {
+                    etMiningYield.visibility = View.VISIBLE
+                    etMiningYield.isEnabled = true
+                }
                 etDroneCount.updateInputValue("5")
                 etDroneYield.updateInputValue("33")
                 etDroneDuration.updateInputValue("60")
@@ -74,29 +101,21 @@ class MiningSetupFragment : Fragment() {
                 if (cbDroneMining.isChecked) {
                     etDroneYield.visibility = View.VISIBLE
                 }
-            } else {
-                etMiningYield.visibility = View.GONE
-                etDroneYield.visibility = View.GONE
-                etDroneCount.updateInputValue("1")
-                etDroneYield.updateInputValue("1000")
-                etDroneDuration.updateInputValue("330")
-                etDroneSpeed.updateInputValue("200")
             }
-        }
-        cbDroneMining = view.findViewById(R.id.cbDroneMining)
-        cbDroneMining.setOnCheckedChangeListener { _, isChecked ->
-            if (!isChecked) {
-                groupDroneData.visibility = View.GONE
-            } else {
-                groupDroneData.visibility = View.VISIBLE
-            }
-        }
-        Log.d(TAG, "ShipData: " + shipData.laserCount)
-        cbLaserMining.isChecked = shipData.laserCount > 0
-        Log.d(TAG, "Mining Laser: " + cbLaserMining.isChecked)
-        cbIceMining.isChecked = shipData.isIceMining
-        cbDroneMining.isChecked = shipData.isDroneMining
+        })
 
+        cbIceMining.isChecked = setupViewModel.iceMiningState.value ?: false
+
+        setupViewModel.droneMiningState.observe(this, Observer { isVisible ->
+            if(isVisible) {
+                fragmentMiningSetupBinding.groupDroneData.visibility = View.VISIBLE
+            } else {
+                fragmentMiningSetupBinding.groupDroneData.visibility = View.GONE
+            }
+        })
+        Log.d(TAG, "ShipData: " + setupViewModel.shipData.value?.laserCount)
+
+        Log.d(TAG, "Mining Laser: " + cbLaserMining.isChecked)
         // Check if there is saved data for Drone Mining
         if (cbDroneMining.isChecked) {
             val droneInfo = context?.let { PrefUtil.getDroneData(it) } ?: DroneData(330000L, 1000f, 200)
@@ -104,8 +123,7 @@ class MiningSetupFragment : Fragment() {
             etDroneSpeed.updateInputValue(droneInfo.droneSpeed.toString())
         }
 
-        val saveBtn: Button = view.findViewById(R.id.saveBtn)
-        saveBtn.setOnClickListener {
+        fragmentMiningSetupBinding.saveBtn.setOnClickListener {
             AnalyticsUtil.sendAnswersEvent("Calculate Button", "Calculate Button Tapped", view::class.java.simpleName)
             if (validate()) {
                 var shipLaserCount = etMiningLaserCount.getIntValue()
@@ -169,20 +187,22 @@ class MiningSetupFragment : Fragment() {
     // TODO: Make this better
     private fun validate(): Boolean {
         if (cbLaserMining.isChecked) {
-            if (etMiningLaserCount.getIntValue() > 8 || etMiningLaserCount.getIntValue() < 1) {
+            if (etMiningLaserCount.getIntValue() > AppConstants.MAX_MINING_LASERS || etMiningLaserCount.getIntValue() < 1) {
                 etMiningLaserCount.setTitleColor(warningColorId)
                 return false
             }
-            if (etMiningCycleTime.getLongValue() > 200000 || etMiningCycleTime.getLongValue() < 2000) {
+            if (etMiningCycleTime.getLongValue() > AppConstants.MAX_MINING_LASER_CYCLE_TIME ||
+                    etMiningCycleTime.getLongValue() < AppConstants.MIN_MINING_LASER_CYCLE_TIME) {
                 etMiningCycleTime.setTitleColor(warningColorId)
                 return false
             }
-            if (etMiningYield.getIntValue() < 10) {
+            if (etMiningYield.getIntValue() < AppConstants.MIN_MINING_LASER_YIELD) {
                 etMiningYield.setTitleColor(warningColorId)
                 return false
             }
         }
-        if (etCargoholdVolume.getIntValue() > 2100000 || etCargoholdVolume.getIntValue() < 10) {
+        if (etCargoholdVolume.getIntValue() > AppConstants.MAX_CARGO_HOLD_VOLUME ||
+                etCargoholdVolume.getIntValue() < AppConstants.MIN_CARGO_HOLD_VOLUME) {
             etCargoholdVolume.setTitleColor(warningColorId)
             return false
         }
@@ -197,7 +217,7 @@ class MiningSetupFragment : Fragment() {
         }
         // TODO: Add Mining Drone Input Check Logic
         if (cbDroneMining.isChecked) {
-            if (etDroneCount.getIntValue() > 5) {
+            if (etDroneCount.getIntValue() > AppConstants.MAX_DRONES) {
                 etDroneCount.setTitleColor(warningColorId)
                 return false
             }
