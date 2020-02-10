@@ -9,7 +9,6 @@ import androidx.room.Transaction
 import com.android.billingclient.api.BillingClient
 import com.android.billingclient.api.SkuDetails
 
-
 /**
  * AugmentedSkuDetailsDao
  *
@@ -34,7 +33,7 @@ interface AugmentedSkuDetailsDao {
     @Transaction
     fun insertOrUpdate(skuDetails: SkuDetails) = skuDetails.apply {
         val result = getById(sku)
-        val bool = if (result == null) true else result.canPurchase
+        val bool = result?.canPurchase ?: true
         val originalJson = toString().substring("SkuDetails: ".length)
         val detail = AugmentedSkuDetails(bool, sku, type, price, title, description, originalJson)
         insert(detail)

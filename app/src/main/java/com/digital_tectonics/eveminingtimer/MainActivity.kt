@@ -14,7 +14,7 @@ import androidx.fragment.app.Fragment
 import androidx.core.view.GravityCompat
 import android.util.Log
 import android.view.*
-import androidx.appcompat.widget.Toolbar
+import androidx.lifecycle.ViewModelProviders
 import com.digital_tectonics.eveminingtimer.dialog.DialogUtil
 import com.digital_tectonics.eveminingtimer.manager.AdMobManager
 import com.digital_tectonics.eveminingtimer.manager.CompanyDataManager
@@ -23,6 +23,7 @@ import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import com.google.android.gms.ads.AdRequest
 import com.digital_tectonics.about.AboutFragment
+import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
 
 /**
  * MainActivity
@@ -32,10 +33,9 @@ import com.digital_tectonics.about.AboutFragment
 class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener, RewardFragment.OnFragmentInteractionListener {
     companion object {
         private val TAG: String = MainActivity::class.java.simpleName
-        const val timeInterval: Long = 1000L
     }
+    lateinit var sharedViewModel: SharedViewModel
     private var isShowingAds: Boolean = true
-    private var isAdTimerRunning : Boolean = false
     private var timerAdCount: Long = AppConstants.AD_INTERVAL
     private lateinit var mAdRequest : AdRequest
     private lateinit var timerAdChange: CountDownTimer
@@ -52,12 +52,8 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         setTheme(R.style.AppTheme)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-        setSupportActionBar(findViewById<Toolbar>(R.id.toolbar))
-//        val toggle = ActionBarDrawerToggle(
-//                this, drawer_layout, toolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close)
-//        drawer_layout.addDrawerListener(toggle)
-//        toggle.syncState()
-
+        setSupportActionBar(findViewById(R.id.toolbar))
+        sharedViewModel = ViewModelProviders.of(this).get(SharedViewModel::class.java)
         val isHomeShown = RemoteConfigManager.getInstance().getBoolean("isHomeShown")
         if (isHomeShown) {
             nav_view.menu.findItem(R.id.nav_donation).isVisible = true
@@ -89,7 +85,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         preferences = PreferenceManager.getDefaultSharedPreferences(this@MainActivity)
 
         val ftBaseFragment = supportFragmentManager.beginTransaction() // Begin the transaction
-        if (preferences.getString(PrefUtil.STORED_SHIP, "").isEmpty()) {
+        if (preferences.getString(PrefUtil.STORED_SHIP, "").isNullOrEmpty()) {
             ftBaseFragment.add(R.id.fragmentContainer, MiningSetupFragment(), MiningSetupFragment.TAG)
             currentlySelectedMenuItemId = nav_view.menu.findItem(R.id.nav_timer_setup).itemId
             nav_view.menu.findItem(R.id.nav_timer_setup).isChecked = true
@@ -100,7 +96,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         }
         ftBaseFragment.commit()
         // For users that open the app second time
-        // TODO: Make this display no more than every other time
         if (PrefUtil.getUserAppUses(this@MainActivity) >= 2 && !PrefUtil.didPromptUserForRatingToday(this@MainActivity)) {
             DialogUtil.showAppRatingDialog(this@MainActivity)
         }
@@ -148,11 +143,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     handleMainAdView(true)
                     setFragment(SettingsFragment(), SettingsFragment.TAG)
                 }
-                R.id.nav_donation -> {
-                    handleMainAdView(true)
-                    setFragment(DonationFragment(), DonationFragment.TAG)
-                }
-                R.id.nav_rewards -> {
+                R.id.nav_support -> {
                     handleMainAdView(true)
                     setFragment(RewardFragment(), RewardFragment.TAG)
                 }
@@ -183,6 +174,10 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     intent.putExtra(AppConstants.DISCORD, true)
                     drawer_layout.closeDrawers()
                     startActivity(intent)
+                }
+                R.id.nav_donation -> {
+                    handleMainAdView(true)
+                    setFragment(DonationFragment(), DonationFragment.TAG)
                 }
                 R.id.nav_about -> {
                     handleMainAdView(true)
@@ -273,12 +268,12 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     }
 
     private fun startAdTimer() {
-        timerCountDown = object : CountDownTimer(AppConstants.AD_INTERVAL, timeInterval) {
+        timerCountDown = object : CountDownTimer(AppConstants.AD_INTERVAL, AppConstants.TIME_INTERVAL) {
             override fun onFinish() = onAdTimerFinished()
 
             override fun onTick(millisUntilFinished: Long) {
                 if (isTimerRunning) {
-                    timerAdCount - timeInterval
+                    timerAdCount - AppConstants.TIME_INTERVAL
                 } else {
                     this.cancel()
                 }
@@ -292,10 +287,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         timerAdCount = AppConstants.AD_INTERVAL
         mainAdView.loadAd(mAdRequest)
         startAdTimer()
-    }
-
-    fun createContinuousTimer() {
-
     }
 
     fun checkAdDisplayed(fragment : Fragment, isAdVisibile : Boolean) {

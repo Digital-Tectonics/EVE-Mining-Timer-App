@@ -13,11 +13,13 @@
 
     <!-- Tablet -->
     <uses-feature android:name="android.hardware.telephony" android:required="false" />
-    <supports-screens
-        android:smallScreens="true"
-        android:normalScreens="true"
-        android:largeScreens="true"
-        android:xlargeScreens="true" />
+	<supports-screens
+		android:smallScreens="true"
+		android:normalScreens="true"
+		android:largeScreens="true"
+		android:xlargeScreens="true" />
+	<!-- IAP -->
+	<uses-permission android:name="com.android.vending.BILLING" />
 
     <application
         android:name=".EVEMiningTimerApplication"

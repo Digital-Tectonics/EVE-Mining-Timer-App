@@ -36,7 +36,8 @@
 			app:layout_constraintBottom_toBottomOf="parent"
 			app:layout_constraintEnd_toStartOf="@+id/tvIAPPrice"
 			app:layout_constraintStart_toEndOf="@+id/ivIcon"
-			app:layout_constraintTop_toTopOf="parent" />
+			app:layout_constraintTop_toTopOf="parent"
+			tools:text="Buy me a coffee" />
 
 		<TextView
 			android:id="@+id/tvIAPPrice"
@@ -45,14 +46,14 @@
 			android:layout_marginTop="4dp"
 			android:layout_marginEnd="8dp"
 			android:layout_marginBottom="4dp"
-			android:text="TextView"
 			android:textAlignment="textEnd"
 			android:textColor="@color/darker_green"
 			android:textSize="22sp"
 			android:textStyle="bold"
 			app:layout_constraintBottom_toBottomOf="parent"
 			app:layout_constraintEnd_toEndOf="parent"
-			app:layout_constraintTop_toTopOf="parent" />
+			app:layout_constraintTop_toTopOf="parent"
+			tools:text="$2.99" />
 
 	</androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.cardview.widget.CardView>

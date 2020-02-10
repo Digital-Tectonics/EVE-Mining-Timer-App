@@ -16,24 +16,19 @@ class CompanyDataManager {
         val TAG: String = CompanyDataManager::class.java.simpleName
 
         fun emailCompany(context: Context?) {
-            val intent = Intent(Intent.ACTION_SENDTO)
-            intent.data = Uri.parse("mailto:") // only email apps should handle this
-            intent.putExtra(Intent.EXTRA_EMAIL, context?.getString(R.string.company_email))
-            intent.putExtra(Intent.EXTRA_SUBJECT, context?.getString(R.string.about_email_intent))
-            //intent.putExtra(Intent.EXTRA_TEXT, "Hello,");
+            val intent = emailCompanyIntent(context)
 
             try {
-                context!!.startActivity(intent)
+                context?.startActivity(intent)
             } catch (e: Exception) {
                 Toast.makeText(context, context?.getString(R.string.about_not_found_email), Toast.LENGTH_SHORT)
                         .show()
             }
         }
 
-        fun emailCompanyIntent(context: Context?) : Intent {
-            val intent = Intent(Intent.ACTION_SENDTO)
-            intent.data = Uri.parse("mailto:") // only email apps should handle this
-            intent.putExtra(Intent.EXTRA_EMAIL, context?.getString(R.string.company_email))
+        fun emailCompanyIntent(context: Context?): Intent {
+            val intent = Intent(Intent.ACTION_SENDTO,
+                    Uri.parse("mailto:" + context?.getString(R.string.company_email)))
             intent.putExtra(Intent.EXTRA_SUBJECT, context?.getString(R.string.about_email_intent))
 
             return intent

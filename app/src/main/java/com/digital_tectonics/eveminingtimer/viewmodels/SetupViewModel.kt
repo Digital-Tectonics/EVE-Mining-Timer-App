@@ -39,7 +39,7 @@ class SetupViewModel : ViewModel() {
         setDroneMiningState(true)
     }
 
-    fun setShipData(shipData: ShipData) {
+    fun setShipData(shipData: ShipData?) {
         if (shipData != null) {
             _shipData.value = shipData
             setLaserMiningState(shipData.laserCount > 0)
@@ -67,7 +67,7 @@ class SetupViewModel : ViewModel() {
         }
     }
 
-    fun toggleIcerMiningState() {
+    fun toggleIceMiningState() {
         val isVisible = _iceMiningState.value
         if (isVisible != null) {
             _iceMiningState.value = !isVisible

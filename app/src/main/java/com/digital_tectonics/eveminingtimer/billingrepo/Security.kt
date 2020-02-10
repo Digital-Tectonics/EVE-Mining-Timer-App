@@ -38,7 +38,6 @@ import java.security.spec.X509EncodedKeySpec
  *
  * @author Daniel Randall on 5/11/2019
  */
-
 object Security {
     private val TAG = "IABUtil/Security"
     private val KEY_FACTORY_ALGORITHM = "RSA"

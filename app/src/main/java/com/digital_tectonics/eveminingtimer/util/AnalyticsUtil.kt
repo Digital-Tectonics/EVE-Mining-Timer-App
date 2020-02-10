@@ -1,9 +1,14 @@
+/**
+ * Copyright (C) 2019 Digital Tectonics
+ */
 package com.digital_tectonics.eveminingtimer.util
 
 import android.util.Log
 import com.crashlytics.android.answers.Answers
 import com.crashlytics.android.answers.CustomEvent
+import com.crashlytics.android.answers.PurchaseEvent
 import com.digital_tectonics.eveminingtimer.BuildConfig
+import java.math.BigDecimal
 
 /**
  * AnalyticsUtil
@@ -31,6 +36,16 @@ class AnalyticsUtil {
                         .putCustomAttribute(attrName, attrData))
             } else {
                 Log.d(TAG, "Analytics: $eventName")
+            }
+        }
+
+        @JvmStatic
+        fun sendAnswersPurchase(itemPrice: BigDecimal) {
+            if (!BuildConfig.DEBUG) {
+                Answers.getInstance().logPurchase(PurchaseEvent()
+                        .putItemPrice(itemPrice))
+            } else {
+                Log.d(TAG, "Purchase: $itemPrice")
             }
         }
 

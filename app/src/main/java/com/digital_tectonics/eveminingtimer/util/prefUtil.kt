@@ -236,9 +236,7 @@ class PrefUtil {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
             val json = preferences.getString(MINING_TARGET_DATA, "")
             return if (json.isEmpty()) {
-                // Due to the Update CARGO_RESET_ON_STOP should default false
                 val editor = PreferenceManager.getDefaultSharedPreferences(context).edit()
-                editor.putBoolean(CARGO_RESET_ON_STOP, false)
                 editor.apply()
                 // Setup MiningTarget Data
                 val targetVolume = preferences.getInt(CARGO_HOLD_VOLUME, 5000)

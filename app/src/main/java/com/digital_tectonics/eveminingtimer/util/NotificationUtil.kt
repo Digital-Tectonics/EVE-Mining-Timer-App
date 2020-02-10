@@ -44,9 +44,11 @@ class NotificationUtil {
         }
 
         fun showTimerRunning(context: Context, wakeUpTime: Long){
-            val stopIntent = Intent(context, TimerNotificationActionReceiver::class.java)
-            stopIntent.action = AppConstants.ACTION_STOP
-            val stopPendingIntent = PendingIntent.getBroadcast(context, 0, stopIntent, PendingIntent.FLAG_UPDATE_CURRENT)
+            val stopIntent = Intent(context, TimerNotificationActionReceiver::class.java).apply {
+                action = AppConstants.ACTION_STOP
+            }
+//            val stopPendingIntent = PendingIntent.getBroadcast(context, 0, stopIntent, PendingIntent.FLAG_UPDATE_CURRENT)
+            val stopPendingIntent = PendingIntent.getBroadcast(context, 0, stopIntent, 0)
             val emptyIntent = Intent(context, TimerNotificationActionReceiver::class.java)
             emptyIntent.action = AppConstants.ACTION_EMPTY
             val emptyPendingIntent = PendingIntent.getBroadcast(context, 0, emptyIntent, PendingIntent.FLAG_UPDATE_CURRENT)

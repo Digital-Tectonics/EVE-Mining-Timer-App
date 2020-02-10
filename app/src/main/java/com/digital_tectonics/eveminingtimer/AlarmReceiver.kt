@@ -3,6 +3,7 @@ package com.digital_tectonics.eveminingtimer
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 
 /**
  * AlarmReceiver
@@ -10,10 +11,12 @@ import android.content.Intent
  * @author Daniel Randall on 6/23/18.
  */
 class AlarmReceiver : BroadcastReceiver() {
-    private val TAG: String = AlarmReceiver::class.java.simpleName
 
     override fun onReceive(p0: Context?, p1: Intent?) {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+        Log.d(TAG, "onReceive")
+    }
 
+    companion object {
+        val TAG: String = AlarmReceiver::class.java.simpleName
     }
 }

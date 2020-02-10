@@ -23,8 +23,8 @@ public class AdMobManager {
     private boolean isAdReady = false;
     private AdView currentAdView;
     private RewardedVideoAd rewardedVideoAd;
-    private AdRequest mAdRequest;
-    private AdListener mAdListener;
+    private AdRequest adRequest;
+    private AdListener adListener;
 
     private static class LazyHolder {
         private static AdMobManager INSTANCE = new AdMobManager();
@@ -37,7 +37,7 @@ public class AdMobManager {
     public static AdMobManager getInstance() { return LazyHolder.INSTANCE; }
 
     private void createAdListener() {
-        mAdListener = new AdListener() {
+        adListener = new AdListener() {
             @Override
             public void onAdLoaded() {
                 if(currentAdView != null && isAdShown) {
@@ -49,8 +49,9 @@ public class AdMobManager {
             @Override
             public void onAdFailedToLoad(int errorCode) {
                 // Code to be executed when an ad request fails.
-                Log.e(TAG, "onAdFailedToLoad Error: " + errorCode);
-	            AnalyticsUtil.sendAnswersEvent("onAdFailedToLoad", "Error", String.valueOf(errorCode));
+	            String reasonString = AdErrorCodeType.from(errorCode).getDisplayText();
+                Log.e(TAG, "onAdFailedToLoad Error: " + reasonString + " type: " + errorCode);
+	            AnalyticsUtil.sendAnswersEvent("onAdFailedToLoad", "Error", reasonString);
 	            currentAdView.setVisibility(View.GONE);
                 requestAd();
             }
@@ -74,9 +75,9 @@ public class AdMobManager {
     }
 
     public AdRequest requestAd() {
-        mAdRequest = new AdRequest.Builder().build();
+        adRequest = new AdRequest.Builder().build();
         isAdReady = true;
-        return mAdRequest;
+        return adRequest;
     }
 
     public void requestRewardAd(Activity activity) {
@@ -91,16 +92,16 @@ public class AdMobManager {
 
     public void loadAdToView(AdView adView) {
         if(isAdReady) {
-            adView.loadAd(mAdRequest);
+            adView.loadAd(adRequest);
             isAdReady = false;
         } else {
             requestAd();
         }
-        if(mAdListener == null) {
+        if(adListener == null) {
             createAdListener();
         }
         currentAdView = adView;
-        adView.setAdListener(mAdListener);
+        adView.setAdListener(adListener);
     }
 
     public void toggleShowingAds(boolean willShow) {

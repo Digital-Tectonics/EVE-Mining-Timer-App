@@ -1,3 +1,6 @@
+/**
+ * Copyright (C) 2019 Digital Tectonics
+ */
 package com.digital_tectonics.eveminingtimer.adapter
 
 import android.view.LayoutInflater

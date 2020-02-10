@@ -36,7 +36,6 @@ import com.android.billingclient.api.Purchase
  *
  * @author Daniel Randall on 5/11/2019
  */
-
 //TODO: This is the preferred implementation. Blocked on issue with ignoreColumns.
 //@Entity(tableName = "purchase_table", ignoredColumns = arrayOf("mParsedJson"))
 //class CachedPurchase(mOriginalJson: String, mSignature: String) : Purchase(mOriginalJson, mSignature) {

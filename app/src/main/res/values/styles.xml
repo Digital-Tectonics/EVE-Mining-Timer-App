@@ -40,17 +40,17 @@
 
     <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
 
-    <style name="MaterialProgressBarWithBackground" parent="Widget.MaterialProgressBar.ProgressBar">
-        <item name="android:progressBackgroundTint">@color/light_gray</item>
-        <item name="android:secondaryProgressTint">@color/blue</item>
-        <item name="android:progressTint">@color/red</item>
-    </style>
+<!--    <style name="MaterialProgressBarWithBackground" parent="Widget.MaterialProgressBar.ProgressBar">-->
+<!--        <item name="android:progressBackgroundTint">@color/light_gray</item>-->
+<!--        <item name="android:secondaryProgressTint">@color/blue</item>-->
+<!--        <item name="android:progressTint">@color/red</item>-->
+<!--    </style>-->
 
-    <style name="MaterialProgressBarWithBackgroundDifferent" parent="Widget.MaterialProgressBar.ProgressBar">
-        <item name="android:progressBackgroundTint">@color/light_gray</item>
-        <item name="android:secondaryProgressTint">@color/darker_green</item>
-        <item name="android:progressTint">@color/purple</item>
-    </style>
+<!--    <style name="MaterialProgressBarWithBackgroundDifferent" parent="Widget.MaterialProgressBar.ProgressBar">-->
+<!--        <item name="android:progressBackgroundTint">@color/light_gray</item>-->
+<!--        <item name="android:secondaryProgressTint">@color/darker_green</item>-->
+<!--        <item name="android:progressTint">@color/purple</item>-->
+<!--    </style>-->
 
     <style name="InputTitles">
         <item name="android:textColor">@color/white</item>

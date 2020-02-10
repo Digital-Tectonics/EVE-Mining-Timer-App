@@ -5,10 +5,12 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.RecyclerView
 import com.android.billingclient.api.*
 import com.digital_tectonics.eveminingtimer.adapter.ProductsAdapter
+import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 
 /**
  * DonationFragment
@@ -23,10 +25,13 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
 //        val skuList = listOf("no_more_ads_1.99")
 //        val skuList = listOf("donation_1.99","donation_4.99","donation_9.99","donation_19.99")
         val skuList = listOf("donation_002","donation_005","donation_010","donation_020")
+
+        const val GOOGLE_PLAY_ERROR = "Google Play In-app Billing API version is less than 3"
     }
-    lateinit var billingClient: BillingClient
-    lateinit var productsAdapter: ProductsAdapter
-    lateinit var rcvIAPList: RecyclerView
+    private var billingClient: BillingClient? = null
+    private lateinit var donationTitle: TextView
+    private lateinit var productsAdapter: ProductsAdapter
+    private lateinit var rcvIAPList: RecyclerView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,6 +40,12 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
 
     override fun onPurchasesUpdated(billingResult: BillingResult?, purchases: MutableList<Purchase>?) {
         Log.d(TAG, "onPurchasesUpdated: $billingResult & $purchases")
+        if (purchases != null) {
+            donationTitle.setText(R.string.thank_you)
+            AnalyticsUtil.sendAnswersEvent("Purchase", "Purchase Successful", purchases.toString())
+            // TODO: Add Purchase Analytics
+//            AnalyticsUtil.sendAnswersPurchase(purchases)
+        }
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
@@ -42,6 +53,7 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
             (activity as MainActivity).setNavBarTitle(R.string.action_donations)
         }
         val view = inflater.inflate(R.layout.fragment_donation, container, false)
+        donationTitle = view.findViewById(R.id.tvTitle)
         rcvIAPList = view.findViewById(R.id.rcvProducts)
         initProductAdapter(listOf())
         return view
@@ -60,9 +72,9 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
                     .enablePendingPurchases()
                     .setListener(this)
                     .build()
-        }!!
+        }
 
-        billingClient.startConnection(object : BillingClientStateListener {
+        billingClient?.startConnection(object : BillingClientStateListener {
             /**
              * This is the callback for when connection to the Play [BillingClient] has been successfully
              * established. It might make sense to get [SkuDetails] and [Purchases][Purchase] at this point.
@@ -71,7 +83,7 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
                 when (billingResult?.responseCode) {
                     BillingClient.BillingResponseCode.OK -> {
                         Log.d(TAG, "onBillingSetupFinished successfully")
-                        println("BILLING | startConnection | RESULT OK")
+                        Log.d(TAG, "BILLING | startConnection | RESULT OK")
                         loadProducts()
 //                        querySkuDetailsAsync(BillingClient.SkuType.INAPP, GameSku.INAPP_SKUS)
 //                        querySkuDetailsAsync(BillingClient.SkuType.INAPP, GameSku.INAPP_SKUS)
@@ -80,12 +92,12 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
                     }
                     BillingClient.BillingResponseCode.BILLING_UNAVAILABLE -> {
                         //Some apps may choose to make decisions based on this knowledge.
-                        Log.d(TAG, billingResult.debugMessage)
+                        Log.d(TAG, "BILLING_UNAVAILABLE: " + billingResult.debugMessage)
                     }
                     else -> {
                         //do nothing. Someone else will connect it through retry policy.
                         //May choose to send to server though
-                        Log.d(TAG, billingResult?.debugMessage)
+                        Log.d(TAG, "Catch All: " + billingResult?.debugMessage)
                     }
                 }
             }
@@ -116,27 +128,27 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
 //    }
 
     private fun loadProducts() {
-        if (billingClient.isReady) {
+        if (billingClient?.isReady == true) {
             Log.d(TAG, "Billing Ready")
             val params = SkuDetailsParams
                     .newBuilder()
                     .setSkusList(skuList)
                     .setType(BillingClient.SkuType.INAPP)
                     .build()
-            billingClient.querySkuDetailsAsync(params) { billingResult, skuDetailsList ->
+            billingClient?.querySkuDetailsAsync(params) { billingResult, skuDetailsList ->
                 when (billingResult.responseCode) {
                     BillingClient.BillingResponseCode.OK -> {
                         println("querySkuDetailsAsync, responseCode: " + billingResult.responseCode)
                         initProductAdapter(skuDetailsList)
                     }
                     else -> {
-                        println("Can't querySkuDetailsAsync, responseCode: " + billingResult.responseCode)
+                        Log.d(TAG, "Can't querySkuDetailsAsync, responseCode: " + billingResult.responseCode)
                         Log.e(TAG, billingResult.debugMessage)
                     }
                 }
             }
         } else {
-            println("Billing Client not ready")
+            Log.d(TAG, "Billing Client not ready")
         }
     }
 
@@ -150,7 +162,7 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
                         .newBuilder()
                         .setSkuDetails(it)
                         .build()
-                billingClient.launchBillingFlow(activity, billingFlowParams)
+                billingClient?.launchBillingFlow(activity, billingFlowParams)
             }
             rcvIAPList.adapter = productsAdapter
         }

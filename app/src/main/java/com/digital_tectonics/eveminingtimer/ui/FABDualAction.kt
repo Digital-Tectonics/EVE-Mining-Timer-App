@@ -19,9 +19,9 @@ class FABDualAction : FloatingActionButton {
     private lateinit var firstActionClickListener : OnClickListener
     private lateinit var secondActionClickListener : OnClickListener
 
-    constructor(context: Context?) : super(context)
-    constructor(context: Context?, attrs: AttributeSet?) : super(context, attrs)
-    constructor(context: Context?, attrs: AttributeSet?, defStyleAttr: Int) : super(context, attrs, defStyleAttr)
+    constructor(context: Context) : super(context)
+    constructor(context: Context, attrs: AttributeSet?) : super(context, attrs)
+    constructor(context: Context, attrs: AttributeSet?, defStyleAttr: Int) : super(context, attrs, defStyleAttr)
 
     fun setActionImages(first : Int, second : Int) {
         firstActionImageId = first

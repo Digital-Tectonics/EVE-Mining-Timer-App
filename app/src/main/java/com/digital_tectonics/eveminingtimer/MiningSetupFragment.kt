@@ -10,7 +10,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
-import android.widget.Button
 import android.widget.CheckBox
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
@@ -66,7 +65,7 @@ class MiningSetupFragment : Fragment() {
         cbLaserMining = fragmentMiningSetupBinding.cbMiningLaser
         cbIceMining = fragmentMiningSetupBinding.cbIceMining
         cbDroneMining = fragmentMiningSetupBinding.cbDroneMining
-        setupViewModel.laserMiningState.observe(this, Observer { isVisible ->
+        setupViewModel.laserMiningState.observe(viewLifecycleOwner, Observer { isVisible ->
             if (isVisible) {
                 if (!cbIceMining.isChecked) {
                     fragmentMiningSetupBinding.etMiningYield.visibility = View.VISIBLE
@@ -80,7 +79,7 @@ class MiningSetupFragment : Fragment() {
             }
         })
 
-        setupViewModel.iceMiningState.observe(this, Observer { isVisible ->
+        setupViewModel.iceMiningState.observe(viewLifecycleOwner, Observer { isVisible ->
             if (isVisible) {
                 etMiningYield.isEnabled = false
                 etMiningYield.visibility = View.GONE
@@ -106,7 +105,7 @@ class MiningSetupFragment : Fragment() {
 
         cbIceMining.isChecked = setupViewModel.iceMiningState.value ?: false
 
-        setupViewModel.droneMiningState.observe(this, Observer { isVisible ->
+        setupViewModel.droneMiningState.observe(viewLifecycleOwner, Observer { isVisible ->
             if(isVisible) {
                 fragmentMiningSetupBinding.groupDroneData.visibility = View.VISIBLE
             } else {

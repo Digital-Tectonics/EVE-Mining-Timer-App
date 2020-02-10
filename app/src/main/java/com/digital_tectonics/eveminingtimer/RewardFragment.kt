@@ -26,7 +26,7 @@ class RewardFragment : Fragment() , RewardedVideoAdListener {
     }
     private lateinit var rewardedVideoAd: RewardedVideoAd
 
-    private var mListener: OnFragmentInteractionListener? = null
+    private var interactionListener: OnFragmentInteractionListener? = null
 
     /**
      * This interface must be implemented by activities that contain this fragment to allow an
@@ -40,7 +40,7 @@ class RewardFragment : Fragment() , RewardedVideoAdListener {
     override fun onAttach(context: Context) {
         super.onAttach(context)
         if (context is OnFragmentInteractionListener) {
-            mListener = context
+            interactionListener = context
         }
     }
 
@@ -130,9 +130,9 @@ class RewardFragment : Fragment() , RewardedVideoAdListener {
             Answers.getInstance().logCustom(CustomEvent("RewardAd")
                     .putCustomAttribute("RewardAd", "Paidout"))
         }
-        if (mListener != null) {
+        if (interactionListener != null) {
             Log.d(TAG, "Reward Updated")
-            mListener!!.onFragmentInteraction(rewardItem?.type)
+            interactionListener!!.onFragmentInteraction(rewardItem?.type)
         } else {
             Log.d(TAG, "No Listener")
         }
