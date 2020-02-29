@@ -27,23 +27,27 @@ class TitledInputView(context: Context, attrs: AttributeSet?) : ConstraintLayout
         LayoutInflater.from(context).inflate(R.layout.input_titled, this, true)
         val attrs = context.theme.obtainStyledAttributes(attrs, R.styleable.TitledInputView, 0, 0)
         try {
-            val mViewTitle = attrs.getString(R.styleable.TitledInputView_viewTitle)
-            valueDefault = attrs.getString(R.styleable.TitledInputView_valueDefault)
-            val mInputType = attrs.getBoolean(R.styleable.TitledInputView_wholeNumbers, true)
-            val mColorDisplay = attrs.getBoolean(R.styleable.TitledInputView_invertColors, false)
-            tvTitle.text = mViewTitle
+            val viewTitle = attrs.getString(R.styleable.TitledInputView_viewTitle)
+            valueDefault = if (attrs.getInt(R.styleable.TitledInputView_valueDefault, -1) >= 0) {
+                attrs.getInt(R.styleable.TitledInputView_valueDefault, -1).toString()
+            } else {
+                attrs.getString(R.styleable.TitledInputView_valueDefault) ?: ""
+            }
+            val inputType = attrs.getBoolean(R.styleable.TitledInputView_wholeNumbers, true)
+            val colorDisplay = attrs.getBoolean(R.styleable.TitledInputView_invertColors, false)
+            tvTitle.text = viewTitle
             etInput.setText(valueDefault)
-            if(!mInputType) {
+            if(!inputType) {
                 etInput.inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
             }
-            etInput.setOnFocusChangeListener { view, b ->
+            etInput.setOnFocusChangeListener { view, _ ->
                 if(view.isFocused && tvTitle.currentTextColor != textColor) {
                     tvTitle.setTextColor(textColor)
                 } else {
                     validateValue()
                 }
             }
-            if (mColorDisplay) {
+            if (colorDisplay) {
                 textColor = resources.getColor(R.color.black)
                 tvTitle.setTextColor(textColor)
                 etInput.setTextColor(textColor)
@@ -70,8 +74,15 @@ class TitledInputView(context: Context, attrs: AttributeSet?) : ConstraintLayout
         }
     }
 
-    fun updateInputValue(value: String) {
-        etInput.setText(value)
+    /**
+     * For [Long] the display will be divided by 1000L to display seconds
+     */
+    fun updateInputValue(value: Any) {
+        if (value is Long) {
+            etInput.setText((value / 1000L).toString())
+        } else {
+            etInput.setText(value.toString())
+        }
     }
 
     fun setTitleColor(colorId: Int) {

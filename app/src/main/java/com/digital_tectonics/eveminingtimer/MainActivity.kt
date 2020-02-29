@@ -1,3 +1,9 @@
+/**
+ * Copyright (C) 2019 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+ */
 package com.digital_tectonics.eveminingtimer
 
 import android.content.Intent
@@ -30,14 +36,16 @@ import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
  *
  * @author Daniel Randall on 6/17/18.
  */
-class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener, RewardFragment.OnFragmentInteractionListener {
+class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener,
+        RewardFragment.OnFragmentInteractionListener {
     companion object {
         private val TAG: String = MainActivity::class.java.simpleName
     }
-    lateinit var sharedViewModel: SharedViewModel
+
+    private lateinit var sharedViewModel: SharedViewModel
     private var isShowingAds: Boolean = true
     private var timerAdCount: Long = AppConstants.AD_INTERVAL
-    private lateinit var mAdRequest : AdRequest
+    private lateinit var mAdRequest: AdRequest
     private lateinit var timerAdChange: CountDownTimer
     private lateinit var preferences: SharedPreferences
 
@@ -77,19 +85,20 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
         mAdRequest = AdMobManager.getInstance().requestAd()
         // RingtoneManager.TYPE_NOTIFICATION
-        val notification = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
-        ringTone = RingtoneManager.getRingtone(applicationContext, notification)
+        ringTone = RingtoneManager.getRingtone(this@MainActivity, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM))
         AdMobManager.getInstance().loadAdToView(mainAdView)
         AdMobManager.getInstance().requestRewardAd(this@MainActivity)
 
         preferences = PreferenceManager.getDefaultSharedPreferences(this@MainActivity)
 
         val ftBaseFragment = supportFragmentManager.beginTransaction() // Begin the transaction
-        if (preferences.getString(PrefUtil.STORED_SHIP, "").isNullOrEmpty()) {
+        val storedShipData = this.let { PrefUtil.getShipData(it) }
+        if (storedShipData == null) {
             ftBaseFragment.add(R.id.fragmentContainer, MiningSetupFragment(), MiningSetupFragment.TAG)
             currentlySelectedMenuItemId = nav_view.menu.findItem(R.id.nav_timer_setup).itemId
             nav_view.menu.findItem(R.id.nav_timer_setup).isChecked = true
         } else if (supportFragmentManager.backStackEntryCount <= 0) {
+            sharedViewModel.setShipData(storedShipData)
             timerFragment = MiningTimerFragment()
             ftBaseFragment.add(R.id.fragmentContainer, timerFragment, MiningTimerFragment.TAG)
             onAdTimerFinished()
@@ -264,7 +273,11 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     }
 
     fun getRingtone(): Ringtone {
-        return ringTone
+        return if (::ringTone.isInitialized) {
+            ringTone
+        } else {
+            RingtoneManager.getRingtone(this@MainActivity, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM))
+        }
     }
 
     private fun startAdTimer() {

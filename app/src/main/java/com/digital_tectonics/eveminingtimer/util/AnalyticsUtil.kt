@@ -39,13 +39,20 @@ class AnalyticsUtil {
             }
         }
 
-        @JvmStatic
-        fun sendAnswersPurchase(itemPrice: BigDecimal) {
+        @JvmStatic fun sendAnswersPurchase(itemPrice: BigDecimal) {
             if (!BuildConfig.DEBUG) {
                 Answers.getInstance().logPurchase(PurchaseEvent()
                         .putItemPrice(itemPrice))
             } else {
                 Log.d(TAG, "Purchase: $itemPrice")
+            }
+        }
+
+        @JvmStatic fun sendAnswersPurchaseEvent(purchaseEvent: PurchaseEvent) {
+            if (!BuildConfig.DEBUG) {
+                Answers.getInstance().logPurchase(purchaseEvent)
+            } else {
+                Log.d(TAG, "Purchase: $purchaseEvent")
             }
         }
 

@@ -31,7 +31,6 @@ import kotlinx.android.synthetic.main.mining_drone_info.view.*
 import kotlinx.android.synthetic.main.mining_target_info.view.*
 import kotlinx.android.synthetic.main.view_timer.*
 import java.util.*
-import kotlin.math.log
 
 /**
  * MiningTimerFragment
@@ -82,6 +81,7 @@ class MiningTimerFragment : Fragment() {
 //        factoryProducer = { viewModelFactory }
 //    )
 
+    private lateinit var sharedViewModel: SharedViewModel
     private lateinit var timerCountDown: CountDownTimer
     private lateinit var ringTone: Ringtone
     private lateinit var shipData: ShipData
@@ -95,15 +95,17 @@ class MiningTimerFragment : Fragment() {
     private var totalMiningDroneCycleYield: Int = 0
     private var isCheckingMiningTargetCapacity = false
 
-    private lateinit var sharedViewModel: SharedViewModel
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setHasOptionsMenu(true)
-        shipData = context?.let { PrefUtil.getShipData(it) } ?: ShipData(17478,"Retriever", 2, true, 1000, 60,
-                22000, false, 0, null)
+        sharedViewModel = activity?.run {
+            ViewModelProviders.of(this).get(SharedViewModel::class.java)
+        } ?: throw Exception("Invalid Activity")
+        shipData = sharedViewModel.currentShipData.value ?: sharedViewModel.defaultShipData
         currentMiningTarget = context?.let { PrefUtil.getMiningTargetData(it) } ?: MiningTarget()
         // TODO: Add listeners to these values
+
+        Log.d(TAG, "Shared ViewModel: $sharedViewModel")
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
@@ -165,9 +167,9 @@ class MiningTimerFragment : Fragment() {
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
-        sharedViewModel = ViewModelProviders.of(this).get(SharedViewModel::class.java)
         // TODO: Observe shareViewModel
 //        sharedViewModel.timeDisplay.observe(viewLifecycleOwner)
+        Log.d(TAG, "VM: " + sharedViewModel.currentShipData.value)
     }
 
     override fun onResume() {
@@ -192,13 +194,14 @@ class MiningTimerFragment : Fragment() {
 
         // TODO: These don't need to be saved, they need to be calculated based on remaining time
         Log.d(TAG, "arguments: $arguments")
-        if (arguments != null) {
-            currentMiningLaserCycleTime = arguments!!.getLong(CURRENT_MINING_CYCLE_TIME, 0)
-            currentCargoHoldUsage = arguments!!.getInt(PrefUtil.CARGO_HOLD_USAGE, 0)
+        arguments?.let {
+            currentMiningLaserCycleTime = it.getLong(CURRENT_MINING_CYCLE_TIME, 0)
+            currentCargoHoldUsage = it.getInt(PrefUtil.CARGO_HOLD_USAGE, 0)
             progressHoldPercentage.progress = currentCargoHoldUsage
             Log.d(TAG, "Cargo Hold %: ${calculateHoldPercentage()}%")
             tvHoldPercentage.text = "${calculateHoldPercentage()}%"
         }
+
         initTimer()
         //TODO: remove background timer, hide notification
         context?.let {
@@ -400,7 +403,9 @@ class MiningTimerFragment : Fragment() {
             progressCountdown.setMaxValue(timerLengthMilliSeconds)
             // TimerData used the information needed
             Log.d(TAG, "Section Count: $timerLengthMilliSeconds")
-            progressCountdown.setSections((timerLengthMilliSeconds / longestMiningCycleTime).toInt())
+            if (longestMiningCycleTime > 0) {
+                progressCountdown.setSections((timerLengthMilliSeconds / longestMiningCycleTime).toInt())
+            }
         }
     }
 
@@ -457,12 +462,15 @@ class MiningTimerFragment : Fragment() {
         return timing
     }
 
+    /**
+     * To prevent dividing by zero default return is now 1
+     */
     private fun calculateLongestMiningCycleTime(): Long {
-        var cycleLength: Long = 0
+        var cycleLength: Long = 1
         if (shipData.laserCount > 0) {
             cycleLength = shipData.laserCycleTime
         } else if (shipData.isDroneMining && shipData.droneCount > 0) {
-            cycleLength = shipData.droneData?.calculateTrueCycleTime(currentMiningTarget) ?: 0L
+            cycleLength = shipData.droneData?.calculateTrueCycleTime(currentMiningTarget) ?: 1L
         }
         return cycleLength
     }

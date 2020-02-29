@@ -1,3 +1,9 @@
+/**
+ * Copyright (C) 2019 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+ */
 package com.digital_tectonics.about
 
 import android.content.Intent
@@ -31,7 +37,7 @@ class AboutFragment : Fragment(), View.OnClickListener {
         const val ARG_MARKET_URL = "URL"
 
         /**
-         *
+         * TODO: Reduce the required inputs
          */
         fun newInstance(appIcon: Drawable?, companyName: String, urlCompany: String, version: String?, urlMarket: String,
                         privacyPolicyIntent: Intent, emailIntent: Intent, answers: Answers?): AboutFragment {

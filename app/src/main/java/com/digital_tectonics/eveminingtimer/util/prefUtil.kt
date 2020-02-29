@@ -114,12 +114,11 @@ class PrefUtil {
 
         fun getTimerLength(context: Context): Array<Long> {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
-            var miningOutputVolume: Int
-            if (preferences.getString(MINING_TARGET_DATA, "").isNotEmpty()) {
+            val miningOutputVolume: Int = if (preferences.getString(MINING_TARGET_DATA, "").isNotEmpty()) {
                 val miningTargetInfo = getMiningTargetData(context)
-                miningOutputVolume = miningTargetInfo.targetCapacity
+                miningTargetInfo.targetCapacity
             } else {
-                miningOutputVolume = preferences.getInt(CARGO_HOLD_VOLUME, 5000)
+                preferences.getInt(CARGO_HOLD_VOLUME, 5000)
             }
             val miningLaserCount: Int = preferences.getInt(LASER_COUNT, 2)
             val miningLaserYield: Int = preferences.getInt(LASER_YIELD_VOLUME, 1000)

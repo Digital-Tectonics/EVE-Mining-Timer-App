@@ -24,10 +24,13 @@ class SharedViewModel : ViewModel() {
         }
     }
 
+    val defaultShipData = ShipData(17478,"Retriever", 2, true, 1000, 60,
+            22000, false, 0, null)
+
     private val _miningTimerDisplay: MutableLiveData<MiningTimerDisplay> = MutableLiveData()
     val miningTimerDisplay: LiveData<MiningTimerDisplay> get() = _miningTimerDisplay
 
-    private val _currentShipData: MutableLiveData<ShipData> = MutableLiveData()
+    private val _currentShipData: MutableLiveData<ShipData> = MutableLiveData(defaultShipData)
     val currentShipData: LiveData<ShipData> get() = _currentShipData
 
     private val _timeDisplay: MutableLiveData<Long> = MutableLiveData(0L)
@@ -42,8 +45,8 @@ class SharedViewModel : ViewModel() {
     /**
      * Update the current [ShipData]
      */
-    fun setShipData(shipData: ShipData) {
-        _currentShipData.value = shipData
+    fun setShipData(shipData: ShipData?) {
+        _currentShipData.value = shipData ?: defaultShipData
     }
 
     fun generateContinuousTimer() {

@@ -2,7 +2,7 @@
 <resources>
     <declare-styleable name="TitledInputView">
         <attr name="viewTitle" format="string"/>
-        <attr name="valueDefault" format="string"/>
+        <attr name="valueDefault" format="string|integer"/>
         <attr name="valueUnit" format="string"/>
         <attr name="wholeNumbers" format="boolean"/>
 	    <attr name="canBeZero" format="boolean" />

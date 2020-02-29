@@ -1,3 +1,9 @@
+/**
+ * Copyright (C) 2019 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+ */
 package com.digital_tectonics.eveminingtimer
 
 import android.content.Context
@@ -21,6 +27,7 @@ import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.DroneMath
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import com.digital_tectonics.eveminingtimer.viewmodels.SetupViewModel
+import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
 import com.google.gson.Gson
 import kotlinx.android.synthetic.main.fragment_mining_setup.*
 
@@ -40,6 +47,7 @@ class MiningSetupFragment : Fragment() {
 
     private var warningColorId = R.color.red
     private lateinit var fragmentMiningSetupBinding: FragmentMiningSetupBinding
+    private lateinit var sharedViewModel: SharedViewModel
     private lateinit var cbLaserMining: CheckBox
     private lateinit var cbIceMining: CheckBox
     private lateinit var cbDroneMining: CheckBox
@@ -47,7 +55,10 @@ class MiningSetupFragment : Fragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setupViewModel.setShipData(context?.let { PrefUtil.getShipData(it) } ?: HomeFragment.Retriever)
+        sharedViewModel = activity?.run {
+            ViewModelProviders.of(this).get(SharedViewModel::class.java)
+        } ?: throw Exception("Invalid Activity")
+        setupViewModel.setShipData(sharedViewModel.currentShipData.value)
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
@@ -57,6 +68,14 @@ class MiningSetupFragment : Fragment() {
         fragmentMiningSetupBinding = FragmentMiningSetupBinding.inflate(inflater, container, false).apply {
             viewmodel = setupViewModel
         }
+        setupViewModel.shipData.value?.apply {
+            fragmentMiningSetupBinding.etMiningLaserCount.updateInputValue(this.laserCount)
+            fragmentMiningSetupBinding.etMiningCycleTime.updateInputValue(this.laserCycleTime)
+            fragmentMiningSetupBinding.etMiningYield.updateInputValue(this.laserYieldVolume)
+
+            fragmentMiningSetupBinding.etCargoholdVolume.updateInputValue(this.cargoHoldVolume)
+        }
+
         return fragmentMiningSetupBinding.root
     }
 
@@ -93,10 +112,7 @@ class MiningSetupFragment : Fragment() {
                     etMiningYield.visibility = View.VISIBLE
                     etMiningYield.isEnabled = true
                 }
-                etDroneCount.updateInputValue("5")
-                etDroneYield.updateInputValue("33")
-                etDroneDuration.updateInputValue("60")
-                etDroneSpeed.updateInputValue("500")
+                updateDroneData(setupViewModel.shipData.value?.droneData)
                 if (cbDroneMining.isChecked) {
                     etDroneYield.visibility = View.VISIBLE
                 }
@@ -118,8 +134,8 @@ class MiningSetupFragment : Fragment() {
         // Check if there is saved data for Drone Mining
         if (cbDroneMining.isChecked) {
             val droneInfo = context?.let { PrefUtil.getDroneData(it) } ?: DroneData(330000L, 1000f, 200)
-            etDroneDuration.updateInputValue((droneInfo.droneCycleTime / 1000L).toString())
-            etDroneSpeed.updateInputValue(droneInfo.droneSpeed.toString())
+            etDroneDuration.updateInputValue(droneInfo.droneCycleTime)
+            etDroneSpeed.updateInputValue(droneInfo.droneSpeed)
         }
 
         fragmentMiningSetupBinding.saveBtn.setOnClickListener {
@@ -151,6 +167,7 @@ class MiningSetupFragment : Fragment() {
                         etCargoholdVolume.getIntValue(), cbDroneMining.isChecked, etDroneCount.getIntValue(), droneInfo)
                 editor.putString(PrefUtil.STORED_SHIP, Gson().toJson(shipSetupInfo))
                 editor.apply()
+                sharedViewModel.setShipData(shipSetupInfo)
                 AnalyticsUtil.sendAnswersEvent("DroneMining", "DroneMining", view::class.java.simpleName)
                 closeKeyboard()
                 (activity as MainActivity).setFragment(MiningTimerFragment(), MiningTimerFragment.TAG, R.id.nav_timer)
@@ -168,19 +185,33 @@ class MiningSetupFragment : Fragment() {
         val preferences = PreferenceManager.getDefaultSharedPreferences(context)
         // TODO: Get Saved State of all Checkboxes
         if (preferences.contains(PrefUtil.LASER_CYCLE_TIME)) {
-            etMiningCycleTime.updateInputValue((preferences.getLong(PrefUtil.LASER_CYCLE_TIME, 200000) / 1000L).toString())
+            etMiningCycleTime.updateInputValue(preferences.getLong(PrefUtil.LASER_CYCLE_TIME, 200000))
         }
         if (preferences.contains(PrefUtil.LASER_YIELD_VOLUME)) {
-            etMiningYield.updateInputValue(preferences.getInt(PrefUtil.LASER_YIELD_VOLUME, 1000).toString())
+            etMiningYield.updateInputValue(preferences.getInt(PrefUtil.LASER_YIELD_VOLUME, 1000))
         }
         if (preferences.contains(PrefUtil.CARGO_HOLD_VOLUME)) {
-            etCargoholdVolume.updateInputValue(preferences.getInt(PrefUtil.CARGO_HOLD_VOLUME, 5000).toString())
+            etCargoholdVolume.updateInputValue(preferences.getInt(PrefUtil.CARGO_HOLD_VOLUME, 5000))
         }
     }
 
     override fun onPause() {
         super.onPause()
         closeKeyboard()
+    }
+
+    private fun updateDroneData(droneData: DroneData?) {
+        if (droneData != null) {
+            etDroneCount.updateInputValue(setupViewModel.shipData.value?.droneCount ?: 5)
+            etDroneYield.updateInputValue(droneData.droneYieldSize)
+            etDroneDuration.updateInputValue(droneData.droneCycleTime)
+            etDroneSpeed.updateInputValue(droneData.droneSpeed)
+        } else {
+            etDroneCount.updateInputValue("5")
+            etDroneYield.updateInputValue("33")
+            etDroneDuration.updateInputValue("60")
+            etDroneSpeed.updateInputValue("500")
+        }
     }
 
     // TODO: Make this better

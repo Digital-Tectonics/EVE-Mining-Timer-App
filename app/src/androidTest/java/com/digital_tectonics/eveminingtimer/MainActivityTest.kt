@@ -1,17 +1,16 @@
 package com.digital_tectonics.eveminingtimer
 
-import android.content.Context
 import android.content.SharedPreferences
 import android.preference.PreferenceManager
 import android.view.View
 import android.view.ViewGroup
-import androidx.test.core.app.ApplicationProvider
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.action.ViewActions.click
 import androidx.test.espresso.action.ViewActions.scrollTo
 import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.espresso.matcher.ViewMatchers.*
 import androidx.test.filters.LargeTest
+import androidx.test.platform.app.InstrumentationRegistry.getInstrumentation
 import androidx.test.rule.ActivityTestRule
 import androidx.test.runner.AndroidJUnit4
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
@@ -36,7 +35,7 @@ class MainActivityTest {
     private lateinit var sharedPreferences: SharedPreferences
 
     @Before fun beforeTests() {
-       sharedPreferences = PreferenceManager.getDefaultSharedPreferences(ApplicationProvider.getApplicationContext<Context>())
+       sharedPreferences = PreferenceManager.getDefaultSharedPreferences(getInstrumentation().targetContext)
     }
 
     @Rule
@@ -81,10 +80,7 @@ class MainActivityTest {
                             isDisplayed()))
             constraintLayout.perform(click())
 
-            // Added a sleep statement to match the app's execution delay.
-            // The recommended way to handle such scenarios is to use Espresso idling resources:
-            // https://google.github.io/android-testing-support-library/docs/espresso/idling-resource/index.html
-            Thread.sleep(7000)
+            Thread.sleep(500)
 
             val imageButton = onView(
                     allOf(withId(R.id.fab_stop),
