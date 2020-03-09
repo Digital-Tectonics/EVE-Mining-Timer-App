@@ -1,5 +1,12 @@
+/**
+ * Copyright (C) 2018 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+ */
 package com.digital_tectonics.eveminingtimer
 
+import android.content.res.AssetManager
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import android.util.Log
@@ -50,5 +57,9 @@ class WebActivity : AppCompatActivity() {
             }
         }
 //        webBrowser.loadUrl(destinationUrl)
+    }
+
+    override fun getAssets(): AssetManager {
+        return resources.assets
     }
 }

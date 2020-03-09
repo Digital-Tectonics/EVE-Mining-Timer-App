@@ -53,6 +53,7 @@
     <!-- Left Nav -->
     <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="navigation_drawer_close">Close navigation drawer</string>
+	<string name="action_dock" translatable="false">Dock</string>
     <string name="action_home">Home</string>
 	<string name="action_timer">Timer</string>
     <string name="action_setup">Setup</string>

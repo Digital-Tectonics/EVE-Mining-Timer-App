@@ -1,4 +1,10 @@
-package com.digital_tectonics.eveminingtimer.ui
+/**
+ * Copyright (C) 2018 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+ */
+package com.digital_tectonics.eveminingtimer.ui.view
 
 import android.content.Context
 import androidx.constraintlayout.widget.ConstraintLayout

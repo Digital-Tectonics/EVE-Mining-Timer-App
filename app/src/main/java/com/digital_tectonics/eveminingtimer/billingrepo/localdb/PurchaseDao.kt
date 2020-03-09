@@ -12,7 +12,6 @@ import com.android.billingclient.api.Purchase
  *
  * @author Daniel Randall on 5/11/2019
  */
-
 @Dao
 interface PurchaseDao {
     @Query("SELECT * FROM purchase_table")

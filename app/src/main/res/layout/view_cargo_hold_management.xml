@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <com.digital_tectonics.eveminingtimer.ui.TitledInputView
+    <com.digital_tectonics.eveminingtimer.ui.view.TitledInputView
         android:id="@+id/etUpdateHoldStorage"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -18,7 +18,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         custom:invertColors="true"
-        custom:valueDefault="5000"
+        custom:valueDefault="0"
         custom:valueUnit="@string/m3"
         custom:viewTitle="@string/currently_used" />
 

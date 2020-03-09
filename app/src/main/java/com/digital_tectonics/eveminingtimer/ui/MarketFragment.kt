@@ -1,20 +1,20 @@
-package com.digital_tectonics.eveminingtimer
+/**
+ * Copyright (C) 2019 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+ */
+package com.digital_tectonics.eveminingtimer.ui
 
-import android.os.Bundle
 import androidx.fragment.app.Fragment
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
-import com.digital_tectonics.eveminingtimer.model.MarketObject
-import kotlinx.coroutines.*
-import kotlin.coroutines.CoroutineContext
+import com.digital_tectonics.eveminingtimer.R
 
 /**
  * MarketFragment
  *
  * @author Daniel Randall on 4/23/2019
  */
-class MarketFragment : Fragment() { // , CoroutineScope
+class MarketFragment : Fragment(R.layout.fragment_mining_efficiency) { // , CoroutineScope
     companion object {
         private val TAG: String = MarketFragment::class.java.simpleName
     }

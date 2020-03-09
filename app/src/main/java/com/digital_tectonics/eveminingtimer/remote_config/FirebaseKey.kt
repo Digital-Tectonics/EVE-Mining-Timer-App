@@ -1,0 +1,21 @@
+/**
+ * Copyright (C) 2020 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+ */
+package com.digital_tectonics.eveminingtimer.remote_config
+
+/**
+ * FirebaseKey
+ *
+ * @author Daniel Randall on 3/8/2020
+ */
+class FirebaseKey {
+    companion object {
+        val TAG: String = FirebaseKey::class.java.simpleName
+
+        const val HOME_SHOWN = "isHomeShown"
+        const val DONATION_SHOWN = "isDonationShown"
+    }
+}

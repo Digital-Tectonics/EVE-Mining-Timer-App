@@ -36,7 +36,7 @@
 				app:layout_constraintStart_toStartOf="parent"
 				app:layout_constraintTop_toTopOf="parent" />
 
-			<com.digital_tectonics.eveminingtimer.ui.TitledInputView
+			<com.digital_tectonics.eveminingtimer.ui.view.TitledInputView
 				android:id="@+id/etMiningLaserCount"
 				android:layout_width="0dp"
 				android:layout_height="wrap_content"
@@ -48,7 +48,7 @@
 				custom:valueDefault="2"
 				custom:viewTitle="@string/mining_laser_count" />
 
-			<com.digital_tectonics.eveminingtimer.ui.TitledInputView
+			<com.digital_tectonics.eveminingtimer.ui.view.TitledInputView
 				android:id="@+id/etMiningCycleTime"
 				android:layout_width="0dp"
 				android:layout_height="wrap_content"
@@ -63,7 +63,7 @@
 				custom:viewTitle="@string/cycle_time"
 				custom:wholeNumbers="false" />
 
-			<com.digital_tectonics.eveminingtimer.ui.TitledInputView
+			<com.digital_tectonics.eveminingtimer.ui.view.TitledInputView
 				android:id="@+id/etMiningYield"
 				android:layout_width="0dp"
 				android:layout_height="wrap_content"
@@ -109,7 +109,7 @@
 				app:layout_constraintStart_toEndOf="@+id/guidelineCenter"
 				app:layout_constraintTop_toBottomOf="@+id/etMiningYield" />
 
-			<com.digital_tectonics.eveminingtimer.ui.TitledInputView
+			<com.digital_tectonics.eveminingtimer.ui.view.TitledInputView
 				android:id="@+id/etDroneCount"
 				android:layout_width="0dp"
 				android:layout_height="wrap_content"
@@ -122,7 +122,7 @@
 				custom:valueDefault="1"
 				custom:viewTitle="@string/drone_count" />
 
-			<com.digital_tectonics.eveminingtimer.ui.TitledInputView
+			<com.digital_tectonics.eveminingtimer.ui.view.TitledInputView
 				android:id="@+id/etDroneDuration"
 				android:layout_width="0dp"
 				android:layout_height="wrap_content"
@@ -136,7 +136,7 @@
 				custom:valueUnit="@string/sec"
 				custom:viewTitle="@string/drone_duration" />
 
-			<com.digital_tectonics.eveminingtimer.ui.TitledInputView
+			<com.digital_tectonics.eveminingtimer.ui.view.TitledInputView
 				android:id="@+id/etDroneYield"
 				android:layout_width="0dp"
 				android:layout_height="wrap_content"
@@ -150,7 +150,7 @@
 				custom:valueUnit="@string/m3"
 				custom:viewTitle="@string/drone_yield" />
 
-			<com.digital_tectonics.eveminingtimer.ui.TitledInputView
+			<com.digital_tectonics.eveminingtimer.ui.view.TitledInputView
 				android:id="@+id/etDroneSpeed"
 				android:layout_width="0dp"
 				android:layout_height="wrap_content"
@@ -165,7 +165,7 @@
 				custom:valueUnit="@string/m_sec"
 				custom:viewTitle="@string/drone_speed" />
 
-			<com.digital_tectonics.eveminingtimer.ui.TitledInputView
+			<com.digital_tectonics.eveminingtimer.ui.view.TitledInputView
 				android:id="@+id/etTargetRadius"
 				android:layout_width="0dp"
 				android:layout_height="wrap_content"
@@ -180,7 +180,7 @@
 				custom:valueUnit="@string/meters"
 				custom:viewTitle="@string/rock_radius" />
 
-			<com.digital_tectonics.eveminingtimer.ui.TitledInputView
+			<com.digital_tectonics.eveminingtimer.ui.view.TitledInputView
 				android:id="@+id/etTargetDistance"
 				android:layout_width="0dp"
 				android:layout_height="wrap_content"
@@ -195,7 +195,7 @@
 				custom:valueUnit="@string/meters"
 				custom:viewTitle="@string/target_distance" />
 
-			<com.digital_tectonics.eveminingtimer.ui.TitledInputView
+			<com.digital_tectonics.eveminingtimer.ui.view.TitledInputView
 				android:id="@+id/etCargoholdVolume"
 				android:layout_width="0dp"
 				android:layout_height="wrap_content"

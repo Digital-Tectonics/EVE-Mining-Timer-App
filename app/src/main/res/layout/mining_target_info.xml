@@ -6,7 +6,7 @@
 	android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <com.digital_tectonics.eveminingtimer.ui.TitledInputView
+    <com.digital_tectonics.eveminingtimer.ui.view.TitledInputView
         android:id="@+id/etTargetCapacity"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -22,7 +22,7 @@
         custom:valueUnit="@string/m3"
         custom:viewTitle="@string/target_capacity" />
 
-    <com.digital_tectonics.eveminingtimer.ui.TitledInputView
+    <com.digital_tectonics.eveminingtimer.ui.view.TitledInputView
         android:id="@+id/etTargetRadius"
         android:layout_width="0dp"
         android:layout_height="wrap_content"

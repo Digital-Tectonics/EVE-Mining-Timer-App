@@ -4,7 +4,7 @@
  * This application is the private property of Digital Tectonics
  * Any distribution of this software is unlawful and prohibited.
  */
-package com.digital_tectonics.about
+package com.digital_tectonics.about.ui
 
 import android.content.Intent
 import android.graphics.drawable.Drawable
@@ -21,6 +21,8 @@ import android.widget.TextView
 import androidx.fragment.app.Fragment
 import com.crashlytics.android.answers.Answers
 import com.crashlytics.android.answers.CustomEvent
+import com.digital_tectonics.about.R
+import com.digital_tectonics.about.utils.AboutUtils
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 
 /**
@@ -35,6 +37,8 @@ class AboutFragment : Fragment(), View.OnClickListener {
         const val ARG_COMPANY_URL = "ARG_COMPANY_URL"
         const val ARG_VERSION = "VERSION"
         const val ARG_MARKET_URL = "URL"
+        const val ARG_COMPANY_EMAIL = "ARG_COMPANY_EMAIL"
+        const val ARG_COMPANY_EMAIL_SUBJECT = "ARG_COMPANY_EMAIL_SUBJECT"
 
         /**
          * TODO: Reduce the required inputs
@@ -58,6 +62,28 @@ class AboutFragment : Fragment(), View.OnClickListener {
 
             return fragment
         }
+
+        fun newInstance(appIcon: Drawable?, companyName: String, urlCompany: String, version: String?,
+                        urlMarket: String, privacyPolicyIntent: Intent, emailAddress: String,
+                        emailSubject: String, answers: Answers?): AboutFragment {
+            val fragment = AboutFragment()
+
+            fragment.setAppIcon(appIcon)
+            fragment.intentPrivacyPolicy = privacyPolicyIntent
+            fragment.intentEmail = AboutUtils.emailCompanyIntent(emailAddress, emailSubject)
+            val bundle = Bundle().apply {
+                putString(ARG_COMPANY, companyName)
+                putString(ARG_COMPANY_URL, urlCompany)
+                putString(ARG_VERSION, version)
+                putString(ARG_MARKET_URL, urlMarket)
+                putString(ARG_COMPANY_EMAIL, emailAddress)
+            }
+            fragment.arguments = bundle
+
+            fragment.answersInstance = answers
+
+            return fragment
+        }
     }
     private var appIcon: Drawable? = null
     var intentPrivacyPolicy: Intent = Intent()
@@ -66,7 +92,7 @@ class AboutFragment : Fragment(), View.OnClickListener {
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         val view = inflater.inflate(R.layout.fragment_about, container, false)
-        val animation = AnimationUtils.loadAnimation(context, R.anim.card_about_show)
+        val animation = AnimationUtils.loadAnimation(context, R.anim.about_show_animation)
         val scrollAbout = view.findViewById<ScrollView>(R.id.scroll_about)
         scrollAbout.startAnimation(animation)
 

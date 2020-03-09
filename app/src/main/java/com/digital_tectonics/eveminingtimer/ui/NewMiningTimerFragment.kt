@@ -1,7 +1,7 @@
 /**
  * Copyright (C) 2019 Digital Tectonics
  */
-package com.digital_tectonics.eveminingtimer
+package com.digital_tectonics.eveminingtimer.ui
 
 import android.os.Bundle
 import android.util.Log
@@ -10,16 +10,12 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProviders
-import com.digital_tectonics.eveminingtimer.model.MiningTarget
+import com.digital_tectonics.eveminingtimer.MainActivity
+import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.model.MiningTimerDisplay
-import com.digital_tectonics.eveminingtimer.model.ShipData
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
-import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
 import kotlinx.android.synthetic.main.fragment_mining_timer.*
-import kotlinx.android.synthetic.main.mining_drone_info.view.*
-import kotlinx.android.synthetic.main.mining_target_info.view.*
-import kotlinx.android.synthetic.main.view_timer.*
 
 /**
  * NewMiningTimerFragment

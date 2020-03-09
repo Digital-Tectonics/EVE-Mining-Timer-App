@@ -1,4 +1,4 @@
-package com.digital_tectonics.eveminingtimer
+package com.digital_tectonics.eveminingtimer.ui
 
 import androidx.recyclerview.widget.RecyclerView
 import android.util.Log
@@ -6,6 +6,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import com.digital_tectonics.eveminingtimer.R
+import com.digital_tectonics.eveminingtimer.inflate
 import com.digital_tectonics.eveminingtimer.interfaces.IRowClickListener
 import com.digital_tectonics.eveminingtimer.model.MiningObject
 
@@ -18,14 +20,14 @@ class RecyclerAdapter( private var rowClickListener: IRowClickListener, private 
     private val TAG: String = RecyclerAdapter::class.java.simpleName
     private var selectedRow = 0 // By default the first Row is selected
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerAdapter.RowHolder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RowHolder {
         val inflatedView = parent.inflate(R.layout.row_miningobject_selection, false)
         return RowHolder(inflatedView)
     }
 
     override fun getItemCount() = oreData.size
 
-    override fun onBindViewHolder(holder: RecyclerAdapter.RowHolder, position: Int) {
+    override fun onBindViewHolder(holder: RowHolder, position: Int) {
         val itemData = oreData[position]
         holder.bindData(itemData, position, this)
         if (selectedRow == position) {

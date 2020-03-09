@@ -4,14 +4,6 @@
 package com.digital_tectonics.eveminingtimer.dialog
 
 import android.content.Context
-import android.content.DialogInterface
-import android.util.Log
-import com.digital_tectonics.eveminingtimer.MiningTimerFragment
-import com.digital_tectonics.eveminingtimer.R
-import com.digital_tectonics.eveminingtimer.ui.CargoHoldManagementView
-import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
-import com.digital_tectonics.eveminingtimer.util.PrefUtil
-import com.google.android.material.snackbar.Snackbar
 
 /**
  * DialogGenerator

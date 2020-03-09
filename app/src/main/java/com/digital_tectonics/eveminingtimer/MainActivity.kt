@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2019 Digital Tectonics
+ * Copyright (C) 2018 Digital Tectonics
  *
  * This application is the private property of Digital Tectonics
  * Any distribution of this software is unlawful and prohibited.
@@ -8,28 +8,36 @@ package com.digital_tectonics.eveminingtimer
 
 import android.content.Intent
 import android.content.SharedPreferences
-import android.os.*
-import androidx.appcompat.app.AppCompatActivity
-
-import kotlinx.android.synthetic.main.activity_main.*
-import android.media.RingtoneManager
 import android.media.Ringtone
+import android.media.RingtoneManager
+import android.os.Bundle
+import android.os.CountDownTimer
 import android.preference.PreferenceManager
-import com.google.android.material.navigation.NavigationView
-import androidx.fragment.app.Fragment
-import androidx.core.view.GravityCompat
 import android.util.Log
-import android.view.*
+import android.view.Menu
+import android.view.MenuItem
+import android.view.View
+import android.view.WindowManager
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.GravityCompat
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProviders
+import com.digital_tectonics.about.ui.AboutFragment
 import com.digital_tectonics.eveminingtimer.dialog.DialogUtil
 import com.digital_tectonics.eveminingtimer.manager.AdMobManager
 import com.digital_tectonics.eveminingtimer.manager.CompanyDataManager
 import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
+import com.digital_tectonics.eveminingtimer.remote_config.FirebaseKey
+import com.digital_tectonics.eveminingtimer.ui.DockFragment
+import com.digital_tectonics.eveminingtimer.ui.DonationFragment
+import com.digital_tectonics.eveminingtimer.ui.EfficiencyFragment
+import com.digital_tectonics.eveminingtimer.ui.SupportFragment
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
-import com.google.android.gms.ads.AdRequest
-import com.digital_tectonics.about.AboutFragment
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
+import com.google.android.gms.ads.AdRequest
+import com.google.android.material.navigation.NavigationView
+import kotlinx.android.synthetic.main.activity_main.*
 
 /**
  * MainActivity
@@ -37,7 +45,7 @@ import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
  * @author Daniel Randall on 6/17/18.
  */
 class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener,
-        RewardFragment.OnFragmentInteractionListener {
+        SupportFragment.OnFragmentInteractionListener {
     companion object {
         private val TAG: String = MainActivity::class.java.simpleName
     }
@@ -45,7 +53,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     private lateinit var sharedViewModel: SharedViewModel
     private var isShowingAds: Boolean = true
     private var timerAdCount: Long = AppConstants.AD_INTERVAL
-    private lateinit var mAdRequest: AdRequest
+    private lateinit var adRequest: AdRequest
     private lateinit var timerAdChange: CountDownTimer
     private lateinit var preferences: SharedPreferences
 
@@ -62,12 +70,12 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         setContentView(R.layout.activity_main)
         setSupportActionBar(findViewById(R.id.toolbar))
         sharedViewModel = ViewModelProviders.of(this).get(SharedViewModel::class.java)
-        val isHomeShown = RemoteConfigManager.getInstance().getBoolean("isHomeShown")
-        if (isHomeShown) {
-            nav_view.menu.findItem(R.id.nav_donation).isVisible = true
-            highlightOnStartMenuIndex = 0
-        }
-        val isDonationShown = RemoteConfigManager.getInstance().getBoolean("isDonationShown")
+        val isDockShown = RemoteConfigManager.getInstance().getBoolean(FirebaseKey.HOME_SHOWN)
+//        nav_view.menu.findItem(R.id.nav_dock).isVisible = isDockShown
+//        if (isDockShown) {
+//            highlightOnStartMenuIndex = 0
+//        }
+        val isDonationShown = RemoteConfigManager.getInstance().getBoolean(FirebaseKey.DONATION_SHOWN)
         if (isDonationShown) {
             nav_view.menu.findItem(R.id.nav_donation).isVisible = true
         }
@@ -83,7 +91,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             drawer_layout.openDrawer(GravityCompat.START)
         }
 
-        mAdRequest = AdMobManager.getInstance().requestAd()
+        adRequest = AdMobManager.getInstance().requestAd()
         // RingtoneManager.TYPE_NOTIFICATION
         ringTone = RingtoneManager.getRingtone(this@MainActivity, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM))
         AdMobManager.getInstance().loadAdToView(mainAdView)
@@ -122,14 +130,14 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             hasSwitchFrag = true
 
             when (item.itemId) {
-                R.id.nav_home -> {
+                R.id.nav_dock -> {
                     handleMainAdView(true)
                     try {
-                        setFragment(HomeFragment(), HomeFragment.TAG)
+                        setFragment(DockFragment(), DockFragment.TAG)
                     } catch (error : UninitializedPropertyAccessException) {
 
                     }
-                    setNavBarTitle(HomeFragment.TITLE)
+                    setNavBarTitle(DockFragment.TITLE)
                 }
                 R.id.nav_timer -> {
                     handleMainAdView(false)
@@ -154,7 +162,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 }
                 R.id.nav_support -> {
                     handleMainAdView(true)
-                    setFragment(RewardFragment(), RewardFragment.TAG)
+                    setFragment(SupportFragment(), SupportFragment.TAG)
                 }
                 R.id.nav_rate_app -> {
                     drawer_layout.closeDrawers()
@@ -247,6 +255,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             } else {
                 handleMainAdView(true)
             }
+//            nav_view.menu.findItem(leftNavId).isChecked = true
         }
         val ftLeftNav = supportFragmentManager.beginTransaction() // Begin the transaction
         ftLeftNav.replace(R.id.fragmentContainer, target, tag)
@@ -298,7 +307,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     private fun onAdTimerFinished() {
         Log.d(TAG, "Ad Switched out")
         timerAdCount = AppConstants.AD_INTERVAL
-        mainAdView.loadAd(mAdRequest)
+        mainAdView.loadAd(adRequest)
         startAdTimer()
     }
 

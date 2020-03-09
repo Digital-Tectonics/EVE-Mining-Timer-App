@@ -12,7 +12,7 @@
 	<string name="title_activity_about">About</string>
 	<string name="about_version">Version: %s</string>
 	<string name="about_email_intent">Feedback: EVE Mining Timer</string>
-	<string name="about_not_found_email">Not found email app</string>
+	<string name="about_email_app_not_found">Email App Not Found</string>
 	<string name="about_card1_title">Mining Market Helper</string>
 	<string name="about_card_top_message">Hey, glad to see you!</string>
 	<string name="about_card2_title">If you liked the app, feel free to contact us.</string>

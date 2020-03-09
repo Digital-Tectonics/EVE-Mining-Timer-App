@@ -1,4 +1,4 @@
-package com.digital_tectonics.eveminingtimer
+package com.digital_tectonics.eveminingtimer.ui
 
 import android.content.res.XmlResourceParser
 import android.os.Bundle
@@ -10,6 +10,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import com.digital_tectonics.eveminingtimer.MainActivity
+import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.interfaces.IRowClickListener
 import com.digital_tectonics.eveminingtimer.model.MiningObject
 import com.digital_tectonics.eveminingtimer.util.PrefUtil

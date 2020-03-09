@@ -1,22 +1,28 @@
 /**
  * Copyright (C) 2019 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
  */
 package com.digital_tectonics.eveminingtimer.viewmodels
 
+import android.app.Application
 import android.os.CountDownTimer
 import android.util.Log
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
+import androidx.lifecycle.*
+import com.digital_tectonics.eveminingtimer.model.MiningTarget
 import com.digital_tectonics.eveminingtimer.model.MiningTimerDisplay
 import com.digital_tectonics.eveminingtimer.model.ShipData
+import com.digital_tectonics.eveminingtimer.repo.LocalShipDb
+import com.digital_tectonics.eveminingtimer.repo.ShipEntity
+import kotlinx.coroutines.launch
 
 /**
  * SharedViewModel
  *
  * @author Daniel Randall on 10/24/2019
  */
-class SharedViewModel : ViewModel() {
+class SharedViewModel(application: Application) : AndroidViewModel(application) {
     override fun onCleared() {
         super.onCleared()
         if (::timer.isInitialized) {
@@ -33,13 +39,22 @@ class SharedViewModel : ViewModel() {
     private val _currentShipData: MutableLiveData<ShipData> = MutableLiveData(defaultShipData)
     val currentShipData: LiveData<ShipData> get() = _currentShipData
 
+    private val _currentMiningTarget: MutableLiveData<MiningTarget> = MutableLiveData()
+    val currentMiningTarget: LiveData<MiningTarget> get() = _currentMiningTarget
+
+    private val _currentCargoHold: MutableLiveData<Float> = MutableLiveData(0F)
+    val currentCargoHold: LiveData<Float> get() = _currentCargoHold
+
     private val _timeDisplay: MutableLiveData<Long> = MutableLiveData(0L)
     val timeDisplay: LiveData<Long> get() = _timeDisplay
+
+    val shipData = LocalShipDb.getDatabase(application).shipDao()
 
     private lateinit var timer: CountDownTimer
 
     init {
         Log.d(TAG, "Shared VM Started")
+
     }
 
     /**
@@ -63,10 +78,61 @@ class SharedViewModel : ViewModel() {
         }
     }
 
-    fun stopTimer() {
+    /**
+     * This stops the con
+     */
+    fun stopContinuousTimer() {
         if (::timer.isInitialized) {
             timer.cancel()
         }
+    }
+
+    /**
+     * For stopping smaller timers
+     */
+    fun stopTimer() {
+
+    }
+
+    /**
+     * TODO: Look into moving this to an Int
+     * TODO: See if this is better in the [ShipData]
+     */
+    fun calculateMiningTimerLength(): Long {
+        var timing = 0L
+        currentShipData.value?.run {
+            if (this.laserCount > 0) {
+                timing = this.laserCycleTime *
+                        (this.cargoHoldVolume / (this.laserCount * this.laserYieldVolume)) // (miningOutputVolume / (miningLaserCount * miningLaserYield))
+            } else if (this.droneCount > 0) {
+                // Add Default [MiningTarget] to [SharedViewModel]
+                if (currentMiningTarget.value != null) {
+                    currentMiningTarget.value?.let {
+                        // TODO: Review for a better more readable math statement
+                        val droneYieldSize: Float = this.droneData?.droneYieldSize ?: 0f
+                        timing = (this.droneData?.calculateTrueCycleTime(it)?.times((this.cargoHoldVolume / (this.droneCount * droneYieldSize))))?.toLong()
+                                ?: 0L
+                    }
+                } else {
+                    val droneYieldSize: Float = this.droneData?.droneYieldSize ?: 0f
+                    timing = (this.droneData?.calculateTrueCycleTime(MiningTarget())?.times((this.cargoHoldVolume / (this.droneCount * droneYieldSize))))?.toLong()
+                            ?: 0L
+                }
+            }
+        }
+
+        return timing
+    }
+
+    fun updateShipData(shipData: ShipData?) {
+
+    }
+
+    /**
+     * Allows a ship to be Bookmarked, or not
+     */
+    fun bookmarkShip(shipId: Int, isBookmarked: Boolean) = viewModelScope.launch {
+        shipData.updateShipById(shipId, isBookmarked)
     }
 
     companion object {

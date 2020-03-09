@@ -27,7 +27,7 @@ class CompanyDataManager {
             try {
                 context?.startActivity(intent)
             } catch (e: Exception) {
-                Toast.makeText(context, context?.getString(R.string.about_not_found_email), Toast.LENGTH_SHORT)
+                Toast.makeText(context, context?.getString(R.string.about_email_app_not_found), Toast.LENGTH_SHORT)
                         .show()
             }
         }

@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2019 Digital Tectonics
+ * Copyright (C) 2018 Digital Tectonics
  *
  * This application is the private property of Digital Tectonics
  * Any distribution of this software is unlawful and prohibited.
@@ -45,6 +45,7 @@ class MiningSetupFragment : Fragment() {
         }
     }
 
+    private var isFirstResume = true
     private var warningColorId = R.color.red
     private lateinit var fragmentMiningSetupBinding: FragmentMiningSetupBinding
     private lateinit var sharedViewModel: SharedViewModel
@@ -74,6 +75,10 @@ class MiningSetupFragment : Fragment() {
             fragmentMiningSetupBinding.etMiningYield.updateInputValue(this.laserYieldVolume)
 
             fragmentMiningSetupBinding.etCargoholdVolume.updateInputValue(this.cargoHoldVolume)
+            // Check Drone Mining State
+            if (this.isDroneMining) {
+                updateDroneData(this.droneData)
+            }
         }
 
         return fragmentMiningSetupBinding.root
@@ -167,6 +172,9 @@ class MiningSetupFragment : Fragment() {
                         etCargoholdVolume.getIntValue(), cbDroneMining.isChecked, etDroneCount.getIntValue(), droneInfo)
                 editor.putString(PrefUtil.STORED_SHIP, Gson().toJson(shipSetupInfo))
                 editor.apply()
+                context?.let {
+                    PrefUtil.setCargoHoldSize(it, etCargoholdVolume.getIntValue())
+                }
                 sharedViewModel.setShipData(shipSetupInfo)
                 AnalyticsUtil.sendAnswersEvent("DroneMining", "DroneMining", view::class.java.simpleName)
                 closeKeyboard()
@@ -181,17 +189,21 @@ class MiningSetupFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        // TODO: Update this to use the ShipData
-        val preferences = PreferenceManager.getDefaultSharedPreferences(context)
-        // TODO: Get Saved State of all Checkboxes
-        if (preferences.contains(PrefUtil.LASER_CYCLE_TIME)) {
-            etMiningCycleTime.updateInputValue(preferences.getLong(PrefUtil.LASER_CYCLE_TIME, 200000))
-        }
-        if (preferences.contains(PrefUtil.LASER_YIELD_VOLUME)) {
-            etMiningYield.updateInputValue(preferences.getInt(PrefUtil.LASER_YIELD_VOLUME, 1000))
-        }
-        if (preferences.contains(PrefUtil.CARGO_HOLD_VOLUME)) {
-            etCargoholdVolume.updateInputValue(preferences.getInt(PrefUtil.CARGO_HOLD_VOLUME, 5000))
+        if (isFirstResume) {
+            isFirstResume = false
+        } else {
+            // TODO: Update this to use the [ShipData]
+            val preferences = PreferenceManager.getDefaultSharedPreferences(context)
+            // TODO: Get Saved State of all Checkboxes
+            if (preferences.contains(PrefUtil.LASER_CYCLE_TIME)) {
+                etMiningCycleTime.updateInputValue(preferences.getLong(PrefUtil.LASER_CYCLE_TIME, 200000))
+            }
+            if (preferences.contains(PrefUtil.LASER_YIELD_VOLUME)) {
+                etMiningYield.updateInputValue(preferences.getInt(PrefUtil.LASER_YIELD_VOLUME, 1000))
+            }
+            if (preferences.contains(PrefUtil.CARGO_HOLD_VOLUME)) {
+                etCargoholdVolume.updateInputValue(preferences.getInt(PrefUtil.CARGO_HOLD_VOLUME, 5000))
+            }
         }
     }
 
@@ -201,16 +213,18 @@ class MiningSetupFragment : Fragment() {
     }
 
     private fun updateDroneData(droneData: DroneData?) {
-        if (droneData != null) {
-            etDroneCount.updateInputValue(setupViewModel.shipData.value?.droneCount ?: 5)
-            etDroneYield.updateInputValue(droneData.droneYieldSize)
-            etDroneDuration.updateInputValue(droneData.droneCycleTime)
-            etDroneSpeed.updateInputValue(droneData.droneSpeed)
-        } else {
-            etDroneCount.updateInputValue("5")
-            etDroneYield.updateInputValue("33")
-            etDroneDuration.updateInputValue("60")
-            etDroneSpeed.updateInputValue("500")
+        fragmentMiningSetupBinding.apply {
+            if (droneData != null) {
+                this.etDroneCount.updateInputValue(setupViewModel.shipData.value?.droneCount ?: 5)
+                this.etDroneDuration.updateInputValue(droneData.droneCycleTime)
+                this.etDroneYield.updateInputValue(droneData.droneYieldSize)
+                this.etDroneSpeed.updateInputValue(droneData.droneSpeed)
+            } else { // Load the default drone data
+                this.etDroneCount.updateInputValue("5")
+                this.etDroneDuration.updateInputValue("60")
+                this.etDroneYield.updateInputValue("33")
+                this.etDroneSpeed.updateInputValue("500")
+            }
         }
     }
 

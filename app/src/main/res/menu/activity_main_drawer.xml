@@ -5,10 +5,10 @@
 
 	<group android:checkableBehavior="single">
 		<item
-			android:id="@+id/nav_home"
+			android:id="@+id/nav_dock"
 			android:icon="@drawable/ic_home_black_24dp"
-			android:title="@string/action_home"
-			android:visible="false" />
+			android:title="@string/action_dock"
+			android:visible="true" />
 		<item
 			android:id="@+id/nav_timer"
 			android:icon="@drawable/ic_timer_24dp"
@@ -28,7 +28,7 @@
 		<item
 			android:id="@+id/nav_support"
 			android:icon="@drawable/ic_rewards_24dp"
-			android:title="@string/action_rewards" />
+			android:title="@string/action_support" />
 	</group>
 
 	<item

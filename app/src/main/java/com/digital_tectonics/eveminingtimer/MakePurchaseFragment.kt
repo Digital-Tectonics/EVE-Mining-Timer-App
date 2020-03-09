@@ -1,3 +1,9 @@
+/**
+ * Copyright (C) 2019 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+ */
 package com.digital_tectonics.eveminingtimer
 
 import android.app.Activity
@@ -24,7 +30,7 @@ import kotlinx.android.synthetic.main.fragment_make_purchase.view.*
  */
 class MakePurchaseFragment : Fragment() {
     companion object {
-        val TAG = MakePurchaseFragment::class.java.simpleName
+        val TAG: String = MakePurchaseFragment::class.java.simpleName
     }
     private lateinit var billingViewModel: BillingViewModel
 
@@ -63,10 +69,10 @@ class MakePurchaseFragment : Fragment() {
         }
 
         billingViewModel = ViewModelProviders.of(this).get(BillingViewModel::class.java)
-        billingViewModel.inappSkuDetailsListLiveData.observe(this, Observer {
+        billingViewModel.inappSkuDetailsListLiveData.observe(viewLifecycleOwner, Observer {
             it?.let { inappAdapter.setSkuDetailsList(it) }
         })
-        billingViewModel.subsSkuDetailsListLiveData.observe(this, Observer {
+        billingViewModel.subsSkuDetailsListLiveData.observe(viewLifecycleOwner, Observer {
             it?.let { subsAdapter.setSkuDetailsList(it) }
         })
     }

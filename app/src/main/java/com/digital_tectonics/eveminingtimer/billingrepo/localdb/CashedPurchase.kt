@@ -56,8 +56,8 @@ class CachedPurchase(val data: Purchase) {
 
     override fun equals(other: Any?): Boolean {
         return when (other) {
-            is CachedPurchase -> data.equals(other.data)
-            is Purchase -> data.equals(other)
+            is CachedPurchase -> data == other.data
+            is Purchase -> data == other
             else -> false
         }
     }
@@ -65,7 +65,6 @@ class CachedPurchase(val data: Purchase) {
     override fun hashCode(): Int {
         return data.hashCode()
     }
-
 }
 
 class PurchaseTypeConverter {

@@ -1,28 +1,29 @@
-package com.digital_tectonics.eveminingtimer
+package com.digital_tectonics.eveminingtimer.ui
 
 import android.content.Context
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.util.Log
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
+import androidx.fragment.app.Fragment
 import com.crashlytics.android.answers.Answers
 import com.crashlytics.android.answers.CustomEvent
+import com.digital_tectonics.eveminingtimer.BuildConfig
+import com.digital_tectonics.eveminingtimer.MainActivity
+import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.manager.AdMobManager
 import com.google.android.gms.ads.reward.RewardItem
 import com.google.android.gms.ads.reward.RewardedVideoAd
 import com.google.android.gms.ads.reward.RewardedVideoAdListener
-import kotlinx.android.synthetic.main.fragment_reward.*
+import kotlinx.android.synthetic.main.fragment_support.*
 
 /**
- * RewardFragment
+ * SupportFragment
  *
  * @author Daniel Randall on 10/27/18.
  */
-class RewardFragment : Fragment() , RewardedVideoAdListener {
+class SupportFragment : Fragment(R.layout.fragment_support) , RewardedVideoAdListener {
     companion object {
-        val TAG: String = RewardFragment::class.java.simpleName
+        val TAG: String = SupportFragment::class.java.simpleName
     }
     private lateinit var rewardedVideoAd: RewardedVideoAd
 
@@ -44,14 +45,10 @@ class RewardFragment : Fragment() , RewardedVideoAdListener {
         }
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         if (activity is MainActivity) {
             (activity as MainActivity).setNavBarTitle(R.string.action_rewards)
         }
-        return inflater.inflate(R.layout.fragment_reward, container, false)
-    }
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         rewardedVideoAd = AdMobManager.getInstance().rewardedVideoAd
         rewardedVideoAd.rewardedVideoAdListener = this
 

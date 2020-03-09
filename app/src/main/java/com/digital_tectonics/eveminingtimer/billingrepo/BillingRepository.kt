@@ -391,7 +391,7 @@ class BillingRepository private constructor(private val application: Application
      * This list tells clients what subscriptions are available for sale
      */
     val subsSkuDetailsListLiveData: LiveData<List<AugmentedSkuDetails>> by lazy {
-        if (::localCacheBillingClient.isInitialized == false) {
+        if (!::localCacheBillingClient.isInitialized) {
             localCacheBillingClient = LocalBillingDb.getInstance(application)
         }
         localCacheBillingClient.skuDetailsDao().getSubscriptionSkuDetails()
@@ -401,7 +401,7 @@ class BillingRepository private constructor(private val application: Application
      * This list tells clients what in-app products are available for sale
      */
     val inappSkuDetailsListLiveData: LiveData<List<AugmentedSkuDetails>> by lazy {
-        if (::localCacheBillingClient.isInitialized == false) {
+        if (!::localCacheBillingClient.isInitialized) {
             localCacheBillingClient = LocalBillingDb.getInstance(application)
         }
         localCacheBillingClient.skuDetailsDao().getInappSkuDetails()

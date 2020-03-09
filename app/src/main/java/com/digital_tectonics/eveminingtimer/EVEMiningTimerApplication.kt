@@ -1,17 +1,23 @@
+/**
+ * Copyright (C) 2018 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+ */
 package com.digital_tectonics.eveminingtimer
 
 import android.app.Application
-import androidx.core.app.NotificationManagerCompat
 import android.util.Log
 import com.crashlytics.android.Crashlytics
-import com.crashlytics.android.answers.Answers
-import com.crashlytics.android.answers.CustomEvent
+import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
+import com.digital_tectonics.eveminingtimer.repo.LocalShipDb
+import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import com.google.android.gms.ads.MobileAds
-import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
-import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
-import com.digital_tectonics.eveminingtimer.util.NotificationUtil
 import io.fabric.sdk.android.Fabric
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 /**
  * EVEMiningTimer
@@ -22,6 +28,8 @@ class EVEMiningTimerApplication : Application() {
     companion object {
         private val TAG: String = EVEMiningTimerApplication::class.java.simpleName
     }
+
+    private val applicationScope = CoroutineScope(Dispatchers.Main)
 
     override fun onCreate() {
         super.onCreate()
@@ -35,8 +43,7 @@ class EVEMiningTimerApplication : Application() {
             MobileAds.initialize(this, "ca-app-pub-2172108039355131~5570035461")
             Fabric.with(this, Crashlytics())
             AnalyticsUtil.sendAnswersEvent("Opened App", "AppUsage", "Opened")
-            Answers.getInstance().logCustom(CustomEvent("Device Type")
-                    .putCustomAttribute("Tablet", isTablet().toString()))
+            AnalyticsUtil.sendAnswersEvent("Device Type", "Tablet", isTablet().toString())
         }
         // Setup Remote Config Firebase
         RemoteConfigManager.getInstance()
@@ -47,6 +54,15 @@ class EVEMiningTimerApplication : Application() {
 //        NotificationUtil.createNotificationChannel(this,
 //                NotificationManagerCompat.IMPORTANCE_DEFAULT, false,
 //                getString(R.string.app_name), "App notification channel.")
+
+        // Setup Database
+        applicationScope.launch {
+            val localShipDb = LocalShipDb.getDatabase(applicationContext, this)
+            if (localShipDb.shipDao().getShipEntityCount() < 4) {
+                localShipDb.populateDB()
+                AnalyticsUtil.sendAnswersEvent("App Database", "Database", "Populated")
+            }
+        }
     }
 
     fun isTablet(): Boolean {
@@ -55,9 +71,6 @@ class EVEMiningTimerApplication : Application() {
 
     override fun onTerminate() {
         super.onTerminate()
-        if (!BuildConfig.DEBUG) {
-            Answers.getInstance().logCustom(CustomEvent("App Terminated")
-                    .putCustomAttribute("AppUsage", "Terminated"))
-        }
+        AnalyticsUtil.sendAnswersEvent("App Terminated", "AppUsage", "Terminated")
     }
 }

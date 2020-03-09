@@ -1,3 +1,9 @@
+/**
+ * Copyright (C) 2019 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+ */
 package com.digital_tectonics.eveminingtimer.util
 
 import android.app.*
@@ -43,7 +49,7 @@ class NotificationUtil {
             notificationManager.notify(TIMER_ID, notificationBuilder.build())
         }
 
-        fun showTimerRunning(context: Context, wakeUpTime: Long){
+        fun showTimerRunning(context: Context, wakeUpTime: Long) {
             val stopIntent = Intent(context, TimerNotificationActionReceiver::class.java).apply {
                 action = AppConstants.ACTION_STOP
             }

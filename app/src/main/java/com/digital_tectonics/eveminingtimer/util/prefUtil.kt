@@ -1,3 +1,9 @@
+/**
+ * Copyright (C) 2018 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+ */
 package com.digital_tectonics.eveminingtimer.util
 
 import android.content.Context
@@ -151,7 +157,7 @@ class PrefUtil {
             }
         }
 
-        fun setPreviousTimerLengthSeconds(seconds: Long, context: Context) {
+        fun setPreviousTimerLengthSeconds(context: Context, seconds: Long) {
             val editor = PreferenceManager.getDefaultSharedPreferences(context).edit()
             editor.putLong(PREVIOUS_TIMER_LENGTH_SECONDS_ID, seconds)
             editor.apply()
@@ -162,7 +168,10 @@ class PrefUtil {
             return preferences.getLong(SECONDS_REMAINING_ID, 0)
         }
 
-        fun setSecondsRemaining(seconds: Long, context: Context) {
+        /**
+         * Record the Remaining Seconds on the timer
+         */
+        fun setSecondsRemaining(context: Context, seconds: Long) {
             val editor = PreferenceManager.getDefaultSharedPreferences(context).edit()
             editor.putLong(SECONDS_REMAINING_ID, seconds)
             editor.apply()
@@ -243,6 +252,12 @@ class PrefUtil {
             } else {
                 Gson().fromJson(json, MiningTarget::class.java)
             }
+        }
+
+        fun setCargoHoldSize(context: Context, size: Int) {
+            val editor = PreferenceManager.getDefaultSharedPreferences(context).edit()
+            editor.putInt(CARGO_HOLD_VOLUME, size)
+            editor.apply()
         }
 
         // This possibly needs to be made a double or float

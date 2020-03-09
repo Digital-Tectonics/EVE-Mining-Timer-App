@@ -1,4 +1,4 @@
-package com.digital_tectonics.eveminingtimer.ui
+package com.digital_tectonics.eveminingtimer.ui.view
 
 import android.content.Context
 import androidx.constraintlayout.widget.ConstraintLayout
