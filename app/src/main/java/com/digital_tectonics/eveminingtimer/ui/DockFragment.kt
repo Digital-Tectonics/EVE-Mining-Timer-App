@@ -7,7 +7,6 @@
 package com.digital_tectonics.eveminingtimer.ui
 
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -15,8 +14,8 @@ import android.widget.LinearLayout
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProviders
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import com.digital_tectonics.eveminingtimer.MainActivity
-import com.digital_tectonics.eveminingtimer.MiningSetupFragment
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.model.DroneData
 import com.digital_tectonics.eveminingtimer.model.ShipData
@@ -24,9 +23,7 @@ import com.digital_tectonics.eveminingtimer.repo.LocalShipDb
 import com.digital_tectonics.eveminingtimer.repo.ShipEntity
 import com.digital_tectonics.eveminingtimer.ui.view.ShipSummaryView
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 /**
  * DockFragment
@@ -83,7 +80,8 @@ class DockFragment : Fragment() {
             val miningShipView = ShipSummaryView(it, shipEntity,
                     View.OnClickListener {
                         sharedViewModel.setShipData(toShipData(shipEntity))
-                        (activity as MainActivity).setFragment(MiningSetupFragment(), MiningSetupFragment.TAG, R.id.nav_timer_setup)
+                        (activity as MainActivity).setFragment(R.id.nav_timer_setup)
+                        findNavController().navigate(R.id.action_dock_fragment_to_mining_setup_fragment)
                     },
                     sharedViewModel
             )

@@ -38,6 +38,7 @@ ext {
     roomVersion = '2.2.4'
     coroutines = '1.3.3'
     lifecycle = '2.2.0'
+    navigation = '2.2.1'
 }
 
 task clean(type: Delete) {

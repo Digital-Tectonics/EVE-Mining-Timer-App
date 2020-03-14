@@ -20,13 +20,13 @@ import android.view.*
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProviders
+import androidx.navigation.fragment.findNavController
 import com.crashlytics.android.answers.Answers
 import com.crashlytics.android.answers.CustomEvent
 import com.digital_tectonics.eveminingtimer.dialog.DialogUtil
 import com.digital_tectonics.eveminingtimer.model.MiningTarget
 import com.digital_tectonics.eveminingtimer.model.ShipData
 import com.digital_tectonics.eveminingtimer.notification.TimerExpiredReceiver
-import com.digital_tectonics.eveminingtimer.ui.SupportFragment
 import com.digital_tectonics.eveminingtimer.ui.view.CargoHoldManagementView
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.NotificationUtil
@@ -272,7 +272,7 @@ class MiningTimerFragment : Fragment() {
             R.id.action_mining_target -> setupMiningTargetDialog()
             R.id.action_drones_mining -> setupMiningDroneDialog()
             R.id.action_cargo_hold -> setupCargoHoldManagerDialog()
-            R.id.action_remove_ads -> (activity as MainActivity).setFragment(SupportFragment(), SupportFragment.TAG)
+            R.id.action_remove_ads -> findNavController().navigate(R.id.action_mining_timing_fragment_to_support_fragment)
         }
         AnalyticsUtil.sendAnswersEvent("Timer Menu", "Action", item.title.toString())
 

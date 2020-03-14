@@ -1,5 +1,8 @@
 /**
  * Copyright (C) 2019 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
  */
 package com.digital_tectonics.eveminingtimer.util
 
@@ -35,7 +38,7 @@ class AnalyticsUtil {
                 Answers.getInstance().logCustom(CustomEvent(eventName)
                         .putCustomAttribute(attrName, attrData))
             } else {
-                Log.d(TAG, "Analytics: $eventName")
+                Log.d(TAG, "Analytics: $eventName, $attrName: $attrData")
             }
         }
 

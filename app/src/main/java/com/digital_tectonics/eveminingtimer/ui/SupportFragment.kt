@@ -1,3 +1,9 @@
+/**
+ * Copyright (C) 2018 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+ */
 package com.digital_tectonics.eveminingtimer.ui
 
 import android.content.Context
@@ -11,6 +17,7 @@ import com.digital_tectonics.eveminingtimer.BuildConfig
 import com.digital_tectonics.eveminingtimer.MainActivity
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.manager.AdMobManager
+import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.google.android.gms.ads.reward.RewardItem
 import com.google.android.gms.ads.reward.RewardedVideoAd
 import com.google.android.gms.ads.reward.RewardedVideoAdListener
@@ -110,10 +117,7 @@ class SupportFragment : Fragment(R.layout.fragment_support) , RewardedVideoAdLis
     }
 
     override fun onRewardedVideoAdOpened() {
-        if (!BuildConfig.DEBUG) {
-            Answers.getInstance().logCustom(CustomEvent("RewardAd")
-                    .putCustomAttribute("RewardAd", "VideoAdOpened"))
-        }
+        AnalyticsUtil.sendAnswersEvent("RewardAd", "RewardAd", "VideoAdOpened")
     }
 
     override fun onRewardedVideoCompleted() {
@@ -123,13 +127,10 @@ class SupportFragment : Fragment(R.layout.fragment_support) , RewardedVideoAdLis
     override fun onRewarded(rewardItem: RewardItem?) {
         tvThankYou.visibility = View.VISIBLE
         Log.d(TAG, "You received " + rewardItem?.amount + " " + rewardItem?.type + "\n")
-        if (!BuildConfig.DEBUG) {
-            Answers.getInstance().logCustom(CustomEvent("RewardAd")
-                    .putCustomAttribute("RewardAd", "Paidout"))
-        }
+        AnalyticsUtil.sendAnswersEvent("RewardAd", "RewardAd", "Paidout")
         if (interactionListener != null) {
             Log.d(TAG, "Reward Updated")
-            interactionListener!!.onFragmentInteraction(rewardItem?.type)
+            interactionListener?.onFragmentInteraction(rewardItem?.type)
         } else {
             Log.d(TAG, "No Listener")
         }
@@ -137,16 +138,12 @@ class SupportFragment : Fragment(R.layout.fragment_support) , RewardedVideoAdLis
     }
 
     override fun onRewardedVideoStarted() {
-        if (!BuildConfig.DEBUG) {
-            Answers.getInstance().logCustom(CustomEvent("RewardAd")
-                    .putCustomAttribute("RewardAd", "VideoStarted"))
-        }
+        AnalyticsUtil.sendAnswersEvent("RewardAd", "RewardAd", "VideoStarted")
     }
 
     override fun onRewardedVideoAdFailedToLoad(error: Int) {
         if (!BuildConfig.DEBUG) {
-            Answers.getInstance().logCustom(CustomEvent("RewardAd")
-                    .putCustomAttribute("RewardAd", "ErrorLoading"))
+            AnalyticsUtil.sendAnswersEvent("RewardAd", "RewardAd", "ErrorLoading")
             Answers.getInstance().logCustom(CustomEvent("RewardAdError")
                     .putCustomAttribute("ErrorLoading", error))
         } else {

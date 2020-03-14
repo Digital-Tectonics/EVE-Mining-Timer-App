@@ -22,6 +22,13 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.GravityCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProviders
+import androidx.navigation.Navigation.findNavController
+import com.applovin.adview.AppLovinAdView
+import com.applovin.adview.AppLovinAdViewDisplayErrorCode
+import com.applovin.adview.AppLovinAdViewEventListener
+import com.applovin.sdk.AppLovinAd
+import com.applovin.sdk.AppLovinAdDisplayListener
+import com.applovin.sdk.AppLovinAdLoadListener
 import com.digital_tectonics.about.ui.AboutFragment
 import com.digital_tectonics.eveminingtimer.dialog.DialogUtil
 import com.digital_tectonics.eveminingtimer.manager.AdMobManager
@@ -29,8 +36,6 @@ import com.digital_tectonics.eveminingtimer.manager.CompanyDataManager
 import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
 import com.digital_tectonics.eveminingtimer.remote_config.FirebaseKey
 import com.digital_tectonics.eveminingtimer.ui.DockFragment
-import com.digital_tectonics.eveminingtimer.ui.DonationFragment
-import com.digital_tectonics.eveminingtimer.ui.EfficiencyFragment
 import com.digital_tectonics.eveminingtimer.ui.SupportFragment
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
@@ -62,7 +67,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     private lateinit var ringTone: Ringtone
     private var highlightOnStartMenuIndex: Int = 1
     private var currentlySelectedMenuItemId: Int = 0
-    private lateinit var timerFragment: MiningTimerFragment
+//    private lateinit var mainAdView: AppLovinAdView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.AppTheme)
@@ -91,27 +96,75 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             drawer_layout.openDrawer(GravityCompat.START)
         }
 
-        adRequest = AdMobManager.getInstance().requestAd()
+//        adRequest = AdMobManager.getInstance().requestAd()
+//        AdMobManager.getInstance().loadAdToView(mainAdView)
+        // request RewardAd
+        AdMobManager.getInstance().requestRewardAd(this@MainActivity)
+        // AppLovin
+        val adLoadListener = object : AppLovinAdLoadListener {
+            override fun adReceived(ad: AppLovinAd?) {
+                AnalyticsUtil.sendAnswersEvent("AdView", "AppLovinAd", "adReceived")
+                appLovinMainAdView.visibility = View.VISIBLE
+            }
+
+            override fun failedToReceiveAd(errorCode: Int) {
+                AnalyticsUtil.sendAnswersEvent("AdView", "AppLovinAd", "Failed To Receive: $errorCode")
+                appLovinMainAdView.visibility = View.GONE
+            }
+
+        }
+
+        val adDisplayListener = object : AppLovinAdDisplayListener {
+            override fun adHidden(ad: AppLovinAd?) {
+                AnalyticsUtil.sendAnswersEvent("AdView", "AppLovinAd", "adHidden")
+            }
+
+            override fun adDisplayed(ad: AppLovinAd?) {
+                AnalyticsUtil.sendAnswersEvent("AdView", "AppLovinAd", "adDisplayed")
+            }
+        }
+
+        val adEventListiner = object : AppLovinAdViewEventListener {
+            override fun adFailedToDisplay(ad: AppLovinAd?, adView: AppLovinAdView?, code: AppLovinAdViewDisplayErrorCode?) {
+                AnalyticsUtil.sendAnswersEvent("AdView", "AppLovinAd", "Failed: $code")
+                Log.d(TAG, "Failed: $code")
+            }
+
+            override fun adClosedFullscreen(ad: AppLovinAd?, adView: AppLovinAdView?) {
+                AnalyticsUtil.sendAnswersEvent("AdView", "AppLovinAd", "ClosedFullscreen")
+            }
+
+            override fun adOpenedFullscreen(ad: AppLovinAd?, adView: AppLovinAdView?) {
+                AnalyticsUtil.sendAnswersEvent("AdView", "AppLovinAd", "OpenedFullscreen")
+            }
+
+            /**
+             * User Clicked on a Banner ad
+             */
+            override fun adLeftApplication(ad: AppLovinAd?, adView: AppLovinAdView?) {
+                AnalyticsUtil.sendAnswersEvent("AdView", "AppLovinAd", "UserLeftApplication")
+            }
+        }
+        appLovinMainAdView.setAdLoadListener(adLoadListener)
+        appLovinMainAdView.setAdDisplayListener(adDisplayListener)
+        appLovinMainAdView.setAdViewEventListener(adEventListiner)
+        appLovinMainAdView.loadNextAd()
+
         // RingtoneManager.TYPE_NOTIFICATION
         ringTone = RingtoneManager.getRingtone(this@MainActivity, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM))
-        AdMobManager.getInstance().loadAdToView(mainAdView)
-        AdMobManager.getInstance().requestRewardAd(this@MainActivity)
 
         preferences = PreferenceManager.getDefaultSharedPreferences(this@MainActivity)
 
-        val ftBaseFragment = supportFragmentManager.beginTransaction() // Begin the transaction
         val storedShipData = this.let { PrefUtil.getShipData(it) }
         if (storedShipData == null) {
-            ftBaseFragment.add(R.id.fragmentContainer, MiningSetupFragment(), MiningSetupFragment.TAG)
+            findNavController(this, R.id.navHostFragment).navigate(R.id.mining_setup_fragment)
             currentlySelectedMenuItemId = nav_view.menu.findItem(R.id.nav_timer_setup).itemId
             nav_view.menu.findItem(R.id.nav_timer_setup).isChecked = true
-        } else if (supportFragmentManager.backStackEntryCount <= 0) {
+        } else {
             sharedViewModel.setShipData(storedShipData)
-            timerFragment = MiningTimerFragment()
-            ftBaseFragment.add(R.id.fragmentContainer, timerFragment, MiningTimerFragment.TAG)
             onAdTimerFinished()
         }
-        ftBaseFragment.commit()
+
         // For users that open the app second time
         if (PrefUtil.getUserAppUses(this@MainActivity) >= 2 && !PrefUtil.didPromptUserForRatingToday(this@MainActivity)) {
             DialogUtil.showAppRatingDialog(this@MainActivity)
@@ -126,6 +179,9 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
         AnalyticsUtil.sendAnswersEvent("LeftNav", "Clicked", "Opened")
         var hasSwitchFrag = false
+        if (supportFragmentManager.fragments.last() is AboutFragment) {
+            supportFragmentManager.popBackStackImmediate();
+        }
         if (item.itemId != currentlySelectedMenuItemId) {
             hasSwitchFrag = true
 
@@ -133,7 +189,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 R.id.nav_dock -> {
                     handleMainAdView(true)
                     try {
-                        setFragment(DockFragment(), DockFragment.TAG)
+                        findNavController(this, R.id.navHostFragment).navigate(R.id.dock_fragment)
                     } catch (error : UninitializedPropertyAccessException) {
 
                     }
@@ -141,28 +197,23 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 }
                 R.id.nav_timer -> {
                     handleMainAdView(false)
-                    try {
-                        setFragment(timerFragment, MiningTimerFragment.TAG)
-                    } catch (error : UninitializedPropertyAccessException) {
-                        timerFragment = MiningTimerFragment()
-                        setFragment(timerFragment, MiningTimerFragment.TAG)
-                    }
+                    findNavController(this, R.id.navHostFragment).navigate(R.id.mining_timing_fragment)
                 }
                 R.id.nav_timer_setup -> {
                     handleMainAdView(true)
-                    setFragment(MiningSetupFragment.newInstance(), MiningSetupFragment.TAG)
+                    findNavController(this, R.id.navHostFragment).navigate(R.id.mining_setup_fragment)
                 }
                 R.id.nav_efficiency_score -> {
                     handleMainAdView(false)
-                    setFragment(EfficiencyFragment(), EfficiencyFragment.TAG)
+                    findNavController(this, R.id.navHostFragment).navigate(R.id.mining_efficiency_fragment)
                 }
                 R.id.nav_settings -> {
                     handleMainAdView(true)
-                    setFragment(SettingsFragment(), SettingsFragment.TAG)
+                    findNavController(this, R.id.navHostFragment).navigate(R.id.settings_fragment)
                 }
                 R.id.nav_support -> {
                     handleMainAdView(true)
-                    setFragment(SupportFragment(), SupportFragment.TAG)
+                    findNavController(this, R.id.navHostFragment).navigate(R.id.support_fragment)
                 }
                 R.id.nav_rate_app -> {
                     drawer_layout.closeDrawers()
@@ -194,16 +245,20 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 }
                 R.id.nav_donation -> {
                     handleMainAdView(true)
-                    setFragment(DonationFragment(), DonationFragment.TAG)
+                    findNavController(this, R.id.navHostFragment).navigate(R.id.donation_fragment)
                 }
                 R.id.nav_about -> {
+                    // TODO: Move this to a Nav graph system
                     handleMainAdView(true)
-                    setFragment(AboutFragment.newInstance(getDrawable(R.mipmap.ic_launcher_round), getString(R.string.company_name),
+                    val target = AboutFragment.newInstance(getDrawable(R.mipmap.ic_launcher_round), getString(R.string.company_name),
                             getString(R.string.company_website), applicationContext?.let { PrefUtil.getVersionName(it) },
                             AppConstants.APP_STORE_URL, Intent(applicationContext, WebActivity::class.java),
                             CompanyDataManager.emailCompanyIntent(applicationContext), AnalyticsUtil.getAnswerInstance()
-                            ), AboutFragment.TAG)
+                            )
                     setNavBarTitle(R.string.action_about)
+                    val ftLeftNav = supportFragmentManager.beginTransaction() // Begin the transaction
+                    ftLeftNav.add(R.id.navHostFragment, target, AboutFragment.TAG).addToBackStack(AboutFragment.TAG)
+                    ftLeftNav.commit()
                 }
             }
         }
@@ -224,6 +279,10 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         Log.d(TAG, "Ad Visibility: " + mainAdView.visibility.toString())
     }
 
+    override fun onSupportNavigateUp() =
+            findNavController(this, R.id.navHostFragment).navigateUp()
+
+
     override fun onPause() {
         super.onPause()
         if (System.currentTimeMillis() < preferences.getLong(AppConstants.AD_PAUSE, 0)) {
@@ -241,11 +300,10 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         editor.apply()
     }
 
-    fun setFragment(target : Fragment, tag : String) {
-        setFragment(target, tag, 0)
-    }
-
-    fun setFragment(target : Fragment, tag : String, leftNavId : Int) {
+    /**
+     * Used to set the Left Hand Nav to the right value
+     */
+    fun setFragment(leftNavId : Int) {
         if (leftNavId != 0) {
             nav_view.setCheckedItem(leftNavId)
             currentlySelectedMenuItemId = leftNavId
@@ -257,9 +315,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             }
 //            nav_view.menu.findItem(leftNavId).isChecked = true
         }
-        val ftLeftNav = supportFragmentManager.beginTransaction() // Begin the transaction
-        ftLeftNav.replace(R.id.fragmentContainer, target, tag)
-        ftLeftNav.commit()
     }
 
     fun setNavBarTitle(titleId: Int?) {
@@ -307,7 +362,9 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     private fun onAdTimerFinished() {
         Log.d(TAG, "Ad Switched out")
         timerAdCount = AppConstants.AD_INTERVAL
-        mainAdView.loadAd(adRequest)
+        // TODO: Make RC'ed
+//        mainAdView.loadAd(adRequest)
+        appLovinMainAdView.loadNextAd()
         startAdTimer()
     }
 
@@ -351,13 +408,11 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         Log.d(TAG, "BackStack Count: " + supportFragmentManager.backStackEntryCount)
         if (supportFragmentManager.fragments.last() is MiningTimerFragment) {
             super.onBackPressed()
+        } else if (supportFragmentManager.fragments.last() is AboutFragment) {
+            supportFragmentManager.popBackStack();
         } else {
             handleMainAdView(false)
-            try {
-                setFragment(timerFragment, MiningTimerFragment.TAG)
-            } catch (error : UninitializedPropertyAccessException) {
-                setFragment(MiningTimerFragment(), MiningTimerFragment.TAG)
-            }
+            findNavController(this, R.id.navHostFragment).navigate(R.id.mining_timing_fragment)
             val menuItem = nav_view.menu.findItem(R.id.nav_timer)
             menuItem.isChecked = true
             currentlySelectedMenuItemId = menuItem.itemId

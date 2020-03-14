@@ -9,16 +9,16 @@ package com.digital_tectonics.eveminingtimer
 import android.content.Context
 import android.os.Bundle
 import android.preference.PreferenceManager
-import com.google.android.material.snackbar.Snackbar
-import androidx.fragment.app.Fragment
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
 import android.widget.CheckBox
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
+import androidx.navigation.fragment.findNavController
 import com.digital_tectonics.eveminingtimer.databinding.FragmentMiningSetupBinding
 import com.digital_tectonics.eveminingtimer.model.DroneData
 import com.digital_tectonics.eveminingtimer.model.MiningTarget
@@ -28,6 +28,7 @@ import com.digital_tectonics.eveminingtimer.util.DroneMath
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import com.digital_tectonics.eveminingtimer.viewmodels.SetupViewModel
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
+import com.google.android.material.snackbar.Snackbar
 import com.google.gson.Gson
 import kotlinx.android.synthetic.main.fragment_mining_setup.*
 
@@ -178,7 +179,8 @@ class MiningSetupFragment : Fragment() {
                 sharedViewModel.setShipData(shipSetupInfo)
                 AnalyticsUtil.sendAnswersEvent("DroneMining", "DroneMining", view::class.java.simpleName)
                 closeKeyboard()
-                (activity as MainActivity).setFragment(MiningTimerFragment(), MiningTimerFragment.TAG, R.id.nav_timer)
+                findNavController().navigate(R.id.mining_timing_fragment)
+//                (activity as MainActivity).setFragment(MiningTimerFragment(), MiningTimerFragment.TAG, R.id.nav_timer)
             } else {
                 val snackbar = Snackbar.make(view, R.string.something_is_off_check_your_setup, Snackbar.LENGTH_LONG)
                 snackbar.show()

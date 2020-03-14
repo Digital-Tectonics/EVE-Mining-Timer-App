@@ -1,20 +1,27 @@
+/**
+ * Copyright (C) 2018 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+ */
 package com.digital_tectonics.eveminingtimer.ui
 
 import android.content.res.XmlResourceParser
 import android.os.Bundle
-import androidx.fragment.app.Fragment
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.digital_tectonics.eveminingtimer.MainActivity
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.interfaces.IRowClickListener
 import com.digital_tectonics.eveminingtimer.model.MiningObject
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
+import kotlin.math.floor
 
 /**
  * EfficiencyFragment
@@ -97,9 +104,11 @@ class EfficiencyFragment : Fragment(), IRowClickListener {
     private fun updateSelectedMiningObjectType(objectType: MiningObject) {
         tvOreType.text = objectType.name
         tvOreUnitSize.text = getString(R.string.x_m3, objectType.cargoSize)
-        val nonTimingData = PrefUtil.getMiningNonTimeData(activity!!.baseContext)
-        if (objectType.cargoSize.toFloat() > 0) {
-            tvEfficiencyScore.text = getString(R.string.x_percent, (Math.floor(nonTimingData[1] / objectType.cargoSize.toDouble()) * objectType.cargoSize.toDouble() / nonTimingData[1] * 100).toString())
+        activity?.baseContext?.let {
+            val nonTimingData = PrefUtil.getMiningNonTimeData(it)
+            if (objectType.cargoSize.toFloat() > 0) {
+                tvEfficiencyScore.text = getString(R.string.x_percent, (floor(nonTimingData[1] / objectType.cargoSize.toDouble()) * objectType.cargoSize.toDouble() / nonTimingData[1] * 100).toString())
+            }
         }
     }
 }

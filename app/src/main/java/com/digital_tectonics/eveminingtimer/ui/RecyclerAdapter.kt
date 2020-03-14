@@ -1,11 +1,17 @@
+/**
+ * Copyright (C) 2019 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+ */
 package com.digital_tectonics.eveminingtimer.ui
 
-import androidx.recyclerview.widget.RecyclerView
 import android.util.Log
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.inflate
 import com.digital_tectonics.eveminingtimer.interfaces.IRowClickListener
@@ -17,7 +23,7 @@ import com.digital_tectonics.eveminingtimer.model.MiningObject
  * @author Daniel Randall on 4/5/2019
  */
 class RecyclerAdapter( private var rowClickListener: IRowClickListener, private var oreData: ArrayList<MiningObject>) : RecyclerView.Adapter<RecyclerAdapter.RowHolder>()  {
-    private val TAG: String = RecyclerAdapter::class.java.simpleName
+
     private var selectedRow = 0 // By default the first Row is selected
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RowHolder {
@@ -78,6 +84,7 @@ class RecyclerAdapter( private var rowClickListener: IRowClickListener, private 
         }
 
         companion object {
+            val TAG: String = RecyclerAdapter::class.java.simpleName
         }
     }
 }

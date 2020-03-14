@@ -8,6 +8,7 @@ package com.digital_tectonics.eveminingtimer
 
 import android.app.Application
 import android.util.Log
+import com.applovin.sdk.AppLovinSdk
 import com.crashlytics.android.Crashlytics
 import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
 import com.digital_tectonics.eveminingtimer.repo.LocalShipDb
@@ -48,7 +49,14 @@ class EVEMiningTimerApplication : Application() {
         // Setup Remote Config Firebase
         RemoteConfigManager.getInstance()
 
-//        AppLovinSdk.initializeSdk(this)
+        // TODO: RC this
+        AppLovinSdk.initializeSdk(this)
+        if (BuildConfig.DEBUG) {
+            val appLovin = AppLovinSdk.getInstance(this)
+            appLovin.settings.setVerboseLogging(true)
+            // Look for "AppLovinSdk" tag
+        }
+
         PrefUtil.setUserAppUses(applicationContext)
 
 //        NotificationUtil.createNotificationChannel(this,

@@ -8,11 +8,11 @@ package com.digital_tectonics.eveminingtimer
 
 import android.content.res.AssetManager
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
 import android.util.Log
 import android.view.View
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.appcompat.app.AppCompatActivity
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 
 /**
@@ -46,7 +46,7 @@ class WebActivity : AppCompatActivity() {
         }
         AnalyticsUtil.sendAnswersEvent("WebActivity", destinationLabel, "Opened")
 
-        webBrowser = findViewById<WebView>(R.id.webView)
+        webBrowser = findViewById(R.id.webView)
         webBrowser.loadUrl(destinationUrl) // Loads the Website to the Screen
         webBrowser.setLayerType(View.LAYER_TYPE_SOFTWARE, null) // Hardware accelerated canvas rendering is not supported in Chromium WebView
 

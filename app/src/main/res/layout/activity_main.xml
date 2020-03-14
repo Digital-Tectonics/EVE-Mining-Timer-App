@@ -27,10 +27,21 @@
 			app:layout_constraintVertical_bias="1.0"
 			app:srcCompat="@drawable/background_amarr_720" />
 
+<!-- AppLovin Ads must have width and height set -->
+		<com.applovin.adview.AppLovinAdView
+			android:id="@+id/appLovinMainAdView"
+			android:layout_width="match_parent"
+			android:layout_height="50dp"
+			android:visibility="gone"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintTop_toTopOf="parent" />
+
 		<com.google.android.gms.ads.AdView
 			android:id="@+id/mainAdView"
 			android:layout_width="0dp"
 			android:layout_height="wrap_content"
+			android:visibility="gone"
 			ads:adSize="SMART_BANNER"
 			ads:adUnitId="ca-app-pub-2172108039355131/5284256123"
 			app:layout_constraintEnd_toEndOf="parent"
@@ -48,10 +59,10 @@
 			android:contentInsetStart="0dp"
 			android:minHeight="?attr/actionBarSize"
 			android:theme="?attr/actionBarTheme"
-			app:layout_constraintBottom_toTopOf="@+id/fragmentContainer"
+			app:layout_constraintBottom_toTopOf="@+id/navHostFragment"
 			app:layout_constraintEnd_toEndOf="parent"
 			app:layout_constraintStart_toStartOf="parent"
-			app:layout_constraintTop_toBottomOf="@+id/mainAdView">
+			app:layout_constraintTop_toBottomOf="@+id/appLovinMainAdView">
 
 			<androidx.constraintlayout.widget.ConstraintLayout
 				android:layout_width="match_parent"
@@ -88,15 +99,17 @@
 			</androidx.constraintlayout.widget.ConstraintLayout>
 		</androidx.appcompat.widget.Toolbar>
 
-		<FrameLayout
-			android:id="@+id/fragmentContainer"
+		<fragment
+			android:id="@+id/navHostFragment"
+			android:name="androidx.navigation.fragment.NavHostFragment"
 			android:layout_width="0dp"
 			android:layout_height="0dp"
+			app:layout_constraintLeft_toLeftOf="parent"
+			app:layout_constraintRight_toRightOf="parent"
+			app:layout_constraintTop_toBottomOf="@+id/toolbar"
 			app:layout_constraintBottom_toBottomOf="parent"
-			app:layout_constraintEnd_toEndOf="parent"
-			app:layout_constraintHorizontal_bias="0.5"
-			app:layout_constraintStart_toStartOf="parent"
-			app:layout_constraintTop_toBottomOf="@+id/toolbar" />
+			app:defaultNavHost="true"
+			app:navGraph="@navigation/nav_graph" />
 
 	</androidx.constraintlayout.widget.ConstraintLayout>
 
