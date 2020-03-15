@@ -11,6 +11,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
+import androidx.core.widget.NestedScrollView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProviders
 import androidx.lifecycle.lifecycleScope
@@ -23,6 +24,7 @@ import com.digital_tectonics.eveminingtimer.repo.LocalShipDb
 import com.digital_tectonics.eveminingtimer.repo.ShipEntity
 import com.digital_tectonics.eveminingtimer.ui.view.ShipSummaryView
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 import kotlinx.coroutines.launch
 
 /**
@@ -42,6 +44,7 @@ class DockFragment : Fragment() {
     private lateinit var sharedViewModel: SharedViewModel
     private lateinit var localShipDb: LocalShipDb
     private lateinit var listShips: LinearLayout
+    private lateinit var newShipFAB: ExtendedFloatingActionButton
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -58,7 +61,23 @@ class DockFragment : Fragment() {
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         val view = inflater.inflate(R.layout.fragment_dock, container, false)
-        listShips = view.findViewById(R.id.listShips)
+        val shipScrollView = view.findViewById<NestedScrollView>(R.id.shipScrollView)
+        listShips = shipScrollView.findViewById(R.id.listShips)
+
+        newShipFAB = view.findViewById(R.id.newShipFAB)
+        newShipFAB.visibility = View.GONE // Temp
+        newShipFAB.setOnClickListener {
+            (activity as MainActivity).setFragment(R.id.nav_timer_setup)
+            findNavController().navigate(R.id.action_dock_fragment_to_mining_setup_fragment)
+        }
+
+        shipScrollView.setOnScrollChangeListener { v: NestedScrollView?, scrollX: Int, scrollY: Int, oldScrollX: Int, oldScrollY: Int ->
+            if (scrollY > 0) {
+                newShipFAB.shrink();
+            } else {
+                newShipFAB.extend();
+            }
+        }
 
         return view
     }
@@ -78,6 +97,11 @@ class DockFragment : Fragment() {
     private fun addShipToDock(shipEntity: ShipEntity) {
         this.context?.let {
             val miningShipView = ShipSummaryView(it, shipEntity,
+                    View.OnClickListener {
+                        sharedViewModel.setShipData(toShipData(shipEntity))
+                        (activity as MainActivity).setFragment(R.id.nav_timer)
+                        findNavController().navigate(R.id.action_dock_fragment_to_mining_timing_fragment)
+                    },
                     View.OnClickListener {
                         sharedViewModel.setShipData(toShipData(shipEntity))
                         (activity as MainActivity).setFragment(R.id.nav_timer_setup)

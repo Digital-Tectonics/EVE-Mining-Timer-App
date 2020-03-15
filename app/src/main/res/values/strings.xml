@@ -82,6 +82,9 @@
     <string name="tap_a_star">Tap a star to rate on Google Play</string>
     <string name="not_now">Not Now</string>
 
+	<!-- Ship -->
+	<string name="add_ship" translatable="false">Add Ship</string>
+
     <!-- UI Text -->
     <string name="loading">Loading...</string>
     <string name="watch_ad">Watch Ad</string>

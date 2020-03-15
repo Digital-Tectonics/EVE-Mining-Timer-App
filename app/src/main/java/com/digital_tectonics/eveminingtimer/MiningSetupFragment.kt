@@ -40,10 +40,6 @@ import kotlinx.android.synthetic.main.fragment_mining_setup.*
 class MiningSetupFragment : Fragment() {
     companion object {
         val TAG: String = MiningSetupFragment::class.java.simpleName
-
-        fun newInstance(): MiningSetupFragment {
-            return MiningSetupFragment()
-        }
     }
 
     private var isFirstResume = true

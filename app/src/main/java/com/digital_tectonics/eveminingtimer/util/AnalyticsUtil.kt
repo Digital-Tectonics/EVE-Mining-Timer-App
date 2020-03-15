@@ -6,11 +6,12 @@
  */
 package com.digital_tectonics.eveminingtimer.util
 
+import android.content.Context
+import android.os.Bundle
 import android.util.Log
-import com.crashlytics.android.answers.Answers
-import com.crashlytics.android.answers.CustomEvent
 import com.crashlytics.android.answers.PurchaseEvent
 import com.digital_tectonics.eveminingtimer.BuildConfig
+import com.google.firebase.analytics.FirebaseAnalytics
 import java.math.BigDecimal
 
 /**
@@ -22,9 +23,18 @@ class AnalyticsUtil {
     companion object {
         private val TAG: String = AnalyticsUtil::class.java.simpleName
 
-        fun getAnswerInstance(): Answers? {
-            if (!BuildConfig.DEBUG) {
-                return Answers.getInstance()
+        private lateinit var firebaseAnalytics: FirebaseAnalytics
+
+        /**
+         * This is required to be set before [FirebaseAnalytics] will work
+         */
+        fun setFirebaseAnalyticsInstance(context: Context) {
+            firebaseAnalytics = FirebaseAnalytics.getInstance(context)
+        }
+
+        fun getAnalyticsInstance(): FirebaseAnalytics? {
+            if (!BuildConfig.DEBUG && ::firebaseAnalytics.isInitialized) {
+                return firebaseAnalytics
             }
             return null
         }
@@ -34,29 +44,36 @@ class AnalyticsUtil {
          * @JvmStatic is needed to allow Java to utilize the static function
          */
         @JvmStatic fun sendAnswersEvent(eventName: String, attrName: String, attrData: String) {
-            if (!BuildConfig.DEBUG) {
-                Answers.getInstance().logCustom(CustomEvent(eventName)
-                        .putCustomAttribute(attrName, attrData))
+            if (!BuildConfig.DEBUG && ::firebaseAnalytics.isInitialized) {
+                val bundle = Bundle()
+                bundle.putString(attrName, attrData)
+//                bundle.putString(FirebaseAnalytics.Param.)
+                firebaseAnalytics.logEvent(eventName, bundle)
+//                firebaseAnalytics.logCustom(CustomEvent(eventName)
+//                        .putCustomAttribute(attrName, attrData))
             } else {
                 Log.d(TAG, "Analytics: $eventName, $attrName: $attrData")
             }
         }
 
         @JvmStatic fun sendAnswersPurchase(itemPrice: BigDecimal) {
-            if (!BuildConfig.DEBUG) {
-                Answers.getInstance().logPurchase(PurchaseEvent()
-                        .putItemPrice(itemPrice))
+            if (!BuildConfig.DEBUG && ::firebaseAnalytics.isInitialized) {
+//                .logPurchase(PurchaseEvent()
+//                        .putItemPrice(itemPrice))
+                val bundle = Bundle()
+                bundle.putString(FirebaseAnalytics.Param.ITEM_NAME, itemPrice.toString())
+                firebaseAnalytics.logEvent(FirebaseAnalytics.Event.ECOMMERCE_PURCHASE, bundle)
             } else {
                 Log.d(TAG, "Purchase: $itemPrice")
             }
         }
 
         @JvmStatic fun sendAnswersPurchaseEvent(purchaseEvent: PurchaseEvent) {
-            if (!BuildConfig.DEBUG) {
-                Answers.getInstance().logPurchase(purchaseEvent)
-            } else {
-                Log.d(TAG, "Purchase: $purchaseEvent")
-            }
+//            if (!BuildConfig.DEBUG && ::firebaseAnalytics.isInitialized) {
+//                firebaseAnalytics.logPurchase(purchaseEvent)
+//            } else {
+//                Log.d(TAG, "Purchase: $purchaseEvent")
+//            }
         }
 
         //TODO: Add a func that has a state for handling logs while in debug

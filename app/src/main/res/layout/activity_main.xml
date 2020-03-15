@@ -31,11 +31,12 @@
 		<com.applovin.adview.AppLovinAdView
 			android:id="@+id/appLovinMainAdView"
 			android:layout_width="match_parent"
-			android:layout_height="50dp"
+			android:layout_height="wrap_content"
 			android:visibility="gone"
 			app:layout_constraintEnd_toEndOf="parent"
 			app:layout_constraintStart_toStartOf="parent"
-			app:layout_constraintTop_toTopOf="parent" />
+			app:layout_constraintTop_toTopOf="parent"
+			tools:visibility="visible" />
 
 		<com.google.android.gms.ads.AdView
 			android:id="@+id/mainAdView"
@@ -46,7 +47,8 @@
 			ads:adUnitId="ca-app-pub-2172108039355131/5284256123"
 			app:layout_constraintEnd_toEndOf="parent"
 			app:layout_constraintStart_toStartOf="parent"
-			app:layout_constraintTop_toTopOf="parent" />
+			app:layout_constraintTop_toTopOf="parent"
+			tools:visibility="visible" />
 
 		<androidx.appcompat.widget.Toolbar
 			android:id="@+id/toolbar"

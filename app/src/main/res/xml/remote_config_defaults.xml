@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <defaultsMap>
 	<entry>
-		<key>isAdShown</key>
+		<key>isDockShown</key>
 		<value>true</value>
 	</entry>
 	<entry>
-		<key>isHomeShown</key>
-		<value>false</value>
+		<key>isDonationShown</key>
+		<value>true</value>
 	</entry>
 	<entry>
 		<key>isStoreShown</key>
 		<value>false</value>
+	</entry>
+	<entry>
+		<key>areAdsShown</key>
+		<value>true</value>
 	</entry>
 </defaultsMap>

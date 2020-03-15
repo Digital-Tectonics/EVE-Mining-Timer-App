@@ -1,3 +1,9 @@
+/**
+ * Copyright (C) 2018 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+ */
 package com.digital_tectonics.eveminingtimer.manager;
 
 import android.app.Activity;
@@ -58,6 +64,9 @@ public class RemoteConfigManager {
 	 */
 	public void fetchRemoteConfigData(Activity activity) {
 		long fetchTimeout = 43200L; // this is the default that Firebase uses
+		if (BuildConfig.DEBUG) {
+			fetchTimeout = 10L;
+		}
 		FirebaseRemoteConfigSettings configSettings;
 		configSettings = new FirebaseRemoteConfigSettings.Builder().build();
 

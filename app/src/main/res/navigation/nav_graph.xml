@@ -14,6 +14,10 @@
 		<action
 			android:id="@+id/action_dock_fragment_to_mining_setup_fragment"
 			app:destination="@id/mining_setup_fragment" />
+
+		<action
+			android:id="@+id/action_dock_fragment_to_mining_timing_fragment"
+			app:destination="@id/mining_timing_fragment" />
 	</fragment>
 
 	<fragment

@@ -27,9 +27,10 @@ class ShipSummaryView : ConstraintLayout {
     private var shipEntity: ShipEntity? = null
     private lateinit var bookmarkButton: ImageView
 
-    constructor(context: Context) : this(context, null, null, null)
-    constructor(context: Context, shipEntity: ShipEntity?, clickListener: OnClickListener?,
-                sharedViewModel: SharedViewModel?) : super(context, null, 0) {
+    constructor(context: Context) : this(context, null, null, null,null)
+    constructor(context: Context, shipEntity: ShipEntity?, SelectShipListener: OnClickListener?,
+                editShipLister: OnClickListener?, sharedViewModel: SharedViewModel?) :
+            super(context, null, 0) {
         this.shipEntity = shipEntity
         val view = LayoutInflater.from(context).inflate(R.layout.view_ship_summary, this, true)
         view.findViewById<TextView>(R.id.tvShipName).text = shipEntity?.shipName
@@ -41,11 +42,12 @@ class ShipSummaryView : ConstraintLayout {
             28606 -> shipImage.setImageResource(R.drawable.item_28606)
         }
 
-        view.setOnClickListener(clickListener)
+        view.setOnClickListener(SelectShipListener)
         if (shipEntity?.canDelete == true) {
             // TODO: Allow for deleting ships
         }
-        view.findViewById<ImageView>(R.id.imgEdit).setOnClickListener(clickListener)
+        // Edit Button Setup
+        view.findViewById<ImageView>(R.id.imgEdit).setOnClickListener(editShipLister)
         bookmarkButton = view.findViewById(R.id.imgBookmark)
         bookmarkButton.setOnClickListener {
             shipEntity?.run {

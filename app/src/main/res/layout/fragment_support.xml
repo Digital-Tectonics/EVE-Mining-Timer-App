@@ -55,12 +55,12 @@
 
     <Button
         android:id="@+id/buttonReward"
+	    style="@style/GreenLargeButton"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginEnd="16dp"
         android:layout_marginStart="16dp"
         android:layout_marginTop="24dp"
-        android:background="@android:color/holo_green_dark"
         android:paddingEnd="8dp"
         android:paddingStart="8dp"
         android:text="@string/watch_ad"
@@ -76,7 +76,7 @@
         android:layout_marginEnd="24dp"
         android:layout_marginStart="24dp"
         android:layout_marginTop="16dp"
-        android:text="TextView"
+        android:text=""
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

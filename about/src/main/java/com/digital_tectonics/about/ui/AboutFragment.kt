@@ -16,8 +16,8 @@ import android.view.ViewGroup
 import android.view.animation.AlphaAnimation
 import android.view.animation.AnimationUtils
 import android.widget.ImageView
-import android.widget.ScrollView
 import android.widget.TextView
+import androidx.core.widget.NestedScrollView
 import androidx.fragment.app.Fragment
 import com.digital_tectonics.about.R
 import com.digital_tectonics.about.utils.AboutUtils
@@ -92,7 +92,7 @@ class AboutFragment : Fragment(), View.OnClickListener {
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         val view = inflater.inflate(R.layout.fragment_about, container, false)
         val animation = AnimationUtils.loadAnimation(context, R.anim.about_show_animation)
-        val scrollAbout = view.findViewById<ScrollView>(R.id.scroll_about)
+        val scrollAbout = view.findViewById<NestedScrollView>(R.id.scroll_about)
         scrollAbout.startAnimation(animation)
 
         val tvCardAboutShop = view.findViewById<TextView>(R.id.tvCardAboutShop)
@@ -173,6 +173,9 @@ class AboutFragment : Fragment(), View.OnClickListener {
         analyticsInstance?.logEvent(TAG, bundle)
     }
 
+    /**
+     * Set the App Icon to be displayed on this Fragment
+     */
     fun setAppIcon(icon: Drawable?) {
         this.appIcon = icon
     }

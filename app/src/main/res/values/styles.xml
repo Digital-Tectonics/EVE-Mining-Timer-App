@@ -1,34 +1,34 @@
 <resources>
     <!-- The launcher theme. It sets the main window background to the launch_screen drawable -->
-    <style name="AppTheme.Launcher" parent="Theme.AppCompat.NoActionBar">
-	<item name="android:windowBackground">@drawable/launch_screen</item>
-	<!-- Optional, on Android 5+ you can modify the colorPrimaryDark color to match the windowBackground color for further branding-->
-	<item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-	<item name="windowActionBar">false</item>
-	<item name="windowNoTitle">true</item>
-	<!-- Required to Show Preference XML in Activity -->
-	<item name="preferenceTheme">@style/PreferenceThemeOverlay.v14.Material</item>
-</style>
-    <!-- Base application theme. -->
-    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
-        <!-- Customize your theme here. -->
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorAccent">@color/colorAccent</item>
-        <item name="windowActionBar">false</item>
-        <item name="windowNoTitle">true</item>
-    </style>
+	<style name="AppTheme.Launcher" parent="Theme.MaterialComponents.NoActionBar">
+		<item name="android:windowBackground">@drawable/launch_screen</item>
+		<!-- Optional, on Android 5+ you can modify the colorPrimaryDark color to match the windowBackground color for further branding-->
+		<item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+		<item name="windowActionBar">false</item>
+		<item name="windowNoTitle">true</item>
+		<!-- Required to Show Preference XML in Activity -->
+		<item name="preferenceTheme">@style/PreferenceThemeOverlay.v14.Material</item>
+	</style>
+	<!-- Base application theme. -->
+	<style name="AppTheme" parent="Theme.MaterialComponents.Light.DarkActionBar">
+		<!-- Customize your theme here. -->
+		<item name="colorPrimary">@color/colorPrimary</item>
+		<item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+		<item name="colorAccent">@color/colorAccent</item>
+		<item name="windowActionBar">false</item>
+		<item name="windowNoTitle">true</item>
+	</style>
 
-    <style name="PreferenceSettings" parent="AppTheme">
-        <item name="android:textColor">@color/white</item>
-        <item name="android:textColorPrimary">@color/white</item>
-        <item name="android:textColorSecondary">@color/white</item>
-        <item name="android:preferenceStyle">@style/PreferenceThemeOverlayWhite</item>
-    </style>
+	<style name="PreferenceSettings" parent="AppTheme">
+		<item name="android:textColor">@color/white</item>
+		<item name="android:textColorPrimary">@color/white</item>
+		<item name="android:textColorSecondary">@color/white</item>
+		<item name="android:preferenceStyle">@style/PreferenceThemeOverlayWhite</item>
+	</style>
 
-    <style name="NavDraw" parent="Widget.Design.NavigationView">
-        <item name="android:textColor">@color/darker_gray</item>
-        <item name="android:textColorPrimary">@color/darker_gray</item>
+	<style name="NavDraw" parent="Widget.Design.NavigationView">
+		<item name="android:textColor">@color/darker_gray</item>
+		<item name="android:textColorPrimary">@color/darker_gray</item>
         <item name="android:textColorSecondary">@color/darker_gray</item>
     </style>
 
@@ -52,7 +52,12 @@
 <!--        <item name="android:progressTint">@color/purple</item>-->
 <!--    </style>-->
 
-    <style name="InputTitles">
+<!-- Green Background Color Overlay -->
+	<style name="GreenButtonThemeOverlay">
+		<item name="colorPrimary">@color/colorAccent</item>
+	</style>
+
+	<style name="InputTitles">
         <item name="android:textColor">@color/white</item>
     </style>
 
@@ -87,6 +92,35 @@
     <style name="PreferenceThemeOverlayWhite" parent="PreferenceThemeOverlay">
         <item name="android:textColor">@color/white</item>
     </style>
+
+	<style name="GreenLargeButton" parent="Widget.MaterialComponents.Button">
+		<item name="materialThemeOverlay">@style/GreenButtonThemeOverlay</item>
+		<item name="android:textAppearance">@style/TextAppearance.MaterialComponents.Subtitle1</item>
+		<item name="android:paddingStart">24dp</item>
+		<item name="android:paddingEnd">24dp</item>
+		<item name="android:textColor">@android:color/white</item>
+	</style>
+
+	<style name="GreenLargeCapsButton" parent="GreenLargeButton">
+		<item name="android:textAllCaps">true</item>
+	</style>
+
+	<style name="GreenLargeBoldButton" parent="GreenLargeCapsButton">
+		<item name="android:textStyle">bold</item>
+	</style>
+
+	<style name="StopFAB">
+		<item name="backgroundTint">@color/red</item>
+		<item name="srcCompat">@drawable/ic_stop</item>
+		<item name="tint">@color/white</item>
+		<item name="contentDescription">@string/stop</item>
+	</style>
+
+	<style name="ExtendedFAB">
+		<item name="backgroundTint">@color/colorAccent</item>
+		<item name="android:textColor">@color/white</item>
+		<item name="iconTint">@color/white</item>
+	</style>
 
 	<!-- InAppPurchase -->
 	<style name="PurchaseLabels" parent="@android:style/TextAppearance.Medium">

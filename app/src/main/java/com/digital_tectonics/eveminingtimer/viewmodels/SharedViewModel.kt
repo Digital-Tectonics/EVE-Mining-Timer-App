@@ -9,12 +9,14 @@ package com.digital_tectonics.eveminingtimer.viewmodels
 import android.app.Application
 import android.os.CountDownTimer
 import android.util.Log
-import androidx.lifecycle.*
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.viewModelScope
 import com.digital_tectonics.eveminingtimer.model.MiningTarget
 import com.digital_tectonics.eveminingtimer.model.MiningTimerDisplay
 import com.digital_tectonics.eveminingtimer.model.ShipData
 import com.digital_tectonics.eveminingtimer.repo.LocalShipDb
-import com.digital_tectonics.eveminingtimer.repo.ShipEntity
 import kotlinx.coroutines.launch
 
 /**
@@ -54,7 +56,6 @@ class SharedViewModel(application: Application) : AndroidViewModel(application) 
 
     init {
         Log.d(TAG, "Shared VM Started")
-
     }
 
     /**
@@ -130,6 +131,8 @@ class SharedViewModel(application: Application) : AndroidViewModel(application) 
 
     /**
      * Allows a ship to be Bookmarked, or not
+     * @param shipId [Int]
+     * @param isBookmarked [Boolean]
      */
     fun bookmarkShip(shipId: Int, isBookmarked: Boolean) = viewModelScope.launch {
         shipData.updateShipById(shipId, isBookmarked)

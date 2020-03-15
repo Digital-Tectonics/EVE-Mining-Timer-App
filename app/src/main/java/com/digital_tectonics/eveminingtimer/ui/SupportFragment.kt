@@ -11,8 +11,6 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import androidx.fragment.app.Fragment
-import com.crashlytics.android.answers.Answers
-import com.crashlytics.android.answers.CustomEvent
 import com.digital_tectonics.eveminingtimer.BuildConfig
 import com.digital_tectonics.eveminingtimer.MainActivity
 import com.digital_tectonics.eveminingtimer.R
@@ -28,7 +26,7 @@ import kotlinx.android.synthetic.main.fragment_support.*
  *
  * @author Daniel Randall on 10/27/18.
  */
-class SupportFragment : Fragment(R.layout.fragment_support) , RewardedVideoAdListener {
+class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdListener {
     companion object {
         val TAG: String = SupportFragment::class.java.simpleName
     }
@@ -54,7 +52,7 @@ class SupportFragment : Fragment(R.layout.fragment_support) , RewardedVideoAdLis
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         if (activity is MainActivity) {
-            (activity as MainActivity).setNavBarTitle(R.string.action_rewards)
+            (activity as MainActivity).setNavBarTitle(R.string.action_support)
         }
         rewardedVideoAd = AdMobManager.getInstance().rewardedVideoAd
         rewardedVideoAd.rewardedVideoAdListener = this
@@ -67,10 +65,7 @@ class SupportFragment : Fragment(R.layout.fragment_support) , RewardedVideoAdLis
         }
 
         buttonReward.setOnClickListener {
-            if (!BuildConfig.DEBUG) {
-                Answers.getInstance().logCustom(CustomEvent("RewardAd")
-                        .putCustomAttribute("RewardAd", "Opened"))
-            }
+            AnalyticsUtil.sendAnswersEvent("RewardAd", "RewardAd", "Opened")
             buttonReward.isEnabled = false
             if (rewardedVideoAd.isLoaded) {
                 rewardedVideoAd.show()
@@ -142,11 +137,9 @@ class SupportFragment : Fragment(R.layout.fragment_support) , RewardedVideoAdLis
     }
 
     override fun onRewardedVideoAdFailedToLoad(error: Int) {
-        if (!BuildConfig.DEBUG) {
-            AnalyticsUtil.sendAnswersEvent("RewardAd", "RewardAd", "ErrorLoading")
-            Answers.getInstance().logCustom(CustomEvent("RewardAdError")
-                    .putCustomAttribute("ErrorLoading", error))
-        } else {
+        AnalyticsUtil.sendAnswersEvent("RewardAd", "RewardAd", "ErrorLoading")
+        AnalyticsUtil.sendAnswersEvent("RewardAdError", "ErrorLoading", error.toString())
+        if (BuildConfig.DEBUG) {
             Log.e(TAG, "Error: $error")
         }
         requestNewRewardAd()
