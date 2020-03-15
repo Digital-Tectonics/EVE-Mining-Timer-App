@@ -19,11 +19,10 @@ import android.widget.ImageView
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.fragment.app.Fragment
-import com.crashlytics.android.answers.Answers
-import com.crashlytics.android.answers.CustomEvent
 import com.digital_tectonics.about.R
 import com.digital_tectonics.about.utils.AboutUtils
 import com.google.android.material.floatingactionbutton.FloatingActionButton
+import com.google.firebase.analytics.FirebaseAnalytics
 
 /**
  * AboutFragment
@@ -44,7 +43,7 @@ class AboutFragment : Fragment(), View.OnClickListener {
          * TODO: Reduce the required inputs
          */
         fun newInstance(appIcon: Drawable?, companyName: String, urlCompany: String, version: String?, urlMarket: String,
-                        privacyPolicyIntent: Intent, emailIntent: Intent, answers: Answers?): AboutFragment {
+                        privacyPolicyIntent: Intent, emailIntent: Intent, analytics: FirebaseAnalytics?): AboutFragment {
             val fragment = AboutFragment()
 
             fragment.setAppIcon(appIcon)
@@ -58,14 +57,14 @@ class AboutFragment : Fragment(), View.OnClickListener {
             }
             fragment.arguments = bundle
 
-            fragment.answersInstance = answers
+            fragment.analyticsInstance = analytics
 
             return fragment
         }
 
         fun newInstance(appIcon: Drawable?, companyName: String, urlCompany: String, version: String?,
                         urlMarket: String, privacyPolicyIntent: Intent, emailAddress: String,
-                        emailSubject: String, answers: Answers?): AboutFragment {
+                        emailSubject: String, analytics: FirebaseAnalytics?): AboutFragment {
             val fragment = AboutFragment()
 
             fragment.setAppIcon(appIcon)
@@ -80,7 +79,7 @@ class AboutFragment : Fragment(), View.OnClickListener {
             }
             fragment.arguments = bundle
 
-            fragment.answersInstance = answers
+            fragment.analyticsInstance = analytics
 
             return fragment
         }
@@ -88,7 +87,7 @@ class AboutFragment : Fragment(), View.OnClickListener {
     private var appIcon: Drawable? = null
     var intentPrivacyPolicy: Intent = Intent()
     var intentEmail: Intent = Intent()
-    var answersInstance: Answers? = null
+    var analyticsInstance: FirebaseAnalytics? = null
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         val view = inflater.inflate(R.layout.fragment_about, container, false)
@@ -169,8 +168,9 @@ class AboutFragment : Fragment(), View.OnClickListener {
             }
         }
         startActivity(selectedIntent)
-        answersInstance?.logCustom(CustomEvent(TAG).putCustomAttribute("Destination", view.id.toString()))
-//                sendAnswersEvent(TAG, "Destination", view.id.toString())
+        val bundle = Bundle()
+        bundle.putString("Destination", view.id.toString())
+        analyticsInstance?.logEvent(TAG, bundle)
     }
 
     fun setAppIcon(icon: Drawable?) {
