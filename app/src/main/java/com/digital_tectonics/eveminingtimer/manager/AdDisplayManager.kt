@@ -14,11 +14,11 @@ import androidx.constraintlayout.widget.ConstraintLayout
 import com.applovin.adview.AppLovinAdView
 import com.applovin.adview.AppLovinAdViewDisplayErrorCode
 import com.applovin.adview.AppLovinAdViewEventListener
-import com.applovin.adview.AppLovinIncentivizedInterstitial
 import com.applovin.sdk.AppLovinAd
 import com.applovin.sdk.AppLovinAdDisplayListener
 import com.applovin.sdk.AppLovinAdLoadListener
 import com.applovin.sdk.AppLovinSdkUtils
+import com.digital_tectonics.eveminingtimer.BuildConfig
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 
 /**
@@ -36,7 +36,11 @@ object AdDisplayManager {
 
     private lateinit var mainAdView: View
     private lateinit var bannerAppLovinAdView: AppLovinAdView
-    private lateinit var rewardedVideoAd: AppLovinIncentivizedInterstitial
+//    private lateinit var rewardedVideoAd: AppLovinIncentivizedInterstitial
+    // Is there an Ad to be shown to the user
+    private var hasAdToShow: Boolean = false
+    // Does the view want Ads to be shown
+    private var isViewRequestAdsShown = false
 
     /**
      * Set this first
@@ -47,7 +51,7 @@ object AdDisplayManager {
             true -> {
                 mainAdView = adView
                 // AppLovin doesn't have a testing only setup
-//                if (!BuildConfig.DEBUG) {
+                if (!BuildConfig.DEBUG) {
                     val baseHeight: Int = if (AppLovinSdkUtils.isTablet(adView.context)) { BANNER_HEIGHT_TABLET } else BANNER_HEIGHT_PHONE
                     val heightInPx = AppLovinSdkUtils.dpToPx(adView.context, baseHeight)
                     mainAdView.layoutParams = ConstraintLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, heightInPx)
@@ -55,11 +59,10 @@ object AdDisplayManager {
                     if (willLoadAd) {
                         (mainAdView as AppLovinAdView).loadNextAd()
                     }
-//                }
+                }
             }
             false -> {
                 // TODO: For AdMob
-
             }
         }
     }
@@ -69,16 +72,22 @@ object AdDisplayManager {
      */
     fun handleMainBannerAdView(willHide : Boolean, isShowingAds: Boolean) {
         Log.d(TAG, "isShowingAds: $isShowingAds")
-        if (isShowingAds) {
-            if (willHide) {
-                mainAdView.visibility = View.GONE
+        if (::mainAdView.isInitialized) {
+            if (isShowingAds) {
+                isViewRequestAdsShown = !willHide
+                if (!willHide && hasAdToShow) {
+                    mainAdView.visibility = View.VISIBLE
+                } else {
+                    mainAdView.visibility = View.GONE
+                }
+                AdMobManager.getInstance().toggleShowingAds(!willHide)
             } else {
-                mainAdView.visibility = View.VISIBLE
+                isViewRequestAdsShown = isShowingAds
+                AdMobManager.getInstance().toggleShowingAds(false)
+                mainAdView.visibility = View.GONE
             }
-            AdMobManager.getInstance().toggleShowingAds(!willHide)
         } else {
-            AdMobManager.getInstance().toggleShowingAds(false)
-            mainAdView.visibility = View.GONE
+            Log.d(TAG, "mainAdView not set")
         }
     }
 
@@ -87,8 +96,8 @@ object AdDisplayManager {
      * TODO: Make this more generic
      */
     fun setupRewardedVideoAd(activity: Activity) {
-        rewardedVideoAd = AppLovinIncentivizedInterstitial.create(activity)
-        rewardedVideoAd.preload(null)
+//        rewardedVideoAd = AppLovinIncentivizedInterstitial.create(activity)
+//        rewardedVideoAd.preload(null)
 
     }
 
@@ -104,11 +113,15 @@ object AdDisplayManager {
         val adLoadListener = object : AppLovinAdLoadListener {
             override fun adReceived(ad: AppLovinAd?) {
                 AnalyticsUtil.sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "adReceived")
-                mainAdView.visibility = View.VISIBLE
+                hasAdToShow = true
+                if (isViewRequestAdsShown) {
+                    mainAdView.visibility = View.VISIBLE
+                }
             }
 
             override fun failedToReceiveAd(errorCode: Int) {
                 AnalyticsUtil.sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "Failed To Receive: $errorCode")
+                hasAdToShow = false
                 mainAdView.visibility = View.GONE
             }
         }

@@ -625,28 +625,31 @@ class MiningTimerFragment : Fragment() {
         if (!isReset) {
             // If user doesn't want the cargo hold reset on timer do it on tap
             context?.let {
-                val customView = CargoHoldManagementView(it, null)
-                customView.setCurrentVolume(currentCargoHoldUsage)
-                val neutralButtonListener = { dialog: DialogInterface, which: Int ->
-                    currentCargoHoldUsage = 0
-                    progressHoldPercentage.progress = currentCargoHoldUsage
-                    Log.d(TAG, "Percentage: " + ((currentCargoHoldUsage / progressHoldPercentage.max.toDouble() * 100).toInt()))
-                    tvHoldPercentage.text = getString(R.string.x_percent, ((currentCargoHoldUsage / progressHoldPercentage.max.toDouble() * 100).toInt()).toString())
-                }
-                val positiveButtonListener = { dialog: DialogInterface, which: Int ->
-                    AnalyticsUtil.sendAnswersEvent("CargoHoldUpdate", "Update", "Clicked")
-                    customView.setUpdatedVolume(-1)
-                    if (customView.isValidate()) {
-                        // TODO: Look at refactoring the follow cargohold process into a fun
-                        currentCargoHoldUsage = customView.getUpdatedVolume()
+                sharedViewModel.currentShipData.value?.let { shipData ->
+                    val customView = CargoHoldManagementView(it, shipData)
+                    customView.setCurrentVolume(currentCargoHoldUsage)
+                    // Setup Empty Option
+                    val neutralButtonListener = { dialog: DialogInterface, which: Int ->
+                        currentCargoHoldUsage = 0
                         progressHoldPercentage.progress = currentCargoHoldUsage
                         Log.d(TAG, "Percentage: " + ((currentCargoHoldUsage / progressHoldPercentage.max.toDouble() * 100).toInt()))
                         tvHoldPercentage.text = getString(R.string.x_percent, ((currentCargoHoldUsage / progressHoldPercentage.max.toDouble() * 100).toInt()).toString())
-                        // TODO: Look at updating Timer
                     }
+                    val positiveButtonListener = { dialog: DialogInterface, which: Int ->
+                        AnalyticsUtil.sendAnswersEvent("CargoHoldUpdate", "Update", "Clicked")
+                        customView.setUpdatedVolume(-1)
+                        if (customView.isValidate()) {
+                            // TODO: Look at refactoring the follow cargohold process into a fun
+                            currentCargoHoldUsage = customView.getUpdatedVolume()
+                            progressHoldPercentage.progress = currentCargoHoldUsage
+                            Log.d(TAG, "Percentage: " + ((currentCargoHoldUsage / progressHoldPercentage.max.toDouble() * 100).toInt()))
+                            tvHoldPercentage.text = getString(R.string.x_percent, ((currentCargoHoldUsage / progressHoldPercentage.max.toDouble() * 100).toInt()).toString())
+                            // TODO: Look at updating Timer
+                        }
+                    }
+                    DialogUtil.createAlertDialog3OptionCustomView(it, R.string.cargo_hold_management, customView,
+                            R.string.empty, neutralButtonListener, R.string.update, positiveButtonListener)
                 }
-                DialogUtil.createAlertDialog3OptionCustomView(it, R.string.cargo_hold_management, customView,
-                        R.string.empty, neutralButtonListener, R.string.update, positiveButtonListener)
             }
         } else {
             if (progressHoldPercentage.progress == 0) {

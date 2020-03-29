@@ -14,7 +14,6 @@ import android.os.Bundle
 import android.os.CountDownTimer
 import android.preference.PreferenceManager
 import android.util.Log
-import android.view.Menu
 import android.view.MenuItem
 import android.view.WindowManager
 import androidx.appcompat.app.AppCompatActivity
@@ -60,13 +59,18 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     private lateinit var ringTone: Ringtone
     private var highlightOnStartMenuIndex: Int = 1
     private var currentlySelectedMenuItemId: Int = 0
-//    private lateinit var mainAdView: AppLovinAdView
+
+    private lateinit var toolbar: androidx.appcompat.widget.Toolbar
 
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.AppTheme)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-        setSupportActionBar(findViewById(R.id.toolbar))
+        toolbar = findViewById(R.id.toolbar)
+        setSupportActionBar(toolbar)
+        toolbar.setNavigationOnClickListener {
+            drawer_layout.openDrawer(GravityCompat.START)
+        }
         sharedViewModel = ViewModelProviders.of(this).get(SharedViewModel::class.java)
         // Remote Config navigation
 //        val isDockShown = RemoteConfigManager.getInstance().getBoolean(FirebaseKey.DOCK_SHOWN)
@@ -85,17 +89,16 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             CompanyDataManager.emailCompany(this@MainActivity)
         }
 
-        leftNavBtn.setOnClickListener {
-            drawer_layout.openDrawer(GravityCompat.START)
-        }
-
         // TODO: Include AdMob into AdDisplayManager
 //        adRequest = AdMobManager.getInstance().requestAd()
 //        AdMobManager.getInstance().loadAdToView(mainAdView)
         // request RewardAd
         AdMobManager.getInstance().requestRewardAd(this@MainActivity)
         // AppLovin
-        AdDisplayManager.setMainBannerAdView(appLovinMainAdView)
+//        AdDisplayManager.setMainBannerAdView(appLovinMainAdView)
+        // Chartboost
+        chartboostMainAdBanner.cache()
+        chartboostMainAdBanner.show()
         // RingtoneManager.TYPE_NOTIFICATION
         ringTone = RingtoneManager.getRingtone(this@MainActivity, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM))
 
@@ -115,11 +118,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         if (PrefUtil.getUserAppUses(this@MainActivity) >= 2 && !PrefUtil.didPromptUserForRatingToday(this@MainActivity)) {
             DialogUtil.showAppRatingDialog(this@MainActivity)
         }
-    }
-
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menuInflater.inflate(R.menu.menu_main, menu)
-        return true
     }
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
@@ -264,11 +262,12 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     }
 
     fun setNavBarTitle(titleId: Int?) {
-        val titleString = titleId?.let { getString(it) }?: ""
+        val titleString = titleId?.let { getString(it) } ?: ""
         setNavBarTitle(titleString)
     }
 
-    fun setNavBarTitle(titleText: String) {
+    private fun setNavBarTitle(titleText: String) {
+//        toolbar.title = titleText
         tvTitle.text = titleText
     }
 

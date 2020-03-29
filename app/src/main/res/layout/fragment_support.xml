@@ -64,6 +64,7 @@
         android:paddingEnd="8dp"
         android:paddingStart="8dp"
         android:text="@string/watch_ad"
+	    android:enabled="false"
         android:textAppearance="@style/TextAppearance.AppCompat.Title.Inverse"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

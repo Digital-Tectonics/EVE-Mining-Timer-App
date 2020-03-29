@@ -25,7 +25,7 @@ class ShipSummaryView : ConstraintLayout {
         val TAG: String = ShipSummaryView::class.java.simpleName
     }
     private var shipEntity: ShipEntity? = null
-    private lateinit var bookmarkButton: ImageView
+    private var bookmarkButton: ImageView
 
     constructor(context: Context) : this(context, null, null, null,null)
     constructor(context: Context, shipEntity: ShipEntity?, SelectShipListener: OnClickListener?,

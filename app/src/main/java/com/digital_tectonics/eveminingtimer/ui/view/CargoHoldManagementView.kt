@@ -7,11 +7,10 @@
 package com.digital_tectonics.eveminingtimer.ui.view
 
 import android.content.Context
-import androidx.constraintlayout.widget.ConstraintLayout
-import android.util.AttributeSet
 import android.view.LayoutInflater
+import androidx.constraintlayout.widget.ConstraintLayout
 import com.digital_tectonics.eveminingtimer.R
-import com.digital_tectonics.eveminingtimer.util.PrefUtil
+import com.digital_tectonics.eveminingtimer.model.ShipData
 import kotlinx.android.synthetic.main.view_cargo_hold_management.view.*
 
 /**
@@ -19,7 +18,10 @@ import kotlinx.android.synthetic.main.view_cargo_hold_management.view.*
  *
  * @author Daniel Randall on 3/23/2019
  */
-class CargoHoldManagementView(context: Context, attrs: AttributeSet?) : ConstraintLayout(context, attrs) {
+class CargoHoldManagementView(
+        context: Context,
+        private val currentShipData: ShipData
+) : ConstraintLayout(context) {
     companion object {
         private val TAG: String = CargoHoldManagementView::class.java.simpleName
     }
@@ -31,8 +33,9 @@ class CargoHoldManagementView(context: Context, attrs: AttributeSet?) : Constrai
     init {
         LayoutInflater.from(context).inflate(R.layout.view_cargo_hold_management, this, true)
         // Switch this to use the [ShareViewModel] data
-        cargoHoldMaxVolume = PrefUtil.getCargoHoldVolume(context)
+        cargoHoldMaxVolume = currentShipData.cargoHoldVolume
         tvCargoHoldValue.text = cargoHoldMaxVolume.toString()
+//        etUpdateHoldStorage.updateInputValue(currentShipData.)
 //        var editText = etUpdateHoldStorage.getEditText()
 //        editText.addTextChangedListener(TextWatcher())
     }

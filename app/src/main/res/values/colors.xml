@@ -8,6 +8,7 @@
     <color name="icon_color">@android:color/black</color>
 
     <color name="black">@android:color/black</color>
+	<color name="nearly_black">#212121</color>
     <color name="darker_gray">#605F5F</color>
     <color name="gray">@android:color/darker_gray</color>
     <color name="light_gray">#d4d4d4</color>
