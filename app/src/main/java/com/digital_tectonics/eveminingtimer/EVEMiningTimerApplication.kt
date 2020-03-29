@@ -42,7 +42,7 @@ class EVEMiningTimerApplication : Application() {
         } else {
             // Actual ca-app-pub-2172108039355131~5570035461
             MobileAds.initialize(this, "ca-app-pub-2172108039355131~5570035461")
-            AnalyticsUtil.setFirebaseAnalyticsInstance(this)
+//            AnalyticsUtil.setFirebaseAnalyticsInstance(this)
             Fabric.with(this, Crashlytics())
             AnalyticsUtil.sendAnswersEvent("Opened App", "AppUsage", "Opened")
             AnalyticsUtil.sendAnswersEvent("Device Type", "Tablet", isTablet().toString())

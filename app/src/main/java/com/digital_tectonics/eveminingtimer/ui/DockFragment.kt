@@ -11,6 +11,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.core.widget.NestedScrollView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProviders
@@ -23,6 +24,7 @@ import com.digital_tectonics.eveminingtimer.model.ShipData
 import com.digital_tectonics.eveminingtimer.repo.LocalShipDb
 import com.digital_tectonics.eveminingtimer.repo.ShipEntity
 import com.digital_tectonics.eveminingtimer.ui.view.ShipSummaryView
+import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 import kotlinx.coroutines.launch
@@ -63,7 +65,16 @@ class DockFragment : Fragment() {
         val view = inflater.inflate(R.layout.fragment_dock, container, false)
         val shipScrollView = view.findViewById<NestedScrollView>(R.id.shipScrollView)
         listShips = shipScrollView.findViewById(R.id.listShips)
-
+        val instructionLabel = view.findViewById<TextView>(R.id.instructionLabel)
+        context?.let {
+            if (!PrefUtil.getDockInstructionDisplay(it)) {
+                instructionLabel.visibility = View.GONE
+            } else if (!PrefUtil.getInstructionDisplay(it)) {
+                instructionLabel.visibility = View.GONE
+            } else {
+                PrefUtil.setDockInstructionDisplay(it)
+            }
+        }
         newShipFAB = view.findViewById(R.id.newShipFAB)
         newShipFAB.visibility = View.GONE // Temp
         newShipFAB.setOnClickListener {

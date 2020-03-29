@@ -4,10 +4,22 @@
 	android:layout_width="match_parent"
 	android:layout_height="match_parent">
 
+	<TextView
+		android:id="@+id/instructionLabel"
+		style="@style/GreenLargeBoldText"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:text="@string/tap_a_ship_to_start"
+		app:layout_constraintTop_toTopOf="parent"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintEnd_toEndOf="parent"/>
+
 	<androidx.core.widget.NestedScrollView
 		android:id="@+id/shipScrollView"
 		android:layout_width="match_parent"
-		android:layout_height="match_parent">
+		android:layout_height="0dp"
+		app:layout_constraintTop_toBottomOf="@+id/instructionLabel"
+		app:layout_constraintBottom_toBottomOf="parent">
 
 		<LinearLayout
 			android:id="@+id/listShips"

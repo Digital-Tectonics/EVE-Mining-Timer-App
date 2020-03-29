@@ -32,6 +32,7 @@
     <string name="time_until_target_gone">TIME UNTIL TARGET GONE</string>
     <string name="final_cycle">Final Cycle</string>
 
+	<string name="tap_a_ship_to_start" translatable="false">Tap a Ship To Start</string>
     <string name="tap_to_start">Tap To Start</string>
     <string name="tap_to_refresh">Tap To Refresh</string>
 

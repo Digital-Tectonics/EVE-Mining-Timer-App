@@ -65,10 +65,14 @@ class PrefUtil {
         const val LASER_CYCLE_TIME = "LASER_CYCLE_TIME"
         const val CARGO_HOLD_USAGE = "CARGO_HOLD_USAGE"
 
+        // Timed States
+        const val DOCK_INSTRUCTION_TEXT = "DOCK_INSTRUCTION_TEXT"
+
         // Settings
         const val MINING_TARGET_CAPACITY_CHECK = "MINING_TARGET_CAPACITY_CHECK"
         const val CARGO_RESET_ON_STOP = "CARGO_RESET_ON_STOP"
         const val ALERT_ON_CYCLE = "ALERT_ON_CYCLE"
+        const val INSTRUCTION_TEXT = "INSTRUCTION_TEXT"
 
         fun getUserAppUses(context: Context): Int {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
@@ -272,9 +276,27 @@ class PrefUtil {
             return preferences.getInt(CARGO_HOLD_USAGE, 0)
         }
 
+        fun setDockInstructionDisplay(context: Context) {
+            val editor = PreferenceManager.getDefaultSharedPreferences(context).edit()
+            editor.putBoolean(DOCK_INSTRUCTION_TEXT, false)
+            editor.apply()
+        }
+
+        fun getDockInstructionDisplay(context: Context): Boolean {
+            val preferences = PreferenceManager.getDefaultSharedPreferences(context)
+            return preferences.getBoolean(DOCK_INSTRUCTION_TEXT, true)
+        }
+
+        /* Settings */
+
         fun getAlertOnCycle(context: Context): Boolean {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
             return preferences.getBoolean(ALERT_ON_CYCLE, false)
+        }
+
+        fun getInstructionDisplay(context: Context): Boolean {
+            val preferences = PreferenceManager.getDefaultSharedPreferences(context)
+            return preferences.getBoolean(INSTRUCTION_TEXT, true)
         }
 
         /**

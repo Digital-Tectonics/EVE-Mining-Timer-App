@@ -9,6 +9,8 @@ package com.digital_tectonics.eveminingtimer.util
 import android.content.Context
 import android.os.Bundle
 import android.util.Log
+import com.crashlytics.android.answers.Answers
+import com.crashlytics.android.answers.CustomEvent
 import com.crashlytics.android.answers.PurchaseEvent
 import com.digital_tectonics.eveminingtimer.BuildConfig
 import com.google.firebase.analytics.FirebaseAnalytics
@@ -16,6 +18,7 @@ import java.math.BigDecimal
 
 /**
  * AnalyticsUtil
+ * May 4, 2020 is the last day of the Answers Event system
  *
  * @author Daniel Randall on 3/30/2019
  */
@@ -24,6 +27,13 @@ class AnalyticsUtil {
         private val TAG: String = AnalyticsUtil::class.java.simpleName
 
         private lateinit var firebaseAnalytics: FirebaseAnalytics
+
+        fun getAnswerInstance(): Answers? {
+            if (!BuildConfig.DEBUG) {
+                return Answers.getInstance()
+            }
+            return null
+        }
 
         /**
          * This is required to be set before [FirebaseAnalytics] will work
@@ -44,25 +54,33 @@ class AnalyticsUtil {
          * @JvmStatic is needed to allow Java to utilize the static function
          */
         @JvmStatic fun sendAnswersEvent(eventName: String, attrName: String, attrData: String) {
-            if (!BuildConfig.DEBUG && ::firebaseAnalytics.isInitialized) {
-                val bundle = Bundle()
-                bundle.putString(attrName, attrData)
+//            if (!BuildConfig.DEBUG && ::firebaseAnalytics.isInitialized) {
+            if (!BuildConfig.DEBUG) {
+                if (::firebaseAnalytics.isInitialized) {
+                    val bundle = Bundle()
+                    bundle.putString(attrName, attrData)
 //                bundle.putString(FirebaseAnalytics.Param.)
-                firebaseAnalytics.logEvent(eventName, bundle)
-//                firebaseAnalytics.logCustom(CustomEvent(eventName)
-//                        .putCustomAttribute(attrName, attrData))
+                    firebaseAnalytics.logEvent(eventName, bundle)
+                } else {
+                    Answers.getInstance().logCustom(CustomEvent(eventName)
+                            .putCustomAttribute(attrName, attrData))
+                }
             } else {
                 Log.d(TAG, "Analytics: $eventName, $attrName: $attrData")
             }
         }
 
         @JvmStatic fun sendAnswersPurchase(itemPrice: BigDecimal) {
-            if (!BuildConfig.DEBUG && ::firebaseAnalytics.isInitialized) {
-//                .logPurchase(PurchaseEvent()
-//                        .putItemPrice(itemPrice))
-                val bundle = Bundle()
-                bundle.putString(FirebaseAnalytics.Param.ITEM_NAME, itemPrice.toString())
-                firebaseAnalytics.logEvent(FirebaseAnalytics.Event.ECOMMERCE_PURCHASE, bundle)
+//            if (!BuildConfig.DEBUG && ::firebaseAnalytics.isInitialized) {
+            if (!BuildConfig.DEBUG) {
+                if (::firebaseAnalytics.isInitialized) {
+                    val bundle = Bundle()
+                    bundle.putString(FirebaseAnalytics.Param.ITEM_NAME, itemPrice.toString())
+                    firebaseAnalytics.logEvent(FirebaseAnalytics.Event.ECOMMERCE_PURCHASE, bundle)
+                } else {
+                    Answers.getInstance().logPurchase(PurchaseEvent()
+                            .putItemPrice(itemPrice))
+                }
             } else {
                 Log.d(TAG, "Purchase: $itemPrice")
             }
@@ -70,10 +88,11 @@ class AnalyticsUtil {
 
         @JvmStatic fun sendAnswersPurchaseEvent(purchaseEvent: PurchaseEvent) {
 //            if (!BuildConfig.DEBUG && ::firebaseAnalytics.isInitialized) {
-//                firebaseAnalytics.logPurchase(purchaseEvent)
-//            } else {
-//                Log.d(TAG, "Purchase: $purchaseEvent")
-//            }
+            if (!BuildConfig.DEBUG) {
+                Answers.getInstance().logPurchase(purchaseEvent)
+            } else {
+                Log.d(TAG, "Purchase: $purchaseEvent")
+            }
         }
 
         //TODO: Add a func that has a state for handling logs while in debug
