@@ -8,7 +8,7 @@ package com.digital_tectonics.eveminingtimer
 
 import android.app.Application
 import android.util.Log
-import com.chartboost.sdk.Chartboost
+import com.applovin.sdk.AppLovinSdk
 import com.crashlytics.android.Crashlytics
 import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
 import com.digital_tectonics.eveminingtimer.repo.LocalShipDb
@@ -51,14 +51,14 @@ class EVEMiningTimerApplication : Application() {
         RemoteConfigManager.getInstance()
 
         // TODO: RC this
-//        AppLovinSdk.initializeSdk(this)
-//        if (BuildConfig.DEBUG) {
-//            val appLovin = AppLovinSdk.getInstance(this)
-//            appLovin.settings.setVerboseLogging(true)
-//            // Look for "AppLovinSdk" tag
-//        }
+        AppLovinSdk.initializeSdk(this)
+        if (BuildConfig.DEBUG) {
+            val appLovin = AppLovinSdk.getInstance(this)
+            appLovin.settings.setVerboseLogging(true)
+            // Look for "AppLovinSdk" tag
+        }
         // Chartboost
-        Chartboost.startWithAppId(this, "5e702b04288b430a4dcb281f", "004ae89af53dbab5df090651a38499c8b72e5999")
+//        Chartboost.startWithAppId(this, "5e702b04288b430a4dcb281f", "004ae89af53dbab5df090651a38499c8b72e5999")
 
         PrefUtil.setUserAppUses(applicationContext)
 

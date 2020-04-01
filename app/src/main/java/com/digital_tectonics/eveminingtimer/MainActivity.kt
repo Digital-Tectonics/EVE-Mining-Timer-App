@@ -95,10 +95,11 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         // request RewardAd
         AdMobManager.getInstance().requestRewardAd(this@MainActivity)
         // AppLovin
-//        AdDisplayManager.setMainBannerAdView(appLovinMainAdView)
-        // Chartboost
-        chartboostMainAdBanner.cache()
-        chartboostMainAdBanner.show()
+        AdDisplayManager.setMainBannerAdView(appLovinMainAdView)
+//        // Chartboost
+//        chartboostMainAdBanner.cache()
+//        chartboostMainAdBanner.show()
+
         // RingtoneManager.TYPE_NOTIFICATION
         ringTone = RingtoneManager.getRingtone(this@MainActivity, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM))
 
