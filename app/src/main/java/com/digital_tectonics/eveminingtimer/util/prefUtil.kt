@@ -124,7 +124,7 @@ class PrefUtil {
 
         fun getTimerLength(context: Context): Array<Long> {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
-            val miningOutputVolume: Int = if (preferences.getString(MINING_TARGET_DATA, "").isNotEmpty()) {
+            val miningOutputVolume: Int = if (!preferences.getString(MINING_TARGET_DATA, "").isNullOrEmpty()) {
                 val miningTargetInfo = getMiningTargetData(context)
                 miningTargetInfo.targetCapacity
             } else {

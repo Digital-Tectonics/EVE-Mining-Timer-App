@@ -21,6 +21,7 @@ import androidx.core.view.GravityCompat
 import androidx.lifecycle.ViewModelProviders
 import androidx.navigation.Navigation.findNavController
 import com.digital_tectonics.about.ui.AboutFragment
+import com.digital_tectonics.about.utils.AboutDataManager
 import com.digital_tectonics.eveminingtimer.dialog.DialogUtil
 import com.digital_tectonics.eveminingtimer.manager.AdDisplayManager
 import com.digital_tectonics.eveminingtimer.manager.AdMobManager
@@ -195,15 +196,17 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 R.id.nav_about -> {
                     // TODO: Move this to a Nav graph system
                     AdDisplayManager.handleMainBannerAdView(true, isShowingAds)
-                    val target = AboutFragment.newInstance(getDrawable(R.mipmap.ic_launcher_round), getString(R.string.company_name),
-                            getString(R.string.company_website), applicationContext?.let { PrefUtil.getVersionName(it) },
-                            AppConstants.APP_STORE_URL, Intent(applicationContext, WebActivity::class.java),
-                            CompanyDataManager.emailCompanyIntent(applicationContext), AnalyticsUtil.getAnalyticsInstance()
-                            )
+
+                    if (!AboutDataManager.isPopulated)  {
+                        AboutDataManager.setAboutData(
+                                getDrawable(R.mipmap.ic_launcher_round), getString(R.string.company_name),
+                                getString(R.string.company_website), PrefUtil.getVersionName(this) ,
+                                AppConstants.APP_STORE_URL, Intent(applicationContext, WebActivity::class.java),
+                                CompanyDataManager.emailCompanyIntent(applicationContext), AnalyticsUtil.getAnalyticsInstance()
+                        )
+                    }
                     setNavBarTitle(R.string.action_about)
-                    val ftLeftNav = supportFragmentManager.beginTransaction() // Begin the transaction
-                    ftLeftNav.add(R.id.navHostFragment, target, AboutFragment.TAG).addToBackStack(AboutFragment.TAG)
-                    ftLeftNav.commit()
+                    findNavController(this, R.id.navHostFragment).navigate(R.id.about_fragment)
                 }
             }
         }
@@ -335,8 +338,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         Log.d(TAG, "BackStack Count: " + supportFragmentManager.backStackEntryCount)
         if (supportFragmentManager.fragments.last() is MiningTimerFragment) {
             super.onBackPressed()
-        } else if (supportFragmentManager.fragments.last() is AboutFragment) {
-            supportFragmentManager.popBackStack();
         } else {
             AdDisplayManager.handleMainBannerAdView(false, isShowingAds)
             findNavController(this, R.id.navHostFragment).navigate(R.id.mining_timing_fragment)

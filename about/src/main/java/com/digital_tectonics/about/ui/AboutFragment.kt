@@ -7,7 +7,6 @@
 package com.digital_tectonics.about.ui
 
 import android.content.Intent
-import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -20,9 +19,8 @@ import android.widget.TextView
 import androidx.core.widget.NestedScrollView
 import androidx.fragment.app.Fragment
 import com.digital_tectonics.about.R
-import com.digital_tectonics.about.utils.AboutUtils
+import com.digital_tectonics.about.utils.AboutDataManager
 import com.google.android.material.floatingactionbutton.FloatingActionButton
-import com.google.firebase.analytics.FirebaseAnalytics
 
 /**
  * AboutFragment
@@ -38,56 +36,9 @@ class AboutFragment : Fragment(), View.OnClickListener {
         const val ARG_MARKET_URL = "URL"
         const val ARG_COMPANY_EMAIL = "ARG_COMPANY_EMAIL"
         const val ARG_COMPANY_EMAIL_SUBJECT = "ARG_COMPANY_EMAIL_SUBJECT"
-
-        /**
-         * TODO: Reduce the required inputs
-         */
-        fun newInstance(appIcon: Drawable?, companyName: String, urlCompany: String, version: String?, urlMarket: String,
-                        privacyPolicyIntent: Intent, emailIntent: Intent, analytics: FirebaseAnalytics?): AboutFragment {
-            val fragment = AboutFragment()
-
-            fragment.setAppIcon(appIcon)
-            fragment.intentPrivacyPolicy = privacyPolicyIntent
-            fragment.intentEmail = emailIntent
-            val bundle = Bundle().apply {
-                putString(ARG_COMPANY, companyName)
-                putString(ARG_COMPANY_URL, urlCompany)
-                putString(ARG_VERSION, version)
-                putString(ARG_MARKET_URL, urlMarket)
-            }
-            fragment.arguments = bundle
-
-            fragment.analyticsInstance = analytics
-
-            return fragment
-        }
-
-        fun newInstance(appIcon: Drawable?, companyName: String, urlCompany: String, version: String?,
-                        urlMarket: String, privacyPolicyIntent: Intent, emailAddress: String,
-                        emailSubject: String, analytics: FirebaseAnalytics?): AboutFragment {
-            val fragment = AboutFragment()
-
-            fragment.setAppIcon(appIcon)
-            fragment.intentPrivacyPolicy = privacyPolicyIntent
-            fragment.intentEmail = AboutUtils.emailCompanyIntent(emailAddress, emailSubject)
-            val bundle = Bundle().apply {
-                putString(ARG_COMPANY, companyName)
-                putString(ARG_COMPANY_URL, urlCompany)
-                putString(ARG_VERSION, version)
-                putString(ARG_MARKET_URL, urlMarket)
-                putString(ARG_COMPANY_EMAIL, emailAddress)
-            }
-            fragment.arguments = bundle
-
-            fragment.analyticsInstance = analytics
-
-            return fragment
-        }
     }
-    private var appIcon: Drawable? = null
-    var intentPrivacyPolicy: Intent = Intent()
-    var intentEmail: Intent = Intent()
-    var analyticsInstance: FirebaseAnalytics? = null
+
+    private var designedByText: String? = ""
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         val view = inflater.inflate(R.layout.fragment_about, container, false)
@@ -107,7 +58,7 @@ class AboutFragment : Fragment(), View.OnClickListener {
         tvCardAboutSourceLicenses.setOnClickListener(this)
 
         val appIconView = view.findViewById<ImageView>(R.id.imgCardAbout)
-        appIconView.setImageDrawable(appIcon)
+        appIconView.setImageDrawable(AboutDataManager.appIcon)
         val fab = view.findViewById<FloatingActionButton>(R.id.fabAboutShare)
         fab.setOnClickListener(this)
 
@@ -116,11 +67,18 @@ class AboutFragment : Fragment(), View.OnClickListener {
         alphaAnimation.startOffset = 600
 
         val tvAboutVersion = view.findViewById<TextView>(R.id.tvAboutVersion)
-        tvAboutVersion.text = arguments?.getString(ARG_VERSION)
+//        tvAboutVersion.text = arguments?.getString(ARG_VERSION)
+        tvAboutVersion.text = AboutDataManager.version
         tvAboutVersion.startAnimation(alphaAnimation)
 
         val tvDesignedBy = view.findViewById<TextView>(R.id.tvDesignedBy)
-        tvDesignedBy.text = getString(R.string.app_designed_by_x, arguments?.getString(ARG_COMPANY))
+        arguments?.getString(ARG_COMPANY)
+        designedByText = if (arguments != null) {
+            arguments?.getString(ARG_COMPANY)
+        } else {
+            AboutDataManager.companyName
+        }
+        tvDesignedBy.text = getString(R.string.app_designed_by_x, designedByText)
 
         return view
     }
@@ -129,23 +87,25 @@ class AboutFragment : Fragment(), View.OnClickListener {
         var selectedIntent = Intent()
         when (view.id) {
             R.id.tvCardAboutShop -> { // Rate App on Google Play Store
-                selectedIntent.data = Uri.parse(arguments?.getString(ARG_MARKET_URL))
+//                selectedIntent.data = Uri.parse(arguments?.getString(ARG_MARKET_URL))
+                selectedIntent.data = Uri.parse(AboutDataManager.urlPlayStore)
                 selectedIntent.action = Intent.ACTION_VIEW
             }
 
             R.id.tvCardAboutEmail -> {
                 // TODO: More refactoring here to allow a better dynamic output
-                selectedIntent = intentEmail
+                selectedIntent = AboutDataManager.intentEmail
             }
 
             R.id.tvCardAboutWebsite -> {
-                selectedIntent.data = Uri.parse(arguments?.getString(ARG_COMPANY_URL))
+//                selectedIntent.data = Uri.parse(arguments?.getString(ARG_COMPANY_URL))
+                selectedIntent.data = Uri.parse(AboutDataManager.urlCompany)
                 selectedIntent.action = Intent.ACTION_VIEW
             }
 
             R.id.tvCardAboutPrivacyPolicy -> {
 //                val intent = Intent(context, WebActivity::class.java)
-                selectedIntent = intentPrivacyPolicy
+                selectedIntent = AboutDataManager.intentPrivacyPolicy
                 selectedIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
 
@@ -162,7 +122,7 @@ class AboutFragment : Fragment(), View.OnClickListener {
 
             R.id.fabAboutShare -> {
                 selectedIntent.action = Intent.ACTION_SEND
-                selectedIntent.putExtra(Intent.EXTRA_TEXT, getString(R.string.app_designed_by_x, arguments?.getString(ARG_COMPANY)))
+                selectedIntent.putExtra(Intent.EXTRA_TEXT, designedByText)
                 selectedIntent.type = "text/plain"
                 selectedIntent = Intent.createChooser(selectedIntent, getString(R.string.share_with))
             }
@@ -170,13 +130,7 @@ class AboutFragment : Fragment(), View.OnClickListener {
         startActivity(selectedIntent)
         val bundle = Bundle()
         bundle.putString("Destination", view.id.toString())
-        analyticsInstance?.logEvent(TAG, bundle)
-    }
-
-    /**
-     * Set the App Icon to be displayed on this Fragment
-     */
-    fun setAppIcon(icon: Drawable?) {
-        this.appIcon = icon
+        // TODO: Update this
+//        AboutDataManager.analyticsInstance?.logEvent(TAG, bundle)
     }
 }
