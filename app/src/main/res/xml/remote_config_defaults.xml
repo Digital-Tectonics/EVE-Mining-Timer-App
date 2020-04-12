@@ -13,6 +13,10 @@
 		<value>false</value>
 	</entry>
 	<entry>
+		<key>isFeedBackPollShown</key>
+		<value>false</value>
+	</entry>
+	<entry>
 		<key>areAdsShown</key>
 		<value>true</value>
 	</entry>

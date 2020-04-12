@@ -19,7 +19,11 @@ import com.applovin.sdk.AppLovinAdDisplayListener
 import com.applovin.sdk.AppLovinAdLoadListener
 import com.applovin.sdk.AppLovinSdkUtils
 import com.digital_tectonics.eveminingtimer.BuildConfig
-import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
+import com.digital_tectonics.eveminingtimer.manager.AdErrorCodeType.Companion.from
+import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil.Companion.sendAnswersEvent
+import com.google.android.gms.ads.AdListener
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.AdView
 
 /**
  * AdDisplayManager
@@ -35,34 +39,60 @@ object AdDisplayManager {
     const val BANNER_HEIGHT_TABLET = 90
 
     private lateinit var mainAdView: View
+    private lateinit var bannerAdMobAdView: AdView
     private lateinit var bannerAppLovinAdView: AppLovinAdView
+    private lateinit var adRequest: AdRequest
 //    private lateinit var rewardedVideoAd: AppLovinIncentivizedInterstitial
+
     // Is there an Ad to be shown to the user
     private var hasAdToShow: Boolean = false
     // Does the view want Ads to be shown
     private var isViewRequestAdsShown = false
 
     /**
-     * Set this first
+     *
+     * Note: Set this first
+     * @param adView [View]
+     * @return [Boolean] true if the view was not null
+     */
+    fun setMainBannerAdView(adView: View?): Boolean {
+        return if (adView != null) {
+            mainAdView = adView
+            true
+        } else {
+            false
+        }
+    }
+
+    /**
+     * Find each AdView and setup them up
      * @param adView [View]
      */
-    fun setMainBannerAdView(adView: View?, willLoadAd: Boolean = true) {
-        when (adView is AppLovinAdView) {
-            true -> {
-                mainAdView = adView
+    fun setAdViews(adView: View?, willLoadAd: Boolean = true) {
+        when (adView) {
+            is AdView -> {
+                bannerAdMobAdView = adView
+                requestAd()?.let {
+                    adRequest = it
+                }
+                setAdMobAdListener()
+            }
+            is AppLovinAdView -> {
                 // AppLovin doesn't have a testing only setup
                 if (!BuildConfig.DEBUG) {
-                    val baseHeight: Int = if (AppLovinSdkUtils.isTablet(adView.context)) { BANNER_HEIGHT_TABLET } else BANNER_HEIGHT_PHONE
+                    val baseHeight: Int = if (AppLovinSdkUtils.isTablet(adView.context)) {
+                        BANNER_HEIGHT_TABLET
+                    } else BANNER_HEIGHT_PHONE
                     val heightInPx = AppLovinSdkUtils.dpToPx(adView.context, baseHeight)
-                    mainAdView.layoutParams = ConstraintLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, heightInPx)
+                    mainAdView.layoutParams = ConstraintLayout.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT,
+                            heightInPx
+                    )
                     setAppLovinAdListeners()
                     if (willLoadAd) {
-                        (mainAdView as AppLovinAdView).loadNextAd()
+                        adView.loadNextAd()
                     }
                 }
-            }
-            false -> {
-                // TODO: For AdMob
             }
         }
     }
@@ -72,15 +102,17 @@ object AdDisplayManager {
      */
     fun handleMainBannerAdView(willHide : Boolean, isShowingAds: Boolean) {
         Log.d(TAG, "isShowingAds: $isShowingAds")
-        if (::mainAdView.isInitialized) {
+        if (::mainAdView.isInitialized &&
+                (::bannerAdMobAdView.isInitialized || ::bannerAppLovinAdView.isInitialized)) {
             if (isShowingAds) {
                 isViewRequestAdsShown = !willHide
-                if (!willHide && hasAdToShow) {
+//                if (isViewRequestAdsShown && hasAdToShow) {
+                if (isViewRequestAdsShown) {
                     mainAdView.visibility = View.VISIBLE
                 } else {
                     mainAdView.visibility = View.GONE
                 }
-                AdMobManager.getInstance().toggleShowingAds(!willHide)
+//                AdMobManager.getInstance().toggleShowingAds(isViewRequestAdsShown)
             } else {
                 isViewRequestAdsShown = isShowingAds
                 AdMobManager.getInstance().toggleShowingAds(false)
@@ -92,13 +124,24 @@ object AdDisplayManager {
     }
 
     /**
+     * Load an Ad
+     * TODO: allow for either network with an ad available to be displayed
+     * TODO: RC the order preference
+     */
+    fun loadAd() {
+        if (::adRequest.isInitialized) {
+            bannerAdMobAdView.loadAd(adRequest)
+//        appLovinMainAdView.loadNextAd()
+        }
+    }
+
+    /**
      * Setup a RewardVideo Ad from AppLovin
      * TODO: Make this more generic
      */
     fun setupRewardedVideoAd(activity: Activity) {
 //        rewardedVideoAd = AppLovinIncentivizedInterstitial.create(activity)
 //        rewardedVideoAd.preload(null)
-
     }
 
     /**
@@ -109,59 +152,115 @@ object AdDisplayManager {
 
     }
 
+    /**
+     * Creates Ad Listeners for AdMob Ads and attaches it if view is Initialized
+     */
+    private fun setAdMobAdListener() {
+        val listenerAdMob = object : AdListener() {
+            override fun onAdLoaded() {
+                if (::bannerAdMobAdView.isInitialized && isViewRequestAdsShown) {
+                    hasAdToShow = true
+                    Log.d(TAG, "Ad to be shown")
+                    loadAdMobAdToView()
+                }
+            }
+
+            override fun onAdFailedToLoad(errorCode: Int) { // Code to be executed when an ad request fails.
+                val reasonString = from(errorCode).displayText
+                Log.e(TAG, "onAdFailedToLoad Error: $reasonString type: $errorCode")
+                sendAnswersEvent("onAdFailedToLoad", "Error", reasonString)
+                bannerAdMobAdView.visibility = View.GONE
+                requestAd()
+            }
+
+            override fun onAdOpened() { // Code to be executed when an ad opens an overlay that covers the screen.
+            }
+
+            override fun onAdLeftApplication() { // Code to be executed when the user has left the app.
+            }
+
+            override fun onAdClosed() { // Code to be executed when when the user is about to return
+                // to the app after tapping on an ad.
+            }
+        }
+
+        if (::bannerAdMobAdView.isInitialized) {
+            bannerAdMobAdView.adListener = listenerAdMob
+        }
+    }
+
+    /**
+     * Creates Ad Listeners for AppLovin Ads and attaches it if view is Initialized
+     */
     private fun setAppLovinAdListeners() {
         val adLoadListener = object : AppLovinAdLoadListener {
             override fun adReceived(ad: AppLovinAd?) {
-                AnalyticsUtil.sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "adReceived")
+                sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "adReceived")
                 hasAdToShow = true
                 if (isViewRequestAdsShown) {
-                    mainAdView.visibility = View.VISIBLE
+                    bannerAppLovinAdView.visibility = View.VISIBLE
                 }
             }
 
             override fun failedToReceiveAd(errorCode: Int) {
-                AnalyticsUtil.sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "Failed To Receive: $errorCode")
+                sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "Failed To Receive: $errorCode")
                 hasAdToShow = false
-                mainAdView.visibility = View.GONE
+                bannerAppLovinAdView.visibility = View.GONE
             }
         }
 
         val adDisplayListener = object : AppLovinAdDisplayListener {
             override fun adHidden(ad: AppLovinAd?) {
-                AnalyticsUtil.sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "adHidden")
+                sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "adHidden")
             }
 
             override fun adDisplayed(ad: AppLovinAd?) {
-                AnalyticsUtil.sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "adDisplayed")
+                sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "adDisplayed")
             }
         }
 
         val adEventListener = object : AppLovinAdViewEventListener {
             override fun adFailedToDisplay(ad: AppLovinAd?, adView: AppLovinAdView?, code: AppLovinAdViewDisplayErrorCode?) {
-                AnalyticsUtil.sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "Failed: $code")
+                sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "Failed: $code")
                 Log.d(TAG, "Failed: $code")
             }
 
             override fun adClosedFullscreen(ad: AppLovinAd?, adView: AppLovinAdView?) {
-                AnalyticsUtil.sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "ClosedFullscreen")
+                sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "ClosedFullscreen")
             }
 
             override fun adOpenedFullscreen(ad: AppLovinAd?, adView: AppLovinAdView?) {
-                AnalyticsUtil.sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "OpenedFullscreen")
+                sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "OpenedFullscreen")
             }
 
             /**
              * User Clicked on a Banner ad
              */
             override fun adLeftApplication(ad: AppLovinAd?, adView: AppLovinAdView?) {
-                AnalyticsUtil.sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "UserLeftApplication")
+                sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "UserLeftApplication")
             }
         }
 
-        if (::mainAdView.isInitialized) {
-            (mainAdView as AppLovinAdView).setAdLoadListener(adLoadListener)
-            (mainAdView as AppLovinAdView).setAdDisplayListener(adDisplayListener)
-            (mainAdView as AppLovinAdView).setAdViewEventListener(adEventListener)
+        if (::bannerAppLovinAdView.isInitialized) {
+            bannerAppLovinAdView.setAdLoadListener(adLoadListener)
+            bannerAppLovinAdView.setAdDisplayListener(adDisplayListener)
+            bannerAppLovinAdView.setAdViewEventListener(adEventListener)
+        }
+    }
+
+    private fun requestAd(): AdRequest? {
+        adRequest = AdRequest.Builder().build()
+        return adRequest
+    }
+
+    private fun loadAdMobAdToView() {
+        if (::bannerAdMobAdView.isInitialized) {
+            if (hasAdToShow) {
+                bannerAdMobAdView.visibility = View.VISIBLE
+                bannerAdMobAdView.loadAd(adRequest)
+            } else {
+                requestAd()
+            }
         }
     }
 }

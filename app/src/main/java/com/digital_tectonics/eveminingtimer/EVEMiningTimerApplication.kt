@@ -76,6 +76,9 @@ class EVEMiningTimerApplication : Application() {
         }
     }
 
+    /**
+     * @return if true the device is a table
+     */
     fun isTablet(): Boolean {
         return resources.getBoolean(R.bool.isTablet)
     }

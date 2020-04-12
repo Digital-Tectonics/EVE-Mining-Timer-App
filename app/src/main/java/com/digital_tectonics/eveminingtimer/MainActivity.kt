@@ -33,7 +33,6 @@ import com.digital_tectonics.eveminingtimer.ui.SupportFragment
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
-import com.google.android.gms.ads.AdRequest
 import com.google.android.material.navigation.NavigationView
 import kotlinx.android.synthetic.main.activity_main.*
 
@@ -51,7 +50,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     private lateinit var sharedViewModel: SharedViewModel
     private var isShowingAds: Boolean = true
     private var timerAdCount: Long = AppConstants.AD_INTERVAL
-    private lateinit var adRequest: AdRequest
     private lateinit var timerAdChange: CountDownTimer
     private lateinit var preferences: SharedPreferences
 
@@ -86,20 +84,23 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         // TODO: Remove Index control for dynamic control
         currentlySelectedMenuItemId = nav_view.menu.getItem(highlightOnStartMenuIndex).itemId
         nav_view.menu.getItem(highlightOnStartMenuIndex).isChecked = true
-        nav_view.getHeaderView(0).setOnClickListener { v ->
+        nav_view.getHeaderView(0).setOnClickListener { _ ->
             CompanyDataManager.emailCompany(this@MainActivity)
+            AnalyticsUtil.sendAnswersEvent("Email", "NaV Header", "Tapped")
         }
 
         // TODO: Include AdMob into AdDisplayManager
-//        adRequest = AdMobManager.getInstance().requestAd()
-//        AdMobManager.getInstance().loadAdToView(mainAdView)
-        // request RewardAd
-        AdMobManager.getInstance().requestRewardAd(this@MainActivity)
-        // AppLovin
-        AdDisplayManager.setMainBannerAdView(appLovinMainAdView)
-//        // Chartboost
+        if (AdDisplayManager.setMainBannerAdView(mainAdView)) {
+            AdDisplayManager.setAdViews(adMobAdView)
+
+            AdMobManager.getInstance().loadAdToView(adMobAdView)
+
+        // Chartboost
 //        chartboostMainAdBanner.cache()
 //        chartboostMainAdBanner.show()
+        }
+        // request RewardAd
+        AdMobManager.getInstance().requestRewardAd(this@MainActivity)
 
         // RingtoneManager.TYPE_NOTIFICATION
         ringTone = RingtoneManager.getRingtone(this@MainActivity, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM))
@@ -312,8 +313,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         Log.d(TAG, "Ad Switched out")
         timerAdCount = AppConstants.AD_INTERVAL
         // TODO: Make RC'ed
-//        mainAdView.loadAd(adRequest)
-        appLovinMainAdView.loadNextAd()
+        AdDisplayManager.loadAd()
         startAdTimer()
     }
 
@@ -329,12 +329,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     }
 
     override fun onBackPressed() {
-//        val navHostFragment = supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as? NavHostFragment
-//        val currentFragment = navHostFragment?.childFragmentManager?.fragments?.get(0) as? OnBackPressedHandler
-//        if (currentFragment == null || !currentFragment.onBackPressed()) {
-//            // onBackPressed wasn't handled yet
-//            super.onBackPressed()
-//        }
         Log.d(TAG, "BackStack Count: " + supportFragmentManager.backStackEntryCount)
         if (supportFragmentManager.fragments.last() is MiningTimerFragment) {
             super.onBackPressed()

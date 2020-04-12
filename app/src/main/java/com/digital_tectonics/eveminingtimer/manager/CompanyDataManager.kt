@@ -21,6 +21,10 @@ class CompanyDataManager {
     companion object {
         val TAG: String = CompanyDataManager::class.java.simpleName
 
+        /**
+         * Attempts to have the user email the company
+         * TODO: Add Analytics to this
+         */
         fun emailCompany(context: Context?) {
             val intent = emailCompanyIntent(context)
 
@@ -32,6 +36,9 @@ class CompanyDataManager {
             }
         }
 
+        /**
+         * Sets up the intent for an email to be sent to the company
+         */
         fun emailCompanyIntent(context: Context?): Intent {
             val intent = Intent(Intent.ACTION_SENDTO,
                     Uri.parse("mailto:" + context?.getString(R.string.company_email)))

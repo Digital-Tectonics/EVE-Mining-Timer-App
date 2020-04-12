@@ -17,6 +17,7 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProviders
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import com.digital_tectonics.eveminingtimer.EVEMiningTimerApplication
 import com.digital_tectonics.eveminingtimer.MainActivity
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.model.DroneData
@@ -47,13 +48,17 @@ class DockFragment : Fragment() {
     private lateinit var localShipDb: LocalShipDb
     private lateinit var listShips: LinearLayout
     private lateinit var newShipFAB: ExtendedFloatingActionButton
+    private var isTablet = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         sharedViewModel = activity?.run {
             ViewModelProviders.of(this).get(SharedViewModel::class.java)
-
         } ?: throw Exception("Invalid Activity")
+
+        isTablet = activity?.run {
+            (this.application as EVEMiningTimerApplication).isTablet()
+        } ?: false
 
         lifecycleScope.launch {
 //                localShipDb = withContext(Dispatchers.IO) { LocalShipDb.getDatabase(it, this) }

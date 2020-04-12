@@ -23,6 +23,7 @@ import java.util.List;
 
 /**
  * RemoteConfigManager
+ * TODO: Upgrade this to Kotlin
  *
  * @author Daniel Randall on 11/7/18.
  */
@@ -30,7 +31,7 @@ public class RemoteConfigManager {
 	private static final String TAG = RemoteConfigManager.class.getSimpleName();
 	private static RemoteConfigManager instance = null;
 	private static final String ALL = "all";
-	private static final int fetchDelayMilliseconds = 10000;
+	private static final Long fetchDelayMilliseconds = 10000L;
 	private FirebaseRemoteConfig remoteConfigFirebase;
 
 	private RemoteConfigManager() { }
@@ -65,7 +66,7 @@ public class RemoteConfigManager {
 	public void fetchRemoteConfigData(Activity activity) {
 		long fetchTimeout = 43200L; // this is the default that Firebase uses
 		if (BuildConfig.DEBUG) {
-			fetchTimeout = 10L;
+			fetchTimeout = fetchDelayMilliseconds;
 		}
 		FirebaseRemoteConfigSettings configSettings;
 		configSettings = new FirebaseRemoteConfigSettings.Builder().build();

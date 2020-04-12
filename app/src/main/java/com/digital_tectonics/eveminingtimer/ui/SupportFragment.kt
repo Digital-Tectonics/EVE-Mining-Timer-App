@@ -10,11 +10,15 @@ import android.content.Context
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.fragment.app.Fragment
 import com.digital_tectonics.eveminingtimer.BuildConfig
 import com.digital_tectonics.eveminingtimer.MainActivity
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.manager.AdMobManager
+import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
+import com.digital_tectonics.eveminingtimer.remote_config.FirebaseKey
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.google.android.gms.ads.reward.RewardItem
 import com.google.android.gms.ads.reward.RewardedVideoAd
@@ -27,9 +31,6 @@ import kotlinx.android.synthetic.main.fragment_support.*
  * @author Daniel Randall on 10/27/18.
  */
 class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdListener {
-    companion object {
-        val TAG: String = SupportFragment::class.java.simpleName
-    }
     private lateinit var rewardedVideoAd: RewardedVideoAd
 
     private var interactionListener: OnFragmentInteractionListener? = null
@@ -57,19 +58,24 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
         rewardedVideoAd = AdMobManager.getInstance().rewardedVideoAd
         rewardedVideoAd.rewardedVideoAdListener = this
 
-        if (!rewardedVideoAd.isLoaded) {
-            buttonReward.isEnabled = false
-        } else {
-            tvLoading.visibility = View.GONE
-            progressRewardAdLoading.visibility = View.GONE
-        }
+        toggleLoadRewardAdDisplay(rewardedVideoAd.isLoaded)
 
         buttonReward.setOnClickListener {
-            AnalyticsUtil.sendAnswersEvent("RewardAd", "RewardAd", "Opened")
+            AnalyticsUtil.sendAnswersEvent(REWARD_AD, REWARD_AD, "Opened")
             buttonReward.isEnabled = false
             if (rewardedVideoAd.isLoaded) {
                 rewardedVideoAd.show()
             }
+        }
+
+        val isFeedbackPollShown = RemoteConfigManager.getInstance().getBoolean(FirebaseKey.FEEDBACK_POLL_SHOWN)
+
+        val comingSoonText = view.findViewById<TextView>(R.id.tvUpcoming)
+        if (isFeedbackPollShown) {
+            comingSoonText.visibility = View.GONE
+            val feedbackPollLayout = view.findViewById<LinearLayout>(R.id.feedbackPollLayout)
+            // TODO: Populate the poll
+            // TODO: Use Analytics to catch answers
         }
     }
 
@@ -92,27 +98,29 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
         rewardedVideoAd.destroy(activity)
     }
 
+    /**
+     * Request to load a Reward Ad
+     */
     fun requestNewRewardAd() {
-        tvLoading.visibility = View.VISIBLE
-        progressRewardAdLoading.visibility = View.VISIBLE
+        toggleLoadRewardAdDisplay(false)
         AdMobManager.getInstance().requestRewardAd(activity)
     }
 
     override fun onRewardedVideoAdClosed() {
+        AnalyticsUtil.sendAnswersEvent(REWARD_AD, REWARD_AD, "onRewardedVideoAdClosed")
+        requestNewRewardAd()
     }
 
     override fun onRewardedVideoAdLeftApplication() {
     }
 
     override fun onRewardedVideoAdLoaded() {
-        Log.d(TAG, "Ad Loaded")
-        buttonReward.isEnabled = true
-        tvLoading.visibility = View.GONE
-        progressRewardAdLoading.visibility = View.GONE
+        AnalyticsUtil.sendAnswersEvent(REWARD_AD, REWARD_AD, "Ad Loaded")
+        toggleLoadRewardAdDisplay(true)
     }
 
     override fun onRewardedVideoAdOpened() {
-        AnalyticsUtil.sendAnswersEvent("RewardAd", "RewardAd", "VideoAdOpened")
+        AnalyticsUtil.sendAnswersEvent(REWARD_AD, REWARD_AD, "VideoAdOpened")
     }
 
     override fun onRewardedVideoCompleted() {
@@ -122,7 +130,7 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
     override fun onRewarded(rewardItem: RewardItem?) {
         tvThankYou.visibility = View.VISIBLE
         Log.d(TAG, "You received " + rewardItem?.amount + " " + rewardItem?.type + "\n")
-        AnalyticsUtil.sendAnswersEvent("RewardAd", "RewardAd", "Paidout")
+        AnalyticsUtil.sendAnswersEvent(REWARD_AD, REWARD_AD, "Paidout")
         if (interactionListener != null) {
             Log.d(TAG, "Reward Updated")
             interactionListener?.onFragmentInteraction(rewardItem?.type)
@@ -133,15 +141,36 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
     }
 
     override fun onRewardedVideoStarted() {
-        AnalyticsUtil.sendAnswersEvent("RewardAd", "RewardAd", "VideoStarted")
+        AnalyticsUtil.sendAnswersEvent(REWARD_AD, REWARD_AD, "VideoStarted")
     }
 
     override fun onRewardedVideoAdFailedToLoad(error: Int) {
-        AnalyticsUtil.sendAnswersEvent("RewardAd", "RewardAd", "ErrorLoading")
+        AnalyticsUtil.sendAnswersEvent(REWARD_AD, REWARD_AD, "ErrorLoading")
         AnalyticsUtil.sendAnswersEvent("RewardAdError", "ErrorLoading", error.toString())
         if (BuildConfig.DEBUG) {
             Log.e(TAG, "Error: $error")
         }
         requestNewRewardAd()
+    }
+
+    /**
+     * Default is loading views VISIBLE
+     */
+    private fun toggleLoadRewardAdDisplay(isLoaded: Boolean) {
+        if (isLoaded) {
+            tvLoading.visibility = View.GONE
+            progressRewardAdLoading.visibility = View.GONE
+            buttonReward.isEnabled = true
+        } else {
+            tvLoading.visibility = View.VISIBLE
+            progressRewardAdLoading.visibility = View.VISIBLE
+            buttonReward.isEnabled = false
+        }
+    }
+
+    companion object {
+        val TAG: String = SupportFragment::class.java.simpleName
+
+        private const val REWARD_AD = "RewardAd"
     }
 }

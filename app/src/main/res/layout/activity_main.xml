@@ -27,56 +27,66 @@
 			app:layout_constraintVertical_bias="1.0"
 			app:srcCompat="@drawable/background_amarr_720" />
 
-<!--		<com.chartboost.sdk.ChartboostBanner-->
-<!--			android:id="@+id/chartboostMainAdBanner"-->
-<!--			android:layout_width="match_parent"-->
-<!--			android:layout_height="wrap_content"-->
-<!--			android:visibility="gone"-->
-<!--			app:layout_constraintEnd_toEndOf="parent"-->
-<!--			app:layout_constraintStart_toStartOf="parent"-->
-<!--			app:layout_constraintTop_toTopOf="parent"-->
-<!--			chartboost:location="start"-->
-<!--			chartboost:size="STANDARD" />-->
-
-<!-- AppLovin Ads must have width and height set -->
-		<com.applovin.adview.AppLovinAdView
-			android:id="@+id/appLovinMainAdView"
-			android:layout_width="match_parent"
-			android:layout_height="64dp"
-			android:visibility="gone"
-			app:layout_constraintEnd_toEndOf="parent"
-			app:layout_constraintStart_toStartOf="parent"
-			app:layout_constraintTop_toTopOf="parent"
-			tools:visibility="visible" />
-
-		<com.google.android.gms.ads.AdView
+		<androidx.constraintlayout.widget.ConstraintLayout
 			android:id="@+id/mainAdView"
-			android:layout_width="0dp"
+			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
-			android:visibility="gone"
-			ads:adSize="SMART_BANNER"
-			ads:adUnitId="ca-app-pub-2172108039355131/5284256123"
 			app:layout_constraintEnd_toEndOf="parent"
 			app:layout_constraintStart_toStartOf="parent"
-			app:layout_constraintTop_toTopOf="parent"
-			tools:visibility="visible" />
+			app:layout_constraintTop_toTopOf="parent">
+
+			<!--		<com.chartboost.sdk.ChartboostBanner-->
+			<!--			android:id="@+id/chartboostAdBanner"-->
+			<!--			android:layout_width="match_parent"-->
+			<!--			android:layout_height="wrap_content"-->
+			<!--			android:visibility="gone"-->
+			<!--			app:layout_constraintEnd_toEndOf="parent"-->
+			<!--			app:layout_constraintStart_toStartOf="parent"-->
+			<!--			app:layout_constraintTop_toTopOf="parent"-->
+			<!--			chartboost:location="start"-->
+			<!--			chartboost:size="STANDARD" />-->
+
+			<!-- AppLovin Ads must have width and height set -->
+			<com.applovin.adview.AppLovinAdView
+				android:id="@+id/appLovinAdView"
+				android:layout_width="match_parent"
+				android:layout_height="64dp"
+				android:visibility="gone"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintTop_toTopOf="parent"
+				tools:visibility="visible" />
+
+			<com.google.android.gms.ads.AdView
+				android:id="@+id/adMobAdView"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:visibility="gone"
+				ads:adSize="SMART_BANNER"
+				ads:adUnitId="ca-app-pub-2172108039355131/5284256123"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintTop_toTopOf="parent"
+				tools:visibility="visible" />
+
+		</androidx.constraintlayout.widget.ConstraintLayout>
 
 		<androidx.appcompat.widget.Toolbar
 			android:id="@+id/toolbar"
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
 			android:background="@android:color/transparent"
-			android:contentInsetEnd="0dp"
-			android:contentInsetLeft="0dp"
-			android:contentInsetRight="0dp"
 			android:contentInsetStart="0dp"
+			android:contentInsetLeft="0dp"
+			android:contentInsetEnd="0dp"
+			android:contentInsetRight="0dp"
 			android:minHeight="?attr/actionBarSize"
 			android:theme="@style/ThemeOverlay.MaterialComponents.ActionBar.Primary"
-			app:navigationIcon="@drawable/ic_menu"
 			app:layout_constraintBottom_toTopOf="@+id/navHostFragment"
 			app:layout_constraintEnd_toEndOf="parent"
 			app:layout_constraintStart_toStartOf="parent"
-			app:layout_constraintTop_toBottomOf="@+id/appLovinMainAdView">
+			app:layout_constraintTop_toBottomOf="@+id/mainAdView"
+			app:navigationIcon="@drawable/ic_menu">
 
 			<androidx.constraintlayout.widget.ConstraintLayout
 				android:layout_width="match_parent"
@@ -88,8 +98,8 @@
 					android:layout_width="0dp"
 					android:layout_height="wrap_content"
 					android:layout_marginStart="0dp"
-					android:layout_marginEnd="12dp"
 					android:layout_marginTop="8dp"
+					android:layout_marginEnd="12dp"
 					android:layout_marginBottom="8dp"
 					android:paddingStart="0dp"
 					android:paddingEnd="8dp"
@@ -97,13 +107,13 @@
 					android:textAllCaps="true"
 					android:textAppearance="@style/TextAppearance.AppCompat.Large.Inverse"
 					android:textColor="@color/white"
-					app:layout_constraintStart_toStartOf="parent"
 					app:layout_constraintBottom_toBottomOf="parent"
 					app:layout_constraintEnd_toEndOf="parent"
+					app:layout_constraintStart_toStartOf="parent"
 					app:layout_constraintTop_toTopOf="parent" />
-<!--				app:layout_constraintStart_toEndOf="@+id/leftNavBtn"-->
 
 			</androidx.constraintlayout.widget.ConstraintLayout>
+
 		</androidx.appcompat.widget.Toolbar>
 
 		<androidx.fragment.app.FragmentContainerView
@@ -111,11 +121,11 @@
 			android:name="androidx.navigation.fragment.NavHostFragment"
 			android:layout_width="0dp"
 			android:layout_height="0dp"
+			app:defaultNavHost="true"
+			app:layout_constraintBottom_toBottomOf="parent"
 			app:layout_constraintLeft_toLeftOf="parent"
 			app:layout_constraintRight_toRightOf="parent"
 			app:layout_constraintTop_toBottomOf="@+id/toolbar"
-			app:layout_constraintBottom_toBottomOf="parent"
-			app:defaultNavHost="true"
 			app:navGraph="@navigation/nav_graph" />
 
 	</androidx.constraintlayout.widget.ConstraintLayout>

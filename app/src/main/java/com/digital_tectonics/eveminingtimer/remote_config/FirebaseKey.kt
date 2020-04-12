@@ -18,6 +18,7 @@ class FirebaseKey {
         const val DOCK_SHOWN = "isDockShown"
         const val DONATION_SHOWN = "isDonationShown"
         const val STORE_SHOWN = "isStoreShown"
+        const val FEEDBACK_POLL_SHOWN = "isFeedBackPollShown"
         const val ADS_SHOWN = "areAdsShown"
     }
 }
