@@ -129,7 +129,7 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
 
     override fun onRewarded(rewardItem: RewardItem?) {
         tvThankYou.visibility = View.VISIBLE
-        Log.d(TAG, "You received " + rewardItem?.amount + " " + rewardItem?.type + "\n")
+        Log.d(TAG, "You received ${rewardItem?.amount} ${rewardItem?.type}\n")
         AnalyticsUtil.sendAnswersEvent(REWARD_AD, REWARD_AD, "Paidout")
         if (interactionListener != null) {
             Log.d(TAG, "Reward Updated")

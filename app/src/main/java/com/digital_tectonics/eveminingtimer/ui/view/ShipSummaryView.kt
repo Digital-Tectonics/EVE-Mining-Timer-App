@@ -38,6 +38,7 @@ class ShipSummaryView : ConstraintLayout {
         when (shipEntity?.itemId) {
             32880 -> shipImage.setImageResource(R.drawable.item_32880)
             17478 -> shipImage.setImageResource(R.drawable.item_17478)
+            17476 -> shipImage.setImageResource(R.drawable.item_17476)
             42244 -> shipImage.setImageResource(R.drawable.item_42244)
             28606 -> shipImage.setImageResource(R.drawable.item_28606)
         }

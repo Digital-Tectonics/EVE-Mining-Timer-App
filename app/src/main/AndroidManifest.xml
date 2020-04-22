@@ -11,11 +11,7 @@
     <!-- Timer / Alarm Permissions -->
     <uses-permission android:name="com.android.alarm.permission.SET_ALARM"/>
 
-    <!-- Tablet -->
-    <uses-feature android:name="android.hardware.telephony" android:required="false" />
 	<supports-screens
-		android:smallScreens="true"
-		android:normalScreens="true"
 		android:largeScreens="true"
 		android:xlargeScreens="true" />
 	<!-- IAP -->
@@ -72,17 +68,24 @@
 		    android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"
 		    android:theme="@android:style/Theme.Translucent" />
 
-	    <activity android:name="com.chartboost.sdk.CBImpressionActivity"
-		    android:excludeFromRecents="true"
-		    android:hardwareAccelerated="true"
-		    android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"
-		    android:configChanges="keyboardHidden|orientation|screenSize" />
+		<!-- Home Widget -->
+		<receiver android:name=".homewidget.CountdownWidget">
+			<intent-filter>
+				<action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+			</intent-filter>
 
-		<!-- Register the Alarm Receiver -->
-		<receiver android:name=".AlarmReceiver"
-			android:enabled="true"/>
-		<receiver android:name="notification.TimerNotificationActionReceiver"
-			android:enabled="true"/>
+			<meta-data
+				android:name="android.appwidget.provider"
+				android:resource="@xml/countdown_app_widget" />
+		</receiver>
+
+	    <!-- Register the Alarm Receiver -->
+		<receiver
+			android:name=".AlarmReceiver"
+			android:enabled="true" />
+		<receiver
+			android:name="notification.TimerNotificationActionReceiver"
+			android:enabled="true" />
 	</application>
 
 </manifest>

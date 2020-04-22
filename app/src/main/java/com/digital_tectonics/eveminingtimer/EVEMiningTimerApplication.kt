@@ -69,7 +69,7 @@ class EVEMiningTimerApplication : Application() {
         // Setup Database
         applicationScope.launch {
             val localShipDb = LocalShipDb.getDatabase(applicationContext, this)
-            if (localShipDb.shipDao().getShipEntityCount() < 4) {
+            if (localShipDb.shipDao().getShipEntityCount() < 5) {
                 localShipDb.populateDB()
                 AnalyticsUtil.sendAnswersEvent("App Database", "Database", "Populated")
             }

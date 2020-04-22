@@ -18,7 +18,8 @@
 	<string name="about_card2_title">If you liked the app, feel free to contact us.</string>
 	<string name="about_google_play">Rate on Google play</string>
 	<string name="about_email">Feedback by E-mail</string>
-	<string name="about_website">View our website</string>
+	<string name="about_youtube">Watch on YouTube</string>
+	<string name="about_website">View our Website</string>
 	<string name="privacy_policy">Privacy Policy</string>
 	<string name="about_source_licenses">Open source licenses</string>
 </resources>

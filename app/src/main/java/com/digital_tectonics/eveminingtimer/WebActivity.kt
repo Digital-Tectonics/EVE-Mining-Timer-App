@@ -21,10 +21,6 @@ import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
  * @author Daniel Randall on 9/22/18.
  */
 class WebActivity : AppCompatActivity() {
-    private val TAG: String = WebActivity::class.java.simpleName
-    private val webpageUrl = "http://digital-tectonics.com/Eve-Miner-privacy_policy.html"
-    private val twitchUrl = "https://m.twitch.tv/digital_tectonics"
-    private val discordUrl = "https://discordapp.com/invite/tnvEKnS"
     private lateinit var webBrowser: WebView
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -61,5 +57,12 @@ class WebActivity : AppCompatActivity() {
 
     override fun getAssets(): AssetManager {
         return resources.assets
+    }
+
+    companion object {
+        val TAG: String = WebActivity::class.java.simpleName
+        private const val webpageUrl = "http://digital-tectonics.com/Eve-Miner-privacy_policy.html"
+        private const val twitchUrl = "https://m.twitch.tv/digital_tectonics"
+        private const val discordUrl = "https://discordapp.com/invite/tnvEKnS"
     }
 }

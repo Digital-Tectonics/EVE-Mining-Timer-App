@@ -28,8 +28,8 @@ android {
         applicationId "com.digital_tectonics.eveminingtimer"
         minSdkVersion 21
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 70
-        versionName "1.1.6.7"
+        versionCode 71
+        versionName "1.1.6.8"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
@@ -113,7 +113,7 @@ dependencies {
     implementation "com.google.android.gms:play-services-ads-identifier:17.0.0"
     implementation 'com.applovin:applovin-sdk:9.11.5'
 //    implementation 'com.google.ads.mediation:applovin:9.2.1.1'
-//    implementation 'com.google.ads.mediation:inmobi:7.2.9.0'
+//    implementation 'com.google.ads.mediation:charboost:9.0.1'
 }
 
 // must be at the bottom of the file

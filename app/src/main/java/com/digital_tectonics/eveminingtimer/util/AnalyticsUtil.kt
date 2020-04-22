@@ -26,6 +26,8 @@ class AnalyticsUtil {
     companion object {
         private val TAG: String = AnalyticsUtil::class.java.simpleName
 
+        const val DOCK = "Dock"
+
         private lateinit var firebaseAnalytics: FirebaseAnalytics
 
         fun getAnswerInstance(): Answers? {

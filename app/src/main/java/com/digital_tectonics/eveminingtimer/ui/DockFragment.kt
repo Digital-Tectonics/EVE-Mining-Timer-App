@@ -25,6 +25,7 @@ import com.digital_tectonics.eveminingtimer.model.ShipData
 import com.digital_tectonics.eveminingtimer.repo.LocalShipDb
 import com.digital_tectonics.eveminingtimer.repo.ShipEntity
 import com.digital_tectonics.eveminingtimer.ui.view.ShipSummaryView
+import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
@@ -72,12 +73,10 @@ class DockFragment : Fragment() {
         listShips = shipScrollView.findViewById(R.id.listShips)
         val instructionLabel = view.findViewById<TextView>(R.id.instructionLabel)
         context?.let {
-            if (!PrefUtil.getDockInstructionDisplay(it)) {
-                instructionLabel.visibility = View.GONE
-            } else if (!PrefUtil.getInstructionDisplay(it)) {
-                instructionLabel.visibility = View.GONE
-            } else {
-                PrefUtil.setDockInstructionDisplay(it)
+            when {
+                !PrefUtil.getDockInstructionDisplay(it) ||
+                !PrefUtil.getInstructionDisplay(it) -> instructionLabel.visibility = View.GONE
+                else -> PrefUtil.setDockInstructionDisplay(it)
             }
         }
         newShipFAB = view.findViewById(R.id.newShipFAB)
@@ -114,13 +113,17 @@ class DockFragment : Fragment() {
         this.context?.let {
             val miningShipView = ShipSummaryView(it, shipEntity,
                     View.OnClickListener {
+                        // Select Ship ClickListener
                         sharedViewModel.setShipData(toShipData(shipEntity))
                         (activity as MainActivity).setFragment(R.id.nav_timer)
+                        AnalyticsUtil.sendAnswersEvent(AnalyticsUtil.DOCK, "Select", shipEntity.shipName)
                         findNavController().navigate(R.id.action_dock_fragment_to_mining_timing_fragment)
                     },
                     View.OnClickListener {
+                        // Edit Ship ClickListener
                         sharedViewModel.setShipData(toShipData(shipEntity))
                         (activity as MainActivity).setFragment(R.id.nav_timer_setup)
+                        AnalyticsUtil.sendAnswersEvent(AnalyticsUtil.DOCK, "Edit", shipEntity.shipName)
                         findNavController().navigate(R.id.action_dock_fragment_to_mining_setup_fragment)
                     },
                     sharedViewModel
