@@ -32,6 +32,7 @@ import kotlinx.android.synthetic.main.fragment_support.*
  */
 class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdListener {
     private lateinit var rewardedVideoAd: RewardedVideoAd
+    private lateinit var labelLoading: TextView
 
     private var interactionListener: OnFragmentInteractionListener? = null
 
@@ -58,6 +59,7 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
         rewardedVideoAd = AdMobManager.getInstance().rewardedVideoAd
         rewardedVideoAd.rewardedVideoAdListener = this
 
+        labelLoading = view.findViewById(R.id.tvLoading)
         toggleLoadRewardAdDisplay(rewardedVideoAd.isLoaded)
 
         buttonReward.setOnClickListener {
@@ -158,11 +160,11 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
      */
     private fun toggleLoadRewardAdDisplay(isLoaded: Boolean) {
         if (isLoaded) {
-            tvLoading.visibility = View.GONE
+            labelLoading.visibility = View.GONE
             progressRewardAdLoading.visibility = View.GONE
             buttonReward.isEnabled = true
         } else {
-            tvLoading.visibility = View.VISIBLE
+            labelLoading.visibility = View.VISIBLE
             progressRewardAdLoading.visibility = View.VISIBLE
             buttonReward.isEnabled = false
         }

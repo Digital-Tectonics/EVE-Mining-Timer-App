@@ -14,7 +14,9 @@ class AppConstants {
         const val MARKET_BASE_URL = "https://market.fuzzwork.co.uk/aggregates/"
 
         // Times
-        const val TIME_INTERVAL: Long = 1000L
+        const val ONE_SECOND: Long = 1000L
+        const val ONE_HOUR: Long = ONE_SECOND * 3600
+        const val TIME_INTERVAL: Long = ONE_SECOND
 
         // Ship Data
         const val MAX_MINING_LASERS = 8
@@ -32,7 +34,7 @@ class AppConstants {
         // Ads
         const val ADS_SHOWN = "adsDisplayed"
         const val AD_PAUSE = "AdPause"
-        const val AD_INTERVAL = 30000L
+        const val AD_INTERVAL = 30 * ONE_SECOND
 
         // Notification
         const val ACTION_START = "action_start"

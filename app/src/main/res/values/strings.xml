@@ -43,6 +43,8 @@
 
     <!-- String Forms -->
     <string name="x_percent" translatable="false">%s%%</string>
+	<string name="d_percent" translatable="false">%d%%</string>
+	<string name="xx_colon_yy_time" translatable="false">%d:%s</string>
     <string name="x_m3" translatable="false">%s m3</string>
 
     <!-- Hints -->
@@ -148,7 +150,7 @@
 	<string name="about_card2_title">If you liked the app, feel free to contact us.</string>
 	<string name="about_google_play">Rate on Google play</string>
 	<string name="about_email">Feedback by E-mail</string>
-	<string name="about_website">View our website</string>
+	<string name="about_website">View our Website</string>
 	<string name="privacy_policy">Privacy Policy</string>
 	<string name="about_source_licenses">Open source licenses</string>
 

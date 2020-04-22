@@ -20,7 +20,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.GravityCompat
 import androidx.lifecycle.ViewModelProviders
 import androidx.navigation.Navigation.findNavController
-import com.digital_tectonics.about.ui.AboutFragment
 import com.digital_tectonics.about.utils.AboutDataManager
 import com.digital_tectonics.eveminingtimer.dialog.DialogUtil
 import com.digital_tectonics.eveminingtimer.manager.AdDisplayManager
@@ -126,9 +125,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
         AnalyticsUtil.sendAnswersEvent("LeftNav", "Clicked", "Opened")
         var hasSwitchFrag = false
-        if (supportFragmentManager.fragments.last() is AboutFragment) {
-            supportFragmentManager.popBackStackImmediate();
-        }
         if (item.itemId != currentlySelectedMenuItemId) {
             hasSwitchFrag = true
 
@@ -232,7 +228,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     override fun onSupportNavigateUp() =
             findNavController(this, R.id.navHostFragment).navigateUp()
 
-
     override fun onPause() {
         super.onPause()
         if (System.currentTimeMillis() < preferences.getLong(AppConstants.AD_PAUSE, 0)) {
@@ -321,7 +316,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     override fun onFragmentInteraction(rewardType: String?) {
         Log.d(TAG, "Reward: $rewardType")
         isShowingAds = false
-        val timeCount = System.currentTimeMillis() + 1000 * 3600
+        val timeCount = System.currentTimeMillis() + AppConstants.ONE_HOUR
         val editor = PreferenceManager.getDefaultSharedPreferences(this).edit()
         editor.putLong(AppConstants.AD_PAUSE, timeCount)
         editor.apply()
