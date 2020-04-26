@@ -8,7 +8,7 @@
 	<fragment
 		android:id="@+id/dock_fragment"
 		android:name="com.digital_tectonics.eveminingtimer.ui.DockFragment"
-		android:label="dock_fragment"
+		android:label="@string/action_dock"
 		tools:layout="@layout/fragment_dock">
 
 		<action
@@ -45,7 +45,7 @@
 	<fragment
 		android:id="@+id/mining_efficiency_fragment"
 		android:name="com.digital_tectonics.eveminingtimer.ui.EfficiencyFragment"
-		android:label="efficiency_fragment"
+		android:label="@string/action_efficiency"
 		tools:layout="@layout/fragment_mining_efficiency">
 
 	</fragment>

@@ -11,6 +11,7 @@ import android.util.Log
 import com.applovin.sdk.AppLovinSdk
 import com.crashlytics.android.Crashlytics
 import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
+import com.digital_tectonics.eveminingtimer.remote_config.FirebaseKey
 import com.digital_tectonics.eveminingtimer.repo.LocalShipDb
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
@@ -42,7 +43,9 @@ class EVEMiningTimerApplication : Application() {
         } else {
             // Actual ca-app-pub-2172108039355131~5570035461
             MobileAds.initialize(this, "ca-app-pub-2172108039355131~5570035461")
-//            AnalyticsUtil.setFirebaseAnalyticsInstance(this)
+            if (RemoteConfigManager.getInstance().getBoolean(FirebaseKey.FIREBASE_ANALYTIC)) {
+                AnalyticsUtil.setFirebaseAnalyticsInstance(this)
+            }
             Fabric.with(this, Crashlytics())
             AnalyticsUtil.sendAnswersEvent("Opened App", "AppUsage", "Opened")
             AnalyticsUtil.sendAnswersEvent("Device Type", "Tablet", isTablet().toString())

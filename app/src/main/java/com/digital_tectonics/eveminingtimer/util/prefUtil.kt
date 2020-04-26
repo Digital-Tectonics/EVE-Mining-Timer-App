@@ -194,7 +194,7 @@ class PrefUtil {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
 //            val storageIndex = preferences.getInt(CURRENT_SHIP_INDEX, 0)
             val json = preferences.getString(STORED_SHIP, "")
-            return if (json.isNotEmpty()) {
+            return if (json.isNullOrEmpty()) {
                 Gson().fromJson(json, ShipData::class.java)
             } else {
                 // TODO: Fix this
@@ -230,7 +230,7 @@ class PrefUtil {
         fun getDroneData(context: Context): DroneData {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
             val json = preferences.getString(DRONE_DATA, "")
-            return if (json.isEmpty()) {
+            return if (json.isNullOrEmpty()) {
                 DroneData(60000L,33F, 500)
             } else {
                 Gson().fromJson(json, DroneData::class.java)
@@ -247,7 +247,7 @@ class PrefUtil {
         fun getMiningTargetData(context: Context): MiningTarget {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
             val json = preferences.getString(MINING_TARGET_DATA, "")
-            return if (json.isEmpty()) {
+            return if (json.isNullOrEmpty()) {
                 val editor = PreferenceManager.getDefaultSharedPreferences(context).edit()
                 editor.apply()
                 // Setup MiningTarget Data

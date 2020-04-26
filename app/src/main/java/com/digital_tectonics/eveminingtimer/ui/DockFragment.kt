@@ -68,6 +68,9 @@ class DockFragment : Fragment() {
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+        if (activity is MainActivity) {
+            (activity as MainActivity).setNavBarTitle(TITLE)
+        }
         val view = inflater.inflate(R.layout.fragment_dock, container, false)
         val shipScrollView = view.findViewById<NestedScrollView>(R.id.shipScrollView)
         listShips = shipScrollView.findViewById(R.id.listShips)

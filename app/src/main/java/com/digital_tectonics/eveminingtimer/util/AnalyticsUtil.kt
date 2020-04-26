@@ -13,6 +13,8 @@ import com.crashlytics.android.answers.Answers
 import com.crashlytics.android.answers.CustomEvent
 import com.crashlytics.android.answers.PurchaseEvent
 import com.digital_tectonics.eveminingtimer.BuildConfig
+import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
+import com.digital_tectonics.eveminingtimer.remote_config.FirebaseKey
 import com.google.firebase.analytics.FirebaseAnalytics
 import java.math.BigDecimal
 
@@ -56,7 +58,7 @@ class AnalyticsUtil {
          * @JvmStatic is needed to allow Java to utilize the static function
          */
         @JvmStatic fun sendAnswersEvent(eventName: String, attrName: String, attrData: String) {
-//            if (!BuildConfig.DEBUG && ::firebaseAnalytics.isInitialized) {
+//            if (!BuildConfig.DEBUG && ::firebaseAnalytics.isInitialized) { // Need after May 4th
             if (!BuildConfig.DEBUG) {
                 if (::firebaseAnalytics.isInitialized) {
                     val bundle = Bundle()
@@ -69,6 +71,7 @@ class AnalyticsUtil {
                 }
             } else {
                 Log.d(TAG, "Analytics: $eventName, $attrName: $attrData")
+                Log.d(TAG, "Firebase: " + RemoteConfigManager.getInstance().getBoolean(FirebaseKey.FIREBASE_ANALYTIC))
             }
         }
 

@@ -10,14 +10,16 @@ import android.content.Context
 import android.os.Bundle
 import android.util.Log
 import android.view.View
-import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.RecyclerView
 import com.digital_tectonics.eveminingtimer.BuildConfig
 import com.digital_tectonics.eveminingtimer.MainActivity
 import com.digital_tectonics.eveminingtimer.R
+import com.digital_tectonics.eveminingtimer.adapter.FeedbackAdapter
 import com.digital_tectonics.eveminingtimer.manager.AdMobManager
 import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
+import com.digital_tectonics.eveminingtimer.model.FeedbackOption
 import com.digital_tectonics.eveminingtimer.remote_config.FirebaseKey
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.google.android.gms.ads.reward.RewardItem
@@ -33,6 +35,8 @@ import kotlinx.android.synthetic.main.fragment_support.*
 class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdListener {
     private lateinit var rewardedVideoAd: RewardedVideoAd
     private lateinit var labelLoading: TextView
+    private lateinit var feedbackList: RecyclerView
+    private lateinit var feedbackAdapter: FeedbackAdapter
 
     private var interactionListener: OnFragmentInteractionListener? = null
 
@@ -71,13 +75,15 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
         }
 
         val isFeedbackPollShown = RemoteConfigManager.getInstance().getBoolean(FirebaseKey.FEEDBACK_POLL_SHOWN)
-
-        val comingSoonText = view.findViewById<TextView>(R.id.tvUpcoming)
+//        val isFeedbackPollShown = true // FOR TESTING ONLY
         if (isFeedbackPollShown) {
-            comingSoonText.visibility = View.GONE
-            val feedbackPollLayout = view.findViewById<LinearLayout>(R.id.feedbackPollLayout)
             // TODO: Populate the poll
-            // TODO: Use Analytics to catch answers
+            val titleFeedbackList = view.findViewById<TextView>(R.id.tvFeedbackListTitle)
+            titleFeedbackList.visibility = View.VISIBLE
+            feedbackList = view.findViewById(R.id.rcvFeedbackList)
+            initFeedbackAdapter(generateFeedbackOptionList())
+            val comingSoonText = view.findViewById<TextView>(R.id.tvUpcoming)
+            comingSoonText.visibility = View.GONE
         }
     }
 
@@ -168,6 +174,24 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
             progressRewardAdLoading.visibility = View.VISIBLE
             buttonReward.isEnabled = false
         }
+    }
+
+    private fun initFeedbackAdapter(list: List<FeedbackOption>) {
+        feedbackAdapter = FeedbackAdapter(list)
+        feedbackList.adapter = feedbackAdapter
+    }
+
+    /**
+     * This is for testing
+     */
+    private fun generateFeedbackOptionList(): List<FeedbackOption> {
+        val list = ArrayList<FeedbackOption>()
+        list.add(FeedbackOption("Rorqual Mining"))
+        list.add(FeedbackOption("Pause Button"))
+        list.add(FeedbackOption("Record Mining Amount for Session"))
+        list.add(FeedbackOption("Link Ore Type"))
+
+        return list
     }
 
     companion object {

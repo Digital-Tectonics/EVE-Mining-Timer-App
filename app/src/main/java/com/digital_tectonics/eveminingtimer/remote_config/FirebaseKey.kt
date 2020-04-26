@@ -15,6 +15,7 @@ class FirebaseKey {
     companion object {
         val TAG: String = FirebaseKey::class.java.simpleName
 
+        const val FIREBASE_ANALYTIC = "useFirebaseAnalytics"
         const val DOCK_SHOWN = "isDockShown"
         const val DONATION_SHOWN = "isDonationShown"
         const val STORE_SHOWN = "isStoreShown"

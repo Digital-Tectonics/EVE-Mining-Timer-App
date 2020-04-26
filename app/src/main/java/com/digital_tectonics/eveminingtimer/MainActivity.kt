@@ -19,6 +19,7 @@ import android.view.WindowManager
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.GravityCompat
 import androidx.lifecycle.ViewModelProviders
+import androidx.navigation.NavController
 import androidx.navigation.Navigation.findNavController
 import com.digital_tectonics.about.utils.AboutDataManager
 import com.digital_tectonics.eveminingtimer.dialog.DialogUtil
@@ -47,6 +48,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     }
 
     private lateinit var sharedViewModel: SharedViewModel
+    private lateinit var navController: NavController
     private var isShowingAds: Boolean = true
     private var timerAdCount: Long = AppConstants.AD_INTERVAL
     private lateinit var timerAdChange: CountDownTimer
@@ -105,10 +107,11 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         ringTone = RingtoneManager.getRingtone(this@MainActivity, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM))
 
         preferences = PreferenceManager.getDefaultSharedPreferences(this@MainActivity)
+        navController = findNavController(this, R.id.navHostFragment)
 
         val storedShipData = this.let { PrefUtil.getShipData(it) }
         if (storedShipData == null) {
-            findNavController(this, R.id.navHostFragment).navigate(R.id.mining_setup_fragment)
+            navController.navigate(R.id.mining_setup_fragment)
             currentlySelectedMenuItemId = nav_view.menu.findItem(R.id.nav_timer_setup).itemId
             nav_view.menu.findItem(R.id.nav_timer_setup).isChecked = true
         } else {

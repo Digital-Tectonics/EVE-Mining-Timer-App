@@ -40,7 +40,7 @@ import kotlinx.android.synthetic.main.view_timer.*
 import java.util.*
 
 /**
- * MiningTimerFragment
+ * MiningTimerFragmentmain
  *
  * @author Daniel Randall on 6/23/18.
  */
