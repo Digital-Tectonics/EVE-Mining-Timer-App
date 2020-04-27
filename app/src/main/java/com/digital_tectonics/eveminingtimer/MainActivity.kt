@@ -21,6 +21,7 @@ import androidx.core.view.GravityCompat
 import androidx.lifecycle.ViewModelProviders
 import androidx.navigation.NavController
 import androidx.navigation.Navigation.findNavController
+import androidx.navigation.fragment.NavHostFragment
 import com.digital_tectonics.about.utils.AboutDataManager
 import com.digital_tectonics.eveminingtimer.dialog.DialogUtil
 import com.digital_tectonics.eveminingtimer.manager.AdDisplayManager
@@ -107,7 +108,9 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         ringTone = RingtoneManager.getRingtone(this@MainActivity, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM))
 
         preferences = PreferenceManager.getDefaultSharedPreferences(this@MainActivity)
-        navController = findNavController(this, R.id.navHostFragment)
+        // @see Google Defect tracker https://issuetracker.google.com/issues/142847973
+        val navHostFragment = supportFragmentManager.findFragmentById(R.id.navHostFragment) as NavHostFragment
+        navController = navHostFragment.navController
 
         val storedShipData = this.let { PrefUtil.getShipData(it) }
         if (storedShipData == null) {
