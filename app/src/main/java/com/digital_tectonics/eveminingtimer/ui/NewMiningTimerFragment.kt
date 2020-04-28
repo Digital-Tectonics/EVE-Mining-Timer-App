@@ -9,7 +9,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProviders
+import androidx.lifecycle.ViewModelProvider
 import com.digital_tectonics.eveminingtimer.MainActivity
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.model.MiningTimerDisplay
@@ -94,7 +94,7 @@ class NewMiningTimerFragment : Fragment() {
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
-        sharedViewModel = ViewModelProviders.of(this).get(SharedViewModel::class.java)
+        sharedViewModel = ViewModelProvider(this).get(SharedViewModel::class.java)
         // TODO: Observe shareViewModel
 //        sharedViewModel.timeDisplay.observe(viewLifecycleOwner)
     }

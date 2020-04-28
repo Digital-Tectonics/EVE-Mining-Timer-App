@@ -15,7 +15,7 @@ import android.view.ViewGroup
 import androidx.appcompat.widget.AppCompatTextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
+import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.digital_tectonics.eveminingtimer.adapter.SkuDetailsAdapter
@@ -68,7 +68,7 @@ class MakePurchaseFragment : Fragment() {
             view.subs_inventory.visibility = View.GONE
         }
 
-        billingViewModel = ViewModelProviders.of(this).get(BillingViewModel::class.java)
+        billingViewModel = ViewModelProvider(this).get(BillingViewModel::class.java)
         billingViewModel.inappSkuDetailsListLiveData.observe(viewLifecycleOwner, Observer {
             it?.let { inappAdapter.setSkuDetailsList(it) }
         })

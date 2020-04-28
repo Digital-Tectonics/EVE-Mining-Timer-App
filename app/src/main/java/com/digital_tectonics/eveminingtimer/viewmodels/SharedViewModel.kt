@@ -32,7 +32,7 @@ class SharedViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    val defaultShipData = ShipData(17478,"Retriever", 2, true, 1000, 60,
+    val defaultShipData = ShipData(17478,"Retriever", 2, true, 1000, 60000,
             22000, false, 0, null)
 
     private val _miningTimerDisplay: MutableLiveData<MiningTimerDisplay> = MutableLiveData()

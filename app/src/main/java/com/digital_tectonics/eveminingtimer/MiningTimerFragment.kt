@@ -19,7 +19,7 @@ import android.util.Log
 import android.view.*
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProviders
+import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import com.crashlytics.android.answers.Answers
 import com.crashlytics.android.answers.CustomEvent
@@ -32,6 +32,7 @@ import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.NotificationUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
+import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.android.synthetic.main.fragment_mining_timer.*
 import kotlinx.android.synthetic.main.mining_drone_info.view.*
@@ -40,7 +41,7 @@ import kotlinx.android.synthetic.main.view_timer.*
 import java.util.*
 
 /**
- * MiningTimerFragmentmain
+ * MiningTimerFragment
  *
  * @author Daniel Randall on 6/23/18.
  */
@@ -50,6 +51,7 @@ class MiningTimerFragment : Fragment() {
         var isTimerRunning: Boolean = false
 
         private const val CURRENT_MINING_CYCLE_TIME = "CURRENT_MINING_CYCLE_TIME"
+        private const val NOTIFICATION = "Notification"
         private const val timerBufferAmount: Long = 5000 // Amount of Time to alarm after timer should have completed
         private var defaultTextColor: Int = 0
         private var alertTextColor: Int = 0
@@ -63,7 +65,7 @@ class MiningTimerFragment : Fragment() {
         val nowSeconds: Long get() = Calendar.getInstance().timeInMillis / AppConstants.ONE_SECOND
 
         fun setAlarm(context: Context, nowTime: Long, secondsRemaining: Long): Long {
-            AnalyticsUtil.sendAnswersEvent("Notification", "Alarm", "Set")
+            AnalyticsUtil.sendAnswersEvent(NOTIFICATION, "Alarm", "Set")
             val wakeupTime = (nowTime + secondsRemaining) * AppConstants.ONE_SECOND
             val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
             val intent = Intent(context, TimerExpiredReceiver::class.java)
@@ -74,7 +76,7 @@ class MiningTimerFragment : Fragment() {
         }
 
         fun clearAlarm(context: Context) {
-            AnalyticsUtil.sendAnswersEvent("Notification", "Alarm", "Clear")
+            AnalyticsUtil.sendAnswersEvent(NOTIFICATION, "Alarm", "Clear")
             val intent = Intent(context, TimerExpiredReceiver::class.java)
             val pendingIntent = PendingIntent.getBroadcast(context, 0, intent, 0)
             val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
@@ -86,8 +88,8 @@ class MiningTimerFragment : Fragment() {
 
 //    private val viewModelFactory: ViewModelProvider.Factory = ViewModelProvider.Factory
 //    private val sharedViewModel: SharedViewModel by viewModels(
-//            ownerProducer = { activity as FragmentActivity},
-//        factoryProducer = { viewModelFactory }
+//            ownerProducer = { activity as FragmentActivity },
+//            factoryProducer = { viewModelFactory }
 //    )
 
     private lateinit var sharedViewModel: SharedViewModel
@@ -104,11 +106,15 @@ class MiningTimerFragment : Fragment() {
     private var totalMiningDroneCycleYield: Int = 0
     private var isCheckingMiningTargetCapacity = false
 
+    private lateinit var fabGo: FloatingActionButton
+    private lateinit var fabStop: FloatingActionButton
+    private lateinit var fabPause: FloatingActionButton
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setHasOptionsMenu(true)
         sharedViewModel = activity?.run {
-            ViewModelProviders.of(this).get(SharedViewModel::class.java)
+            ViewModelProvider(this).get(SharedViewModel::class.java)
         } ?: throw Exception("Invalid Activity")
         shipData = sharedViewModel.currentShipData.value ?: sharedViewModel.defaultShipData
         currentMiningTarget = context?.let { PrefUtil.getMiningTargetData(it) } ?: MiningTarget()
@@ -136,13 +142,30 @@ class MiningTimerFragment : Fragment() {
             onTapFunction(v)
         }
 
-        fab_stop.setOnClickListener {
+        fabGo = view.findViewById(R.id.fab_go)
+        fabGo.setOnClickListener {
+            onTapFunction(it)
+            AnalyticsUtil.sendAnswersEvent("FAB", "GoFAB", "Clicked")
+        }
+
+        fabStop = view.findViewById(R.id.fab_stop)
+        fabStop.setOnClickListener {
             isTimerRunning = false
             sharedViewModel.stopTimer()
             timerCountDown.cancel()
             lockScreenState(false)
             onTimerFinished()
             AnalyticsUtil.sendAnswersEvent("FAB", "StopFAB", "Clicked")
+        }
+
+        fabPause = view.findViewById(R.id.fab_pause)
+        fabPause.setOnClickListener {
+            isTimerRunning = false
+            sharedViewModel.stopTimer()
+            timerCountDown.cancel()
+            lockScreenState(false)
+            onTimerFinished(false)
+            AnalyticsUtil.sendAnswersEvent("FAB", "PauseFAB", "Clicked")
         }
 
         if (shipData.isDroneMining) {
@@ -396,23 +419,28 @@ class MiningTimerFragment : Fragment() {
         updateButtons()
     }
 
-    private fun onTimerFinished() {
+    private fun onTimerFinished(isUIReset: Boolean = true) {
         isTimerRunning = false
         isAlarming = false
         if (ringTone.isPlaying) {
             stopAlarmSound()
         }
-        //set the length of the timer to be the one set in SettingsActivity
-        //if the length was changed when the timer was running
-        setNewTimerLength()
+        if (isUIReset) {
+            //set the length of the timer to be the one set in SettingsActivity
+            //if the length was changed when the timer was running
+            setNewTimerLength()
 
-        activity?.baseContext?.let { PrefUtil.setSecondsRemaining(it, timerLengthMilliSeconds) }
-        secondsRemaining = timerLengthMilliSeconds / 1000
+            activity?.baseContext?.let { PrefUtil.setSecondsRemaining(it, timerLengthMilliSeconds) }
+            secondsRemaining = timerLengthMilliSeconds / 1000
 
-        // Refill the Mining Target
-        currentMiningTarget.targetCurrentCapacity = currentMiningTarget.targetCapacity
-        // Reset UI
-        resetUI()
+            // Refill the Mining Target
+            currentMiningTarget.targetCurrentCapacity = currentMiningTarget.targetCapacity
+            // Reset UI
+            resetUI()
+        } else {
+            fabGo.visibility = View.VISIBLE
+            fabPause.visibility = View.GONE
+        }
     }
 
     private fun loadProgressCountDown() {
@@ -522,11 +550,14 @@ class MiningTimerFragment : Fragment() {
     private fun updateButtons() {
         Log.d(TAG, "isTimerRunning: $isTimerRunning")
         if (isTimerRunning) {
-            fab_stop.visibility = View.VISIBLE
+            fabGo.visibility = View.GONE
+            fabStop.visibility = View.VISIBLE
+            fabPause.visibility = View.VISIBLE
             tvTimerInstructions.setText(R.string.tap_to_refresh)
         } else {
             tvTimerInstructions.setText(R.string.tap_to_start)
-            fab_stop.visibility = View.INVISIBLE
+            fabStop.visibility = View.INVISIBLE
+            fabPause.visibility = View.GONE
         }
         include_TimerView.isEnabled = true
     }

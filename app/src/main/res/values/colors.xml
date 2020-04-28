@@ -16,6 +16,7 @@
     <color name="dark_blue">#056496</color>
     <color name="darker_green">#29B95E</color>
     <color name="red">@android:color/holo_red_light</color>
+	<color name="orange">#D17A28</color>
     <color name="pink">#ff4081</color>
     <color name="purple">#303f9f</color>
     <color name="white">#FFFFFF</color>

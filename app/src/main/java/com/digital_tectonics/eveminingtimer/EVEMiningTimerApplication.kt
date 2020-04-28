@@ -8,7 +8,6 @@ package com.digital_tectonics.eveminingtimer
 
 import android.app.Application
 import android.util.Log
-import com.applovin.sdk.AppLovinSdk
 import com.crashlytics.android.Crashlytics
 import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
 import com.digital_tectonics.eveminingtimer.remote_config.FirebaseKey
@@ -46,7 +45,13 @@ class EVEMiningTimerApplication : Application() {
             if (RemoteConfigManager.getInstance().getBoolean(FirebaseKey.FIREBASE_ANALYTIC)) {
                 AnalyticsUtil.setFirebaseAnalyticsInstance(this)
             }
-            Fabric.with(this, Crashlytics())
+            // As Fabric Crashlytics is shutting down on May 4th, 2020
+            try {
+                Fabric.with(this, Crashlytics())
+            } catch (e: Exception) {
+                AnalyticsUtil.sendAnswersEvent("Opened App","Fabric", " Failed")
+            }
+
             AnalyticsUtil.sendAnswersEvent("Opened App", "AppUsage", "Opened")
             AnalyticsUtil.sendAnswersEvent("Device Type", "Tablet", isTablet().toString())
         }
@@ -54,12 +59,6 @@ class EVEMiningTimerApplication : Application() {
         RemoteConfigManager.getInstance()
 
         // TODO: RC this
-        AppLovinSdk.initializeSdk(this)
-        if (BuildConfig.DEBUG) {
-            val appLovin = AppLovinSdk.getInstance(this)
-            appLovin.settings.setVerboseLogging(true)
-            // Look for "AppLovinSdk" tag
-        }
         // Chartboost
 //        Chartboost.startWithAppId(this, "5e702b04288b430a4dcb281f", "004ae89af53dbab5df090651a38499c8b72e5999")
 

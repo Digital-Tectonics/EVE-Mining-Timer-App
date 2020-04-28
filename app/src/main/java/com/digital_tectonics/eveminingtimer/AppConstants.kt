@@ -41,5 +41,8 @@ class AppConstants {
         const val ACTION_STOP = "action_stop"
         const val ACTION_PAUSE = "action_pause"
         const val ACTION_EMPTY = "action_empty_cargohold"
+
+        // Errors
+        const val INVALID_ACTIVITY = "Invalid Activity"
     }
 }

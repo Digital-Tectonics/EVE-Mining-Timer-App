@@ -112,6 +112,7 @@ object AdDisplayManager {
                 } else {
                     mainAdView.visibility = View.GONE
                 }
+                Log.d(TAG, "Ads to be Shown: $isViewRequestAdsShown")
 //                AdMobManager.getInstance().toggleShowingAds(isViewRequestAdsShown)
             } else {
                 isViewRequestAdsShown = isShowingAds
@@ -129,9 +130,13 @@ object AdDisplayManager {
      * TODO: RC the order preference
      */
     fun loadAd() {
+        Log.d(TAG, "loadAd()")
         if (::adRequest.isInitialized) {
             bannerAdMobAdView.loadAd(adRequest)
 //        appLovinMainAdView.loadNextAd()
+        } else {
+            Log.d(TAG, "PROBLEM")
+            bannerAdMobAdView.loadAd(requestAd())
         }
     }
 
@@ -160,15 +165,16 @@ object AdDisplayManager {
             override fun onAdLoaded() {
                 if (::bannerAdMobAdView.isInitialized && isViewRequestAdsShown) {
                     hasAdToShow = true
+                    sendAnswersEvent(AD_VIEW, ADMOB_AD, "Ad Loaded")
                     Log.d(TAG, "Ad to be shown")
-                    loadAdMobAdToView()
+                    displayAdMobAdToView()
                 }
             }
 
             override fun onAdFailedToLoad(errorCode: Int) { // Code to be executed when an ad request fails.
                 val reasonString = from(errorCode).displayText
                 Log.e(TAG, "onAdFailedToLoad Error: $reasonString type: $errorCode")
-                sendAnswersEvent("onAdFailedToLoad", "Error", reasonString)
+                sendAnswersEvent(AD_VIEW, "onAdFailedToLoad", reasonString)
                 bannerAdMobAdView.visibility = View.GONE
                 requestAd()
             }
@@ -248,16 +254,19 @@ object AdDisplayManager {
         }
     }
 
+    /**
+     * Request AdMob Ad
+     */
     private fun requestAd(): AdRequest? {
         adRequest = AdRequest.Builder().build()
+        sendAnswersEvent(AD_VIEW, ADMOB_AD, "Request Ad")
         return adRequest
     }
 
-    private fun loadAdMobAdToView() {
+    private fun displayAdMobAdToView() {
         if (::bannerAdMobAdView.isInitialized) {
             if (hasAdToShow) {
                 bannerAdMobAdView.visibility = View.VISIBLE
-                bannerAdMobAdView.loadAd(adRequest)
             } else {
                 requestAd()
             }

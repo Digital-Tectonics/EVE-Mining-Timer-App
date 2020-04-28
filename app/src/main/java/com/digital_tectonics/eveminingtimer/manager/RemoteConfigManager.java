@@ -13,6 +13,7 @@ import androidx.annotation.NonNull;
 
 import com.digital_tectonics.eveminingtimer.BuildConfig;
 import com.digital_tectonics.eveminingtimer.R;
+import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
@@ -33,6 +34,7 @@ public class RemoteConfigManager {
 	private static final String ALL = "all";
 	private static final Long fetchDelayMilliseconds = 10000L;
 	private FirebaseRemoteConfig remoteConfigFirebase;
+	private boolean success = false;
 
 	private RemoteConfigManager() { }
 
@@ -78,11 +80,9 @@ public class RemoteConfigManager {
 			public void onComplete(@NonNull Task<Void> task) {
 				if (task.isSuccessful()) {
 					// After config data is successfully fetched, it must be activated before newly fetchedvalues are returned.
-					boolean success = remoteConfigFirebase.activateFetched();
-					Log.d(TAG, "Activate Fetch: " + success);
-				} else {
-					Log.d(TAG, "Fetch: Failed");
+					success = remoteConfigFirebase.activateFetched();
 				}
+				AnalyticsUtil.sendAnswersEvent("RemoteConfig", "Fetch", String.valueOf(success));
 			}
 		});
 	}
@@ -136,10 +136,22 @@ public class RemoteConfigManager {
 		return list;
 	}
 
+	/**
+	 * Get the Boolean based off the provided key
+	 *
+	 * @param remoteConfigKey [String]
+	 * @return  [Boolean]
+	 */
 	public boolean getBoolean(String remoteConfigKey) {
 		return remoteConfigFirebase.getBoolean(remoteConfigKey);
 	}
 
+	/**
+	 * Get the String based off the provided key
+	 *
+	 * @param remoteConfigKey [String]
+	 * @return  [String]
+	 */
 	public String getString(String remoteConfigKey) {
 		return remoteConfigFirebase.getString(remoteConfigKey);
 	}

@@ -10,10 +10,11 @@ import android.content.Context
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.widget.Button
+import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.RecyclerView
-import com.digital_tectonics.eveminingtimer.BuildConfig
 import com.digital_tectonics.eveminingtimer.MainActivity
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.adapter.FeedbackAdapter
@@ -25,7 +26,6 @@ import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.google.android.gms.ads.reward.RewardItem
 import com.google.android.gms.ads.reward.RewardedVideoAd
 import com.google.android.gms.ads.reward.RewardedVideoAdListener
-import kotlinx.android.synthetic.main.fragment_support.*
 
 /**
  * SupportFragment
@@ -35,6 +35,9 @@ import kotlinx.android.synthetic.main.fragment_support.*
 class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdListener {
     private lateinit var rewardedVideoAd: RewardedVideoAd
     private lateinit var labelLoading: TextView
+    private lateinit var buttonReward: Button
+    private lateinit var tvThankYou: TextView
+    private lateinit var progressRewardAdLoading: ProgressBar
     private lateinit var feedbackList: RecyclerView
     private lateinit var feedbackAdapter: FeedbackAdapter
 
@@ -64,8 +67,10 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
         rewardedVideoAd.rewardedVideoAdListener = this
 
         labelLoading = view.findViewById(R.id.tvLoading)
-        toggleLoadRewardAdDisplay(rewardedVideoAd.isLoaded)
+        progressRewardAdLoading = view.findViewById(R.id.progressRewardAdLoading)
+        buttonReward = view.findViewById<Button>(R.id.buttonReward)
 
+        toggleLoadRewardAdDisplay(rewardedVideoAd.isLoaded)
         buttonReward.setOnClickListener {
             AnalyticsUtil.sendAnswersEvent(REWARD_AD, REWARD_AD, "Opened")
             buttonReward.isEnabled = false
@@ -112,6 +117,7 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
     fun requestNewRewardAd() {
         toggleLoadRewardAdDisplay(false)
         AdMobManager.getInstance().requestRewardAd(activity)
+        AnalyticsUtil.sendAnswersEvent(REWARD_AD, REWARD_AD, "New Reward Request")
     }
 
     override fun onRewardedVideoAdClosed() {
@@ -155,9 +161,6 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
     override fun onRewardedVideoAdFailedToLoad(error: Int) {
         AnalyticsUtil.sendAnswersEvent(REWARD_AD, REWARD_AD, "ErrorLoading")
         AnalyticsUtil.sendAnswersEvent("RewardAdError", "ErrorLoading", error.toString())
-        if (BuildConfig.DEBUG) {
-            Log.e(TAG, "Error: $error")
-        }
         requestNewRewardAd()
     }
 

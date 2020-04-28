@@ -17,7 +17,7 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.CheckBox
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
+import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import com.digital_tectonics.eveminingtimer.databinding.FragmentMiningSetupBinding
 import com.digital_tectonics.eveminingtimer.model.DroneData
@@ -49,13 +49,13 @@ class MiningSetupFragment : Fragment() {
     private lateinit var cbLaserMining: CheckBox
     private lateinit var cbIceMining: CheckBox
     private lateinit var cbDroneMining: CheckBox
-    private val setupViewModel: SetupViewModel by lazy { ViewModelProviders.of(this).get(SetupViewModel::class.java) }
+    private val setupViewModel: SetupViewModel by lazy { ViewModelProvider(this).get(SetupViewModel::class.java) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         sharedViewModel = activity?.run {
-            ViewModelProviders.of(this).get(SharedViewModel::class.java)
-        } ?: throw Exception("Invalid Activity")
+            ViewModelProvider(this).get(SharedViewModel::class.java)
+        } ?: throw Exception(AppConstants.INVALID_ACTIVITY)
         setupViewModel.setShipData(sharedViewModel.currentShipData.value)
     }
 
