@@ -75,6 +75,34 @@ class AnalyticsUtil {
             }
         }
 
+        /**
+         * Designed to send a Single Event with multiple Data points
+         * @JvmStatic is needed to allow Java to utilize the static function
+         */
+        @JvmStatic fun sendAnswersEvents(eventName: String, attrNames: List<String>, attrDatas: List<String>) {
+//            if (!BuildConfig.DEBUG && ::firebaseAnalytics.isInitialized) { // Need after May 4th
+            if (!BuildConfig.DEBUG) {
+                if (::firebaseAnalytics.isInitialized) {
+                    val bundle = Bundle()
+                    for ((index, value) in attrNames.withIndex()) {
+                        bundle.putString(value, attrDatas[index])
+                    }
+//                bundle.putString(FirebaseAnalytics.Param.)
+                    firebaseAnalytics.logEvent(eventName, bundle)
+                } else {
+                    val multiEvent = CustomEvent(eventName)
+                    for ((index, value) in attrNames.withIndex()) {
+                        multiEvent.putCustomAttribute(value, attrDatas[index])
+                    }
+
+                    Answers.getInstance().logCustom(multiEvent)
+                }
+            } else {
+                Log.d(TAG, "Analytics: $eventName, $attrNames: $attrDatas")
+                Log.d(TAG, "Firebase: " + RemoteConfigManager.getInstance().getBoolean(FirebaseKey.FIREBASE_ANALYTIC))
+            }
+        }
+
         @JvmStatic fun sendAnswersPurchase(itemPrice: BigDecimal) {
 //            if (!BuildConfig.DEBUG && ::firebaseAnalytics.isInitialized) {
             if (!BuildConfig.DEBUG) {

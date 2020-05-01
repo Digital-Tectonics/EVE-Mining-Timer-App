@@ -7,16 +7,20 @@
 package com.digital_tectonics.eveminingtimer.viewmodels
 
 import android.app.Application
+import android.content.Context
 import android.os.CountDownTimer
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
+import com.digital_tectonics.eveminingtimer.model.DroneData
 import com.digital_tectonics.eveminingtimer.model.MiningTarget
 import com.digital_tectonics.eveminingtimer.model.MiningTimerDisplay
 import com.digital_tectonics.eveminingtimer.model.ShipData
 import com.digital_tectonics.eveminingtimer.repo.LocalShipDb
+import com.digital_tectonics.eveminingtimer.repo.ShipEntity
+import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import kotlinx.coroutines.launch
 
 /**
@@ -32,8 +36,8 @@ class SharedViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    val defaultShipData = ShipData(17478,"Retriever", 2, true, 1000, 60000,
-            22000, false, 0, null)
+    private val _fragmentId: MutableLiveData<Int> = MutableLiveData()
+    val fragmentId: LiveData<Int> get() = _fragmentId
 
     private val _miningTimerDisplay: MutableLiveData<MiningTimerDisplay> = MutableLiveData()
     val miningTimerDisplay: LiveData<MiningTimerDisplay> get() = _miningTimerDisplay
@@ -51,6 +55,7 @@ class SharedViewModel(application: Application) : AndroidViewModel(application) 
     val timeDisplay: LiveData<Long> get() = _timeDisplay
 
     val shipData = LocalShipDb.getDatabase(application).shipDao()
+    var hasGivenFeedback = false
 
     private lateinit var timer: CountDownTimer
 
@@ -60,9 +65,25 @@ class SharedViewModel(application: Application) : AndroidViewModel(application) 
 
     /**
      * Update the current [ShipData]
+     * @param context [Context] is used to save the ship
+     * Note: this can be removed when room replaces shared pref
      */
-    fun setShipData(shipData: ShipData?) {
+    fun setShipData(context: Context? = null, shipData: ShipData?) {
         _currentShipData.value = shipData ?: defaultShipData
+        if (context != null) {
+            PrefUtil.setShipData(context, _currentShipData.value)
+        }
+    }
+
+    /**
+     *
+     */
+    fun setShipData(context: Context? = null, ship: ShipEntity) {
+        setShipData(context, toShipData(ship))
+    }
+
+    fun updateScreen(fragmentId: Int) {
+        _fragmentId.value = fragmentId
     }
 
     fun generateContinuousTimer() {
@@ -138,10 +159,33 @@ class SharedViewModel(application: Application) : AndroidViewModel(application) 
         shipData.updateShipById(shipId, isBookmarked)
     }
 
+    fun hasGivenFeedback() {
+        hasGivenFeedback = true
+    }
+
+    private fun toShipData(ship: ShipEntity): ShipData {
+        val droneData = if (ship.isDroneMining && ship.droneCycleTime != null &&
+                ship.droneYieldSize != null && ship.droneSpeed != null) {
+            DroneData(ship.droneCycleTime!!, ship.droneYieldSize!!, ship.droneSpeed!!)
+        } else {
+            null
+        }
+
+        return ShipData(ship.itemId, ship.shipName, ship.laserCount,
+                ship.isIceMining, ship.laserYieldVolume, ship.laserCycleTime,
+                ship.cargoHoldVolume, ship.isDroneMining, ship.droneCount,
+                droneData)
+    }
+
     companion object {
         val TAG: String = SharedViewModel::class.java.simpleName
 
         const val ONE_SECOND = 1000L
         const val COUNTDOWN_TIME_MIN = 2400L * ONE_SECOND // Designed to run for 4 hours
+
+        val defaultShipData = ShipData(17478,"Retriever", 2, true, 1000, 60000,
+                22000, false, 0, null)
+        val OrcaShipData: ShipData = ShipData(28606, "Orca", 0, false, 0,0,
+                150000, true, 5, DroneData(33000, 60f, 500))
     }
 }

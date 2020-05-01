@@ -17,12 +17,12 @@ import android.os.Bundle
 import android.os.CountDownTimer
 import android.util.Log
 import android.view.*
+import android.widget.ImageButton
 import androidx.appcompat.app.AlertDialog
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
-import com.crashlytics.android.answers.Answers
-import com.crashlytics.android.answers.CustomEvent
 import com.digital_tectonics.eveminingtimer.dialog.DialogUtil
 import com.digital_tectonics.eveminingtimer.model.MiningTarget
 import com.digital_tectonics.eveminingtimer.model.ShipData
@@ -116,7 +116,7 @@ class MiningTimerFragment : Fragment() {
         sharedViewModel = activity?.run {
             ViewModelProvider(this).get(SharedViewModel::class.java)
         } ?: throw Exception("Invalid Activity")
-        shipData = sharedViewModel.currentShipData.value ?: sharedViewModel.defaultShipData
+        shipData = sharedViewModel.currentShipData.value ?: SharedViewModel.defaultShipData
         currentMiningTarget = context?.let { PrefUtil.getMiningTargetData(it) } ?: MiningTarget()
         // TODO: Add listeners to these values
 
@@ -177,14 +177,17 @@ class MiningTimerFragment : Fragment() {
             }
         }
 
-        btnMiningTarget.setOnClickListener {
+        val buttonMiningTarget = view.findViewById<ImageButton>(R.id.btnMiningTarget)
+        buttonMiningTarget.setOnClickListener {
             Log.d(TAG, "Mining Target Update Tapped")
             // TODO: Preset Dialog with current values and allow them to be updated
             setupMiningTargetDialog()
             AnalyticsUtil.sendAnswersEvent("MiningTargetData", "MiningTargetButton", "Clicked")
         }
 
-        progressHoldPercentage.setOnClickListener {
+        val cargoHoldProgressView = view.
+                findViewById<ConstraintLayout>(R.id.cargoHoldProgressView)
+        cargoHoldProgressView.setOnClickListener {
             Log.d(TAG, "Cargo Hold Tapped")
             setupCargoHoldManagerDialog()
 
@@ -514,33 +517,20 @@ class MiningTimerFragment : Fragment() {
 
     private fun onTapFunction(view: View) {
         if (isTimerRunning) {
-            AnalyticsUtil.sendAnswersEvent("Timer Started", "TimerUsage", "Refreshed")
-            if (BuildConfig.DEBUG) {
-                Log.d(TAG, "TimerUsage: Refreshed")
-            }
+            AnalyticsUtil.sendAnswersEvent("TimerUsage", "TimerState", "Refreshed")
 
             // Reset Method
             view.isEnabled = false
             timerCountDown.cancel()
             onTimerFinished()
         } else {
+            // TODO: Move this to the end of the fun and record starts and stops, maybe refresh
+            AnalyticsUtil.sendAnswersEvent("TimerUsage", "Started", view::class.java.simpleName)
             // Check Cargo Hold Status
             if (currentCargoHoldUsage == progressHoldPercentage.max) {
-                if (!BuildConfig.DEBUG) {
-                    Answers.getInstance().logCustom(CustomEvent("Timer Started")
-                            .putCustomAttribute("Tap Point", view::class.java.simpleName)
-                            .putCustomAttribute("TimerUsage", "Started")
-                            .putCustomAttribute("CargoHoldVolume", "Full"))
-                } else {
-                    Log.d(TAG, "CargoHoldVolume: Full")
-                }
+                AnalyticsUtil.sendAnswersEvent("TimerUsage", "CargoHoldVolume", "Full")
             }
-            // TODO: Move this to the end of the fun and record starts and stops, maybe refresh
-            if (!BuildConfig.DEBUG) {
-                Answers.getInstance().logCustom(CustomEvent("Timer Started")
-                        .putCustomAttribute("Tap Point", view::class.java.simpleName)
-                        .putCustomAttribute("TimerUsage", "Started"))
-            }
+
             updateButtons()
         }
         startTimer()

@@ -78,6 +78,8 @@
 	<string name="mining_target">Mining Target</string>
 	<string name="cargo_hold">Cargo Hold</string>
 	<string name="remove_ads">Remove Ads?</string>
+	<string name="huge_view" translatable="false">Huge View</string>
+	<string name="grid_view" translatable="false">Grid View</string>
 
     <!-- Text -->
     <string name="reward_ad_explained">Watching a Reward Ad helps us both out, granting you 2 hours ad free usage.</string>

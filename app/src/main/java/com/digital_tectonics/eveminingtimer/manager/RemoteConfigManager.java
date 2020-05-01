@@ -79,7 +79,8 @@ public class RemoteConfigManager {
 			@Override
 			public void onComplete(@NonNull Task<Void> task) {
 				if (task.isSuccessful()) {
-					// After config data is successfully fetched, it must be activated before newly fetchedvalues are returned.
+					// After config data is successfully fetched, it must be activated before
+					// newly fetched values are returned.
 					success = remoteConfigFirebase.activateFetched();
 				}
 				AnalyticsUtil.sendAnswersEvent("RemoteConfig", "Fetch", String.valueOf(success));

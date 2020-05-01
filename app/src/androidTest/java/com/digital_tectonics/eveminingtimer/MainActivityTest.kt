@@ -44,7 +44,7 @@ class MainActivityTest {
 
     @Test
     fun mainActivityTest() {
-        Thread.sleep(7000) // Startup delay
+        Thread.sleep(FIVE_SECONDS) // Startup delay
         if (sharedPreferences.getString(PrefUtil.STORED_SHIP, "").isEmpty()) {
             val textView = onView(
                     allOf(withId(R.id.tvTitle), withText("Setup"),
@@ -55,11 +55,6 @@ class MainActivityTest {
                                     1),
                             isDisplayed()))
             textView.check(matches(withText("Setup")))
-
-            // Added a sleep statement to match the app's execution delay.
-            // The recommended way to handle such scenarios is to use Espresso idling resources:
-            // https://google.github.io/android-testing-support-library/docs/espresso/idling-resource/index.html
-            Thread.sleep(7000)
 
             val appCompatButton = onView(
                     allOf(withId(R.id.saveBtn), withText("Calculate Timer"),
@@ -80,7 +75,7 @@ class MainActivityTest {
                             isDisplayed()))
             constraintLayout.perform(click())
 
-            Thread.sleep(500)
+            Thread.sleep(FIVE_SECONDS)
 
             val imageButton = onView(
                     allOf(withId(R.id.fab_stop),
@@ -109,5 +104,11 @@ class MainActivityTest {
                         && view == parent.getChildAt(position)
             }
         }
+    }
+
+    companion object {
+        val TAG = MainActivityTest::class.java.simpleName
+
+        const val FIVE_SECONDS = 5000L
     }
 }

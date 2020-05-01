@@ -172,7 +172,7 @@ class MiningSetupFragment : Fragment() {
                 context?.let {
                     PrefUtil.setCargoHoldSize(it, etCargoholdVolume.getIntValue())
                 }
-                sharedViewModel.setShipData(shipSetupInfo)
+                sharedViewModel.setShipData(shipData = shipSetupInfo)
                 AnalyticsUtil.sendAnswersEvent("DroneMining", "DroneMining", view::class.java.simpleName)
                 closeKeyboard()
                 findNavController().navigate(R.id.mining_timing_fragment)

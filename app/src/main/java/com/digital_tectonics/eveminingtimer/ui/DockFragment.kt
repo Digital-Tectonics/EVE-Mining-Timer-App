@@ -7,30 +7,27 @@
 package com.digital_tectonics.eveminingtimer.ui
 
 import android.os.Bundle
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
-import android.widget.LinearLayout
+import android.view.*
 import android.widget.TextView
-import androidx.core.widget.NestedScrollView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.digital_tectonics.eveminingtimer.AppConstants
 import com.digital_tectonics.eveminingtimer.EVEMiningTimerApplication
 import com.digital_tectonics.eveminingtimer.MainActivity
 import com.digital_tectonics.eveminingtimer.R
-import com.digital_tectonics.eveminingtimer.model.DroneData
-import com.digital_tectonics.eveminingtimer.model.ShipData
+import com.digital_tectonics.eveminingtimer.adapter.ShipsAdapter
 import com.digital_tectonics.eveminingtimer.repo.LocalShipDb
 import com.digital_tectonics.eveminingtimer.repo.ShipEntity
-import com.digital_tectonics.eveminingtimer.ui.view.ShipSummaryView
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 import kotlinx.coroutines.launch
+import java.lang.ref.WeakReference
 
 /**
  * DockFragment
@@ -41,19 +38,17 @@ class DockFragment : Fragment() {
     companion object {
         val TAG: String = DockFragment::class.java.simpleName
         val TITLE: Int? = R.string.action_dock
-        val Retriever: ShipData = ShipData(17478,"Retriever", 2, true, 1000, 60000,
-                22000, false, 0, null)
-        val Orca: ShipData = ShipData(28606, "Orca", 0, false, 0,0,
-                150000, true, 5, DroneData(33000, 60f, 500))
     }
     private lateinit var sharedViewModel: SharedViewModel
     private lateinit var localShipDb: LocalShipDb
-    private lateinit var listShips: LinearLayout
+    private lateinit var shipsList: RecyclerView
+    private lateinit var shipsAdapter: ShipsAdapter
     private lateinit var newShipFAB: ExtendedFloatingActionButton
     private var isTablet = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        setHasOptionsMenu(true)
         sharedViewModel = activity?.run {
             ViewModelProvider(this).get(SharedViewModel::class.java)
         } ?: throw Exception(AppConstants.INVALID_ACTIVITY)
@@ -73,8 +68,9 @@ class DockFragment : Fragment() {
             (activity as MainActivity).setNavBarTitle(TITLE)
         }
         val view = inflater.inflate(R.layout.fragment_dock, container, false)
-        val shipScrollView = view.findViewById<NestedScrollView>(R.id.shipScrollView)
-        listShips = shipScrollView.findViewById(R.id.listShips)
+        shipsList = view.findViewById(R.id.rcvShipList)
+        shipsList.layoutManager = GridLayoutManager(context, if (isTablet) 2 else 1)
+
         val instructionLabel = view.findViewById<TextView>(R.id.instructionLabel)
         context?.let {
             when {
@@ -90,13 +86,17 @@ class DockFragment : Fragment() {
             findNavController().navigate(R.id.action_dock_fragment_to_mining_setup_fragment)
         }
 
-        shipScrollView.setOnScrollChangeListener { v: NestedScrollView?, scrollX: Int, scrollY: Int, oldScrollX: Int, oldScrollY: Int ->
-            if (scrollY > 0) {
-                newShipFAB.shrink();
-            } else {
-                newShipFAB.extend();
+        val rcvScrollListener = object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(recyclerView: RecyclerView, scrollX: Int, scrollY: Int) {
+                super.onScrolled(recyclerView, scrollX, scrollY)
+                if (scrollY > 0) {
+                    newShipFAB.shrink();
+                } else {
+                    newShipFAB.extend();
+                }
             }
         }
+        shipsList.setOnScrollListener(rcvScrollListener)
 
         return view
     }
@@ -106,47 +106,34 @@ class DockFragment : Fragment() {
         if (::localShipDb.isInitialized) {
             // Start a coroutine
             lifecycleScope.launch {
-                localShipDb.shipDao().getShipsInOrderOfBookmarks().forEach {
-                    addShipToDock(it)
-                }
+                initShipsAdapter(localShipDb.shipDao().getShipsInOrderOfBookmarks())
             }
         }
     }
 
-    private fun addShipToDock(shipEntity: ShipEntity) {
-        this.context?.let {
-            val miningShipView = ShipSummaryView(it, shipEntity,
-                    View.OnClickListener {
-                        // Select Ship ClickListener
-                        sharedViewModel.setShipData(toShipData(shipEntity))
-                        (activity as MainActivity).setFragment(R.id.nav_timer)
-                        AnalyticsUtil.sendAnswersEvent(AnalyticsUtil.DOCK, "Select", shipEntity.shipName)
-                        findNavController().navigate(R.id.action_dock_fragment_to_mining_timing_fragment)
-                    },
-                    View.OnClickListener {
-                        // Edit Ship ClickListener
-                        sharedViewModel.setShipData(toShipData(shipEntity))
-                        (activity as MainActivity).setFragment(R.id.nav_timer_setup)
-                        AnalyticsUtil.sendAnswersEvent(AnalyticsUtil.DOCK, "Edit", shipEntity.shipName)
-                        findNavController().navigate(R.id.action_dock_fragment_to_mining_setup_fragment)
-                    },
-                    sharedViewModel
-            )
-            listShips.addView(miningShipView)
-        }
+    override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
+        super.onCreateOptionsMenu(menu, inflater)
+        menu.clear()
+        inflater.inflate(R.menu.dock_display, menu)
     }
 
-    private fun toShipData(ship: ShipEntity): ShipData {
-        val droneData = if (ship.isDroneMining && ship.droneCycleTime != null &&
-                ship.droneYieldSize != null && ship.droneSpeed != null) {
-            DroneData(ship.droneCycleTime!!, ship.droneYieldSize!!, ship.droneSpeed!!)
-        } else {
-            null
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        when (item.itemId) {
+            R.id.action_huge_view -> updateLayoutManagerColumns(1)
+            R.id.action_grid_view -> updateLayoutManagerColumns(2)
         }
+        AnalyticsUtil.sendAnswersEvent("Timer Menu", "Action", item.title.toString())
 
-        return ShipData(ship.itemId, ship.shipName, ship.laserCount,
-                ship.isIceMining, ship.laserYieldVolume, ship.laserCycleTime,
-                ship.cargoHoldVolume, ship.isDroneMining, ship.droneCount,
-                droneData)
+        return false
+    }
+
+    private fun initShipsAdapter(list: List<ShipEntity>) {
+        shipsAdapter = ShipsAdapter(list, WeakReference(sharedViewModel))
+        shipsList.adapter = shipsAdapter
+    }
+
+    private fun updateLayoutManagerColumns(columns: Int) {
+        shipsList.layoutManager = GridLayoutManager(context, columns)
+        AnalyticsUtil.sendAnswersEvent(AnalyticsUtil.DOCK, "Menu", columns.toString())
     }
 }

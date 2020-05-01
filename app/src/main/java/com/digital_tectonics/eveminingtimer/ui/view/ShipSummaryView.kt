@@ -11,8 +11,10 @@ import android.view.LayoutInflater
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.navigation.findNavController
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.repo.ShipEntity
+import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
 
 /**
@@ -24,51 +26,87 @@ class ShipSummaryView : ConstraintLayout {
     companion object {
         val TAG: String = ShipSummaryView::class.java.simpleName
     }
-    private var shipEntity: ShipEntity? = null
-    private var bookmarkButton: ImageView
+    private lateinit var shipEntity: ShipEntity
+    private val shipImage: ImageView
+    private var labelShipName: TextView
+    private lateinit var bookmarkButton: ImageView
 
     constructor(context: Context) : this(context, null, null, null,null)
-    constructor(context: Context, shipEntity: ShipEntity?, SelectShipListener: OnClickListener?,
+    constructor(context: Context, shipEntity: ShipEntity?, selectShipListener: OnClickListener?,
                 editShipLister: OnClickListener?, sharedViewModel: SharedViewModel?) :
             super(context, null, 0) {
-        this.shipEntity = shipEntity
         val view = LayoutInflater.from(context).inflate(R.layout.view_ship_summary, this, true)
-        view.findViewById<TextView>(R.id.tvShipName).text = shipEntity?.shipName
-        val shipImage = view.findViewById<ImageView>(R.id.imgShipCard)
-        when (shipEntity?.itemId) {
-            32880 -> shipImage.setImageResource(R.drawable.item_32880)
-            17478 -> shipImage.setImageResource(R.drawable.item_17478)
-            17476 -> shipImage.setImageResource(R.drawable.item_17476)
-            42244 -> shipImage.setImageResource(R.drawable.item_42244)
-            28606 -> shipImage.setImageResource(R.drawable.item_28606)
-        }
+        labelShipName = view.findViewById(R.id.tvShipName)
+        shipImage = view.findViewById(R.id.imgShipCard)
 
-        view.setOnClickListener(SelectShipListener)
-        if (shipEntity?.canDelete == true) {
-            // TODO: Allow for deleting ships
-        }
-        // Edit Button Setup
-        view.findViewById<ImageView>(R.id.imgEdit).setOnClickListener(editShipLister)
         bookmarkButton = view.findViewById(R.id.imgBookmark)
-        bookmarkButton.setOnClickListener {
-            shipEntity?.run {
-                shipEntity.isBookmarked = !shipEntity.isBookmarked
-                sharedViewModel?.bookmarkShip(
-                        shipEntity.shipId,
-                        shipEntity.isBookmarked
-                )
+        setViewData(shipEntity, selectShipListener, editShipLister, sharedViewModel)
+    }
+
+    fun setViewData(
+            shipEntity: ShipEntity?,
+            selectShipListener: OnClickListener?,
+            editShipLister: OnClickListener?,
+            sharedViewModel: SharedViewModel?
+    ) {
+        shipEntity?.let {
+            this.shipEntity = it
+            labelShipName.text = shipEntity.shipName
+            when (shipEntity.itemId) {
+                32880 -> shipImage.setImageResource(R.drawable.item_32880)
+                17478 -> shipImage.setImageResource(R.drawable.item_17478)
+                17476 -> shipImage.setImageResource(R.drawable.item_17476)
+                42244 -> shipImage.setImageResource(R.drawable.item_42244)
+                28606 -> shipImage.setImageResource(R.drawable.item_28606)
+            }
+
+            if (selectShipListener != null) {
+                setOnClickListener(selectShipListener)
+            } else {
+                setOnClickListener {
+                    // Select Ship ClickListener
+                    sharedViewModel?.setShipData(context, this.shipEntity)
+                    sharedViewModel?.updateScreen(R.id.nav_timer)
+                    AnalyticsUtil.sendAnswersEvent(AnalyticsUtil.DOCK, "Select", shipEntity.shipName)
+                    findNavController().navigate(R.id.action_dock_fragment_to_mining_timing_fragment)
+                }
+            }
+
+            if (shipEntity.canDelete) {
+                // TODO: Allow for deleting ships
+            }
+            // Edit Button Setup
+            val buttonEdit = findViewById<ImageView>(R.id.imgEdit)
+            if (editShipLister != null) {
+                buttonEdit.setOnClickListener(editShipLister)
+            } else {
+                buttonEdit.setOnClickListener {
+                    // Edit Ship ClickListener
+                    sharedViewModel?.setShipData(ship = shipEntity)
+                    sharedViewModel?.updateScreen(R.id.nav_timer_setup)
+                    AnalyticsUtil.sendAnswersEvent(AnalyticsUtil.DOCK, "Edit", shipEntity.shipName)
+                    findNavController().navigate(R.id.action_dock_fragment_to_mining_setup_fragment)
+                }
+            }
+
+            bookmarkButton.setOnClickListener {
+                shipEntity.run {
+                    shipEntity.isBookmarked = !shipEntity.isBookmarked
+                    sharedViewModel?.bookmarkShip(
+                            shipEntity.shipId,
+                            shipEntity.isBookmarked
+                    )
+                    updateBookmarkStateDisplay()
+                }
+            }
+            if (shipEntity.isBookmarked) {
                 updateBookmarkStateDisplay()
             }
         }
-        if (shipEntity?.isBookmarked == true) {
-            updateBookmarkStateDisplay()
-        }
-        // TODO: Research The addView Requirement
-//        addView(view)
     }
 
     private fun updateBookmarkStateDisplay() {
-        if (shipEntity?.isBookmarked == true) {
+        if (shipEntity.isBookmarked) {
             bookmarkButton.setImageResource(R.drawable.ic_bookmark_black_24dp)
         } else {
             bookmarkButton.setImageResource(R.drawable.ic_bookmark_border_black_24dp)

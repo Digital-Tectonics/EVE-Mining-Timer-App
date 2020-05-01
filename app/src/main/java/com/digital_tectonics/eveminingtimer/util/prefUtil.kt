@@ -14,6 +14,7 @@ import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.model.DroneData
 import com.digital_tectonics.eveminingtimer.model.MiningTarget
 import com.digital_tectonics.eveminingtimer.model.ShipData
+import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
 import com.google.gson.Gson
 
 /**
@@ -194,22 +195,20 @@ class PrefUtil {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
 //            val storageIndex = preferences.getInt(CURRENT_SHIP_INDEX, 0)
             val json = preferences.getString(STORED_SHIP, "")
-            return if (json.isNullOrEmpty()) {
+            return if (!json.isNullOrEmpty()) {
                 Gson().fromJson(json, ShipData::class.java)
             } else {
-                // TODO: Fix this
-                ShipData(0, "", preferences.getInt(LASER_COUNT, 2), preferences.getBoolean(ICE_MINING, false),
-                        preferences.getInt(LASER_YIELD_VOLUME, 1000), preferences.getLong(LASER_CYCLE_TIME, 200000),
-                        preferences.getInt(CARGO_HOLD_VOLUME, 5000), false, 0, null
-                        )
+                SharedViewModel.defaultShipData
             }
-//            val json = preferences.getString(STORED_SHIPS, "")
-//            return if (json.isNotEmpty()) {
-//                val shipList = Gson().fromJson(json, Array<ShipData>::class.java).toList()
-//                Gson().toJson(shipList[storageIndex])
-//            } else {
-//                json
-//            }
+        }
+
+        /**
+         * Save the Current Ship into Shared Preferences
+         */
+        fun setShipData(context: Context, shipData: ShipData?) {
+            val editor = PreferenceManager.getDefaultSharedPreferences(context).edit()
+            editor.putString(STORED_SHIP, Gson().toJson(shipData))
+            editor.apply()
         }
 
         /**

@@ -9,16 +9,6 @@ package com.digital_tectonics.eveminingtimer.manager
 import android.app.Activity
 import android.util.Log
 import android.view.View
-import android.view.ViewGroup
-import androidx.constraintlayout.widget.ConstraintLayout
-import com.applovin.adview.AppLovinAdView
-import com.applovin.adview.AppLovinAdViewDisplayErrorCode
-import com.applovin.adview.AppLovinAdViewEventListener
-import com.applovin.sdk.AppLovinAd
-import com.applovin.sdk.AppLovinAdDisplayListener
-import com.applovin.sdk.AppLovinAdLoadListener
-import com.applovin.sdk.AppLovinSdkUtils
-import com.digital_tectonics.eveminingtimer.BuildConfig
 import com.digital_tectonics.eveminingtimer.manager.AdErrorCodeType.Companion.from
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil.Companion.sendAnswersEvent
 import com.google.android.gms.ads.AdListener
@@ -40,7 +30,7 @@ object AdDisplayManager {
 
     private lateinit var mainAdView: View
     private lateinit var bannerAdMobAdView: AdView
-    private lateinit var bannerAppLovinAdView: AppLovinAdView
+//    private lateinit var bannerAppLovinAdView: AppLovinAdView
     private lateinit var adRequest: AdRequest
 //    private lateinit var rewardedVideoAd: AppLovinIncentivizedInterstitial
 
@@ -77,23 +67,23 @@ object AdDisplayManager {
                 }
                 setAdMobAdListener()
             }
-            is AppLovinAdView -> {
-                // AppLovin doesn't have a testing only setup
-                if (!BuildConfig.DEBUG) {
-                    val baseHeight: Int = if (AppLovinSdkUtils.isTablet(adView.context)) {
-                        BANNER_HEIGHT_TABLET
-                    } else BANNER_HEIGHT_PHONE
-                    val heightInPx = AppLovinSdkUtils.dpToPx(adView.context, baseHeight)
-                    mainAdView.layoutParams = ConstraintLayout.LayoutParams(
-                            ViewGroup.LayoutParams.MATCH_PARENT,
-                            heightInPx
-                    )
-                    setAppLovinAdListeners()
-                    if (willLoadAd) {
-                        adView.loadNextAd()
-                    }
-                }
-            }
+//            is AppLovinAdView -> {
+//                // AppLovin doesn't have a testing only setup
+//                if (!BuildConfig.DEBUG) {
+//                    val baseHeight: Int = if (AppLovinSdkUtils.isTablet(adView.context)) {
+//                        BANNER_HEIGHT_TABLET
+//                    } else BANNER_HEIGHT_PHONE
+//                    val heightInPx = AppLovinSdkUtils.dpToPx(adView.context, baseHeight)
+//                    mainAdView.layoutParams = ConstraintLayout.LayoutParams(
+//                            ViewGroup.LayoutParams.MATCH_PARENT,
+//                            heightInPx
+//                    )
+//                    setAppLovinAdListeners()
+//                    if (willLoadAd) {
+//                        adView.loadNextAd()
+//                    }
+//                }
+//            }
         }
     }
 
@@ -102,8 +92,8 @@ object AdDisplayManager {
      */
     fun handleMainBannerAdView(willHide : Boolean, isShowingAds: Boolean) {
         Log.d(TAG, "isShowingAds: $isShowingAds")
-        if (::mainAdView.isInitialized &&
-                (::bannerAdMobAdView.isInitialized || ::bannerAppLovinAdView.isInitialized)) {
+        if (::mainAdView.isInitialized && ::bannerAdMobAdView.isInitialized) {
+//                (::bannerAdMobAdView.isInitialized || ::bannerAppLovinAdView.isInitialized)) {
             if (isShowingAds) {
                 isViewRequestAdsShown = !willHide
 //                if (isViewRequestAdsShown && hasAdToShow) {
@@ -174,7 +164,7 @@ object AdDisplayManager {
             override fun onAdFailedToLoad(errorCode: Int) { // Code to be executed when an ad request fails.
                 val reasonString = from(errorCode).displayText
                 Log.e(TAG, "onAdFailedToLoad Error: $reasonString type: $errorCode")
-                sendAnswersEvent(AD_VIEW, "onAdFailedToLoad", reasonString)
+                sendAnswersEvent(AD_VIEW, ADMOB_AD, "FailedToLoad: $reasonString")
                 bannerAdMobAdView.visibility = View.GONE
                 requestAd()
             }
@@ -199,59 +189,59 @@ object AdDisplayManager {
      * Creates Ad Listeners for AppLovin Ads and attaches it if view is Initialized
      */
     private fun setAppLovinAdListeners() {
-        val adLoadListener = object : AppLovinAdLoadListener {
-            override fun adReceived(ad: AppLovinAd?) {
-                sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "adReceived")
-                hasAdToShow = true
-                if (isViewRequestAdsShown) {
-                    bannerAppLovinAdView.visibility = View.VISIBLE
-                }
-            }
-
-            override fun failedToReceiveAd(errorCode: Int) {
-                sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "Failed To Receive: $errorCode")
-                hasAdToShow = false
-                bannerAppLovinAdView.visibility = View.GONE
-            }
-        }
-
-        val adDisplayListener = object : AppLovinAdDisplayListener {
-            override fun adHidden(ad: AppLovinAd?) {
-                sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "adHidden")
-            }
-
-            override fun adDisplayed(ad: AppLovinAd?) {
-                sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "adDisplayed")
-            }
-        }
-
-        val adEventListener = object : AppLovinAdViewEventListener {
-            override fun adFailedToDisplay(ad: AppLovinAd?, adView: AppLovinAdView?, code: AppLovinAdViewDisplayErrorCode?) {
-                sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "Failed: $code")
-                Log.d(TAG, "Failed: $code")
-            }
-
-            override fun adClosedFullscreen(ad: AppLovinAd?, adView: AppLovinAdView?) {
-                sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "ClosedFullscreen")
-            }
-
-            override fun adOpenedFullscreen(ad: AppLovinAd?, adView: AppLovinAdView?) {
-                sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "OpenedFullscreen")
-            }
-
-            /**
-             * User Clicked on a Banner ad
-             */
-            override fun adLeftApplication(ad: AppLovinAd?, adView: AppLovinAdView?) {
-                sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "UserLeftApplication")
-            }
-        }
-
-        if (::bannerAppLovinAdView.isInitialized) {
-            bannerAppLovinAdView.setAdLoadListener(adLoadListener)
-            bannerAppLovinAdView.setAdDisplayListener(adDisplayListener)
-            bannerAppLovinAdView.setAdViewEventListener(adEventListener)
-        }
+//        val adLoadListener = object : AppLovinAdLoadListener {
+//            override fun adReceived(ad: AppLovinAd?) {
+//                sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "adReceived")
+//                hasAdToShow = true
+//                if (isViewRequestAdsShown) {
+//                    bannerAppLovinAdView.visibility = View.VISIBLE
+//                }
+//            }
+//
+//            override fun failedToReceiveAd(errorCode: Int) {
+//                sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "Failed To Receive: $errorCode")
+//                hasAdToShow = false
+//                bannerAppLovinAdView.visibility = View.GONE
+//            }
+//        }
+//
+//        val adDisplayListener = object : AppLovinAdDisplayListener {
+//            override fun adHidden(ad: AppLovinAd?) {
+//                sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "adHidden")
+//            }
+//
+//            override fun adDisplayed(ad: AppLovinAd?) {
+//                sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "adDisplayed")
+//            }
+//        }
+//
+//        val adEventListener = object : AppLovinAdViewEventListener {
+//            override fun adFailedToDisplay(ad: AppLovinAd?, adView: AppLovinAdView?, code: AppLovinAdViewDisplayErrorCode?) {
+//                sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "Failed: $code")
+//                Log.d(TAG, "Failed: $code")
+//            }
+//
+//            override fun adClosedFullscreen(ad: AppLovinAd?, adView: AppLovinAdView?) {
+//                sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "ClosedFullscreen")
+//            }
+//
+//            override fun adOpenedFullscreen(ad: AppLovinAd?, adView: AppLovinAdView?) {
+//                sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "OpenedFullscreen")
+//            }
+//
+//            /**
+//             * User Clicked on a Banner ad
+//             */
+//            override fun adLeftApplication(ad: AppLovinAd?, adView: AppLovinAdView?) {
+//                sendAnswersEvent(AD_VIEW, APPLOVIN_AD, "UserLeftApplication")
+//            }
+//        }
+//
+//        if (::bannerAppLovinAdView.isInitialized) {
+//            bannerAppLovinAdView.setAdLoadListener(adLoadListener)
+//            bannerAppLovinAdView.setAdDisplayListener(adDisplayListener)
+//            bannerAppLovinAdView.setAdViewEventListener(adEventListener)
+//        }
     }
 
     /**

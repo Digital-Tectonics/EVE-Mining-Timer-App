@@ -5,13 +5,14 @@
 	android:layout_height="match_parent"
 	android:keepScreenOn="true">
 
+<!-- Move this to a custom view -->
 	<include
 		android:id="@+id/include_TimerView"
 		layout="@layout/view_timer"
 		android:layout_width="0dp"
 		android:layout_height="0dp"
 		android:layout_marginBottom="8dp"
-		app:layout_constraintBottom_toTopOf="@id/progressHoldPercentage"
+		app:layout_constraintBottom_toTopOf="@id/cargoHoldProgressView"
 		app:layout_constraintEnd_toEndOf="parent"
 		app:layout_constraintStart_toStartOf="parent"
 		app:layout_constraintTop_toTopOf="parent"
@@ -72,33 +73,44 @@
 		app:layout_constraintBottom_toBottomOf="@id/include_TimerView"
 		app:layout_constraintStart_toStartOf="parent" />
 
-	<ProgressBar
-		android:id="@+id/progressHoldPercentage"
-		style="?android:attr/progressBarStyleHorizontal"
-		android:layout_width="0dp"
-		android:layout_height="32dp"
-		android:layout_marginStart="32dp"
-		android:layout_marginTop="16dp"
-		android:layout_marginBottom="16dp"
-		android:scaleY="6"
-		android:progressBackgroundTint="@color/white"
-		app:layout_constraintBottom_toBottomOf="parent"
-		app:layout_constraintEnd_toStartOf="@+id/tvHoldPercentage"
-		app:layout_constraintStart_toStartOf="parent"
-		app:layout_constraintTop_toBottomOf="@+id/include_TimerView" />
-
-	<TextView
-		android:id="@+id/tvHoldPercentage"
-		android:layout_width="wrap_content"
+	<!-- Move this to a custom view -->
+	<androidx.constraintlayout.widget.ConstraintLayout
+		android:id="@+id/cargoHoldProgressView"
+		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:layout_marginStart="4dp"
-		android:layout_marginEnd="8dp"
-		android:minWidth="48dp"
-		android:text="@string/zero_percent"
-		android:textAlignment="textEnd"
-		android:textAppearance="@style/TextAppearance.AppCompat.Medium.Inverse"
-		app:layout_constraintBottom_toBottomOf="@+id/progressHoldPercentage"
+		app:layout_constraintBottom_toBottomOf="parent"
 		app:layout_constraintEnd_toEndOf="parent"
-		app:layout_constraintTop_toTopOf="@+id/progressHoldPercentage" />
+		app:layout_constraintStart_toStartOf="parent">
+
+		<ProgressBar
+			android:id="@+id/progressHoldPercentage"
+			style="?android:attr/progressBarStyleHorizontal"
+			android:layout_width="0dp"
+			android:layout_height="32dp"
+			android:layout_marginStart="32dp"
+			android:layout_marginTop="16dp"
+			android:layout_marginBottom="16dp"
+			android:progressBackgroundTint="@color/white"
+			android:scaleY="6"
+			app:layout_constraintBottom_toBottomOf="parent"
+			app:layout_constraintEnd_toStartOf="@+id/tvHoldPercentage"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintTop_toTopOf="parent" />
+
+		<TextView
+			android:id="@+id/tvHoldPercentage"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginStart="4dp"
+			android:layout_marginEnd="8dp"
+			android:minWidth="48dp"
+			android:text="@string/zero_percent"
+			android:textAlignment="textEnd"
+			android:textAppearance="@style/TextAppearance.AppCompat.Medium.Inverse"
+			app:layout_constraintBottom_toBottomOf="@+id/progressHoldPercentage"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintTop_toTopOf="@+id/progressHoldPercentage" />
+
+	</androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

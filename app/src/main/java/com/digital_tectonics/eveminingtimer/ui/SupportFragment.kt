@@ -14,18 +14,19 @@ import android.widget.Button
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.RecyclerView
 import com.digital_tectonics.eveminingtimer.MainActivity
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.adapter.FeedbackAdapter
 import com.digital_tectonics.eveminingtimer.manager.AdMobManager
-import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
 import com.digital_tectonics.eveminingtimer.model.FeedbackOption
-import com.digital_tectonics.eveminingtimer.remote_config.FirebaseKey
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
+import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
 import com.google.android.gms.ads.reward.RewardItem
 import com.google.android.gms.ads.reward.RewardedVideoAd
 import com.google.android.gms.ads.reward.RewardedVideoAdListener
+import java.lang.ref.WeakReference
 
 /**
  * SupportFragment
@@ -33,11 +34,15 @@ import com.google.android.gms.ads.reward.RewardedVideoAdListener
  * @author Daniel Randall on 10/27/18.
  */
 class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdListener {
+    private var isFirstResume = true
+    private var reloadAttempts: Int = 0
+    private lateinit var sharedViewModel: SharedViewModel
     private lateinit var rewardedVideoAd: RewardedVideoAd
     private lateinit var labelLoading: TextView
     private lateinit var buttonReward: Button
     private lateinit var tvThankYou: TextView
     private lateinit var progressRewardAdLoading: ProgressBar
+    private lateinit var titleFeedbackList: TextView
     private lateinit var feedbackList: RecyclerView
     private lateinit var feedbackAdapter: FeedbackAdapter
 
@@ -60,6 +65,9 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        sharedViewModel = activity?.run {
+            ViewModelProvider(this).get(SharedViewModel::class.java)
+        } ?: throw Exception("Invalid Activity")
         if (activity is MainActivity) {
             (activity as MainActivity).setNavBarTitle(R.string.action_support)
         }
@@ -68,7 +76,8 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
 
         labelLoading = view.findViewById(R.id.tvLoading)
         progressRewardAdLoading = view.findViewById(R.id.progressRewardAdLoading)
-        buttonReward = view.findViewById<Button>(R.id.buttonReward)
+        buttonReward = view.findViewById(R.id.buttonReward)
+        tvThankYou = view.findViewById(R.id.tvThankYou)
 
         toggleLoadRewardAdDisplay(rewardedVideoAd.isLoaded)
         buttonReward.setOnClickListener {
@@ -79,11 +88,11 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
             }
         }
 
-        val isFeedbackPollShown = RemoteConfigManager.getInstance().getBoolean(FirebaseKey.FEEDBACK_POLL_SHOWN)
-//        val isFeedbackPollShown = true // FOR TESTING ONLY
-        if (isFeedbackPollShown) {
+//        val isFeedbackPollShown = RemoteConfigManager.getInstance().getBoolean(FirebaseKey.FEEDBACK_POLL_SHOWN)
+        val isFeedbackPollShown = true // FOR TESTING ONLY
+        if (isFeedbackPollShown && !sharedViewModel.hasGivenFeedback) {
             // TODO: Populate the poll
-            val titleFeedbackList = view.findViewById<TextView>(R.id.tvFeedbackListTitle)
+            titleFeedbackList = view.findViewById(R.id.tvFeedbackListTitle)
             titleFeedbackList.visibility = View.VISIBLE
             feedbackList = view.findViewById(R.id.rcvFeedbackList)
             initFeedbackAdapter(generateFeedbackOptionList())
@@ -94,10 +103,13 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
 
     override fun onResume() {
         super.onResume()
-        if (rewardedVideoAd.isLoaded) {
-            rewardedVideoAd.resume(activity)
-        } else {
-            AdMobManager.getInstance().requestRewardAd(activity)
+        if (!isFirstResume) {
+            reloadAttempts = 0
+            if (rewardedVideoAd.isLoaded) {
+                rewardedVideoAd.resume(activity)
+            } else {
+                AdMobManager.getInstance().requestRewardAd(activity)
+            }
         }
     }
 
@@ -161,7 +173,25 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
     override fun onRewardedVideoAdFailedToLoad(error: Int) {
         AnalyticsUtil.sendAnswersEvent(REWARD_AD, REWARD_AD, "ErrorLoading")
         AnalyticsUtil.sendAnswersEvent("RewardAdError", "ErrorLoading", error.toString())
-        requestNewRewardAd()
+        reloadAttempts++
+        if (reloadAttempts < MAX_RELOADS) {
+            requestNewRewardAd()
+        } else {
+            AnalyticsUtil.sendAnswersEvent(REWARD_AD, REWARD_AD, "Max Attempts")
+        }
+    }
+
+    fun hideFeedbackOptions(option: String? = "") {
+        if (::titleFeedbackList.isInitialized) {
+            if (option != null && !option.isBlank()) {
+                titleFeedbackList.text = option
+            } else {
+                titleFeedbackList.visibility = View.GONE
+            }
+        }
+        feedbackList.visibility = View.GONE
+        tvThankYou.visibility = View.VISIBLE
+        sharedViewModel.hasGivenFeedback()
     }
 
     /**
@@ -180,7 +210,7 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
     }
 
     private fun initFeedbackAdapter(list: List<FeedbackOption>) {
-        feedbackAdapter = FeedbackAdapter(list)
+        feedbackAdapter = FeedbackAdapter(list, WeakReference(this))
         feedbackList.adapter = feedbackAdapter
     }
 
@@ -189,10 +219,11 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
      */
     private fun generateFeedbackOptionList(): List<FeedbackOption> {
         val list = ArrayList<FeedbackOption>()
-        list.add(FeedbackOption("Rorqual Mining"))
-        list.add(FeedbackOption("Pause Button"))
-        list.add(FeedbackOption("Record Mining Amount for Session"))
+
         list.add(FeedbackOption("Link Ore Type"))
+        list.add(FeedbackOption("Ore Market Data"))
+        list.add(FeedbackOption("Record Mining Amount for Session"))
+        list.add(FeedbackOption("Rorqual Mining"))
 
         return list
     }
@@ -201,5 +232,6 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
         val TAG: String = SupportFragment::class.java.simpleName
 
         private const val REWARD_AD = "RewardAd"
+        const val MAX_RELOADS = 2
     }
 }

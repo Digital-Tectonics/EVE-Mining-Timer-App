@@ -19,6 +19,7 @@ import android.view.View
 import android.view.WindowManager
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.GravityCompat
+import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.NavController
 import androidx.navigation.Navigation.findNavController
@@ -73,10 +74,8 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             drawer_layout.openDrawer(GravityCompat.START)
         }
         sharedViewModel = ViewModelProvider(this).get(SharedViewModel::class.java)
-        // Remote Config navigation
-        val isDonationShown = RemoteConfigManager.getInstance().getBoolean(FirebaseKey.DONATION_SHOWN)
-        nav_view.menu.findItem(R.id.nav_donation).isVisible = isDonationShown
-
+//        For Ad Mediation Testing - Enable the implementation too
+//        MediationTestSuite.launch(this)
         nav_view.setNavigationItemSelectedListener(this@MainActivity)
         // TODO: Remove Index control for dynamic control
         currentlySelectedMenuItemId = nav_view.menu.getItem(highlightOnStartMenuIndex).itemId
@@ -116,7 +115,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 nav_view.menu.findItem(R.id.nav_timer_setup).isChecked = true
             }
         } else {
-            sharedViewModel.setShipData(storedShipData)
+            sharedViewModel.setShipData(shipData = storedShipData)
             onAdTimerFinished()
         }
 
@@ -124,6 +123,10 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         if (PrefUtil.getUserAppUses(this@MainActivity) >= 2 && !PrefUtil.didPromptUserForRatingToday(this@MainActivity)) {
             DialogUtil.showAppRatingDialog(this@MainActivity)
         }
+
+        sharedViewModel.fragmentId.observe(this, Observer<Int> { fragmentId ->
+            setFragment(fragmentId)
+        })
     }
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
@@ -227,6 +230,10 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     override fun onResume() {
         super.onResume()
         Log.d(TAG, "onResume")
+        // Remote Config navigation
+        val isDonationShown = RemoteConfigManager.getInstance().getBoolean(FirebaseKey.DONATION_SHOWN)
+        nav_view.menu.findItem(R.id.nav_donation).isVisible = isDonationShown
+        // Ads
         isShowingAds = System.currentTimeMillis() >= preferences.getLong(AppConstants.AD_PAUSE, 0)
         AdDisplayManager.handleMainBannerAdView(!isShowingAds, isShowingAds)
         Log.d(TAG, "Ad Visibility: " + getVisibilityState(mainAdView))
@@ -303,7 +310,9 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
             override fun onTick(millisUntilFinished: Long) {
                 if (isTimerRunning) {
-                    Log.d(TAG, "Time on Ad: $millisUntilFinished")
+                    if (BuildConfig.DEBUG) {
+//                        Log.d(TAG, "Time on Ad: $millisUntilFinished")
+                    }
                 } else {
                     this.cancel()
                 }

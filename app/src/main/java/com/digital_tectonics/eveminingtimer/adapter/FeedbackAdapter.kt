@@ -13,7 +13,9 @@ import android.widget.Button
 import androidx.recyclerview.widget.RecyclerView
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.model.FeedbackOption
+import com.digital_tectonics.eveminingtimer.ui.SupportFragment
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
+import java.lang.ref.WeakReference
 
 /**
  * FeedbackAdapter
@@ -21,7 +23,8 @@ import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
  * @author Daniel Randall on 4/26/2020
  */
 class FeedbackAdapter(
-        private var list: List<FeedbackOption>
+        private var list: List<FeedbackOption>,
+        private val fragment: WeakReference<SupportFragment>
 ) : RecyclerView.Adapter<FeedbackAdapter.ViewHolder>() {
     companion object {
         val TAG: String = FeedbackAdapter::class.java.simpleName
@@ -42,6 +45,7 @@ class FeedbackAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.feedbackOption.text = list[position].feedbackTitle
         holder.feedbackOption.setOnClickListener{
+            fragment.get()?.hideFeedbackOptions(list[position].feedbackTitle)
             AnalyticsUtil.sendAnswersEvent(FEEDBACK, FEEDBACK_OPTION, list[position].feedbackTitle)
         }
     }

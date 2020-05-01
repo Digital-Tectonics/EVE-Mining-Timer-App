@@ -47,15 +47,15 @@
 			<!--			chartboost:size="STANDARD" />-->
 
 			<!-- AppLovin Ads must have width and height set -->
-			<com.applovin.adview.AppLovinAdView
-				android:id="@+id/appLovinAdView"
-				android:layout_width="match_parent"
-				android:layout_height="64dp"
-				android:visibility="gone"
-				app:layout_constraintEnd_toEndOf="parent"
-				app:layout_constraintStart_toStartOf="parent"
-				app:layout_constraintTop_toTopOf="parent"
-				tools:visibility="visible" />
+<!--			<com.applovin.adview.AppLovinAdView-->
+<!--				android:id="@+id/appLovinAdView"-->
+<!--				android:layout_width="match_parent"-->
+<!--				android:layout_height="64dp"-->
+<!--				android:visibility="gone"-->
+<!--				app:layout_constraintEnd_toEndOf="parent"-->
+<!--				app:layout_constraintStart_toStartOf="parent"-->
+<!--				app:layout_constraintTop_toTopOf="parent"-->
+<!--				tools:visibility="visible" />-->
 
 			<com.google.android.gms.ads.AdView
 				android:id="@+id/adMobAdView"
