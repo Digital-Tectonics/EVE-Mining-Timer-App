@@ -69,7 +69,11 @@ class DockFragment : Fragment() {
         }
         val view = inflater.inflate(R.layout.fragment_dock, container, false)
         shipsList = view.findViewById(R.id.rcvShipList)
-        shipsList.layoutManager = GridLayoutManager(context, if (isTablet) 2 else 1)
+        var columnCount = PrefUtil.getDockDisplay(context)
+        if (columnCount == -1) {
+            columnCount = if (isTablet) 2 else 1
+        }
+        shipsList.layoutManager = GridLayoutManager(context, columnCount)
 
         val instructionLabel = view.findViewById<TextView>(R.id.instructionLabel)
         context?.let {
@@ -122,7 +126,7 @@ class DockFragment : Fragment() {
             R.id.action_huge_view -> updateLayoutManagerColumns(1)
             R.id.action_grid_view -> updateLayoutManagerColumns(2)
         }
-        AnalyticsUtil.sendAnswersEvent("Timer Menu", "Action", item.title.toString())
+        AnalyticsUtil.sendAnswersEvent("Dock Menu", "Action", item.title.toString())
 
         return false
     }
@@ -135,5 +139,6 @@ class DockFragment : Fragment() {
     private fun updateLayoutManagerColumns(columns: Int) {
         shipsList.layoutManager = GridLayoutManager(context, columns)
         AnalyticsUtil.sendAnswersEvent(AnalyticsUtil.DOCK, "Menu", columns.toString())
+        PrefUtil.setDockDisplay(context, columns)
     }
 }

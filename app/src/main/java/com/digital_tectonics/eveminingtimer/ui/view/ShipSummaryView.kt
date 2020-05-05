@@ -29,7 +29,7 @@ class ShipSummaryView : ConstraintLayout {
     private lateinit var shipEntity: ShipEntity
     private val shipImage: ImageView
     private var labelShipName: TextView
-    private lateinit var bookmarkButton: ImageView
+    private var bookmarkButton: ImageView
 
     constructor(context: Context) : this(context, null, null, null,null)
     constructor(context: Context, shipEntity: ShipEntity?, selectShipListener: OnClickListener?,

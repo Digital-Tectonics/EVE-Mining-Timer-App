@@ -181,7 +181,7 @@ class SharedViewModel(application: Application) : AndroidViewModel(application) 
         val TAG: String = SharedViewModel::class.java.simpleName
 
         const val ONE_SECOND = 1000L
-        const val COUNTDOWN_TIME_MIN = 2400L * ONE_SECOND // Designed to run for 4 hours
+        const val COUNTDOWN_TIME_MIN = 4 * 3600 * ONE_SECOND // Designed to run for 4 hours
 
         val defaultShipData = ShipData(17478,"Retriever", 2, true, 1000, 60000,
                 22000, false, 0, null)

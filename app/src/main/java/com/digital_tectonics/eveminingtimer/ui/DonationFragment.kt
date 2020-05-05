@@ -26,8 +26,10 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
         val TAG: String = DonationFragment::class.java.simpleName
 //        val skuList = listOf("no_more_ads_1.99")
 //        val skuList = listOf("donation_1.99","donation_4.99","donation_9.99","donation_19.99")
+        // TODO: RC this in the near future
         val skuList = listOf("donation_002","donation_005","donation_010","donation_020")
 
+        const val DONATION = "Donation"
         const val GOOGLE_PLAY_ERROR = "Google Play In-app Billing API version is less than 3"
     }
     private var billingClient: BillingClient? = null
@@ -63,7 +65,7 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        Log.d(TAG, "onViewCreated")
+        AnalyticsUtil.sendAnswersEvent(DONATION, "View", "Created")
         loadProducts()
     }
 
@@ -113,8 +115,8 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
              *   been called.
              **/
             override fun onBillingServiceDisconnected() {
-                println("BILLING | onBillingServiceDisconnected | DISCONNECTED")
-                Log.d(TAG, "onBillingServiceDisconnected")
+//                println("BILLING | onBillingServiceDisconnected | DISCONNECTED")
+                AnalyticsUtil.sendAnswersEvent(DONATION, "BillingService", "DISCONNECTED")
 //                connectToPlayBillingService()
             }
         })
@@ -131,7 +133,7 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
 
     private fun loadProducts() {
         if (billingClient?.isReady == true) {
-            Log.d(TAG, "Billing Ready")
+            AnalyticsUtil.sendAnswersEvent(DONATION, "Billing Client", "Loading Products")
             val params = SkuDetailsParams
                     .newBuilder()
                     .setSkusList(skuList)
@@ -140,7 +142,8 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
             billingClient?.querySkuDetailsAsync(params) { billingResult, skuDetailsList ->
                 when (billingResult.responseCode) {
                     BillingClient.BillingResponseCode.OK -> {
-                        println("querySkuDetailsAsync, responseCode: " + billingResult.responseCode)
+                        Log.d(TAG, "querySkuDetailsAsync, responseCode: " + billingResult.responseCode)
+                        AnalyticsUtil.sendAnswersEvent(DONATION, "responseCode:", billingResult.responseCode.toString())
                         initProductAdapter(skuDetailsList)
                     }
                     else -> {
@@ -150,7 +153,7 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
                 }
             }
         } else {
-            Log.d(TAG, "Billing Client not ready")
+            AnalyticsUtil.sendAnswersEvent(DONATION, "Billing Client", "Not ready")
         }
     }
 

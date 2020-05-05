@@ -7,6 +7,7 @@
 package com.digital_tectonics.eveminingtimer.util
 
 import android.content.Context
+import android.content.SharedPreferences
 import android.preference.PreferenceManager
 import android.text.format.DateUtils
 import android.util.Log
@@ -74,6 +75,7 @@ class PrefUtil {
         const val CARGO_RESET_ON_STOP = "CARGO_RESET_ON_STOP"
         const val ALERT_ON_CYCLE = "ALERT_ON_CYCLE"
         const val INSTRUCTION_TEXT = "INSTRUCTION_TEXT"
+        const val DOCK_COLUMN_COUNT = "DOCK_COLUMN_COUNT"
 
         fun getUserAppUses(context: Context): Int {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
@@ -306,9 +308,34 @@ class PrefUtil {
             return preferences.getBoolean(MINING_TARGET_CAPACITY_CHECK, false)
         }
 
-        fun isCargoHoldReset(context: Context): Boolean {
-            val preferences = PreferenceManager.getDefaultSharedPreferences(context)
-            return preferences.getBoolean(CARGO_RESET_ON_STOP, false)
+        fun isCargoHoldReset(context: Context?): Boolean {
+            return getSharedPreferences(context)?.getBoolean(CARGO_RESET_ON_STOP, false) ?: false
+        }
+
+        /**
+         * The Number of Columns
+         * @return [Int] if -1 no data has been saved
+         */
+        fun getDockDisplay(context: Context?): Int {
+            return getSharedPreferences(context)?.getInt(DOCK_COLUMN_COUNT, -1) ?: -1
+        }
+
+        /**
+         * Save the Dock Column Count
+         * @param columnCount [Int]
+         */
+        fun setDockDisplay(context: Context?, columnCount: Int) {
+            getSharedPreferencesEditor(context)?.putInt(DOCK_COLUMN_COUNT, columnCount)?.apply()
+        }
+
+        private fun getSharedPreferences(context: Context?):
+                SharedPreferences? = context?.let {
+            PreferenceManager.getDefaultSharedPreferences(it)
+        }
+
+        private fun getSharedPreferencesEditor(context: Context?):
+                SharedPreferences.Editor? = context?.let {
+            PreferenceManager.getDefaultSharedPreferences(it)?.edit()
         }
     }
 }

@@ -309,11 +309,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             override fun onFinish() = onAdTimerFinished()
 
             override fun onTick(millisUntilFinished: Long) {
-                if (isTimerRunning) {
-                    if (BuildConfig.DEBUG) {
-//                        Log.d(TAG, "Time on Ad: $millisUntilFinished")
-                    }
-                } else {
+                if (!isTimerRunning) {
                     this.cancel()
                 }
             }
