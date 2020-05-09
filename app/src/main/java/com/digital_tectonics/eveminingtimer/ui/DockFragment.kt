@@ -126,7 +126,7 @@ class DockFragment : Fragment() {
             R.id.action_huge_view -> updateLayoutManagerColumns(1)
             R.id.action_grid_view -> updateLayoutManagerColumns(2)
         }
-        AnalyticsUtil.sendAnswersEvent("Dock Menu", "Action", item.title.toString())
+        AnalyticsUtil.sendEvent("Dock Menu", "Action", item.title.toString())
 
         return false
     }
@@ -138,7 +138,7 @@ class DockFragment : Fragment() {
 
     private fun updateLayoutManagerColumns(columns: Int) {
         shipsList.layoutManager = GridLayoutManager(context, columns)
-        AnalyticsUtil.sendAnswersEvent(AnalyticsUtil.DOCK, "Menu", columns.toString())
+        AnalyticsUtil.sendEvent(AnalyticsUtil.DOCK, "Menu", columns.toString())
         PrefUtil.setDockDisplay(context, columns)
     }
 }

@@ -54,7 +54,7 @@ class NewMiningTimerFragment : Fragment() {
         Log.d(TAG, "onViewCreated()")
         include_TimerView.setOnClickListener { v ->
             Log.d(TAG, "OnClick: " + v::class.java.simpleName)
-            AnalyticsUtil.sendAnswersEvent("TimerTapped", "AppUsage", "Terminated")
+            AnalyticsUtil.sendEvent("TimerTapped", "AppUsage", "Terminated")
 //            onTapFunction(v)
         }
 
@@ -62,7 +62,7 @@ class NewMiningTimerFragment : Fragment() {
             sharedViewModel.stopTimer()
 //            lockScreenState(false)
             onTimerFinished()
-            AnalyticsUtil.sendAnswersEvent("FAB", "StopFAB", "Clicked")
+            AnalyticsUtil.sendEvent("FAB", "StopFAB", "Clicked")
         }
 
         if (miningTimerDisplay.shipData.isDroneMining) {
@@ -78,7 +78,7 @@ class NewMiningTimerFragment : Fragment() {
             Log.d(TAG, "Mining Target Update Tapped")
             // TODO: Preset Dialog with current values and allow them to be updated
 //            setupMiningTargetDialog()
-            AnalyticsUtil.sendAnswersEvent("MiningTargetData", "MiningTargetButton", "Clicked")
+            AnalyticsUtil.sendEvent("MiningTargetData", "MiningTargetButton", "Clicked")
         }
 
         progressHoldPercentage.setOnClickListener {
@@ -86,7 +86,7 @@ class NewMiningTimerFragment : Fragment() {
 //            setupCargoHoldManagerDialog()
 
             // TODO: Track the preference
-            AnalyticsUtil.sendAnswersEvent("CargoHoldProgress", "Reset", "Clicked")
+            AnalyticsUtil.sendEvent("CargoHoldProgress", "Reset", "Clicked")
         }
 
         progressHoldPercentage.max = miningTimerDisplay.shipData.cargoHoldVolume

@@ -30,7 +30,7 @@ class ProductsAdapter(private var list: List<SkuDetails>, private val onProductC
         val viewHolder = ViewHolder(cardView)
         cardView.setOnClickListener {
             onProductClicked(list[viewHolder.adapterPosition])
-            AnalyticsUtil.sendAnswersEvent("Donation", "Clicked", list[viewHolder.adapterPosition].title)
+            AnalyticsUtil.sendEvent("Donation", "Clicked", list[viewHolder.adapterPosition].title)
         }
         return viewHolder
     }

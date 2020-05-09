@@ -141,7 +141,7 @@ class MiningSetupFragment : Fragment() {
         }
 
         fragmentMiningSetupBinding.saveBtn.setOnClickListener {
-            AnalyticsUtil.sendAnswersEvent("Calculate Button", "Calculate Button Tapped", view::class.java.simpleName)
+            AnalyticsUtil.sendEvent("Calculate Button", "Calculate Button Tapped", view::class.java.simpleName)
             if (validate()) {
                 var shipLaserCount = etMiningLaserCount.getIntValue()
                 var shipMiningCycleTime = etMiningCycleTime.getLongValue()
@@ -173,14 +173,14 @@ class MiningSetupFragment : Fragment() {
                     PrefUtil.setCargoHoldSize(it, etCargoholdVolume.getIntValue())
                 }
                 sharedViewModel.setShipData(shipData = shipSetupInfo)
-                AnalyticsUtil.sendAnswersEvent("DroneMining", "DroneMining", view::class.java.simpleName)
+                AnalyticsUtil.sendEvent("DroneMining", "DroneMining", view::class.java.simpleName)
                 closeKeyboard()
                 findNavController().navigate(R.id.mining_timing_fragment)
 //                (activity as MainActivity).setFragment(MiningTimerFragment(), MiningTimerFragment.TAG, R.id.nav_timer)
             } else {
                 val snackbar = Snackbar.make(view, R.string.something_is_off_check_your_setup, Snackbar.LENGTH_LONG)
                 snackbar.show()
-                AnalyticsUtil.sendAnswersEvent("Mining Setup", "Setup Problem", "Yes")
+                AnalyticsUtil.sendEvent("Mining Setup", "Setup Problem", "Yes")
             }
         }
     }

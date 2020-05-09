@@ -83,7 +83,7 @@ public class RemoteConfigManager {
 					// newly fetched values are returned.
 					success = remoteConfigFirebase.activateFetched();
 				}
-				AnalyticsUtil.sendAnswersEvent("RemoteConfig", "Fetch", String.valueOf(success));
+				AnalyticsUtil.sendEvent("RemoteConfig", "Fetch", String.valueOf(success));
 			}
 		});
 	}

@@ -61,8 +61,8 @@ class NotificationUtil {
 
             val dateFormat = SimpleDateFormat.getTimeInstance(SimpleDateFormat.SHORT)
 
-            val nBuilder = getBasicNotificationBuilder(context, CHANNEL_ID_TIMER, true)
-            nBuilder.setContentTitle("Timer is Running.")
+            val notifBuilder = getBasicNotificationBuilder(context, CHANNEL_ID_TIMER, true)
+            notifBuilder.setContentTitle("Timer is Running.")
                     .setContentText("End: ${dateFormat.format(Date(wakeUpTime))}")
                     .setContentIntent(getPendingIntentWithStack(context, MainActivity::class.java))
                     .setOngoing(true)
@@ -72,7 +72,7 @@ class NotificationUtil {
             val notificationBuilder = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             notificationBuilder.createNotificationChannel(CHANNEL_ID_TIMER, CHANNEL_NAME_TIMER, true)
 
-            notificationBuilder.notify(TIMER_ID, nBuilder.build())
+            notificationBuilder.notify(TIMER_ID, notifBuilder.build())
         }
 
         fun hideTimerNotification(context: Context){

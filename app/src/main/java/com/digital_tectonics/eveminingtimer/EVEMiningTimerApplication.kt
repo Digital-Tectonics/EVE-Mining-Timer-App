@@ -8,11 +8,13 @@ package com.digital_tectonics.eveminingtimer
 
 import android.app.Application
 import android.util.Log
+import androidx.core.app.NotificationManagerCompat
 import com.crashlytics.android.Crashlytics
 import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
 import com.digital_tectonics.eveminingtimer.remote_config.FirebaseKey
 import com.digital_tectonics.eveminingtimer.repo.LocalShipDb
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
+import com.digital_tectonics.eveminingtimer.util.NotificationUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import com.google.android.gms.ads.MobileAds
 import io.fabric.sdk.android.Fabric
@@ -49,11 +51,11 @@ class EVEMiningTimerApplication : Application() {
             try {
                 Fabric.with(this, Crashlytics())
             } catch (e: Exception) {
-                AnalyticsUtil.sendAnswersEvent("Opened App","Fabric", " Failed")
+                AnalyticsUtil.sendEvent("Opened App","Fabric", " Failed")
             }
 
-            AnalyticsUtil.sendAnswersEvent("Opened App", "AppUsage", "Opened")
-            AnalyticsUtil.sendAnswersEvent("Device Type", "Tablet", isTablet().toString())
+            AnalyticsUtil.sendEvent("Opened App", "AppUsage", "Opened")
+            AnalyticsUtil.sendEvent("Device Type", "Tablet", isTablet().toString())
         }
         // Setup Remote Config Firebase
         RemoteConfigManager.getInstance()
@@ -64,16 +66,16 @@ class EVEMiningTimerApplication : Application() {
 
         PrefUtil.setUserAppUses(applicationContext)
 
-//        NotificationUtil.createNotificationChannel(this,
-//                NotificationManagerCompat.IMPORTANCE_DEFAULT, false,
-//                getString(R.string.app_name), "App notification channel.")
+        NotificationUtil.createNotificationChannel(this,
+                NotificationManagerCompat.IMPORTANCE_DEFAULT, false,
+                getString(R.string.app_name), "App notification channel.")
 
         // Setup Database
         applicationScope.launch {
             val localShipDb = LocalShipDb.getDatabase(applicationContext, this)
             if (localShipDb.shipDao().getShipEntityCount() < 5) {
                 localShipDb.populateDB()
-                AnalyticsUtil.sendAnswersEvent("App Database", "Database", "Populated")
+                AnalyticsUtil.sendEvent("App Database", "Database", "Populated")
             }
         }
     }
@@ -87,6 +89,6 @@ class EVEMiningTimerApplication : Application() {
 
     override fun onTerminate() {
         super.onTerminate()
-        AnalyticsUtil.sendAnswersEvent("App Terminated", "AppUsage", "Terminated")
+        AnalyticsUtil.sendEvent("App Terminated", "AppUsage", "Terminated")
     }
 }

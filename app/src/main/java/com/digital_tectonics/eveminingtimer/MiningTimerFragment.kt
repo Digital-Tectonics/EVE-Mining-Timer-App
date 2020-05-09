@@ -65,7 +65,7 @@ class MiningTimerFragment : Fragment() {
         val nowSeconds: Long get() = Calendar.getInstance().timeInMillis / AppConstants.ONE_SECOND
 
         fun setAlarm(context: Context, nowTime: Long, secondsRemaining: Long): Long {
-            AnalyticsUtil.sendAnswersEvent(NOTIFICATION, "Alarm", "Set")
+            AnalyticsUtil.sendEvent(NOTIFICATION, "Alarm", "Set")
             val wakeupTime = (nowTime + secondsRemaining) * AppConstants.ONE_SECOND
             val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
             val intent = Intent(context, TimerExpiredReceiver::class.java)
@@ -76,7 +76,7 @@ class MiningTimerFragment : Fragment() {
         }
 
         fun clearAlarm(context: Context) {
-            AnalyticsUtil.sendAnswersEvent(NOTIFICATION, "Alarm", "Clear")
+            AnalyticsUtil.sendEvent(NOTIFICATION, "Alarm", "Clear")
             val intent = Intent(context, TimerExpiredReceiver::class.java)
             val pendingIntent = PendingIntent.getBroadcast(context, 0, intent, 0)
             val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
@@ -138,14 +138,14 @@ class MiningTimerFragment : Fragment() {
         Log.d(TAG, "onViewCreated()")
         include_TimerView.setOnClickListener { v ->
             Log.d(TAG, "OnClick: " + v::class.java.simpleName)
-            AnalyticsUtil.sendAnswersEvent("TimerTapped", "AppUsage", "Terminated")
+            AnalyticsUtil.sendEvent("TimerTapped", "AppUsage", "Terminated")
             onTapFunction(v)
         }
 
         fabGo = view.findViewById(R.id.fab_go)
         fabGo.setOnClickListener {
             onTapFunction(it)
-            AnalyticsUtil.sendAnswersEvent("FAB", "GoFAB", "Clicked")
+            AnalyticsUtil.sendEvent("GoFAB", "GoFAB", "Clicked")
         }
 
         fabStop = view.findViewById(R.id.fab_stop)
@@ -155,7 +155,7 @@ class MiningTimerFragment : Fragment() {
             timerCountDown.cancel()
             lockScreenState(false)
             onTimerFinished()
-            AnalyticsUtil.sendAnswersEvent("FAB", "StopFAB", "Clicked")
+            AnalyticsUtil.sendEvent("StopFAB", "StopFAB", "Clicked")
         }
 
         fabPause = view.findViewById(R.id.fab_pause)
@@ -165,7 +165,7 @@ class MiningTimerFragment : Fragment() {
             timerCountDown.cancel()
             lockScreenState(false)
             onTimerFinished(false)
-            AnalyticsUtil.sendAnswersEvent("FAB", "PauseFAB", "Clicked")
+            AnalyticsUtil.sendEvent("PauseFAB", "PauseFAB", "Clicked")
         }
 
         if (shipData.isDroneMining) {
@@ -182,7 +182,7 @@ class MiningTimerFragment : Fragment() {
             Log.d(TAG, "Mining Target Update Tapped")
             // TODO: Preset Dialog with current values and allow them to be updated
             setupMiningTargetDialog()
-            AnalyticsUtil.sendAnswersEvent("MiningTargetData", "MiningTargetButton", "Clicked")
+            AnalyticsUtil.sendEvent("MiningTargetData", "MiningTargetButton", "Clicked")
         }
 
         val cargoHoldProgressView = view.
@@ -192,7 +192,7 @@ class MiningTimerFragment : Fragment() {
             setupCargoHoldManagerDialog()
 
             // TODO: Track the preference
-            AnalyticsUtil.sendAnswersEvent("CargoHoldProgress", "Reset", "Clicked")
+            AnalyticsUtil.sendEvent("CargoHoldProgress", "Reset", "Clicked")
         }
 
         if (shipData.laserCount > 0) {
@@ -236,6 +236,36 @@ class MiningTimerFragment : Fragment() {
             progressHoldPercentage.progress = currentCargoHoldUsage
             Log.d(TAG, "Cargo Hold %: ${calculateHoldPercentage()}%")
             tvHoldPercentage.text = getString(R.string.d_percent, calculateHoldPercentage())
+        }
+
+        context?.let {
+            timerFinishDateTime = PrefUtil.getTimerFinishDateTime(it)
+            if (timerFinishDateTime > 0) {
+                val currentTime = System.currentTimeMillis()
+                if (currentTime > timerFinishDateTime) {
+                    isTimerRunning = false
+                    currentCargoHoldUsage = sharedViewModel.currentShipData.value?.cargoHoldVolume ?: 0
+                    progressHoldPercentage.progress = currentCargoHoldUsage
+                    updateButtons()
+                    PrefUtil.setTimerFinishDateTime(0, it)
+                    PrefUtil.setCargoHoldUsage(currentCargoHoldUsage, it)
+                } else {
+                    isTimerRunning = true
+                    // TODO: Calculate the Cargo hold usage
+                    Log.d(TAG, "ShipData: ${sharedViewModel.currentShipData.value}")
+                    currentCargoHoldUsage = sharedViewModel.calculateCargoHoldUsage(
+                            currentTime,
+                            timerFinishDateTime
+                    )
+                    // Allow other systems to set the values correctly
+                    progressHoldPercentage.progress = 0
+//                progressHoldPercentage.progress = sharedViewModel.calculateCargoHoldUsagePercentage(
+//                        currentTime,
+//                        timerFinishDateTime
+//                )
+                }
+                tvHoldPercentage.text = getString(R.string.d_percent, calculateHoldPercentage())
+            }
         }
 
         initTimer()
@@ -300,7 +330,7 @@ class MiningTimerFragment : Fragment() {
             R.id.action_cargo_hold -> setupCargoHoldManagerDialog()
             R.id.action_remove_ads -> findNavController().navigate(R.id.action_mining_timing_fragment_to_support_fragment)
         }
-        AnalyticsUtil.sendAnswersEvent("Timer Menu", "Action", item.title.toString())
+        AnalyticsUtil.sendEvent("TimerMenu", "Action", item.title.toString())
 
         return false
     }
@@ -313,7 +343,7 @@ class MiningTimerFragment : Fragment() {
             try {
                 setNewTimerLength()
             } catch(ex : NullPointerException) {
-                AnalyticsUtil.sendAnswersEvent(TAG, "New Timer", "Failed")
+                AnalyticsUtil.sendEvent("New_Timer")
             }
         } else {
             setPreviousTimerLength()
@@ -453,9 +483,10 @@ class MiningTimerFragment : Fragment() {
         if (progressCountdown != null) {
             progressCountdown.setMaxValue(timerLengthMilliSeconds)
             // TimerData used the information needed
-            Log.d(TAG, "Section Count: $timerLengthMilliSeconds")
+            val sectionCount = (timerLengthMilliSeconds / longestMiningCycleTime).toInt()
+            Log.d(TAG, "Section Count: $sectionCount")
             if (longestMiningCycleTime > 0) {
-                progressCountdown.setSections((timerLengthMilliSeconds / longestMiningCycleTime).toInt())
+                progressCountdown.setSections(sectionCount)
             }
         }
     }
@@ -471,7 +502,7 @@ class MiningTimerFragment : Fragment() {
         loadProgressCountDown()
         timerFinishDateTime = System.currentTimeMillis() + timerLengthMilliSeconds
         Log.d(TAG, "Finish Time: $timerFinishDateTime")
-        AnalyticsUtil.sendAnswersEvent("Timer", "Length", (timerLengthMilliSeconds / progressCountdown.getSections() / 1000).toString())
+        AnalyticsUtil.sendEvent("Timer", "Length", (timerLengthMilliSeconds / progressCountdown.getSections() / 1000).toString())
     }
 
     private fun setPreviousTimerLength() {
@@ -517,7 +548,7 @@ class MiningTimerFragment : Fragment() {
 
     private fun onTapFunction(view: View) {
         if (isTimerRunning) {
-            AnalyticsUtil.sendAnswersEvent("TimerUsage", "TimerState", "Refreshed")
+            AnalyticsUtil.sendEvent("TimerUsage", "TimerState", "Refreshed")
 
             // Reset Method
             view.isEnabled = false
@@ -525,10 +556,10 @@ class MiningTimerFragment : Fragment() {
             onTimerFinished()
         } else {
             // TODO: Move this to the end of the fun and record starts and stops, maybe refresh
-            AnalyticsUtil.sendAnswersEvent("TimerUsage", "Started", view::class.java.simpleName)
+            AnalyticsUtil.sendEvent("TimerUsage", "Started", view::class.java.simpleName)
             // Check Cargo Hold Status
             if (currentCargoHoldUsage == progressHoldPercentage.max) {
-                AnalyticsUtil.sendAnswersEvent("TimerUsage", "CargoHoldVolume", "Full")
+                AnalyticsUtil.sendEvent("TimerUsage", "CargoHoldVolume", "Full")
             }
 
             updateButtons()
@@ -546,6 +577,7 @@ class MiningTimerFragment : Fragment() {
             tvTimerInstructions.setText(R.string.tap_to_refresh)
         } else {
             tvTimerInstructions.setText(R.string.tap_to_start)
+            fabGo.visibility = View.VISIBLE
             fabStop.visibility = View.INVISIBLE
             fabPause.visibility = View.GONE
         }
@@ -659,7 +691,7 @@ class MiningTimerFragment : Fragment() {
                         tvHoldPercentage.text = getString(R.string.d_percent, holdValue)
                     }
                     val positiveButtonListener = { dialog: DialogInterface, which: Int ->
-                        AnalyticsUtil.sendAnswersEvent("CargoHoldUpdate", "Update", "Clicked")
+                        AnalyticsUtil.sendEvent("CargoHoldUpdate", "Update", "Clicked")
                         customView.setUpdatedVolume(-1)
                         if (customView.isValidate()) {
                             // TODO: Look at refactoring the follow cargohold process into a fun
@@ -679,7 +711,7 @@ class MiningTimerFragment : Fragment() {
             if (progressHoldPercentage.progress == 0) {
                 Log.d(TAG, "Cargohold Reset on Set true and Cargohold empty")
                 view?.let { Snackbar.make(it, R.string.empty_cargo_hold, Snackbar.LENGTH_LONG).show() }
-                AnalyticsUtil.sendAnswersEvent("Cargo hold Management", "Volume", "Empty")
+                AnalyticsUtil.sendEvent("Cargo hold Management", "Volume", "Empty")
             } else {
                 Log.d(TAG, "Cargohold Reset on Set true and NOT Cargohold empty")
                 currentCargoHoldUsage = 0
@@ -700,7 +732,7 @@ class MiningTimerFragment : Fragment() {
             true -> customView.tvTargetCapacityCheckWarning.visibility = View.GONE
         }
         val positiveButtonListener = { dialog: DialogInterface, which: Int ->
-            AnalyticsUtil.sendAnswersEvent("MiningTargetUpdate", "Update", "Clicked")
+            AnalyticsUtil.sendEvent("MiningTargetUpdate", "Update", "Clicked")
             val miningTargetInfo = context?.let { PrefUtil.getMiningTargetData(it) } ?: MiningTarget()
             miningTargetInfo.targetId = 0
             miningTargetInfo.targetCapacity = customView.etTargetCapacity.getIntValue()
@@ -726,7 +758,7 @@ class MiningTimerFragment : Fragment() {
                     .setView(customView)
                     .setNegativeButton(android.R.string.cancel, null)
                     .setPositiveButton(R.string.update) { dialog, which ->
-                        AnalyticsUtil.sendAnswersEvent("TimerDroneUpdate", "Update", "Clicked")
+                        AnalyticsUtil.sendEvent("TimerDroneUpdate", "Update", "Clicked")
                         currentMiningTarget.targetRadiusSize = customView.etRockRadius.getIntValue()
                         currentMiningTarget.targetDistance = customView.etTargetDistance.getIntValue()
                         PrefUtil.setMiningTargetData(currentMiningTarget, it)

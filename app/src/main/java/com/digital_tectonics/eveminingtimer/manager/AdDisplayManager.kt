@@ -10,7 +10,7 @@ import android.app.Activity
 import android.util.Log
 import android.view.View
 import com.digital_tectonics.eveminingtimer.manager.AdErrorCodeType.Companion.from
-import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil.Companion.sendAnswersEvent
+import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil.Companion.sendEvent
 import com.google.android.gms.ads.AdListener
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdView
@@ -155,7 +155,7 @@ object AdDisplayManager {
             override fun onAdLoaded() {
                 if (::bannerAdMobAdView.isInitialized && isViewRequestAdsShown) {
                     hasAdToShow = true
-                    sendAnswersEvent(AD_VIEW, ADMOB_AD, "Ad Loaded")
+                    sendEvent(AD_VIEW, ADMOB_AD, "Ad Loaded")
                     Log.d(TAG, "Ad to be shown")
                     displayAdMobAdToView()
                 }
@@ -164,7 +164,7 @@ object AdDisplayManager {
             override fun onAdFailedToLoad(errorCode: Int) { // Code to be executed when an ad request fails.
                 val reasonString = from(errorCode).displayText
                 Log.e(TAG, "onAdFailedToLoad Error: $reasonString type: $errorCode")
-                sendAnswersEvent(AD_VIEW, ADMOB_AD, "FailedToLoad: $reasonString")
+                sendEvent(AD_VIEW, ADMOB_AD, "FailedToLoad: $reasonString")
                 bannerAdMobAdView.visibility = View.GONE
                 requestAd()
             }
@@ -249,7 +249,7 @@ object AdDisplayManager {
      */
     private fun requestAd(): AdRequest? {
         adRequest = AdRequest.Builder().build()
-        sendAnswersEvent(AD_VIEW, ADMOB_AD, "Request Ad")
+        sendEvent(AD_VIEW, ADMOB_AD, "Request Ad")
         return adRequest
     }
 

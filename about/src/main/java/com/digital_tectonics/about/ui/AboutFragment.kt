@@ -30,6 +30,8 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton
 class AboutFragment : Fragment(), View.OnClickListener {
     companion object {
         val TAG: String = AboutFragment::class.java.simpleName
+
+        const val TEXT_PLAIN = "text/plain"
         const val ARG_COMPANY = "ARG_COMPANY"
         const val ARG_COMPANY_URL = "ARG_COMPANY_URL"
         const val ARG_VERSION = "VERSION"
@@ -130,14 +132,11 @@ class AboutFragment : Fragment(), View.OnClickListener {
             R.id.fabAboutShare -> {
                 selectedIntent.action = Intent.ACTION_SEND
                 selectedIntent.putExtra(Intent.EXTRA_TEXT, designedByText)
-                selectedIntent.type = "text/plain"
+                selectedIntent.type = TEXT_PLAIN
                 selectedIntent = Intent.createChooser(selectedIntent, getString(R.string.share_with))
             }
         }
         startActivity(selectedIntent)
-        val bundle = Bundle()
-        bundle.putString("Destination", view.id.toString())
-        // TODO: Update this
-//        AboutDataManager.analyticsInstance?.logEvent(TAG, bundle)
+        AboutDataManager.sendEvent(TAG, AboutDataManager.DESTINATION, view.id.toString())
     }
 }

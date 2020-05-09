@@ -46,7 +46,7 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
         Log.d(TAG, "onPurchasesUpdated: $billingResult & $purchases")
         if (purchases != null) {
             donationTitle.setText(R.string.thank_you)
-            AnalyticsUtil.sendAnswersEvent("Purchase", "Purchase Successful", purchases.toString())
+            AnalyticsUtil.sendEvent("Purchase", "Purchase Successful", purchases.toString())
             // TODO: Add Purchase Analytics
 //            AnalyticsUtil.sendAnswersPurchase(purchases)
         }
@@ -65,7 +65,7 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        AnalyticsUtil.sendAnswersEvent(DONATION, "View", "Created")
+        AnalyticsUtil.sendEvent(DONATION, "View", "Created")
         loadProducts()
     }
 
@@ -116,7 +116,7 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
              **/
             override fun onBillingServiceDisconnected() {
 //                println("BILLING | onBillingServiceDisconnected | DISCONNECTED")
-                AnalyticsUtil.sendAnswersEvent(DONATION, "BillingService", "DISCONNECTED")
+                AnalyticsUtil.sendEvent(DONATION, "BillingService", "DISCONNECTED")
 //                connectToPlayBillingService()
             }
         })
@@ -133,7 +133,7 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
 
     private fun loadProducts() {
         if (billingClient?.isReady == true) {
-            AnalyticsUtil.sendAnswersEvent(DONATION, "Billing Client", "Loading Products")
+            AnalyticsUtil.sendEvent(DONATION, "Billing Client", "Loading Products")
             val params = SkuDetailsParams
                     .newBuilder()
                     .setSkusList(skuList)
@@ -143,7 +143,7 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
                 when (billingResult.responseCode) {
                     BillingClient.BillingResponseCode.OK -> {
                         Log.d(TAG, "querySkuDetailsAsync, responseCode: " + billingResult.responseCode)
-                        AnalyticsUtil.sendAnswersEvent(DONATION, "responseCode:", billingResult.responseCode.toString())
+                        AnalyticsUtil.sendEvent(DONATION, "responseCode:", billingResult.responseCode.toString())
                         initProductAdapter(skuDetailsList)
                     }
                     else -> {
@@ -153,7 +153,7 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
                 }
             }
         } else {
-            AnalyticsUtil.sendAnswersEvent(DONATION, "Billing Client", "Not ready")
+            AnalyticsUtil.sendEvent(DONATION, "Billing Client", "Not ready")
         }
     }
 

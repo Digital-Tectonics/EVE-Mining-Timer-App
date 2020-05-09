@@ -8,6 +8,9 @@ package com.digital_tectonics.about.utils
 
 import android.content.Intent
 import android.graphics.drawable.Drawable
+import android.os.Bundle
+import android.util.Log
+import com.digital_tectonics.about.BuildConfig
 import com.google.firebase.analytics.FirebaseAnalytics
 
 /**
@@ -18,6 +21,7 @@ import com.google.firebase.analytics.FirebaseAnalytics
 object AboutDataManager {
     val TAG: String = AboutDataManager::class.java.simpleName
     private const val ONE = "1.0"
+    const val DESTINATION = "Destination"
 
     var isPopulated = false
     var appIcon: Drawable? = null
@@ -35,6 +39,8 @@ object AboutDataManager {
 
     /**
      * Set Data for the About Fragment
+     *
+     * @param appIcon [Drawable]
      */
     fun setAboutData(
             appIcon: Drawable?,
@@ -61,9 +67,17 @@ object AboutDataManager {
     }
 
     /**
-     * Used to setup for Answer Analytics
+     * Checks for Debug state and then sends and Answer's customLog with 1 attribute
+     * @JvmStatic is needed to allow Java to utilize the static function
      */
-    fun setAnswers() {
-
+    @JvmStatic
+    fun sendEvent(eventName: String, attrName: String, attrData: String) {
+        if (!BuildConfig.DEBUG && ::analytics.isInitialized) {
+            val bundle = Bundle()
+            bundle.putString(attrName, attrData)
+            analytics.logEvent(eventName, bundle)
+        } else {
+            Log.d(TAG, "Analytics: $eventName, $attrName: $attrData")
+        }
     }
 }

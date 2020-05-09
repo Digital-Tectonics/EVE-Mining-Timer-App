@@ -32,12 +32,12 @@ class CountdownWidget: AppWidgetProvider() {
 
     override fun onEnabled(context: Context) {
         // Enter relevant functionality for when the first widget is created
-        AnalyticsUtil.sendAnswersEvent("Widget", "CountDown", "Added")
+        AnalyticsUtil.sendEvent("Widget", "CountDown", "Added")
     }
 
     override fun onDisabled(context: Context) {
         // Enter relevant functionality for when the last widget is disabled
-        AnalyticsUtil.sendAnswersEvent("Widget", "CountDown", "Removed")
+        AnalyticsUtil.sendEvent("Widget", "CountDown", "Removed")
     }
 
     private fun updateAppWidget(context: Context, appWidgetManager: AppWidgetManager, appWidgetId: Int) {

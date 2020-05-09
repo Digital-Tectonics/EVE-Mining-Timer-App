@@ -10,7 +10,6 @@ import android.content.Context
 import android.os.Bundle
 import android.util.Log
 import com.crashlytics.android.answers.Answers
-import com.crashlytics.android.answers.CustomEvent
 import com.crashlytics.android.answers.PurchaseEvent
 import com.digital_tectonics.eveminingtimer.BuildConfig
 import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
@@ -30,14 +29,10 @@ class AnalyticsUtil {
 
         const val DOCK = "Dock"
 
-        private lateinit var firebaseAnalytics: FirebaseAnalytics
+        const val DESTINATION = "Destination"
+        const val OPTION = "Option"
 
-        fun getAnswerInstance(): Answers? {
-            if (!BuildConfig.DEBUG) {
-                return Answers.getInstance()
-            }
-            return null
-        }
+        private lateinit var firebaseAnalytics: FirebaseAnalytics
 
         /**
          * This is required to be set before [FirebaseAnalytics] will work
@@ -57,18 +52,15 @@ class AnalyticsUtil {
          * Checks for Debug state and then sends and Answer's customLog with 1 attribute
          * @JvmStatic is needed to allow Java to utilize the static function
          */
-        @JvmStatic fun sendAnswersEvent(eventName: String, attrName: String, attrData: String) {
-//            if (!BuildConfig.DEBUG && ::firebaseAnalytics.isInitialized) { // Need after May 4th
-            if (!BuildConfig.DEBUG) {
-                if (::firebaseAnalytics.isInitialized) {
-                    val bundle = Bundle()
+        @JvmStatic
+        fun sendEvent(eventName: String, attrName: String = "", attrData: String = "") {
+            if (!BuildConfig.DEBUG && ::firebaseAnalytics.isInitialized) { // Need after May 4th
+                val bundle = Bundle()
+                if (!attrName.isBlank()) {
                     bundle.putString(attrName, attrData)
 //                bundle.putString(FirebaseAnalytics.Param.)
-                    firebaseAnalytics.logEvent(eventName, bundle)
-                } else {
-                    Answers.getInstance().logCustom(CustomEvent(eventName)
-                            .putCustomAttribute(attrName, attrData))
                 }
+                firebaseAnalytics.logEvent(eventName, bundle)
             } else {
                 Log.d(TAG, "Analytics: $eventName, $attrName: $attrData")
                 Log.d(TAG, "Firebase: " + RemoteConfigManager.getInstance().getBoolean(FirebaseKey.FIREBASE_ANALYTIC))
@@ -79,49 +71,35 @@ class AnalyticsUtil {
          * Designed to send a Single Event with multiple Data points
          * @JvmStatic is needed to allow Java to utilize the static function
          */
-        @JvmStatic fun sendAnswersEvents(eventName: String, attrNames: List<String>, attrDatas: List<String>) {
-//            if (!BuildConfig.DEBUG && ::firebaseAnalytics.isInitialized) { // Need after May 4th
-            if (!BuildConfig.DEBUG) {
-                if (::firebaseAnalytics.isInitialized) {
-                    val bundle = Bundle()
-                    for ((index, value) in attrNames.withIndex()) {
-                        bundle.putString(value, attrDatas[index])
-                    }
-//                bundle.putString(FirebaseAnalytics.Param.)
-                    firebaseAnalytics.logEvent(eventName, bundle)
-                } else {
-                    val multiEvent = CustomEvent(eventName)
-                    for ((index, value) in attrNames.withIndex()) {
-                        multiEvent.putCustomAttribute(value, attrDatas[index])
-                    }
-
-                    Answers.getInstance().logCustom(multiEvent)
+        @JvmStatic
+        fun sendEvents(eventName: String, attrNames: List<String>, attrDatas: List<String>) {
+            if (!BuildConfig.DEBUG && ::firebaseAnalytics.isInitialized) { // Need after May 4th
+                val bundle = Bundle()
+                for ((index, value) in attrNames.withIndex()) {
+                    bundle.putString(value, attrDatas[index])
                 }
+//                bundle.putString(FirebaseAnalytics.Param.)
+                firebaseAnalytics.logEvent(eventName, bundle)
             } else {
                 Log.d(TAG, "Analytics: $eventName, $attrNames: $attrDatas")
                 Log.d(TAG, "Firebase: " + RemoteConfigManager.getInstance().getBoolean(FirebaseKey.FIREBASE_ANALYTIC))
             }
         }
 
-        @JvmStatic fun sendAnswersPurchase(itemPrice: BigDecimal) {
-//            if (!BuildConfig.DEBUG && ::firebaseAnalytics.isInitialized) {
-            if (!BuildConfig.DEBUG) {
-                if (::firebaseAnalytics.isInitialized) {
-                    val bundle = Bundle()
-                    bundle.putString(FirebaseAnalytics.Param.ITEM_NAME, itemPrice.toString())
-                    firebaseAnalytics.logEvent(FirebaseAnalytics.Event.ECOMMERCE_PURCHASE, bundle)
-                } else {
-                    Answers.getInstance().logPurchase(PurchaseEvent()
-                            .putItemPrice(itemPrice))
-                }
+        @JvmStatic
+        fun sendAnswersPurchase(itemPrice: BigDecimal) {
+            if (!BuildConfig.DEBUG && ::firebaseAnalytics.isInitialized) {
+                val bundle = Bundle()
+                bundle.putString(FirebaseAnalytics.Param.ITEM_NAME, itemPrice.toString())
+                firebaseAnalytics.logEvent(FirebaseAnalytics.Event.ECOMMERCE_PURCHASE, bundle)
             } else {
                 Log.d(TAG, "Purchase: $itemPrice")
             }
         }
 
-        @JvmStatic fun sendAnswersPurchaseEvent(purchaseEvent: PurchaseEvent) {
-//            if (!BuildConfig.DEBUG && ::firebaseAnalytics.isInitialized) {
-            if (!BuildConfig.DEBUG) {
+        @JvmStatic
+        fun sendAnswersPurchaseEvent(purchaseEvent: PurchaseEvent) {
+            if (!BuildConfig.DEBUG && ::firebaseAnalytics.isInitialized) {
                 Answers.getInstance().logPurchase(purchaseEvent)
             } else {
                 Log.d(TAG, "Purchase: $purchaseEvent")

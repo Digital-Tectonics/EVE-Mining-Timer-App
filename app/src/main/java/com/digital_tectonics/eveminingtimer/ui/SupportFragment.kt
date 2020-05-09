@@ -20,7 +20,9 @@ import com.digital_tectonics.eveminingtimer.MainActivity
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.adapter.FeedbackAdapter
 import com.digital_tectonics.eveminingtimer.manager.AdMobManager
+import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
 import com.digital_tectonics.eveminingtimer.model.FeedbackOption
+import com.digital_tectonics.eveminingtimer.remote_config.FirebaseKey
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
 import com.google.android.gms.ads.reward.RewardItem
@@ -81,15 +83,15 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
 
         toggleLoadRewardAdDisplay(rewardedVideoAd.isLoaded)
         buttonReward.setOnClickListener {
-            AnalyticsUtil.sendAnswersEvent(REWARD_AD, REWARD_AD, "Opened")
+            AnalyticsUtil.sendEvent(REWARD_AD, REWARD_AD, "Opened")
             buttonReward.isEnabled = false
             if (rewardedVideoAd.isLoaded) {
                 rewardedVideoAd.show()
             }
         }
 
-//        val isFeedbackPollShown = RemoteConfigManager.getInstance().getBoolean(FirebaseKey.FEEDBACK_POLL_SHOWN)
-        val isFeedbackPollShown = true // FOR TESTING ONLY
+        val isFeedbackPollShown = RemoteConfigManager.getInstance().getBoolean(FirebaseKey.FEEDBACK_POLL_SHOWN)
+//        val isFeedbackPollShown = true // FOR TESTING ONLY
         if (isFeedbackPollShown && !sharedViewModel.hasGivenFeedback) {
             // TODO: Populate the poll
             titleFeedbackList = view.findViewById(R.id.tvFeedbackListTitle)
@@ -129,11 +131,11 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
     fun requestNewRewardAd() {
         toggleLoadRewardAdDisplay(false)
         AdMobManager.getInstance().requestRewardAd(activity)
-        AnalyticsUtil.sendAnswersEvent(REWARD_AD, REWARD_AD, "New Reward Request")
+        AnalyticsUtil.sendEvent(REWARD_AD, REWARD_AD, "New Reward Request")
     }
 
     override fun onRewardedVideoAdClosed() {
-        AnalyticsUtil.sendAnswersEvent(REWARD_AD, REWARD_AD, "onRewardedVideoAdClosed")
+        AnalyticsUtil.sendEvent(REWARD_AD, REWARD_AD, "onRewardedVideoAdClosed")
         requestNewRewardAd()
     }
 
@@ -141,12 +143,12 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
     }
 
     override fun onRewardedVideoAdLoaded() {
-        AnalyticsUtil.sendAnswersEvent(REWARD_AD, REWARD_AD, "Ad Loaded")
+        AnalyticsUtil.sendEvent(REWARD_AD, REWARD_AD, "Ad Loaded")
         toggleLoadRewardAdDisplay(true)
     }
 
     override fun onRewardedVideoAdOpened() {
-        AnalyticsUtil.sendAnswersEvent(REWARD_AD, REWARD_AD, "VideoAdOpened")
+        AnalyticsUtil.sendEvent(REWARD_AD, REWARD_AD, "VideoAdOpened")
     }
 
     override fun onRewardedVideoCompleted() {
@@ -156,7 +158,7 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
     override fun onRewarded(rewardItem: RewardItem?) {
         tvThankYou.visibility = View.VISIBLE
         Log.d(TAG, "You received ${rewardItem?.amount} ${rewardItem?.type}\n")
-        AnalyticsUtil.sendAnswersEvent(REWARD_AD, REWARD_AD, "Paidout")
+        AnalyticsUtil.sendEvent(REWARD_AD, REWARD_AD, "Paidout")
         if (interactionListener != null) {
             Log.d(TAG, "Reward Updated")
             interactionListener?.onFragmentInteraction(rewardItem?.type)
@@ -167,17 +169,17 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
     }
 
     override fun onRewardedVideoStarted() {
-        AnalyticsUtil.sendAnswersEvent(REWARD_AD, REWARD_AD, "VideoStarted")
+        AnalyticsUtil.sendEvent(REWARD_AD, REWARD_AD, "VideoStarted")
     }
 
     override fun onRewardedVideoAdFailedToLoad(error: Int) {
-        AnalyticsUtil.sendAnswersEvent(REWARD_AD, REWARD_AD, "ErrorLoading")
-        AnalyticsUtil.sendAnswersEvent("RewardAdError", "ErrorLoading", error.toString())
+        AnalyticsUtil.sendEvent(REWARD_AD, REWARD_AD, "ErrorLoading")
+        AnalyticsUtil.sendEvent("RewardAdError", "ErrorLoading", error.toString())
         reloadAttempts++
         if (reloadAttempts < MAX_RELOADS) {
             requestNewRewardAd()
         } else {
-            AnalyticsUtil.sendAnswersEvent(REWARD_AD, REWARD_AD, "Max Attempts")
+            AnalyticsUtil.sendEvent(REWARD_AD, REWARD_AD, "Max Attempts")
         }
     }
 

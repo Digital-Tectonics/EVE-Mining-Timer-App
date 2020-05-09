@@ -6,11 +6,11 @@ import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
 import android.net.Uri
-import androidx.appcompat.app.AlertDialog
 import android.view.View
 import android.view.Window
 import android.widget.RatingBar
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
@@ -62,19 +62,19 @@ class DialogUtil {
             ratingBar.setOnTouchListener { v, event ->
                 launchGooglePlayStore(context)
                 PrefUtil.setAppRatedDate(context,  System.currentTimeMillis().toString())
-                AnalyticsUtil.sendAnswersEvent("UserRatingPrompt", "Clicked", "Rate App")
+                AnalyticsUtil.sendEvent("UserRatingPrompt", "Clicked", "Rate App")
                 dialog.dismiss()
                 false
             }
 
             val notNow = dialog.findViewById<TextView>(R.id.tvNotNow)
             notNow.setOnClickListener { _ ->
-                AnalyticsUtil.sendAnswersEvent("UserRatingPrompt", "Clicked", "Not Now")
+                AnalyticsUtil.sendEvent("UserRatingPrompt", "Clicked", "Not Now")
                 dialog.dismiss()
             }
 
             dialog.setOnDismissListener { d ->
-                AnalyticsUtil.sendAnswersEvent("UserRatingPrompt", "Dialog", "Dismissed")
+                AnalyticsUtil.sendEvent("UserRatingPrompt", "Dialog", "Dismissed")
             }
 
             dialog.show()

@@ -59,7 +59,7 @@ public class AdMobManager {
 				// Code to be executed when an ad request fails.
 				String reasonString = AdErrorCodeType.from(errorCode).getDisplayText();
 				Log.e(TAG, "onAdFailedToLoad Error: " + reasonString + " type: " + errorCode);
-				AnalyticsUtil.sendAnswersEvent("onAdFailedToLoad", "Error", reasonString);
+				AnalyticsUtil.sendEvent("onAdFailedToLoad", "Error", reasonString);
 				currentAdView.setVisibility(View.GONE);
 				requestAd();
 			}

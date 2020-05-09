@@ -30,7 +30,6 @@ class FeedbackAdapter(
         val TAG: String = FeedbackAdapter::class.java.simpleName
 
         const val FEEDBACK = "Feedback"
-        const val FEEDBACK_OPTION = "Feedback_option"
     }
 
     override fun getItemCount(): Int = list.size
@@ -46,7 +45,7 @@ class FeedbackAdapter(
         holder.feedbackOption.text = list[position].feedbackTitle
         holder.feedbackOption.setOnClickListener{
             fragment.get()?.hideFeedbackOptions(list[position].feedbackTitle)
-            AnalyticsUtil.sendAnswersEvent(FEEDBACK, FEEDBACK_OPTION, list[position].feedbackTitle)
+            AnalyticsUtil.sendEvent(FEEDBACK, AnalyticsUtil.OPTION, list[position].feedbackTitle)
         }
     }
 

@@ -82,7 +82,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         nav_view.menu.getItem(highlightOnStartMenuIndex).isChecked = true
         nav_view.getHeaderView(0).setOnClickListener { _ ->
             CompanyDataManager.emailCompany(this@MainActivity)
-            AnalyticsUtil.sendAnswersEvent("Email", "NaV Header", "Tapped")
+            AnalyticsUtil.sendEvent("Email", "NaV Header", "Tapped")
         }
 
         // TODO: Include AdMob into AdDisplayManager
@@ -130,7 +130,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     }
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
-        AnalyticsUtil.sendAnswersEvent("LeftNav", "Clicked", "Opened")
+        AnalyticsUtil.sendEvent("LeftNav", "Clicked", "Opened")
         if (!::navController.isInitialized) {
             getNavController()
         }
@@ -144,7 +144,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     try {
                         findNavController(this, R.id.navHostFragment).navigate(R.id.dock_fragment)
                     } catch (error : UninitializedPropertyAccessException) {
-                        AnalyticsUtil.sendAnswersEvent("Error","Dock", error.message ?: "Error")
+                        AnalyticsUtil.sendEvent("Error","Dock", error.message ?: "Error")
                     }
                     setNavBarTitle(DockFragment.TITLE)
                 }
@@ -210,7 +210,8 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                 getString(R.string.company_website), PrefUtil.getVersionName(this) ,
                                 AppConstants.APP_STORE_URL, AppConstants.YOUTUBE_URL,
                                 Intent(applicationContext, WebActivity::class.java),
-                                CompanyDataManager.emailCompanyIntent(applicationContext), AnalyticsUtil.getAnalyticsInstance()
+                                CompanyDataManager.emailCompanyIntent(applicationContext),
+                                AnalyticsUtil.getAnalyticsInstance()
                         )
                     }
                     setNavBarTitle(R.string.action_about)
@@ -218,7 +219,11 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 }
             }
         }
-        AnalyticsUtil.sendAnswersEvent("LeftNav", "Destination", item.title.toString())
+        AnalyticsUtil.sendEvent(
+                "LeftNav",
+                AnalyticsUtil.DESTINATION,
+                item.title.toString()
+        )
         if (hasSwitchFrag) {
             currentlySelectedMenuItemId = item.itemId
             drawer_layout.closeDrawers()

@@ -22,6 +22,7 @@ import com.digital_tectonics.eveminingtimer.repo.LocalShipDb
 import com.digital_tectonics.eveminingtimer.repo.ShipEntity
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 /**
  * SharedViewModel
@@ -54,6 +55,7 @@ class SharedViewModel(application: Application) : AndroidViewModel(application) 
     private val _timeDisplay: MutableLiveData<Long> = MutableLiveData(0L)
     val timeDisplay: LiveData<Long> get() = _timeDisplay
 
+    var miningSectionCount: Int = 0
     val shipData = LocalShipDb.getDatabase(application).shipDao()
     var hasGivenFeedback = false
 
@@ -101,7 +103,7 @@ class SharedViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     /**
-     * This stops the con
+     * This stops the Continuous Timer
      */
     fun stopContinuousTimer() {
         if (::timer.isInitialized) {
@@ -126,24 +128,77 @@ class SharedViewModel(application: Application) : AndroidViewModel(application) 
             if (this.laserCount > 0) {
                 timing = this.laserCycleTime *
                         (this.cargoHoldVolume / (this.laserCount * this.laserYieldVolume)) // (miningOutputVolume / (miningLaserCount * miningLaserYield))
+                miningSectionCount = (timing / this.laserCycleTime).toInt()
             } else if (this.droneCount > 0) {
+                var droneCycleTime: Long? = 0L
                 // Add Default [MiningTarget] to [SharedViewModel]
                 if (currentMiningTarget.value != null) {
                     currentMiningTarget.value?.let {
                         // TODO: Review for a better more readable math statement
                         val droneYieldSize: Float = this.droneData?.droneYieldSize ?: 0f
-                        timing = (this.droneData?.calculateTrueCycleTime(it)?.times((this.cargoHoldVolume / (this.droneCount * droneYieldSize))))?.toLong()
+                        droneCycleTime = this.droneData?.calculateTrueCycleTime(it)
+                        timing = (droneCycleTime?.times((this.cargoHoldVolume / (this.droneCount * droneYieldSize))))?.toLong()
                                 ?: 0L
                     }
                 } else {
                     val droneYieldSize: Float = this.droneData?.droneYieldSize ?: 0f
+                    droneCycleTime = this.droneData?.calculateTrueCycleTime(MiningTarget())
                     timing = (this.droneData?.calculateTrueCycleTime(MiningTarget())?.times((this.cargoHoldVolume / (this.droneCount * droneYieldSize))))?.toLong()
                             ?: 0L
                 }
+                miningSectionCount = droneCycleTime?.run {
+                   (timing / this).toInt()
+                } ?: 0
             }
         }
 
         return timing
+    }
+
+    /**
+     * Uses the current stored ShipData for calculations
+     * @param currentTime [Long]
+     * @param finishTime [Long]
+     */
+    fun calculateCargoHoldUsage(currentTime: Long, finishTime: Long): Int {
+        var usage = 0
+        val maxTime = calculateMiningTimerLength()
+        val remainingTime = finishTime - currentTime
+        val intervalTime = maxTime / (miningSectionCount + 1)
+
+        Log.d(TAG, "MaxTime: $maxTime , RemainingTime: $remainingTime , Interval: $intervalTime")
+        val sectionsLeft = (remainingTime / intervalTime).toFloat().roundToInt()
+        Log.d(TAG, "Sections Left: $sectionsLeft")
+        val sectionCargoUsage = currentShipData.value?.run { this.cargoHoldVolume / miningSectionCount } ?: 0
+        Log.d(TAG, "sectionCargoUsage: $sectionCargoUsage")
+        usage = sectionCargoUsage * (miningSectionCount - sectionsLeft)
+
+        Log.d(TAG, "Usage: $usage")
+        return usage
+    }
+
+    /**
+     * Uses the current stored ShipData for calculations
+     * @param currentTime [Long]
+     * @param finishTime [Long]
+     *
+     * @return [Int] is a percentage of the Cargo Hold usage
+     */
+    fun calculateCargoHoldUsagePercentage(currentTime: Long, finishTime: Long): Int {
+        var usage = 0
+        val maxTime = calculateMiningTimerLength()
+        val remainingTime = finishTime - currentTime
+        val intervalTime = maxTime / (miningSectionCount + 1)
+
+        Log.d(TAG, "MaxTime: $maxTime , RemainingTime: $remainingTime , Interval: $intervalTime")
+        val sectionsLeft = (remainingTime / intervalTime).toFloat().roundToInt()
+        Log.d(TAG, "Sections Left: $sectionsLeft")
+        val sectionCargoUsage = 100 / miningSectionCount
+        Log.d(TAG, "sectionCargoUsage: $sectionCargoUsage")
+        usage = sectionCargoUsage * (miningSectionCount - sectionsLeft)
+
+        Log.d(TAG, "Usage: $usage")
+        return usage
     }
 
     fun updateShipData(shipData: ShipData?) {

@@ -67,7 +67,7 @@ class ShipSummaryView : ConstraintLayout {
                     // Select Ship ClickListener
                     sharedViewModel?.setShipData(context, this.shipEntity)
                     sharedViewModel?.updateScreen(R.id.nav_timer)
-                    AnalyticsUtil.sendAnswersEvent(AnalyticsUtil.DOCK, "Select", shipEntity.shipName)
+                    AnalyticsUtil.sendEvent(AnalyticsUtil.DOCK, "Select", shipEntity.shipName)
                     findNavController().navigate(R.id.action_dock_fragment_to_mining_timing_fragment)
                 }
             }
@@ -84,7 +84,7 @@ class ShipSummaryView : ConstraintLayout {
                     // Edit Ship ClickListener
                     sharedViewModel?.setShipData(ship = shipEntity)
                     sharedViewModel?.updateScreen(R.id.nav_timer_setup)
-                    AnalyticsUtil.sendAnswersEvent(AnalyticsUtil.DOCK, "Edit", shipEntity.shipName)
+                    AnalyticsUtil.sendEvent(AnalyticsUtil.DOCK, "Edit", shipEntity.shipName)
                     findNavController().navigate(R.id.action_dock_fragment_to_mining_setup_fragment)
                 }
             }
