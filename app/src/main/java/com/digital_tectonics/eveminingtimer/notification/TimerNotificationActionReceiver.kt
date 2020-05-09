@@ -1,3 +1,9 @@
+/**
+ * Copyright (C) 2019 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+ */
 package com.digital_tectonics.eveminingtimer.notification
 
 import android.content.BroadcastReceiver
@@ -14,7 +20,6 @@ import com.digital_tectonics.eveminingtimer.util.NotificationUtil
  * @author Daniel Randall on 5/10/2019
  */
 class TimerNotificationActionReceiver : BroadcastReceiver() {
-    private val TAG: String = TimerNotificationActionReceiver::class.java.simpleName
 
     override fun onReceive(context: Context, intent: Intent) {
         Log.d(TAG, "Received")
@@ -24,6 +29,11 @@ class TimerNotificationActionReceiver : BroadcastReceiver() {
                 MiningTimerFragment.isTimerRunning = false
                 NotificationUtil.hideTimerNotification(context)
             }
+            else -> Log.d(TAG, "Failed")
         }
+    }
+
+    companion object {
+        val TAG: String = TimerNotificationActionReceiver::class.java.simpleName
     }
 }

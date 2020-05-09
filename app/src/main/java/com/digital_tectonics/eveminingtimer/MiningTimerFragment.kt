@@ -9,10 +9,9 @@ package com.digital_tectonics.eveminingtimer
 import android.annotation.SuppressLint
 import android.app.AlarmManager
 import android.app.PendingIntent
-import android.content.Context
-import android.content.DialogInterface
-import android.content.Intent
+import android.content.*
 import android.media.Ringtone
+import android.os.Build
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.util.Log
@@ -22,11 +21,13 @@ import androidx.appcompat.app.AlertDialog
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.fragment.findNavController
 import com.digital_tectonics.eveminingtimer.dialog.DialogUtil
 import com.digital_tectonics.eveminingtimer.model.MiningTarget
 import com.digital_tectonics.eveminingtimer.model.ShipData
 import com.digital_tectonics.eveminingtimer.notification.TimerExpiredReceiver
+import com.digital_tectonics.eveminingtimer.notification.TimerNotificationActionReceiver
 import com.digital_tectonics.eveminingtimer.ui.view.CargoHoldManagementView
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.NotificationUtil
@@ -287,6 +288,13 @@ class MiningTimerFragment : Fragment() {
         tvHoldPercentage.text = getString(R.string.d_percent, calculateHoldPercentage())
         Log.d(TAG, "Progress: " + progressHoldPercentage.progress + " Max: " + progressHoldPercentage.max)
         isCheckingMiningTargetCapacity = context?.let { PrefUtil.isMiningTargetCapacityCheck(it) } ?: false
+
+        // Notification
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            context?.let {
+//                LocalBroadcastManager.getInstance(it).unregisterReceiver(broadcastReceiver)
+            }
+        }
     }
 
     override fun onPause() {
@@ -308,6 +316,17 @@ class MiningTimerFragment : Fragment() {
             PrefUtil.setTimerFinishDateTime(timerFinishDateTime, it)
         }
         Log.d(TAG, "Bar: " + progressHoldPercentage.progress + " onTimerFinishedsaved: $currentCargoHoldUsage")
+
+        // Notification
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val broadcastReceiver: BroadcastReceiver = TimerNotificationActionReceiver()
+            val filter = IntentFilter().apply {
+                addAction("com.digital_tectonics.eveminingtimer")
+            }
+            context?.let {
+                LocalBroadcastManager.getInstance(it).registerReceiver(broadcastReceiver, filter)
+            }
+        }
     }
 
     override fun onSaveInstanceState(state: Bundle) {

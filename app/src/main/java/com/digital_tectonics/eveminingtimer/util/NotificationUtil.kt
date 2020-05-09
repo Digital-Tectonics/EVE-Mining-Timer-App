@@ -31,6 +31,22 @@ class NotificationUtil {
         private const val CHANNEL_ID_TIMER = "com.digital_tectonics.timer"
         private const val CHANNEL_NAME_TIMER = "EVE Mining Timer"
         private const val TIMER_ID = 0
+        private const val EXTRA_NOTIFICATION_ID = "notificationId"
+
+        /**
+         * Create Notification Channel
+         */
+        fun createNotificationChannel(context: Context, importance: Int, showBadge: Boolean, name: String, description: String) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                val channelId = "${context.packageName}-$name"
+                val channel = NotificationChannel(channelId, name, importance)
+                channel.description = description
+                channel.setShowBadge(showBadge)
+
+                val notificationManager = context.getSystemService(NotificationManager::class.java)
+                notificationManager.createNotificationChannel(channel)
+            }
+        }
 
         fun showTimerExpired(context: Context) {
             val startIntent = Intent(context, TimerNotificationActionReceiver::class.java)
@@ -49,12 +65,21 @@ class NotificationUtil {
             notificationManager.notify(TIMER_ID, notificationBuilder.build())
         }
 
+        /**
+         * Show Timer Running
+         */
         fun showTimerRunning(context: Context, wakeUpTime: Long) {
             val stopIntent = Intent(context, TimerNotificationActionReceiver::class.java).apply {
-                action = AppConstants.ACTION_STOP
+//                action = AppConstants.ACTION_STOP
+                action = AppConstants.PACKAGE
+                flags = Intent.FLAG_INCLUDE_STOPPED_PACKAGES
+                putExtra(EXTRA_NOTIFICATION_ID, TIMER_ID)
             }
-//            val stopPendingIntent = PendingIntent.getBroadcast(context, 0, stopIntent, PendingIntent.FLAG_UPDATE_CURRENT)
-            val stopPendingIntent = PendingIntent.getBroadcast(context, 0, stopIntent, 0)
+            val stopPendingIntent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                PendingIntent.getBroadcast(context, 0, stopIntent, PendingIntent.FLAG_UPDATE_CURRENT)
+            } else {
+                PendingIntent.getBroadcast(context, 0, stopIntent, 0)
+            }
             val emptyIntent = Intent(context, TimerNotificationActionReceiver::class.java)
             emptyIntent.action = AppConstants.ACTION_EMPTY
             val emptyPendingIntent = PendingIntent.getBroadcast(context, 0, emptyIntent, PendingIntent.FLAG_UPDATE_CURRENT)
@@ -67,6 +92,7 @@ class NotificationUtil {
                     .setContentIntent(getPendingIntentWithStack(context, MainActivity::class.java))
                     .setOngoing(true)
                     .addAction(R.drawable.ic_stop, context.getString(R.string.stop), stopPendingIntent)
+                    .setAutoCancel(true)
 //                    .addAction(R.drawable.ic_efficiency_24dp, context.getString(R.string.empty), emptyPendingIntent)
 
             val notificationBuilder = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -75,6 +101,9 @@ class NotificationUtil {
             notificationBuilder.notify(TIMER_ID, notifBuilder.build())
         }
 
+        /**
+         * Hides the Timer Notification
+         */
         fun hideTimerNotification(context: Context){
             val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             notificationManager.cancel(TIMER_ID)
@@ -111,18 +140,6 @@ class NotificationUtil {
                 nChannel.lightColor = Color.BLUE
                 nChannel.lockscreenVisibility = Notification.VISIBILITY_PUBLIC
                 this.createNotificationChannel(nChannel)
-            }
-        }
-
-        fun createNotificationChannel(context: Context, importance: Int, showBadge: Boolean, name: String, description: String) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                val channelId = "${context.packageName}-$name"
-                val channel = NotificationChannel(channelId, name, importance)
-                channel.description = description
-                channel.setShowBadge(showBadge)
-
-                val notificationManager = context.getSystemService(NotificationManager::class.java)
-                notificationManager.createNotificationChannel(channel)
             }
         }
     }

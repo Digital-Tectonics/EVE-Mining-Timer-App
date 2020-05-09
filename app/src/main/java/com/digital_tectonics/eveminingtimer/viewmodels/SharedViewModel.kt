@@ -159,6 +159,8 @@ class SharedViewModel(application: Application) : AndroidViewModel(application) 
      * Uses the current stored ShipData for calculations
      * @param currentTime [Long]
      * @param finishTime [Long]
+     *
+     * @return [Int]
      */
     fun calculateCargoHoldUsage(currentTime: Long, finishTime: Long): Int {
         var usage = 0
