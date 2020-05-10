@@ -57,7 +57,7 @@ class NotificationUtil {
             notificationBuilder.setContentTitle(context.getString(R.string.mining_cycle_complete))
                     .setContentText(context.getString(R.string.start_mining_again))
                     .setContentIntent(getPendingIntentWithStack(context, MainActivity::class.java))
-                    .addAction(R.drawable.eve_mining_icon_base, AppConstants.ACTION_START, startPendingIntent)
+                    .addAction(R.drawable.ic_launcher_foreground, AppConstants.ACTION_START, startPendingIntent)
 
             val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             notificationManager.createNotificationChannel(CHANNEL_ID_TIMER, CHANNEL_NAME_TIMER, true)
@@ -112,7 +112,7 @@ class NotificationUtil {
         private fun getBasicNotificationBuilder(context: Context, channelId: String, playSound: Boolean): NotificationCompat.Builder {
             val notificationSound: Uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
             val notificationBuilder = NotificationCompat.Builder(context, channelId)
-                    .setSmallIcon(R.drawable.eve_mining_icon_base)
+                    .setSmallIcon(R.drawable.ic_launcher_foreground)
                     .setColor(Color.BLACK)
                     .setAutoCancel(true)
                     .setDefaults(0)

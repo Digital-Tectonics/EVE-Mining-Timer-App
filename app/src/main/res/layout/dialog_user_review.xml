@@ -12,9 +12,9 @@
 
     <ImageView
         android:id="@+id/imageIcon"
-        app:srcCompat="@drawable/eve_mining_icon_base"
-        android:layout_width="100dp"
-        android:layout_height="100dp"
+        app:srcCompat="@drawable/ic_eve_mining_timer"
+        android:layout_width="108dp"
+        android:layout_height="108dp"
         android:layout_alignParentTop="true"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="48dp" />
