@@ -54,7 +54,13 @@
 		android:id="@+id/settings_fragment"
 		android:name="com.digital_tectonics.eveminingtimer.SettingsFragment"
 		android:label="settings_fragment"
-		tools:layout="@layout/fragment_settings"/>
+		tools:layout="@layout/fragment_settings" />
+
+	<fragment
+		android:id="@+id/feedback_fragment"
+		android:name="com.digital_tectonics.eveminingtimer.ui.FeedbackFragment"
+		android:label="feedback_fragment"
+		tools:layout="@layout/fragment_feedback" />
 
 	<fragment
 		android:id="@+id/support_fragment"

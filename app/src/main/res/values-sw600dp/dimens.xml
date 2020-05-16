@@ -5,5 +5,5 @@
 	<dimen name="smaller_button_size">64dp</dimen>
 
 	<!-- Settings -->
-	<dimen name="setting_box_height">144dp</dimen>
+	<dimen name="setting_box_height">168dp</dimen>
 </resources>

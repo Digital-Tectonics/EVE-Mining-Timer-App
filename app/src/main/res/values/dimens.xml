@@ -29,7 +29,7 @@
 	<dimen name="smaller_button_size">48dp</dimen>
 
 	<!-- Settings -->
-	<dimen name="setting_box_height">96dp</dimen>
+	<dimen name="setting_box_height">108dp</dimen>
 
 	<!--
 Refer to App Widget Documentation for margin information

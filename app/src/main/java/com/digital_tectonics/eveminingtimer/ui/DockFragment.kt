@@ -126,7 +126,6 @@ class DockFragment : Fragment() {
             R.id.action_huge_view -> updateLayoutManagerColumns(1)
             R.id.action_grid_view -> updateLayoutManagerColumns(2)
         }
-        AnalyticsUtil.sendEvent("Dock Menu", "Action", item.title.toString())
 
         return false
     }

@@ -146,4 +146,8 @@
 	<string name="empty_cargo_hold">Vaciar bodega de carga</string>
 	<string name="drone_duration">Duración</string>
 	<string name="using_mining_lasers">Using Mining Lasers</string>
+	<string name="action_dock">Muelle</string>
+	<string name="action_support">Apoyo</string>
+	<string name="feedback_poll">Retroalimentación</string>
+	<string name="tap_a_ship_to_start">Toca un barco para iniciar</string>
 </resources>

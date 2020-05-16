@@ -13,7 +13,7 @@ import android.widget.Button
 import androidx.recyclerview.widget.RecyclerView
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.model.FeedbackOption
-import com.digital_tectonics.eveminingtimer.ui.SupportFragment
+import com.digital_tectonics.eveminingtimer.ui.FeedbackFragment
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import java.lang.ref.WeakReference
 
@@ -24,7 +24,7 @@ import java.lang.ref.WeakReference
  */
 class FeedbackAdapter(
         private var list: List<FeedbackOption>,
-        private val fragment: WeakReference<SupportFragment>
+        private val fragment: WeakReference<FeedbackFragment>
 ) : RecyclerView.Adapter<FeedbackAdapter.ViewHolder>() {
     companion object {
         val TAG: String = FeedbackAdapter::class.java.simpleName

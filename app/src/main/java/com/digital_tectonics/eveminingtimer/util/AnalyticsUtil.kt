@@ -63,7 +63,7 @@ class AnalyticsUtil {
                 firebaseAnalytics.logEvent(eventName, bundle)
             } else {
                 Log.d(TAG, "Analytics: $eventName, $attrName: $attrData")
-                Log.d(TAG, "Firebase: " + RemoteConfigManager.getInstance().getBoolean(FirebaseKey.FIREBASE_ANALYTIC))
+                Log.d(TAG, "Firebase: " + RemoteConfigManager.getBoolean(FirebaseKey.FIREBASE_ANALYTIC))
             }
         }
 
@@ -82,7 +82,7 @@ class AnalyticsUtil {
                 firebaseAnalytics.logEvent(eventName, bundle)
             } else {
                 Log.d(TAG, "Analytics: $eventName, $attrNames: $attrDatas")
-                Log.d(TAG, "Firebase: " + RemoteConfigManager.getInstance().getBoolean(FirebaseKey.FIREBASE_ANALYTIC))
+                Log.d(TAG, "Firebase: " + RemoteConfigManager.getBoolean(FirebaseKey.FIREBASE_ANALYTIC))
             }
         }
 

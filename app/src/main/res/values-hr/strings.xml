@@ -28,6 +28,8 @@
 	<string name="tap_to_start">Dodirni Za Početak</string>
 	<string name="tap_to_refresh">Dodirni Za Osvježavanje</string>
 
+	<string name="tap_a_ship_to_start">Dodirnite brod za početak</string>
+
 	<!-- Test / Default -->
 
 	<!-- String Forms -->
@@ -47,6 +49,8 @@
 	<string name="action_faq">FAQ</string>
 	<string name="action_efficiency">Učinkovitost</string>
 	<string name="action_settings">Postavke</string>
+	<string name="action_dock">Pristanište</string>
+	<string name="action_support">Potpora</string>
 	<string name="action_donations">Donacije</string>
 	<string name="action_store">Pohrani</string>
 	<string name="action_rewards">Nagrade</string>
@@ -84,6 +88,7 @@
 	<string name="dialog_close">Zatvori</string>
 	<string name="share">Dijeli</string>
 	<string name="share_with">Dijeli sa</string>
+	<string name="feedback_poll">Povratna informacija</string>
 
 	<!-- Notification Text -->
 	<string name="stop">Zaustavi</string>

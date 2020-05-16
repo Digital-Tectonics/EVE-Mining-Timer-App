@@ -28,7 +28,7 @@ android {
         applicationId "com.digital_tectonics.eveminingtimer"
         minSdkVersion 21
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 90
+        versionCode 91
         versionName "1.1.7.5"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }

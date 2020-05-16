@@ -65,7 +65,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.AppTheme)
-        RemoteConfigManager.getInstance().fetchRemoteConfigData(this@MainActivity)
+        RemoteConfigManager.fetchRemoteConfigData(this@MainActivity)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         toolbar = findViewById(R.id.toolbar)
@@ -104,7 +104,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
         val storedShipData = this.let { PrefUtil.getShipData(it) }
         if (storedShipData == null) {
-            val isDockShown = RemoteConfigManager.getInstance().getBoolean(FirebaseKey.DOCK_SHOWN)
+            val isDockShown = RemoteConfigManager.getBoolean(FirebaseKey.DOCK_SHOWN)
             if (isDockShown) {
                 navController.navigate(R.id.dock_fragment)
                 currentlySelectedMenuItemId = nav_view.menu.findItem(R.id.nav_dock).itemId
@@ -164,6 +164,11 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     AdDisplayManager.handleMainBannerAdView(true, isShowingAds)
                     navController.navigate(R.id.settings_fragment)
                 }
+                R.id.nav_feedback -> {
+//                    CompanyDataManager.emailCompany(this@MainActivity)
+                    AdDisplayManager.handleMainBannerAdView(true, isShowingAds)
+                    navController.navigate(R.id.feedback_fragment)
+                }
                 R.id.nav_support -> {
                     AdDisplayManager.handleMainBannerAdView(true, isShowingAds)
                     navController.navigate(R.id.support_fragment)
@@ -179,9 +184,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     intent.putExtra(AppConstants.TWITCH, true)
                     drawer_layout.closeDrawers()
                     startActivity(intent)
-                }
-                R.id.nav_feedback -> {
-                    CompanyDataManager.emailCompany(this@MainActivity)
                 }
                 R.id.nav_share -> {
 
@@ -236,7 +238,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         super.onResume()
         Log.d(TAG, "onResume")
         // Remote Config navigation
-        val isDonationShown = RemoteConfigManager.getInstance().getBoolean(FirebaseKey.DONATION_SHOWN)
+        val isDonationShown = RemoteConfigManager.getBoolean(FirebaseKey.DONATION_SHOWN)
         nav_view.menu.findItem(R.id.nav_donation).isVisible = isDonationShown
         // Ads
         isShowingAds = System.currentTimeMillis() >= preferences.getLong(AppConstants.AD_PAUSE, 0)

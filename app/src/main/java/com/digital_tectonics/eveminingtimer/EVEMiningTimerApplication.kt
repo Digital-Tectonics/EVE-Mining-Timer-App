@@ -10,8 +10,6 @@ import android.app.Application
 import android.util.Log
 import androidx.core.app.NotificationManagerCompat
 import com.crashlytics.android.Crashlytics
-import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
-import com.digital_tectonics.eveminingtimer.remote_config.FirebaseKey
 import com.digital_tectonics.eveminingtimer.repo.LocalShipDb
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.NotificationUtil
@@ -44,9 +42,8 @@ class EVEMiningTimerApplication : Application() {
         } else {
             // Actual ca-app-pub-2172108039355131~5570035461
             MobileAds.initialize(this, "ca-app-pub-2172108039355131~5570035461")
-            if (RemoteConfigManager.getInstance().getBoolean(FirebaseKey.FIREBASE_ANALYTIC)) {
-                AnalyticsUtil.setFirebaseAnalyticsInstance(this)
-            }
+            AnalyticsUtil.setFirebaseAnalyticsInstance(this)
+
             // As Fabric Crashlytics is shutting down on May 4th, 2020
             try {
                 Fabric.with(this, Crashlytics())
@@ -60,7 +57,7 @@ class EVEMiningTimerApplication : Application() {
             }
         }
         // Setup Remote Config Firebase
-        RemoteConfigManager.getInstance()
+        // ???
 
         // TODO: RC this
         // Chartboost

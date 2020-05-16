@@ -146,7 +146,7 @@ class MiningTimerFragment : Fragment() {
         fabGo = view.findViewById(R.id.fab_go)
         fabGo.setOnClickListener {
             onTapFunction(it)
-            AnalyticsUtil.sendEvent("GoFAB", "GoFAB", "Clicked")
+            AnalyticsUtil.sendEvent("FAB_Go")
         }
 
         fabStop = view.findViewById(R.id.fab_stop)
@@ -156,7 +156,7 @@ class MiningTimerFragment : Fragment() {
             timerCountDown.cancel()
             lockScreenState(false)
             onTimerFinished()
-            AnalyticsUtil.sendEvent("StopFAB", "StopFAB", "Clicked")
+            AnalyticsUtil.sendEvent("FAB_Stop")
         }
 
         fabPause = view.findViewById(R.id.fab_pause)
@@ -166,7 +166,7 @@ class MiningTimerFragment : Fragment() {
             timerCountDown.cancel()
             lockScreenState(false)
             onTimerFinished(false)
-            AnalyticsUtil.sendEvent("PauseFAB", "PauseFAB", "Clicked")
+            AnalyticsUtil.sendEvent("FAB_Pause")
         }
 
         if (shipData.isDroneMining) {
@@ -193,7 +193,7 @@ class MiningTimerFragment : Fragment() {
             setupCargoHoldManagerDialog()
 
             // TODO: Track the preference
-            AnalyticsUtil.sendEvent("CargoHoldProgress", "Reset", "Clicked")
+            AnalyticsUtil.sendEvent("CargoHoldProgressReset")
         }
 
         if (shipData.laserCount > 0) {

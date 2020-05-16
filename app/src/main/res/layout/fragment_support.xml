@@ -96,41 +96,4 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tvRewardAmount" />
 
-	<TextView
-		android:id="@+id/tvFeedbackListTitle"
-		android:layout_width="wrap_content"
-		android:layout_height="wrap_content"
-		android:layout_marginTop="8dp"
-		android:textAppearance="@style/TextAppearance.AppCompat.Large.Inverse"
-		android:text="@string/action_feedback"
-		android:visibility="gone"
-		app:layout_constraintTop_toBottomOf="@+id/tvThankYou"
-		app:layout_constraintStart_toStartOf="parent"
-		app:layout_constraintEnd_toEndOf="parent"/>
-
-	<androidx.recyclerview.widget.RecyclerView
-		android:id="@+id/rcvFeedbackList"
-		android:layout_width="0dp"
-		android:layout_height="0dp"
-		android:layout_margin="8dp"
-		app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-		app:layout_constraintTop_toBottomOf="@+id/tvFeedbackListTitle"
-		app:layout_constraintStart_toStartOf="parent"
-		app:layout_constraintEnd_toEndOf="parent"
-		app:layout_constraintBottom_toBottomOf="parent"/>
-
-	<TextView
-		android:id="@+id/tvUpcoming"
-		android:layout_width="0dp"
-		android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
-        android:layout_marginEnd="32dp"
-        android:layout_marginStart="32dp"
-        android:text="@string/upcoming"
-        android:textAlignment="center"
-        android:textAppearance="@style/TextAppearance.AppCompat.Medium.Inverse"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
 </androidx.constraintlayout.widget.ConstraintLayout>
