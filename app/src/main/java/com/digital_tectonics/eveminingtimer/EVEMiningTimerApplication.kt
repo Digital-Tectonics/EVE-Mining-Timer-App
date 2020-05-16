@@ -55,7 +55,9 @@ class EVEMiningTimerApplication : Application() {
             }
 
             AnalyticsUtil.sendEvent("Opened App", "AppUsage", "Opened")
-            AnalyticsUtil.sendEvent("Device Type", "Tablet", isTablet().toString())
+            if (isTablet()) {
+                AnalyticsUtil.sendEvent("TabletUser")
+            }
         }
         // Setup Remote Config Firebase
         RemoteConfigManager.getInstance()
@@ -75,7 +77,7 @@ class EVEMiningTimerApplication : Application() {
             val localShipDb = LocalShipDb.getDatabase(applicationContext, this)
             if (localShipDb.shipDao().getShipEntityCount() < 5) {
                 localShipDb.populateDB()
-                AnalyticsUtil.sendEvent("App Database", "Database", "Populated")
+                AnalyticsUtil.sendEvent("DatabasePopulated")
             }
         }
     }
@@ -88,7 +90,7 @@ class EVEMiningTimerApplication : Application() {
     }
 
     override fun onTerminate() {
+        AnalyticsUtil.sendEvent("App Terminated")
         super.onTerminate()
-        AnalyticsUtil.sendEvent("App Terminated", "AppUsage", "Terminated")
     }
 }

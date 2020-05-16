@@ -29,9 +29,6 @@ import kotlin.math.floor
  * @author Daniel Randall on 11/16/18.
  */
 class EfficiencyFragment : Fragment(), IRowClickListener {
-    companion object {
-        val TAG: String = EfficiencyFragment::class.java.simpleName
-    }
     private lateinit var tvOreType: TextView
     private lateinit var tvOreUnitSize: TextView
     private lateinit var tvEfficiencyScore: TextView
@@ -110,5 +107,9 @@ class EfficiencyFragment : Fragment(), IRowClickListener {
                 tvEfficiencyScore.text = getString(R.string.x_percent, (floor(nonTimingData[1] / objectType.cargoSize.toDouble()) * objectType.cargoSize.toDouble() / nonTimingData[1] * 100).toString())
             }
         }
+    }
+
+    companion object {
+        val TAG: String = EfficiencyFragment::class.java.simpleName
     }
 }

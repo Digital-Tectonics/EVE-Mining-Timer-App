@@ -13,6 +13,7 @@ import com.digital_tectonics.eveminingtimer.MainActivity
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.adapter.ProductsAdapter
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
+import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
 
 /**
  * DonationFragment
@@ -30,8 +31,10 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
         val skuList = listOf("donation_002","donation_005","donation_010","donation_020")
 
         const val DONATION = "Donation"
+        const val BILLING_CLIENT = "BillingClient"
         const val GOOGLE_PLAY_ERROR = "Google Play In-app Billing API version is less than 3"
     }
+    private lateinit var sharedViewModel: SharedViewModel
     private var billingClient: BillingClient? = null
     private lateinit var donationTitle: TextView
     private lateinit var productsAdapter: ProductsAdapter
@@ -53,6 +56,10 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+//        sharedViewModel = activity?.run {
+//            ViewModelProvider(this).get(SharedViewModel::class.java)
+//        } ?: throw Exception(AppConstants.INVALID_ACTIVITY)
+
         if (activity is MainActivity) {
             (activity as MainActivity).setNavBarTitle(R.string.action_donations)
         }
@@ -116,7 +123,7 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
              **/
             override fun onBillingServiceDisconnected() {
 //                println("BILLING | onBillingServiceDisconnected | DISCONNECTED")
-                AnalyticsUtil.sendEvent(DONATION, "BillingService", "DISCONNECTED")
+                AnalyticsUtil.sendEvent(DONATION, BILLING_CLIENT, "DISCONNECTED")
 //                connectToPlayBillingService()
             }
         })
@@ -133,7 +140,7 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
 
     private fun loadProducts() {
         if (billingClient?.isReady == true) {
-            AnalyticsUtil.sendEvent(DONATION, "Billing Client", "Loading Products")
+            AnalyticsUtil.sendEvent(DONATION, BILLING_CLIENT, "Loading Products")
             val params = SkuDetailsParams
                     .newBuilder()
                     .setSkusList(skuList)
@@ -143,7 +150,7 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
                 when (billingResult.responseCode) {
                     BillingClient.BillingResponseCode.OK -> {
                         Log.d(TAG, "querySkuDetailsAsync, responseCode: " + billingResult.responseCode)
-                        AnalyticsUtil.sendEvent(DONATION, "responseCode:", billingResult.responseCode.toString())
+                        AnalyticsUtil.sendEvent(DONATION, BILLING_CLIENT, billingResult.responseCode.toString())
                         initProductAdapter(skuDetailsList)
                     }
                     else -> {
@@ -153,7 +160,7 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
                 }
             }
         } else {
-            AnalyticsUtil.sendEvent(DONATION, "Billing Client", "Not ready")
+            AnalyticsUtil.sendEvent(DONATION, BILLING_CLIENT, "Not ready")
         }
     }
 

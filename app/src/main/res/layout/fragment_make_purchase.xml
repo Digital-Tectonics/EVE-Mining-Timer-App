@@ -12,7 +12,7 @@
 	<androidx.recyclerview.widget.RecyclerView
 		android:id="@+id/inapp_inventory"
 		style="@style/InventoryRecyclerView"
-		tools:context=".MakePurchaseFragment"
+		tools:context=".ui.MakePurchaseFragment"
 		tools:listitem="@layout/inventory_item" />
 
 	<androidx.appcompat.widget.AppCompatTextView
@@ -23,6 +23,6 @@
 	<androidx.recyclerview.widget.RecyclerView
 		android:id="@+id/subs_inventory"
 		style="@style/InventoryRecyclerView"
-		tools:context=".MakePurchaseFragment"
+		tools:context=".ui.MakePurchaseFragment"
 		tools:listitem="@layout/inventory_item" />
 </androidx.appcompat.widget.LinearLayoutCompat>

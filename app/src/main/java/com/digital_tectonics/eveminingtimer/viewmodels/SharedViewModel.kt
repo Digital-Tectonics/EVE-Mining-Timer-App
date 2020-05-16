@@ -78,12 +78,17 @@ class SharedViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     /**
-     *
+     * Set the Ship Data
+     * @param [context] [Context] this is default null
+     * @param [ship] [ShipEntity]
      */
     fun setShipData(context: Context? = null, ship: ShipEntity) {
         setShipData(context, toShipData(ship))
     }
 
+    /**
+     * Update the Screen Id
+     */
     fun updateScreen(fragmentId: Int) {
         _fragmentId.value = fragmentId
     }

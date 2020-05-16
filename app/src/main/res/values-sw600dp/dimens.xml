@@ -3,4 +3,7 @@
     <dimen name="view_timer_max_size">408dp</dimen>
     <dimen name="view_timer_margin">32dp</dimen>
 	<dimen name="smaller_button_size">64dp</dimen>
+
+	<!-- Settings -->
+	<dimen name="setting_box_height">144dp</dimen>
 </resources>
