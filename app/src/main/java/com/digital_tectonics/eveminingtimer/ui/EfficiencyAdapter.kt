@@ -18,11 +18,14 @@ import com.digital_tectonics.eveminingtimer.interfaces.IRowClickListener
 import com.digital_tectonics.eveminingtimer.model.MiningObject
 
 /**
- * RecyclerAdapter
+ * EfficiencyAdapter
  *
  * @author Daniel Randall on 4/5/2019
  */
-class RecyclerAdapter( private var rowClickListener: IRowClickListener, private var oreData: ArrayList<MiningObject>) : RecyclerView.Adapter<RecyclerAdapter.RowHolder>()  {
+class EfficiencyAdapter(
+        private var rowClickListener: IRowClickListener,
+        private var oreData: ArrayList<MiningObject>
+) : RecyclerView.Adapter<EfficiencyAdapter.RowHolder>()  {
 
     private var selectedRow = 0 // By default the first Row is selected
 
@@ -56,13 +59,13 @@ class RecyclerAdapter( private var rowClickListener: IRowClickListener, private 
         private var view: View = v
         private lateinit var data: MiningObject
         private var dataIndex = 0
-        private lateinit var adapter: RecyclerAdapter //TODO: Make this to be a weak reference
+        private lateinit var adapter: EfficiencyAdapter //TODO: Make this to be a weak reference
 
         init {
             v.setOnClickListener(this)
         }
 
-        fun bindData(data: MiningObject, dataIndex: Int, adapter: RecyclerAdapter) {
+        fun bindData(data: MiningObject, dataIndex: Int, adapter: EfficiencyAdapter) {
             this.data = data
             view.findViewById<TextView>(R.id.tvMiningObjectName).text = data.name
             view.findViewById<TextView>(R.id.tvMiningObjectSize).text = view.context.getString(R.string.x_m3, data.cargoSize)
@@ -84,7 +87,7 @@ class RecyclerAdapter( private var rowClickListener: IRowClickListener, private 
         }
 
         companion object {
-            val TAG: String = RecyclerAdapter::class.java.simpleName
+            val TAG: String = EfficiencyAdapter::class.java.simpleName
         }
     }
 }

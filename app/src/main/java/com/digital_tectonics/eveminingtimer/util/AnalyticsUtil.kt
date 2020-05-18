@@ -29,6 +29,7 @@ class AnalyticsUtil {
 
         const val DOCK = "Dock"
 
+        const val LEFT_NAV = "LeftNav"
         const val DESTINATION = "Destination"
         const val OPTION = "Option"
 

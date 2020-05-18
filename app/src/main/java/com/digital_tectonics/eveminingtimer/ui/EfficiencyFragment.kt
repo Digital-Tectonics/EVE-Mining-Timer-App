@@ -14,7 +14,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.fragment.app.Fragment
-import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.digital_tectonics.eveminingtimer.MainActivity
 import com.digital_tectonics.eveminingtimer.R
@@ -33,7 +32,6 @@ class EfficiencyFragment : Fragment(), IRowClickListener {
     private lateinit var tvOreUnitSize: TextView
     private lateinit var tvEfficiencyScore: TextView
     private lateinit var rcvMiningObjects: RecyclerView
-    private lateinit var linearLayoutManager: LinearLayoutManager
     private var oreData: ArrayList<MiningObject> = ArrayList()
     private lateinit var selectedMiningObject: MiningObject
 
@@ -84,9 +82,7 @@ class EfficiencyFragment : Fragment(), IRowClickListener {
         rcvMiningObjects = view.findViewById(R.id.rcvMiningObjectslist)
 
         val rowClickListener: IRowClickListener = this
-        linearLayoutManager = LinearLayoutManager(context)
-        rcvMiningObjects.layoutManager = linearLayoutManager
-        rcvMiningObjects.adapter = RecyclerAdapter(rowClickListener, oreData)
+        rcvMiningObjects.adapter = EfficiencyAdapter(rowClickListener, oreData)
         return view
     }
 

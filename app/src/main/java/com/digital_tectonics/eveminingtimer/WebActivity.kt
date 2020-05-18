@@ -40,7 +40,7 @@ class WebActivity : AppCompatActivity() {
             destinationUrl = twitchUrl
             destinationLabel = "Twitch"
         }
-        AnalyticsUtil.sendEvent("WebActivity", destinationLabel, "Opened")
+        AnalyticsUtil.sendEvent("WebActivity", AnalyticsUtil.DESTINATION, destinationLabel)
 
         webBrowser = findViewById(R.id.webView)
         webBrowser.loadUrl(destinationUrl) // Loads the Website to the Screen

@@ -24,6 +24,7 @@ import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
 import com.digital_tectonics.eveminingtimer.model.FeedbackOption
 import com.digital_tectonics.eveminingtimer.remote_config.FirebaseKey
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
+import kotlinx.android.synthetic.main.fragment_feedback.*
 import java.lang.ref.WeakReference
 
 /**
@@ -65,6 +66,7 @@ class FeedbackFragment: Fragment() {
             titleFeedbackList.visibility = View.VISIBLE
             feedbackList = view.findViewById(R.id.rcvFeedbackList)
             initFeedbackAdapter(generateFeedbackOptionList())
+            rcvFeedbackList.visibility = View.VISIBLE
             val comingSoonText = view.findViewById<TextView>(R.id.tvUpcoming)
             comingSoonText.visibility = View.GONE
         }

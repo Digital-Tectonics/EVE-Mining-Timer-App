@@ -14,6 +14,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
+import com.digital_tectonics.eveminingtimer.AppConstants
 import com.digital_tectonics.eveminingtimer.model.DroneData
 import com.digital_tectonics.eveminingtimer.model.MiningTarget
 import com.digital_tectonics.eveminingtimer.model.MiningTimerDisplay
@@ -95,7 +96,7 @@ class SharedViewModel(application: Application) : AndroidViewModel(application) 
 
     fun generateContinuousTimer() {
         if (!::timer.isInitialized) {
-            timer = object : CountDownTimer(COUNTDOWN_TIME_MIN, ONE_SECOND) {
+            timer = object : CountDownTimer(COUNTDOWN_TIME_MIN, AppConstants.ONE_SECOND) {
                 override fun onTick(millisUntilFinished: Long) {
 
                 }
@@ -126,6 +127,8 @@ class SharedViewModel(application: Application) : AndroidViewModel(application) 
     /**
      * TODO: Look into moving this to an Int
      * TODO: See if this is better in the [ShipData]
+     *
+     * @return [Long]
      */
     fun calculateMiningTimerLength(): Long {
         var timing = 0L
@@ -221,6 +224,9 @@ class SharedViewModel(application: Application) : AndroidViewModel(application) 
         shipData.updateShipById(shipId, isBookmarked)
     }
 
+    /**
+     * Prevent more than 1 Feedback Option being recorded per use
+     */
     fun hasGivenFeedback() {
         hasGivenFeedback = true
     }
@@ -242,8 +248,8 @@ class SharedViewModel(application: Application) : AndroidViewModel(application) 
     companion object {
         val TAG: String = SharedViewModel::class.java.simpleName
 
-        const val ONE_SECOND = 1000L
-        const val COUNTDOWN_TIME_MIN = 4 * 3600 * ONE_SECOND // Designed to run for 4 hours
+        // Designed to run for 4 hours
+        const val COUNTDOWN_TIME_MIN = 4 * 3600 * AppConstants.ONE_SECOND
 
         val defaultShipData = ShipData(17478,"Retriever", 2, true, 1000, 60000,
                 22000, false, 0, null)

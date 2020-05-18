@@ -15,6 +15,7 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import androidx.navigation.fragment.findNavController
 import com.digital_tectonics.eveminingtimer.MainActivity
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.manager.AdMobManager
@@ -79,6 +80,10 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
             if (rewardedVideoAd.isLoaded) {
                 rewardedVideoAd.show()
             }
+        }
+
+        view.findViewById<Button>(R.id.btnFeedBackPoll).setOnClickListener {
+            findNavController().navigate(R.id.feedback_fragment)
         }
     }
 

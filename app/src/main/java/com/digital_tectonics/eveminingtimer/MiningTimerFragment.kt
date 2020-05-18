@@ -477,6 +477,7 @@ class MiningTimerFragment : Fragment() {
         if (ringTone.isPlaying) {
             stopAlarmSound()
         }
+        context?.run { PrefUtil.setTimerFinishDateTime(0,this) }
         if (isUIReset) {
             //set the length of the timer to be the one set in SettingsActivity
             //if the length was changed when the timer was running

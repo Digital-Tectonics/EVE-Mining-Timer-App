@@ -23,7 +23,6 @@ import java.util.*
 object RemoteConfigManager {
     private val TAG = RemoteConfigManager::class.java.simpleName
 
-    private const val ALL = "all"
     private const val fetchDelayMilliseconds = 10000L
     // this is the default that Firebase uses
     private var fetchTimeout = 43200L
@@ -61,9 +60,9 @@ object RemoteConfigManager {
                         success = it.result
                         Log.d(TAG, "Was Success: $success")
                     }
-                    sendEvent("RemoteConfigSuccess", "", "")
+                    sendEvent("RemoteConfigSuccess")
                 } else {
-                    sendEvent("RemoteConfigFailed", "", "")
+                    sendEvent("RemoteConfigFailed")
                 }
             }
         }
@@ -99,11 +98,14 @@ object RemoteConfigManager {
     }
 
     /**
+     * Get the List based off the provided key
      *
+     * @param remoteConfigKey [String]
+     * @return  [List<String>]
      */
-    fun getList(key: String): List<String> {
+    fun getList(remoteConfigKey: String): List<String> {
         val list: MutableList<String> = ArrayList()
-        val remoteValue = remoteConfigFirebase.getString(key)
+        val remoteValue = remoteConfigFirebase.getString(remoteConfigKey)
         if (remoteValue.isNotEmpty()) {
             val values = remoteValue.split("[,]").toTypedArray()
             for (value in values) {
@@ -120,7 +122,7 @@ object RemoteConfigManager {
      * Get the Boolean based off the provided key
      *
      * @param remoteConfigKey [String]
-     * @return  [Boolean]
+     * @return [Boolean]
      */
     fun getBoolean(remoteConfigKey: String): Boolean {
         return remoteConfigFirebase.getBoolean(remoteConfigKey)
@@ -130,7 +132,7 @@ object RemoteConfigManager {
      * Get the String based off the provided key
      *
      * @param remoteConfigKey [String]
-     * @return  [String]
+     * @return [String]
      */
     fun getString(remoteConfigKey: String): String {
         return remoteConfigFirebase.getString(remoteConfigKey)

@@ -157,7 +157,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     navController.navigate(R.id.mining_setup_fragment)
                 }
                 R.id.nav_efficiency_score -> {
-                    AdDisplayManager.handleMainBannerAdView(true, isShowingAds)
+                    AdDisplayManager.handleMainBannerAdView(false, isShowingAds)
                     navController.navigate(R.id.mining_efficiency_fragment)
                 }
                 R.id.nav_settings -> {
@@ -165,7 +165,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     navController.navigate(R.id.settings_fragment)
                 }
                 R.id.nav_feedback -> {
-//                    CompanyDataManager.emailCompany(this@MainActivity)
                     AdDisplayManager.handleMainBannerAdView(true, isShowingAds)
                     navController.navigate(R.id.feedback_fragment)
                 }
@@ -222,7 +221,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             }
         }
         AnalyticsUtil.sendEvent(
-                "LeftNav",
+                AnalyticsUtil.LEFT_NAV,
                 AnalyticsUtil.DESTINATION,
                 item.title.toString()
         )
@@ -269,7 +268,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     /**
      * Used to set the Left Hand Nav to the right value
      */
-    fun setFragment(leftNavId : Int) {
+    fun setFragment(leftNavId: Int) {
         if (leftNavId != 0) {
             nav_view.setCheckedItem(leftNavId)
             currentlySelectedMenuItemId = leftNavId
@@ -318,6 +317,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             override fun onTick(millisUntilFinished: Long) {
                 if (!isTimerRunning) {
                     this.cancel()
+                    Log.d(TAG, "Cancelled")
                 }
             }
         }.start()
@@ -325,6 +325,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     }
 
     private fun onAdTimerFinished() {
+        timerCountDown.cancel()
         Log.d(TAG, "Ad Switched out")
         // TODO: Make RC'ed
         AdDisplayManager.loadAd()

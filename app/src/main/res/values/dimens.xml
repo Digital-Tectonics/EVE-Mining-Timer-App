@@ -28,6 +28,9 @@
 
 	<dimen name="smaller_button_size">48dp</dimen>
 
+	<!-- Min Heights -->
+	<dimen name="row_min_height">44dp</dimen>
+
 	<!-- Settings -->
 	<dimen name="setting_box_height">108dp</dimen>
 
