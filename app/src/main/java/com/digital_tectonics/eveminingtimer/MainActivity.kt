@@ -10,6 +10,7 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.media.Ringtone
 import android.media.RingtoneManager
+import android.net.Uri
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.preference.PreferenceManager
@@ -32,11 +33,14 @@ import com.digital_tectonics.eveminingtimer.manager.CompanyDataManager
 import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
 import com.digital_tectonics.eveminingtimer.remote_config.FirebaseKey
 import com.digital_tectonics.eveminingtimer.ui.DockFragment
+import com.digital_tectonics.eveminingtimer.ui.MiningTimerFragment
 import com.digital_tectonics.eveminingtimer.ui.SupportFragment
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
 import com.google.android.material.navigation.NavigationView
+import com.google.firebase.dynamiclinks.ktx.dynamicLinks
+import com.google.firebase.ktx.Firebase
 import kotlinx.android.synthetic.main.activity_main.*
 
 /**
@@ -48,6 +52,8 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         SupportFragment.OnFragmentInteractionListener {
     companion object {
         private val TAG: String = MainActivity::class.java.simpleName
+
+        const val FEEDBACK = "Feedback"
     }
 
     private lateinit var sharedViewModel: SharedViewModel
@@ -61,14 +67,12 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     private var highlightOnStartMenuIndex: Int = 1
     private var currentlySelectedMenuItemId: Int = 0
 
-    private lateinit var toolbar: androidx.appcompat.widget.Toolbar
-
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.AppTheme)
         RemoteConfigManager.fetchRemoteConfigData(this@MainActivity)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-        toolbar = findViewById(R.id.toolbar)
+        val toolbar: androidx.appcompat.widget.Toolbar = findViewById(R.id.toolbar)
         setSupportActionBar(toolbar)
         toolbar.setNavigationOnClickListener {
             drawer_layout.openDrawer(GravityCompat.START)
@@ -120,17 +124,29 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         }
 
         // For users that open the app second time
-        if (PrefUtil.getUserAppUses(this@MainActivity) >= 2 && !PrefUtil.didPromptUserForRatingToday(this@MainActivity)) {
-            DialogUtil.showAppRatingDialog(this@MainActivity)
+        if (PrefUtil.getUserAppUses(this@MainActivity) >= 2) {
+            if (!PrefUtil.didPromptUserForRatingToday(this@MainActivity)) {
+                DialogUtil.showAppRatingDialog(this@MainActivity)
+            } else if (PrefUtil.didPromptUserWithWhatsNew(this@MainActivity)) {
+                // TODO: Prompt What's New Dialog
+                DialogUtil.showWhatsNewDialog(this@MainActivity)
+            }
         }
 
         sharedViewModel.fragmentId.observe(this, Observer<Int> { fragmentId ->
             setFragment(fragmentId)
         })
+
+        getFirebaseDynamicLink(intent)
+    }
+
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        getFirebaseDynamicLink(intent)
     }
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
-        AnalyticsUtil.sendEvent("LeftNav", "Clicked", "Opened")
+        AnalyticsUtil.sendEvent("LeftNavOpened")
         if (!::navController.isInitialized) {
             getNavController()
         }
@@ -176,6 +192,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     drawer_layout.closeDrawers()
                     AdDisplayManager.handleMainBannerAdView(true, isShowingAds)
                     DialogUtil.showAppRatingDialog(this)
+                    hasSwitchFrag = false
                 }
                 R.id.nav_view_twitch -> {
                     val intent = Intent(this, WebActivity::class.java)
@@ -200,6 +217,11 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 R.id.nav_donation -> {
                     AdDisplayManager.handleMainBannerAdView(true, isShowingAds)
                     navController.navigate(R.id.donation_fragment)
+                }
+                R.id.nav_whats_new -> {
+                    drawer_layout.closeDrawers()
+                    DialogUtil.showWhatsNewDialog(this@MainActivity)
+                    hasSwitchFrag = false
                 }
                 R.id.nav_about -> {
                     // TODO: Move this to a Nav graph system
@@ -348,11 +370,16 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         if (supportFragmentManager.fragments.last() is MiningTimerFragment) {
             super.onBackPressed()
         } else {
-            AdDisplayManager.handleMainBannerAdView(false, isShowingAds)
-            findNavController(this, R.id.navHostFragment).navigate(R.id.mining_timing_fragment)
-            val menuItem = nav_view.menu.findItem(R.id.nav_timer)
-            menuItem.isChecked = true
-            currentlySelectedMenuItemId = menuItem.itemId
+            Log.d(TAG, "Currently: ${navController.currentDestination}")
+            if (navController.currentDestination?.id != R.id.mining_timing_fragment) {
+                AdDisplayManager.handleMainBannerAdView(false, isShowingAds)
+                findNavController(this, R.id.navHostFragment).navigate(R.id.mining_timing_fragment)
+                val menuItem = nav_view.menu.findItem(R.id.nav_timer)
+                menuItem.isChecked = true
+                currentlySelectedMenuItemId = menuItem.itemId
+            } else {
+                Log.d(TAG, "Already on the Timer Screen")
+            }
         }
     }
 
@@ -360,6 +387,31 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         // @see Google Defect tracker https://issuetracker.google.com/issues/142847973
         val navHostFragment = supportFragmentManager.findFragmentById(R.id.navHostFragment) as NavHostFragment
         navController = navHostFragment.navController
+    }
+
+    /**
+     * As there isn't a good way to Clear the DynamicLink
+     * This needs to be in the onCreate and onNewIntent
+     */
+    private fun getFirebaseDynamicLink(intent: Intent?) {
+        intent?.let {
+            Firebase.dynamicLinks
+                    .getDynamicLink(it)
+                    .addOnSuccessListener(this) { pendingDynamicLinkData ->
+                        // Get deep link from result (may be null if no link is found)
+                        // Only assign pendingDynamicLinkData.link if NOT NULL
+                        var deepLink: Uri?
+                        if (pendingDynamicLinkData != null) {
+                            deepLink = pendingDynamicLinkData.link
+//                        when
+                            Log.d(TAG, "Deep Link: $deepLink")
+                            if (deepLink?.lastPathSegment?.equals(FEEDBACK) == true) {
+                                navController.navigate(R.id.feedback_fragment)
+                            }
+                        }
+                    }
+                    .addOnFailureListener(this) { e -> Log.w(TAG, "getDynamicLink:onFailure", e) }
+        }
     }
 
     private fun getVisibilityState(view: View) : String =

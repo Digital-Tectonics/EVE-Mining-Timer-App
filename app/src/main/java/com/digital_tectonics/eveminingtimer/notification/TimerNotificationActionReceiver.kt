@@ -11,7 +11,7 @@ import android.content.Context
 import android.content.Intent
 import android.util.Log
 import com.digital_tectonics.eveminingtimer.AppConstants
-import com.digital_tectonics.eveminingtimer.MiningTimerFragment
+import com.digital_tectonics.eveminingtimer.ui.MiningTimerFragment
 import com.digital_tectonics.eveminingtimer.util.NotificationUtil
 
 /**

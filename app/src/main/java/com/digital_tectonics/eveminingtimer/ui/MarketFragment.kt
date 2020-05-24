@@ -6,7 +6,12 @@
  */
 package com.digital_tectonics.eveminingtimer.ui
 
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import com.digital_tectonics.eveminingtimer.MainActivity
 import com.digital_tectonics.eveminingtimer.R
 
 /**
@@ -14,9 +19,11 @@ import com.digital_tectonics.eveminingtimer.R
  *
  * @author Daniel Randall on 4/23/2019
  */
-class MarketFragment : Fragment(R.layout.fragment_mining_efficiency) { // , CoroutineScope
+class MarketFragment : Fragment() { // , CoroutineScope
     companion object {
         private val TAG: String = MarketFragment::class.java.simpleName
+
+        val TITLE: Int? = R.string.action_market
     }
 //    private lateinit var job: Job
 //
@@ -24,14 +31,12 @@ class MarketFragment : Fragment(R.layout.fragment_mining_efficiency) { // , Coro
 //        get() = Dispatchers.Main + job
 //
 //
-//    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-//        if (activity is MainActivity) {
-//            (activity as MainActivity).setNavBarTitle(R.string.action_efficiency)
-//        }
-//        val view = inflater.inflate(R.layout.fragment_mining_efficiency, container, false)
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+        (activity as? MainActivity)?.setNavBarTitle(TITLE)
+        val view = inflater.inflate(R.layout.fragment_mining_efficiency, container, false)
 //        job = Job()
-//        return view
-//    }
+        return view
+    }
 
 //    override fun onDestroy() {
 //        job.cancel()

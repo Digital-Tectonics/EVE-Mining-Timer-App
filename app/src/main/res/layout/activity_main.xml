@@ -1,4 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?><!--
+ * Copyright (C) 2018 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.c
+-->
 <androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:ads="http://schemas.android.com/apk/res-auto"
 	xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -34,28 +39,6 @@
 			app:layout_constraintEnd_toEndOf="parent"
 			app:layout_constraintStart_toStartOf="parent"
 			app:layout_constraintTop_toTopOf="parent">
-
-			<!--		<com.chartboost.sdk.ChartboostBanner-->
-			<!--			android:id="@+id/chartboostAdBanner"-->
-			<!--			android:layout_width="match_parent"-->
-			<!--			android:layout_height="wrap_content"-->
-			<!--			android:visibility="gone"-->
-			<!--			app:layout_constraintEnd_toEndOf="parent"-->
-			<!--			app:layout_constraintStart_toStartOf="parent"-->
-			<!--			app:layout_constraintTop_toTopOf="parent"-->
-			<!--			chartboost:location="start"-->
-			<!--			chartboost:size="STANDARD" />-->
-
-			<!-- AppLovin Ads must have width and height set -->
-<!--			<com.applovin.adview.AppLovinAdView-->
-<!--				android:id="@+id/appLovinAdView"-->
-<!--				android:layout_width="match_parent"-->
-<!--				android:layout_height="64dp"-->
-<!--				android:visibility="gone"-->
-<!--				app:layout_constraintEnd_toEndOf="parent"-->
-<!--				app:layout_constraintStart_toStartOf="parent"-->
-<!--				app:layout_constraintTop_toTopOf="parent"-->
-<!--				tools:visibility="visible" />-->
 
 			<com.google.android.gms.ads.AdView
 				android:id="@+id/adMobAdView"

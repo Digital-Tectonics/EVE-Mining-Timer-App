@@ -1,17 +1,25 @@
-package com.digital_tectonics.eveminingtimer
+/**
+ * Copyright (C) 2018 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+ */
+package com.digital_tectonics.eveminingtimer.ui
 
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
 import android.preference.PreferenceManager
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import com.crashlytics.android.answers.Answers
-import com.crashlytics.android.answers.CustomEvent
-import kotlinx.android.synthetic.main.fragment_settings.*
+import androidx.fragment.app.Fragment
+import com.digital_tectonics.eveminingtimer.MainActivity
+import com.digital_tectonics.eveminingtimer.R
+import com.digital_tectonics.eveminingtimer.SettingsControlFragment
+import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
+import kotlinx.android.synthetic.main.fragment_settings.*
 
 /**
  * SettingsFragment
@@ -21,12 +29,12 @@ import com.digital_tectonics.eveminingtimer.util.PrefUtil
 class SettingsFragment : Fragment() {
     companion object {
         val TAG: String = SettingsFragment::class.java.simpleName
+
+        val TITLE: Int? = R.string.action_settings
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceStaste: Bundle?): View? {
-        if (activity is MainActivity) {
-            (activity as MainActivity).setNavBarTitle(R.string.action_settings)
-        }
+        (activity as? MainActivity)?.setNavBarTitle(TITLE)
         return inflater.inflate(R.layout.fragment_settings, container, false)
     }
 
@@ -52,10 +60,7 @@ class SettingsFragment : Fragment() {
         val intent = Intent(context, MainActivity::class.java)
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         startActivity(intent)
-        if (!BuildConfig.DEBUG) {
-            Answers.getInstance().logCustom(CustomEvent("SettingOption")
-                    .putCustomAttribute("Clicked", "Reset"))
-        }
+        AnalyticsUtil.sendEvent("SettingOptionReset")
 
         Runtime.getRuntime().exit(0)
     }

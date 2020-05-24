@@ -15,7 +15,7 @@ import androidx.room.PrimaryKey
  *
  * @author Daniel Randall on 3/7/2020
  */
-@Entity(tableName = "ship_data")
+@Entity(tableName = ShipsDao.SHIPS_TABLE)
 data class ShipEntity(
         // Insert methods treat 0 as not-set while inserting the item
         @PrimaryKey(autoGenerate = true) var shipId: Int = 0,

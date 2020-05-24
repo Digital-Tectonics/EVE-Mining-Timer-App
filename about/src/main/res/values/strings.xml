@@ -1,3 +1,9 @@
+<!--
+ * Copyright (C) 2018 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+-->
 <resources>
 	<!-- Company Info -->
 	<string name="company_name" translatable="false">Digital Tectonics</string>
@@ -21,5 +27,14 @@
 	<string name="about_youtube">Watch on YouTube</string>
 	<string name="about_website">View our Website</string>
 	<string name="privacy_policy">Privacy Policy</string>
-	<string name="about_source_licenses">Open source licenses</string>
+	<string name="open_source_licenses">Open source licenses</string>
+
+	<!-- TAGs -->
+	<string name="rating" translatable="false">Rating</string>
+	<string name="email" translatable="false">email</string>
+	<string name="website" translatable="false">Website</string>
+	<string name="youtube" translatable="false">YouTube</string>
+	<string name="policy" translatable="false">Policy</string>
+	<string name="open_source" translatable="false">OpenSource</string>
+	<string name="share" translatable="false">Share</string>
 </resources>

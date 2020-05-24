@@ -4,7 +4,7 @@
  * This application is the private property of Digital Tectonics
  * Any distribution of this software is unlawful and prohibited.
  */
-package com.digital_tectonics.eveminingtimer
+package com.digital_tectonics.eveminingtimer.ui
 
 import android.annotation.SuppressLint
 import android.app.AlarmManager
@@ -23,6 +23,9 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.fragment.findNavController
+import com.digital_tectonics.eveminingtimer.AppConstants
+import com.digital_tectonics.eveminingtimer.MainActivity
+import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.dialog.DialogUtil
 import com.digital_tectonics.eveminingtimer.model.MiningTarget
 import com.digital_tectonics.eveminingtimer.model.ShipData
@@ -225,10 +228,6 @@ class MiningTimerFragment : Fragment() {
             ringTone = (activity as MainActivity).getRingtone()
         }
 
-        if (isTimerRunning) {
-            tvTimerInstructions.text = resources.getString(R.string.tap_to_refresh)
-        }
-
         // TODO: These don't need to be saved, they need to be calculated based on remaining time
         Log.d(TAG, "arguments: $arguments")
         arguments?.let {
@@ -365,6 +364,7 @@ class MiningTimerFragment : Fragment() {
                 AnalyticsUtil.sendEvent("New_Timer")
             }
         } else {
+            tvTimerInstructions.text = resources.getString(R.string.tap_to_refresh)
             setPreviousTimerLength()
         }
 

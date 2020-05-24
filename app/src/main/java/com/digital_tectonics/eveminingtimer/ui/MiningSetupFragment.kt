@@ -4,7 +4,7 @@
  * This application is the private property of Digital Tectonics
  * Any distribution of this software is unlawful and prohibited.
  */
-package com.digital_tectonics.eveminingtimer
+package com.digital_tectonics.eveminingtimer.ui
 
 import android.content.Context
 import android.os.Bundle
@@ -19,6 +19,9 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
+import com.digital_tectonics.eveminingtimer.AppConstants
+import com.digital_tectonics.eveminingtimer.MainActivity
+import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.databinding.FragmentMiningSetupBinding
 import com.digital_tectonics.eveminingtimer.model.DroneData
 import com.digital_tectonics.eveminingtimer.model.MiningTarget
@@ -40,6 +43,8 @@ import kotlinx.android.synthetic.main.fragment_mining_setup.*
 class MiningSetupFragment : Fragment() {
     companion object {
         val TAG: String = MiningSetupFragment::class.java.simpleName
+
+        val TITLE: Int? = R.string.action_setup
     }
 
     private var isFirstResume = true
@@ -60,9 +65,7 @@ class MiningSetupFragment : Fragment() {
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        if (activity is MainActivity) {
-            (activity as MainActivity).setNavBarTitle(R.string.action_setup)
-        }
+        (activity as? MainActivity)?.setNavBarTitle(TITLE)
         fragmentMiningSetupBinding = FragmentMiningSetupBinding.inflate(inflater, container, false).apply {
             viewmodel = setupViewModel
         }
@@ -226,7 +229,10 @@ class MiningSetupFragment : Fragment() {
         }
     }
 
-    // TODO: Make this better
+    /**
+     * Ensure that the input values make sense
+     * TODO: Make this better
+     */
     private fun validate(): Boolean {
         if (cbLaserMining.isChecked) {
             if (etMiningLaserCount.getIntValue() > AppConstants.MAX_MINING_LASERS || etMiningLaserCount.getIntValue() < 1) {

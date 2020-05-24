@@ -7,6 +7,7 @@
 package com.digital_tectonics.eveminingtimer
 
 import android.content.res.AssetManager
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -53,6 +54,12 @@ class WebActivity : AppCompatActivity() {
             }
         }
 //        webBrowser.loadUrl(destinationUrl)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            webBrowser.setRendererPriorityPolicy(
+                    WebView.RENDERER_PRIORITY_IMPORTANT,
+                    false
+            )
+        }
     }
 
     override fun getAssets(): AssetManager {

@@ -4,7 +4,7 @@
  * This application is the private property of Digital Tectonics
  * Any distribution of this software is unlawful and prohibited.
  */
-package com.digital_tectonics.eveminingtimer.adapter
+package com.digital_tectonics.eveminingtimer.ui.adapter
 
 import android.view.LayoutInflater
 import android.view.View
@@ -34,7 +34,7 @@ class FeedbackAdapter(
 
     override fun getItemCount(): Int = list.size
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): FeedbackAdapter.ViewHolder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val feedbackOptionView = LayoutInflater.from(parent.context)
                 .inflate(R.layout.feedback_option_item, parent, false)
         val viewHolder = ViewHolder(feedbackOptionView)

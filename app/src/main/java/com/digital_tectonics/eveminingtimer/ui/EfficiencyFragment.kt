@@ -19,6 +19,7 @@ import com.digital_tectonics.eveminingtimer.MainActivity
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.interfaces.IRowClickListener
 import com.digital_tectonics.eveminingtimer.model.MiningObject
+import com.digital_tectonics.eveminingtimer.ui.adapter.EfficiencyAdapter
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import kotlin.math.floor
 
@@ -36,9 +37,7 @@ class EfficiencyFragment : Fragment(), IRowClickListener {
     private lateinit var selectedMiningObject: MiningObject
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        if (activity is MainActivity) {
-            (activity as MainActivity).setNavBarTitle(R.string.action_efficiency)
-        }
+        (activity as? MainActivity)?.setNavBarTitle(TITLE)
         val view = inflater.inflate(R.layout.fragment_mining_efficiency, container, false)
 
         val resourceParser = resources.getXml(R.xml.orelist)
@@ -107,5 +106,7 @@ class EfficiencyFragment : Fragment(), IRowClickListener {
 
     companion object {
         val TAG: String = EfficiencyFragment::class.java.simpleName
+
+        val TITLE: Int? = R.string.action_efficiency
     }
 }

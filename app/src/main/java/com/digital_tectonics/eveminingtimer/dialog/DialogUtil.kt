@@ -1,3 +1,11 @@
+/**
+ * Created by Daniel Randall on 3/30/2019.
+ *
+ * Copyright (C) 2019 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+ */
 package com.digital_tectonics.eveminingtimer.dialog
 
 import android.app.Dialog
@@ -6,12 +14,14 @@ import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
 import android.net.Uri
+import android.util.Log
 import android.view.View
 import android.view.Window
 import android.widget.RatingBar
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import com.digital_tectonics.eveminingtimer.R
+import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
 
@@ -23,6 +33,10 @@ import com.digital_tectonics.eveminingtimer.util.PrefUtil
 class DialogUtil {
     companion object {
         private val TAG: String = DialogUtil::class.java.simpleName
+        const val USER_RATING_PROMPT = "UserRatingPrompt"
+        const val USER_RATING_NOT_NOW = "UserRatingNotNow"
+
+        const val WHATS_NEW_PROMPT = "WhatsNewPrompt"
 
         /**
          * NegativeButton is set to cancel and do nothing
@@ -41,9 +55,11 @@ class DialogUtil {
         /**
          * NegativeButton is set to cancel and do nothing
          */
-        fun createAlertDialog3OptionCustomView(context: Context, titleStringId: Int, customView: View,
-                                               neutralButtonStringId: Int, neutralButtonListener: (DialogInterface, Int) -> Unit,
-                                               positiveButtonStringId: Int, positiveButtonListener: (DialogInterface, Int) -> Unit) {
+        fun createAlertDialog3OptionCustomView(
+                context: Context, titleStringId: Int, customView: View,
+                neutralButtonStringId: Int, neutralButtonListener: (DialogInterface, Int) -> Unit,
+                positiveButtonStringId: Int, positiveButtonListener: (DialogInterface, Int) -> Unit
+        ) {
             val updateDialog = AlertDialog.Builder(context)
                     .setTitle(titleStringId)
                     .setView(customView)
@@ -54,6 +70,9 @@ class DialogUtil {
             updateDialog.show()
         }
 
+        /**
+         * Dialog for App Rating
+         */
         fun showAppRatingDialog(context: Context) {
             val dialog = Dialog(context)
             dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
@@ -62,23 +81,60 @@ class DialogUtil {
             ratingBar.setOnTouchListener { v, event ->
                 launchGooglePlayStore(context)
                 PrefUtil.setAppRatedDate(context,  System.currentTimeMillis().toString())
-                AnalyticsUtil.sendEvent("UserRatingPrompt", "Clicked", "Rate App")
+                AnalyticsUtil.sendEvent(USER_RATING_PROMPT, "Clicked", "Rate App")
                 dialog.dismiss()
                 false
             }
 
             val notNow = dialog.findViewById<TextView>(R.id.tvNotNow)
             notNow.setOnClickListener { _ ->
-                AnalyticsUtil.sendEvent("UserRatingPrompt", "Clicked", "Not Now")
+                AnalyticsUtil.sendEvent(USER_RATING_NOT_NOW)
                 dialog.dismiss()
             }
 
             dialog.setOnDismissListener { d ->
-                AnalyticsUtil.sendEvent("UserRatingPrompt", "Dialog", "Dismissed")
+                AnalyticsUtil.sendEvent(USER_RATING_PROMPT)
             }
 
             dialog.show()
             PrefUtil.setAppRatingPromptDate(context, System.currentTimeMillis().toString())
+        }
+
+        /**
+         * Dialog for What's New
+         */
+        fun showWhatsNewDialog(context: Context) {
+            val data = RemoteConfigManager.getWhatsNewData()
+            val dialog = Dialog(context)
+            dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+            dialog.setContentView(R.layout.dialog_whats_new)
+            val textWhatsNew = dialog.findViewById<TextView>(R.id.tvWhatsNewText)
+            var whatsNewTextFormatted = ""
+            Log.d(TAG, "Text Size: ${data.second.size}")
+            when (data.second.size) {
+                0 -> Unit
+                1 -> whatsNewTextFormatted = data.second[0]
+                else -> {
+                    for (element in data.second) {
+                        whatsNewTextFormatted += "* $element \n"
+                    }
+                }
+            }
+
+            textWhatsNew.text = whatsNewTextFormatted
+            val labelGotIt = dialog.findViewById<TextView>(R.id.labelGotIt)
+            labelGotIt.setOnClickListener { _ ->
+//                AnalyticsUtil.sendEvent(WHATS_NEW_PROMPT)
+                dialog.dismiss()
+            }
+
+            dialog.setOnDismissListener { d ->
+//                AnalyticsUtil.sendEvent(WHATS_NEW_PROMPT)
+            }
+
+            dialog.show()
+            AnalyticsUtil.sendEvent(WHATS_NEW_PROMPT)
+            PrefUtil.setWhatsNewPromptVersion(context, data.first)
         }
 
         private fun launchGooglePlayStore(context: Context) {

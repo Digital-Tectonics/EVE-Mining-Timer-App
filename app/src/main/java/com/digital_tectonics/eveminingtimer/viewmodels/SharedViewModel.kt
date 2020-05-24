@@ -174,6 +174,9 @@ class SharedViewModel(application: Application) : AndroidViewModel(application) 
         var usage = 0
         val maxTime = calculateMiningTimerLength()
         val remainingTime = finishTime - currentTime
+        if (miningSectionCount == 0) {
+            calculateMiningTimerLength()
+        }
         val intervalTime = maxTime / (miningSectionCount + 1)
 
         Log.d(TAG, "MaxTime: $maxTime , RemainingTime: $remainingTime , Interval: $intervalTime")

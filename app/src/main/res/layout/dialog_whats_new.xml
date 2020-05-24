@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+* Copyright (C) 2019 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	android:layout_width="wrap_content"
+	android:layout_height="wrap_content"
+	android:background="@color/black"
+	android:padding="20dp">
+
+	<ImageView
+		android:id="@+id/imageIcon"
+		android:layout_width="108dp"
+		android:layout_height="108dp"
+		android:layout_marginTop="48dp"
+		android:contentDescription="@string/app_name"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintTop_toTopOf="parent"
+		app:srcCompat="@drawable/ic_eve_mining_timer" />
+
+	<TextView
+		android:id="@+id/labelWhatsNew"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="36dp"
+		android:text="@string/action_whats_new"
+		android:textAlignment="center"
+		android:textColor="@color/darker_green"
+		android:textStyle="bold"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintTop_toBottomOf="@+id/imageIcon" />
+
+	<TextView
+		android:id="@+id/tvWhatsNewText"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="12dp"
+		android:textColor="@color/white"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintTop_toBottomOf="@+id/labelWhatsNew" />
+
+	<TextView
+		android:id="@+id/labelGotIt"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:layout_marginStart="12dp"
+		android:layout_marginTop="12dp"
+		android:layout_marginEnd="12dp"
+		android:padding="8dp"
+		android:text="@string/got_it"
+		android:textAlignment="center"
+		android:textColor="@color/darker_green"
+		app:layout_constraintBottom_toBottomOf="parent"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintTop_toBottomOf="@+id/tvWhatsNewText" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -59,10 +59,26 @@
 		android:layout_margin="8dp"
 		android:visibility="gone"
 		app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-		app:layout_constraintTop_toBottomOf="@+id/tvFeedbackListTitle"
-		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintBottom_toTopOf="@+id/tvMissingSomething"
 		app:layout_constraintEnd_toEndOf="parent"
-		app:layout_constraintBottom_toBottomOf="parent"/>
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintTop_toBottomOf="@+id/tvFeedbackListTitle"
+		app:layout_constraintVertical_bias="1.0" />
+
+	<TextView
+		android:id="@+id/tvMissingSomething"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:layout_margin="12dp"
+		android:text="@string/missing_something_text"
+		android:textAlignment="center"
+		android:textColor="@color/darker_green"
+		android:textSize="18sp"
+		android:textStyle="bold"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintTop_toBottomOf="@+id/rcvFeedbackList"
+		app:layout_constraintBottom_toTopOf="@+id/tvUpcoming" />
 
 	<TextView
 		android:id="@+id/tvUpcoming"

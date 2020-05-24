@@ -19,6 +19,7 @@ import androidx.test.filters.LargeTest
 import androidx.test.platform.app.InstrumentationRegistry.getInstrumentation
 import androidx.test.rule.ActivityTestRule
 import androidx.test.runner.AndroidJUnit4
+import com.digital_tectonics.eveminingtimer.ui.DockFragment
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import org.hamcrest.Description
 import org.hamcrest.Matcher
@@ -40,17 +41,51 @@ import org.junit.runner.RunWith
 class MainActivityTest {
     private lateinit var sharedPreferences: SharedPreferences
 
-    @Before fun beforeTests() {
-       sharedPreferences = PreferenceManager.getDefaultSharedPreferences(getInstrumentation().targetContext)
+    @Before
+    fun beforeTests() {
+        sharedPreferences = PreferenceManager.getDefaultSharedPreferences(getInstrumentation().targetContext)
+        // Clear the Ship Data
+        PrefUtil.setShipData(getInstrumentation().targetContext, null)
     }
 
     @Rule
     @JvmField
     var activityTestRule = ActivityTestRule(MainActivity::class.java)
 
+    /**
+     * Check what a new user would see
+     */
+    @Test
+    fun firstTimeAppStartup() {
+        val firstTitleId = DockFragment.TITLE ?: 0
+        val labelTitle = onView(
+                allOf(withId(R.id.tvTitle), withText(firstTitleId),
+                        childAtPosition(
+                                childAtPosition(
+                                        withId(R.id.toolbar),
+                                        1),
+                                0),
+                        isDisplayed()))
+        labelTitle.check(matches(withText(firstTitleId)))
+    }
+
+    @Test
+    fun goToDockLeftHandNav() {
+        Thread.sleep(FIVE_SECONDS)
+        val appCompatImageButton = onView(
+                allOf(withContentDescription("Navigate up"),
+                        childAtPosition(
+                                allOf(withId(R.id.toolbar),
+                                        childAtPosition(
+                                                withClassName(`is`("androidx.constraintlayout.widget.ConstraintLayout")),
+                                                2)),
+                                0),
+                        isDisplayed()))
+        appCompatImageButton.perform(click())
+    }
+
     @Test
     fun mainActivityTest() {
-        Thread.sleep(FIVE_SECONDS) // Startup delay
         if (sharedPreferences.getString(PrefUtil.STORED_SHIP, "").isEmpty()) {
             val textView = onView(
                     allOf(withId(R.id.tvTitle), withText("Setup"),

@@ -4,7 +4,7 @@
  * This application is the private property of Digital Tectonics
  * Any distribution of this software is unlawful and prohibited.
  */
-package com.digital_tectonics.eveminingtimer.ui
+package com.digital_tectonics.eveminingtimer.ui.adapter
 
 import android.util.Log
 import android.view.View

@@ -4,7 +4,7 @@
  * This application is the private property of Digital Tectonics
  * Any distribution of this software is unlawful and prohibited.
  */
-package com.digital_tectonics.eveminingtimer.adapter
+package com.digital_tectonics.eveminingtimer.ui.adapter
 
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
@@ -29,12 +29,9 @@ class ShipsAdapter(
 
     override fun getItemCount(): Int = list.size
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ShipsAdapter.ViewHolder {
-        val feedbackOptionView = ShipSummaryView(parent.context)
-//                LayoutInflater.from(parent.context)
-//                .inflate(R.layout.ship_entity_item, parent, false)
-
-        val viewHolder = ViewHolder(feedbackOptionView)
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+        val shipSummaryView = ShipSummaryView(parent.context)
+        val viewHolder = ViewHolder(shipSummaryView)
         return viewHolder
     }
 

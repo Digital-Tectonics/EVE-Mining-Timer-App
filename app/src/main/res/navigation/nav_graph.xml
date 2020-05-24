@@ -22,7 +22,7 @@
 
 	<fragment
 		android:id="@+id/mining_setup_fragment"
-		android:name="com.digital_tectonics.eveminingtimer.MiningSetupFragment"
+		android:name="com.digital_tectonics.eveminingtimer.ui.MiningSetupFragment"
 		android:label="setup_fragment"
 		tools:layout="@layout/fragment_mining_setup">
 
@@ -33,7 +33,7 @@
 
 	<fragment
 		android:id="@+id/mining_timing_fragment"
-		android:name="com.digital_tectonics.eveminingtimer.MiningTimerFragment"
+		android:name="com.digital_tectonics.eveminingtimer.ui.MiningTimerFragment"
 		android:label="mining_timing_fragment"
 		tools:layout="@layout/fragment_mining_timer">
 
@@ -46,13 +46,11 @@
 		android:id="@+id/mining_efficiency_fragment"
 		android:name="com.digital_tectonics.eveminingtimer.ui.EfficiencyFragment"
 		android:label="@string/action_efficiency"
-		tools:layout="@layout/fragment_mining_efficiency">
-
-	</fragment>
+		tools:layout="@layout/fragment_mining_efficiency" />
 
 	<fragment
 		android:id="@+id/settings_fragment"
-		android:name="com.digital_tectonics.eveminingtimer.SettingsFragment"
+		android:name="com.digital_tectonics.eveminingtimer.ui.SettingsFragment"
 		android:label="settings_fragment"
 		tools:layout="@layout/fragment_settings" />
 
@@ -66,17 +64,13 @@
 		android:id="@+id/support_fragment"
 		android:name="com.digital_tectonics.eveminingtimer.ui.SupportFragment"
 		android:label="support_fragment"
-		tools:layout="@layout/fragment_support">
-
-	</fragment>
+		tools:layout="@layout/fragment_support" />
 
 	<fragment
 		android:id="@+id/donation_fragment"
 		android:name="com.digital_tectonics.eveminingtimer.ui.DonationFragment"
 		android:label="donation_fragment"
-		tools:layout="@layout/fragment_donation">
-
-	</fragment>
+		tools:layout="@layout/fragment_donation" />
 
 	<fragment
 		android:id="@+id/about_fragment"

@@ -16,13 +16,14 @@ import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.RecyclerView
+import com.digital_tectonics.eveminingtimer.AppConstants
 import com.digital_tectonics.eveminingtimer.MainActivity
 import com.digital_tectonics.eveminingtimer.R
-import com.digital_tectonics.eveminingtimer.adapter.FeedbackAdapter
 import com.digital_tectonics.eveminingtimer.manager.CompanyDataManager
 import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
 import com.digital_tectonics.eveminingtimer.model.FeedbackOption
 import com.digital_tectonics.eveminingtimer.remote_config.FirebaseKey
+import com.digital_tectonics.eveminingtimer.ui.adapter.FeedbackAdapter
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
 import kotlinx.android.synthetic.main.fragment_feedback.*
 import java.lang.ref.WeakReference
@@ -40,9 +41,7 @@ class FeedbackFragment: Fragment() {
     private lateinit var feedbackAdapter: FeedbackAdapter
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        if (activity is MainActivity) {
-            (activity as MainActivity).setNavBarTitle(FeedbackFragment.TITLE)
-        }
+        (activity as? MainActivity)?.setNavBarTitle(TITLE)
         val view = inflater.inflate(R.layout.fragment_feedback, container, false)
         view.findViewById<Button>(R.id.btnEmailFeedback)
                 .setOnClickListener { CompanyDataManager.emailCompany(context) }
@@ -55,7 +54,7 @@ class FeedbackFragment: Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         sharedViewModel = activity?.run {
             ViewModelProvider(this).get(SharedViewModel::class.java)
-        } ?: throw Exception("Invalid Activity")
+        } ?: throw Exception(AppConstants.INVALID_ACTIVITY)
 
         val isFeedbackPollShown = RemoteConfigManager.getBoolean(FirebaseKey.FEEDBACK_POLL_SHOWN)
         Log.d(TAG, "Firebase Feedback: $isFeedbackPollShown")
@@ -95,12 +94,16 @@ class FeedbackFragment: Fragment() {
      */
     private fun generateFeedbackOptionList(): List<FeedbackOption> {
         val list = ArrayList<FeedbackOption>()
+//        list.add(FeedbackOption("Ice Belt Spawn Timer"))
 
-        list.add(FeedbackOption("Link Ore Type"))
+//        list.add(FeedbackOption("Link Ore Type"))
 //        list.add(FeedbackOption("Ore Market Data"))
-        list.add(FeedbackOption("Ice Belt Spawn Timer"))
         list.add(FeedbackOption("Moon Mining Timer"))
+        list.add(FeedbackOption("EVE News"))
+        list.add(FeedbackOption("Add More Ships to Dock"))
         list.add(FeedbackOption("Record Mining Amount for Session"))
+        list.add(FeedbackOption("More Languages Support"))
+        list.add(FeedbackOption("InApp Corp Advertisements"))
 //        list.add(FeedbackOption("Rorqual Mining"))
 
         return list

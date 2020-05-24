@@ -10,9 +10,11 @@ import android.app.Activity
 import android.util.Log
 import com.digital_tectonics.eveminingtimer.BuildConfig
 import com.digital_tectonics.eveminingtimer.R
+import com.digital_tectonics.eveminingtimer.remote_config.FirebaseKey
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil.Companion.sendEvent
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
+import org.json.JSONObject
 import java.util.*
 
 /**
@@ -136,5 +138,31 @@ object RemoteConfigManager {
      */
     fun getString(remoteConfigKey: String): String {
         return remoteConfigFirebase.getString(remoteConfigKey)
+    }
+
+    /**
+     * TODO: Move this out of this class
+     */
+    fun getWhatsNewData(): Pair<Int, List<String>> {
+        val whatsNewObject = remoteConfigFirebase.getString(FirebaseKey.WHATS_NEW)
+        Log.d(TAG, "Whats New: $whatsNewObject")
+        return if (whatsNewObject.isNotEmpty()) {
+            val info = JSONObject(whatsNewObject)
+            val textCollection: MutableList<String> = mutableListOf()
+            try {
+                val text = info.getJSONArray("text")
+                text?.let {
+                    for (i in 0 until it.length()) {
+                        textCollection.add(1, it.getJSONObject(i).toString())
+                    }
+                }
+            } catch (e: Exception) {
+                Log.d(TAG, "Still Text")
+                textCollection.add(0,"Bug Fixes")
+            }
+            Pair(info.getInt("version"), textCollection)
+        } else {
+            Pair(1, mutableListOf())
+        }
     }
 }

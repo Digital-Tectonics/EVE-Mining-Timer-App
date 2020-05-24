@@ -12,10 +12,10 @@ import android.preference.PreferenceManager
 import android.text.format.DateUtils
 import android.util.Log
 import com.digital_tectonics.eveminingtimer.R
+import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
 import com.digital_tectonics.eveminingtimer.model.DroneData
 import com.digital_tectonics.eveminingtimer.model.MiningTarget
 import com.digital_tectonics.eveminingtimer.model.ShipData
-import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
 import com.google.gson.Gson
 
 /**
@@ -29,6 +29,7 @@ class PrefUtil {
         const val USER_APP_USES = "USER_APP_USES"
         const val APP_RATING_PROMPT_DATE = "APP_RATING_PROMPT_DATE"
         const val APP_RATED_DATE = "APP_RATED_DATE"
+        const val WHATS_NEW_PROMPT_VERSION = "WHATS_NEW_PROMPT_VERSION"
         private const val TIMER_STATE_ID = "com.digital_tectonics.eveminingtimer.timer_state"
         private const val SECONDS_REMAINING_ID = "com.digital_tectonics.eveminingtimer.seconds_remaining"
         private const val PREVIOUS_TIMER_LENGTH_SECONDS_ID = "com.digital_tectonics.eveminingtimer.previous_timer_length_seconds"
@@ -92,8 +93,8 @@ class PrefUtil {
 
         fun didPromptUserForRatingToday(context: Context): Boolean {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
-            val latestPrompt = preferences.getString(APP_RATING_PROMPT_DATE, "")!!
-            val latestRating = preferences.getString(APP_RATED_DATE, "")!!
+            val latestPrompt = preferences.getString(APP_RATING_PROMPT_DATE, "") ?: ""
+            val latestRating = preferences.getString(APP_RATED_DATE, "") ?: ""
             // Allow the Review to be shown once per week
             // if User hasn't been prompted, prompt was more than a week ago and not rated, or rated more than 5 weeks ago
             return !(latestPrompt.isEmpty() || (System.currentTimeMillis() - java.lang.Long.parseLong(latestPrompt) > DateUtils.WEEK_IN_MILLIS && latestRating.isEmpty())
@@ -109,6 +110,22 @@ class PrefUtil {
         fun setAppRatedDate(context: Context, date: String) {
             val editor = PreferenceManager.getDefaultSharedPreferences(context).edit()
             editor.putString(APP_RATED_DATE, date)
+            editor.apply()
+        }
+
+        /**
+         * @param context [Context]
+         * @return [Boolean]
+         */
+        fun didPromptUserWithWhatsNew(context: Context): Boolean {
+            val preferences = PreferenceManager.getDefaultSharedPreferences(context)
+            val latestPrompt = preferences.getInt(WHATS_NEW_PROMPT_VERSION, 0)
+            return RemoteConfigManager.getWhatsNewData().first > latestPrompt
+        }
+
+        fun setWhatsNewPromptVersion(context: Context, version: Int) {
+            val editor = PreferenceManager.getDefaultSharedPreferences(context).edit()
+            editor.putInt(WHATS_NEW_PROMPT_VERSION, version)
             editor.apply()
         }
 
@@ -200,7 +217,7 @@ class PrefUtil {
             return if (!json.isNullOrEmpty()) {
                 Gson().fromJson(json, ShipData::class.java)
             } else {
-                SharedViewModel.defaultShipData
+                null
             }
         }
 

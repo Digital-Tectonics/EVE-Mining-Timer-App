@@ -19,9 +19,9 @@ import com.digital_tectonics.eveminingtimer.AppConstants
 import com.digital_tectonics.eveminingtimer.EVEMiningTimerApplication
 import com.digital_tectonics.eveminingtimer.MainActivity
 import com.digital_tectonics.eveminingtimer.R
-import com.digital_tectonics.eveminingtimer.adapter.ShipsAdapter
 import com.digital_tectonics.eveminingtimer.repo.LocalShipDb
 import com.digital_tectonics.eveminingtimer.repo.ShipEntity
+import com.digital_tectonics.eveminingtimer.ui.adapter.ShipsAdapter
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
@@ -31,7 +31,7 @@ import java.lang.ref.WeakReference
 
 /**
  * DockFragment
- *
+ *fee
  * @author Daniel Randall on 6/16/18.
  */
 class DockFragment : Fragment() {
@@ -64,9 +64,7 @@ class DockFragment : Fragment() {
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        if (activity is MainActivity) {
-            (activity as MainActivity).setNavBarTitle(TITLE)
-        }
+        (activity as? MainActivity)?.setNavBarTitle(TITLE)
         val view = inflater.inflate(R.layout.fragment_dock, container, false)
         shipsList = view.findViewById(R.id.rcvShipList)
         var columnCount = PrefUtil.getDockDisplay(context)
@@ -137,7 +135,8 @@ class DockFragment : Fragment() {
 
     private fun updateLayoutManagerColumns(columns: Int) {
         shipsList.layoutManager = GridLayoutManager(context, columns)
-        AnalyticsUtil.sendEvent(AnalyticsUtil.DOCK, "Menu", columns.toString())
+//        AnalyticsUtil.sendEvent(AnalyticsUtil.DOCK, "Menu", columns.toString())
+        AnalyticsUtil.sendEvent("Column${columns}")
         PrefUtil.setDockDisplay(context, columns)
     }
 }

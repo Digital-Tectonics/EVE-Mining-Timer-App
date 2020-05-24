@@ -13,8 +13,6 @@ import androidx.room.*
  *
  * @author Daniel Randall on 3/7/2020
  */
-internal const val SHIPS_TABLE = "ship_data"
-
 @Dao
 interface ShipsDao {
      /**
@@ -52,4 +50,10 @@ interface ShipsDao {
 
     @Query("DELETE FROM $SHIPS_TABLE")
     suspend fun deleteAll()
+
+    companion object {
+        val TAG: String = ShipsDao::class.java.simpleName
+
+        const val SHIPS_TABLE = "ship_data"
+    }
 }

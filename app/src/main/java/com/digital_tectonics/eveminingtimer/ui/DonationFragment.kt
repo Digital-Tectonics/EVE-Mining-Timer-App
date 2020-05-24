@@ -1,3 +1,9 @@
+/**
+ * Copyright (C) 2019 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+ */
 package com.digital_tectonics.eveminingtimer.ui
 
 import android.os.Bundle
@@ -25,6 +31,8 @@ import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
 class DonationFragment : Fragment(), PurchasesUpdatedListener {
     companion object {
         val TAG: String = DonationFragment::class.java.simpleName
+
+        val TITLE: Int? = R.string.action_donations
 //        val skuList = listOf("no_more_ads_1.99")
 //        val skuList = listOf("donation_1.99","donation_4.99","donation_9.99","donation_19.99")
         // TODO: RC this in the near future
@@ -59,10 +67,8 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
 //        sharedViewModel = activity?.run {
 //            ViewModelProvider(this).get(SharedViewModel::class.java)
 //        } ?: throw Exception(AppConstants.INVALID_ACTIVITY)
+        (activity as? MainActivity)?.setNavBarTitle(TITLE)
 
-        if (activity is MainActivity) {
-            (activity as MainActivity).setNavBarTitle(R.string.action_donations)
-        }
         val view = inflater.inflate(R.layout.fragment_donation, container, false)
         donationTitle = view.findViewById(R.id.tvTitle)
         rcvIAPList = view.findViewById(R.id.rcvProducts)

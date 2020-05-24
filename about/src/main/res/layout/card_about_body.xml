@@ -33,7 +33,8 @@
 			style="@style/AboutBodyItem"
 			android:layout_width="match_parent"
 			android:drawableStart="@drawable/ic_shop_black_24dp"
-			android:text="@string/about_google_play" />
+			android:text="@string/about_google_play"
+			android:tag="@string/rating" />
 
 		<TextView
 			android:id="@+id/tvCardAboutEmail"
@@ -41,14 +42,16 @@
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
 			android:drawableStart="@drawable/ic_email_black_24dp"
-			android:text="@string/about_email" />
+			android:text="@string/about_email"
+			android:tag="@string/email" />
 
 		<TextView
 			android:id="@+id/tvCardAboutWebsite"
 			style="@style/AboutBodyItem"
 			android:layout_width="match_parent"
 			android:drawableStart="@drawable/ic_web_black_24dp"
-			android:text="@string/about_website" />
+			android:text="@string/about_website"
+			android:tag="@string/website" />
 
 		<TextView
 			android:id="@+id/tvCardAboutYouTube"
@@ -56,22 +59,25 @@
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
 			android:drawableStart="@drawable/ic_video_black_24dp"
-			android:text="@string/about_youtube" />
+			android:text="@string/about_youtube"
+			android:tag="@string/youtube" />
 
 		<TextView
 			android:id="@+id/tvCardAboutPrivacyPolicy"
 			style="@style/AboutBodyItem"
 			android:layout_width="match_parent"
 			android:drawableStart="@drawable/ic_privacy_black_24dp"
-			android:text="@string/privacy_policy" />
+			android:text="@string/privacy_policy"
+			android:tag="@string/policy" />
 
 		<TextView
 			android:id="@+id/tvCardAboutSourceLicenses"
 			style="@style/AboutBodyItem"
 			android:layout_width="match_parent"
 			android:drawableStart="@drawable/ic_copyright_black_24dp"
-			android:text="@string/about_source_licenses"
-			android:visibility="gone" />
+			android:text="@string/open_source_licenses"
+			android:visibility="gone"
+			android:tag="@string/open_source" />
 
 	</LinearLayout>
 </com.google.android.material.card.MaterialCardView>

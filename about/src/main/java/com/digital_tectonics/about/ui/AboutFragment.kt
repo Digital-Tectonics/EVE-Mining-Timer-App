@@ -137,6 +137,6 @@ class AboutFragment : Fragment(), View.OnClickListener {
             }
         }
         startActivity(selectedIntent)
-        AboutDataManager.sendEvent(TAG, AboutDataManager.DESTINATION, view.id.toString())
+        AboutDataManager.sendEvent(TAG, AboutDataManager.DESTINATION, view.tag.toString())
     }
 }
