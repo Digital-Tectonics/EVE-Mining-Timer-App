@@ -31,7 +31,7 @@ import java.lang.ref.WeakReference
 
 /**
  * DockFragment
- *fee
+ *
  * @author Daniel Randall on 6/16/18.
  */
 class DockFragment : Fragment() {
@@ -84,7 +84,7 @@ class DockFragment : Fragment() {
         newShipFAB = view.findViewById(R.id.newShipFAB)
         newShipFAB.visibility = View.GONE // Temp
         newShipFAB.setOnClickListener {
-            (activity as MainActivity).setFragment(R.id.nav_timer_setup)
+            sharedViewModel.updateScreenId(R.id.nav_timer_setup)
             findNavController().navigate(R.id.action_dock_fragment_to_mining_setup_fragment)
         }
 
@@ -136,7 +136,7 @@ class DockFragment : Fragment() {
     private fun updateLayoutManagerColumns(columns: Int) {
         shipsList.layoutManager = GridLayoutManager(context, columns)
 //        AnalyticsUtil.sendEvent(AnalyticsUtil.DOCK, "Menu", columns.toString())
-        AnalyticsUtil.sendEvent("Column${columns}")
+        AnalyticsUtil.sendEvent("Column $columns")
         PrefUtil.setDockDisplay(context, columns)
     }
 }

@@ -12,8 +12,8 @@ android {
         applicationId "com.digital_tectonics.eveminingtimer"
         minSdkVersion 21
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 100
-        versionName "1.1.7.6"
+        versionCode 103
+        versionName "1.1.7.7"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
@@ -35,6 +35,9 @@ android {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
+    kotlinOptions {
+        jvmTarget = "1.8"
+    }
     dataBinding {
         enabled = true
 //        enabledForTests = true
@@ -54,14 +57,14 @@ dependencies {
     implementation 'com.google.firebase:firebase-config:19.1.4'
     implementation 'com.google.code.gson:gson:2.8.5'
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:$rootProject.coroutines"
-    implementation 'com.android.billingclient:billing:2.2.0'
+    implementation "com.android.billingclient:billing:$rootProject.billing"
 
     // Room Components
     implementation "androidx.room:room-runtime:$rootProject.roomVersion"
     implementation "androidx.room:room-ktx:$rootProject.roomVersion"
     kapt "androidx.room:room-compiler:$rootProject.roomVersion"
     // Navigation
-    implementation 'androidx.fragment:fragment-ktx:1.2.4'
+    implementation "androidx.fragment:fragment-ktx:$rootProject.fragment"
     implementation "androidx.navigation:navigation-fragment-ktx:$rootProject.navigation"
     implementation "androidx.navigation:navigation-ui-ktx:$rootProject.navigation"
 

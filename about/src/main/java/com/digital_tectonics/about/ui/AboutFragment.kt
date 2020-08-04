@@ -38,6 +38,9 @@ class AboutFragment : Fragment(), View.OnClickListener {
         const val ARG_MARKET_URL = "URL"
         const val ARG_COMPANY_EMAIL = "ARG_COMPANY_EMAIL"
         const val ARG_COMPANY_EMAIL_SUBJECT = "ARG_COMPANY_EMAIL_SUBJECT"
+
+        const val ALPHA_ANIMATION_DURATION = 300L
+        const val ALPHA_ANIMATION_START_OFFSET = 600L
     }
 
     private var designedByText: String? = ""
@@ -67,8 +70,8 @@ class AboutFragment : Fragment(), View.OnClickListener {
         fab.setOnClickListener(this)
 
         val alphaAnimation = AlphaAnimation(0.0f, 1.0f)
-        alphaAnimation.duration = 300
-        alphaAnimation.startOffset = 600
+        alphaAnimation.duration = ALPHA_ANIMATION_DURATION
+        alphaAnimation.startOffset = ALPHA_ANIMATION_START_OFFSET
 
         val tvAboutVersion = view.findViewById<TextView>(R.id.tvAboutVersion)
 //        tvAboutVersion.text = arguments?.getString(ARG_VERSION)

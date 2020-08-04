@@ -89,8 +89,9 @@ class SharedViewModel(application: Application) : AndroidViewModel(application) 
 
     /**
      * Update the Screen Id
+     * @param fragmentId [Int]
      */
-    fun updateScreen(fragmentId: Int) {
+    fun updateScreenId(fragmentId: Int) {
         _fragmentId.value = fragmentId
     }
 
@@ -171,7 +172,7 @@ class SharedViewModel(application: Application) : AndroidViewModel(application) 
      * @return [Int]
      */
     fun calculateCargoHoldUsage(currentTime: Long, finishTime: Long): Int {
-        var usage = 0
+        var usage: Int = 0
         val maxTime = calculateMiningTimerLength()
         val remainingTime = finishTime - currentTime
         if (miningSectionCount == 0) {
@@ -228,7 +229,8 @@ class SharedViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     /**
-     * Prevent more than 1 Feedback Option being recorded per use
+     * Sets the hasGivenFeedback = true,
+     * Preventing more than 1 Feedback Option being recorded per use
      */
     fun hasGivenFeedback() {
         hasGivenFeedback = true

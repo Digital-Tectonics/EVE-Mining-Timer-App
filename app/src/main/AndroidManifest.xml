@@ -10,6 +10,7 @@
 
 	<!-- Timer / Alarm Permissions -->
 	<uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+	<uses-permission android:name="android.permission.WAKE_LOCK" />
 
 	<supports-screens
 		android:largeScreens="true"

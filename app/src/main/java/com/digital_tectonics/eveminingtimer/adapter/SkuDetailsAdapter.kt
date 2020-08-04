@@ -1,3 +1,9 @@
+/**
+ * Copyright (C) 2019 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+ */
 package com.digital_tectonics.eveminingtimer.adapter
 
 import android.content.res.Resources
@@ -7,15 +13,12 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.billingrepo.localdb.AugmentedSkuDetails
-import kotlinx.android.synthetic.main.inventory_item.view.sku_description
-import kotlinx.android.synthetic.main.inventory_item.view.sku_image
-import kotlinx.android.synthetic.main.inventory_item.view.sku_price
-import kotlinx.android.synthetic.main.inventory_item.view.sku_title
+import kotlinx.android.synthetic.main.inventory_item.view.*
 
 /**
  * SkuDetailsAdapter
  *
- * This is an [AugmentedSkuDetails] adapter. It can be used anywhere there is a need to display a
+ * The [AugmentedSkuDetails] adapter. It can be used anywhere there is a need to display a
  * list of AugmentedSkuDetails. In this app it's used to display both the list of subscriptions and
  * the list of in-app products.
  *
@@ -114,13 +117,12 @@ open class SkuDetailsAdapter : RecyclerView.Adapter<SkuDetailsAdapter.SkuDetails
          * the same icon, when{} is used to set imgName
          */
         private fun getSkuDrawableId(sku: String, view: View): Int {
-            var imgName: String = when {
+            val imgName: String = when {
                 sku.startsWith("gold_") -> "gold_subs_icon"
                 else -> sku
             }
-            val drawableId = view.resources.getIdentifier(imgName, "drawable",
+            return view.resources.getIdentifier(imgName, "drawable",
                     view.context.packageName)
-            return drawableId
         }
     }
 }

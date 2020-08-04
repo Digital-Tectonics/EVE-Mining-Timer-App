@@ -19,6 +19,7 @@ import android.view.*
 import android.widget.ImageButton
 import androidx.appcompat.app.AlertDialog
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
@@ -56,7 +57,8 @@ class MiningTimerFragment : Fragment() {
 
         private const val CURRENT_MINING_CYCLE_TIME = "CURRENT_MINING_CYCLE_TIME"
         private const val NOTIFICATION = "Notification"
-        private const val timerBufferAmount: Long = 5000 // Amount of Time to alarm after timer should have completed
+        private const val ALARM = "Alarm"
+        private const val timerBufferAmount: Long = 5000L // Amount of Time to alarm after timer should have completed
         private var defaultTextColor: Int = 0
         private var alertTextColor: Int = 0
         private var timerLengthMilliSeconds: Long = 0
@@ -68,19 +70,37 @@ class MiningTimerFragment : Fragment() {
 
         val nowSeconds: Long get() = Calendar.getInstance().timeInMillis / AppConstants.ONE_SECOND
 
-        fun setAlarm(context: Context, nowTime: Long, secondsRemaining: Long): Long {
-            AnalyticsUtil.sendEvent(NOTIFICATION, "Alarm", "Set")
+        /**
+         * Set an Alarm and send a Notification with the information
+         *
+         * @return [Long] wakeupTime
+         */
+        fun setAlarm(appContext: Context, nowTime: Long, secondsRemaining: Long): Long {
+            AnalyticsUtil.sendEvent(NOTIFICATION, ALARM, "Set")
             val wakeupTime = (nowTime + secondsRemaining) * AppConstants.ONE_SECOND
-            val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-            val intent = Intent(context, TimerExpiredReceiver::class.java)
-            val pendingIntent = PendingIntent.getBroadcast(context, 0, intent, 0)
-            alarmManager.setExact(AlarmManager.RTC_WAKEUP, wakeupTime, pendingIntent)
+            val alarmManager = appContext.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+            val intent = Intent(appContext, TimerExpiredReceiver::class.java)
+            val pendingIntent = PendingIntent.getBroadcast(
+                    appContext,
+                    0,
+                    intent,
+                    PendingIntent. FLAG_UPDATE_CURRENT
+            )
 
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
+                alarmManager.setExact(AlarmManager.RTC_WAKEUP, wakeupTime, pendingIntent)
+            } else {
+                alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, wakeupTime, pendingIntent)
+            }
             return wakeupTime
         }
 
+        /**
+         * Clears any Alarm
+         * @param context [Context]
+         */
         fun clearAlarm(context: Context) {
-            AnalyticsUtil.sendEvent(NOTIFICATION, "Alarm", "Clear")
+            AnalyticsUtil.sendEvent(NOTIFICATION, ALARM, "Clear")
             val intent = Intent(context, TimerExpiredReceiver::class.java)
             val pendingIntent = PendingIntent.getBroadcast(context, 0, intent, 0)
             val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
@@ -304,8 +324,17 @@ class MiningTimerFragment : Fragment() {
             Log.d(TAG, "Timer Running")
             timerCountDown.cancel()
             //TODO: start background timer and show notification
-            val wakeUpTime = context?.let { setAlarm(it, nowSeconds, secondsRemaining) }
-            context?.let { wakeUpTime?.let { it1 -> NotificationUtil.showTimerRunning(it, it1) } }
+            context?.let { currentContext: Context ->
+                val wakeUpTime = currentContext.applicationContext?.let {
+                    setAlarm(it, nowSeconds, secondsRemaining)
+                }
+                wakeUpTime?.let { time ->
+                    NotificationUtil.showTimerRunning(
+                            currentContext.applicationContext,
+                            time
+                    )
+                }
+            }
         }
 
         Log.d(TAG, "SecondsRemaining: $secondsRemaining")
@@ -479,11 +508,9 @@ class MiningTimerFragment : Fragment() {
         }
         context?.run { PrefUtil.setTimerFinishDateTime(0,this) }
         if (isUIReset) {
-            //set the length of the timer to be the one set in SettingsActivity
             //if the length was changed when the timer was running
             setNewTimerLength()
 
-            activity?.baseContext?.let { PrefUtil.setSecondsRemaining(it, timerLengthMilliSeconds) }
             secondsRemaining = timerLengthMilliSeconds / 1000
 
             // Refill the Mining Target
@@ -520,8 +547,6 @@ class MiningTimerFragment : Fragment() {
             currentMiningDroneCycleTime = shipData.droneData?.calculateTrueCycleTime(currentMiningTarget) ?: 0
         }
         loadProgressCountDown()
-        timerFinishDateTime = System.currentTimeMillis() + timerLengthMilliSeconds
-        Log.d(TAG, "Finish Time: $timerFinishDateTime")
         AnalyticsUtil.sendEvent("Timer", "Length", (timerLengthMilliSeconds / progressCountdown.getSections() / 1000).toString())
     }
 
@@ -575,6 +600,8 @@ class MiningTimerFragment : Fragment() {
             timerCountDown.cancel()
             onTimerFinished()
         } else {
+            timerFinishDateTime = System.currentTimeMillis() + timerLengthMilliSeconds
+            Log.d(TAG, "Finish Time: $timerFinishDateTime")
             // TODO: Move this to the end of the fun and record starts and stops, maybe refresh
             AnalyticsUtil.sendEvent("TimerUsage", "Started", view::class.java.simpleName)
             // Check Cargo Hold Status
@@ -662,6 +689,9 @@ class MiningTimerFragment : Fragment() {
         }
         updateButtons()
         updateCountdownUI()
+        context?.let {
+            Log.d(TAG, "Stop Time: ${PrefUtil.getTimerFinishDateTime(it)}")
+        }
     }
 
     private fun playAlarmSound() {
@@ -747,10 +777,8 @@ class MiningTimerFragment : Fragment() {
         if (currentMiningTarget.targetId != -1) {
             titleStringId = R.string.update_target
         }
-        when (isCheckingMiningTargetCapacity) {
-            false -> customView.tvTargetCapacityCheckWarning.visibility = View.VISIBLE
-            true -> customView.tvTargetCapacityCheckWarning.visibility = View.GONE
-        }
+        customView.tvTargetCapacityCheckWarning.isVisible = isCheckingMiningTargetCapacity
+
         val positiveButtonListener = { dialog: DialogInterface, which: Int ->
             AnalyticsUtil.sendEvent("MiningTargetUpdate", "Update", "Clicked")
             val miningTargetInfo = context?.let { PrefUtil.getMiningTargetData(it) } ?: MiningTarget()

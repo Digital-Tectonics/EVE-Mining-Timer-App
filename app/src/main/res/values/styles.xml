@@ -1,4 +1,9 @@
-<resources>
+<resources><!--
+ * Copyright (C) 2018 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+-->
 	<!-- The launcher theme. It sets the main window background to the launch_screen drawable -->
 	<style name="AppTheme.Launcher" parent="Theme.MaterialComponents.NoActionBar">
 		<item name="android:windowBackground">@drawable/launch_screen</item>
@@ -152,6 +157,13 @@
 	<style name="PauseFAB">
 		<item name="backgroundTint">@color/orange</item>
 		<item name="srcCompat">@drawable/ic_pause</item>
+		<item name="tint">@color/white</item>
+		<item name="contentDescription">@string/stop</item>
+	</style>
+
+	<style name="AddFAB">
+		<item name="backgroundTint">@color/darker_green</item>
+		<item name="srcCompat">@drawable/ic_plus_24dp</item>
 		<item name="tint">@color/white</item>
 		<item name="contentDescription">@string/stop</item>
 	</style>

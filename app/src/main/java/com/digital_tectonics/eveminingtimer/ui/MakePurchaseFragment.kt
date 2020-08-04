@@ -18,11 +18,14 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.digital_tectonics.eveminingtimer.AppConstants
 import com.digital_tectonics.eveminingtimer.MainActivity
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.adapter.SkuDetailsAdapter
 import com.digital_tectonics.eveminingtimer.billingrepo.localdb.AugmentedSkuDetails
+import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.viewmodels.BillingViewModel
+import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
 import kotlinx.android.synthetic.main.fragment_make_purchase.view.*
 
 /**
@@ -31,9 +34,7 @@ import kotlinx.android.synthetic.main.fragment_make_purchase.view.*
  * @author Daniel Randall on 5/11/2019
  */
 class MakePurchaseFragment : Fragment() {
-    companion object {
-        val TAG: String = MakePurchaseFragment::class.java.simpleName
-    }
+    private lateinit var sharedViewModel: SharedViewModel
     private lateinit var billingViewModel: BillingViewModel
 
     override fun onCreateView(
@@ -41,15 +42,17 @@ class MakePurchaseFragment : Fragment() {
             container: ViewGroup?,
             savedInstanceState: Bundle?
     ): View {
-        if (activity is MainActivity) {
-            (activity as MainActivity).setNavBarTitle(R.string.action_store)
-        }
+        (activity as? MainActivity)?.setNavBarTitle(TITLE)
+
         return inflater.inflate(R.layout.fragment_make_purchase, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         Log.d(TAG, "onViewCreated")
+        sharedViewModel = activity?.run {
+            ViewModelProvider(this).get(SharedViewModel::class.java)
+        } ?: throw Exception(AppConstants.INVALID_ACTIVITY)
 
         val inappAdapter = object : SkuDetailsAdapter() {
             override fun onSkuDetailsClicked(item: AugmentedSkuDetails) {
@@ -89,5 +92,12 @@ class MakePurchaseFragment : Fragment() {
     private fun onPurchase(view: View, item: AugmentedSkuDetails) {
         billingViewModel.makePurchase(activity as Activity, item)
         Log.d(TAG, "starting purchase flow for SkuDetail:\n $item")
+        AnalyticsUtil.sendEvent("Purchase")
+    }
+
+    companion object {
+        val TAG: String = MakePurchaseFragment::class.java.simpleName
+
+        val TITLE: Int? = R.string.action_store
     }
 }

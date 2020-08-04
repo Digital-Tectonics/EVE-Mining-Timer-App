@@ -7,7 +7,6 @@
 package com.digital_tectonics.eveminingtimer
 
 import android.content.Intent
-import android.content.SharedPreferences
 import android.media.Ringtone
 import android.media.RingtoneManager
 import android.net.Uri
@@ -59,7 +58,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     private lateinit var sharedViewModel: SharedViewModel
     private lateinit var navController: NavController
     private var isShowingAds: Boolean = true
-    private lateinit var preferences: SharedPreferences
 
     private lateinit var timerCountDown: CountDownTimer
     private var isTimerRunning: Boolean = false
@@ -103,7 +101,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         // RingtoneManager.TYPE_NOTIFICATION
         ringTone = RingtoneManager.getRingtone(this@MainActivity, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM))
 
-        preferences = PreferenceManager.getDefaultSharedPreferences(this@MainActivity)
         getNavController()
 
         val storedShipData = this.let { PrefUtil.getShipData(it) }
@@ -134,7 +131,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         }
 
         sharedViewModel.fragmentId.observe(this, Observer<Int> { fragmentId ->
-            setFragment(fragmentId)
+            setFragmentForLeftHandNav(fragmentId)
         })
 
         getFirebaseDynamicLink(intent)
@@ -175,6 +172,10 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 R.id.nav_efficiency_score -> {
                     AdDisplayManager.handleMainBannerAdView(false, isShowingAds)
                     navController.navigate(R.id.mining_efficiency_fragment)
+                }
+                R.id.nav_ice_timer -> {
+                    AdDisplayManager.handleMainBannerAdView(true, isShowingAds)
+                    navController.navigate(R.id.ice_belt_timer_fragment)
                 }
                 R.id.nav_settings -> {
                     AdDisplayManager.handleMainBannerAdView(true, isShowingAds)
@@ -261,8 +262,14 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         // Remote Config navigation
         val isDonationShown = RemoteConfigManager.getBoolean(FirebaseKey.DONATION_SHOWN)
         nav_view.menu.findItem(R.id.nav_donation).isVisible = isDonationShown
+//        val isIceBeltTimerShown = RemoteConfigManager.getBoolean(FirebaseKey.ICE_BELT_TIMER_SHOWN)
+//        nav_view.menu.findItem(R.id.nav_ice_timer).isVisible = isIceBeltTimerShown
         // Ads
-        isShowingAds = System.currentTimeMillis() >= preferences.getLong(AppConstants.AD_PAUSE, 0)
+        isShowingAds = if (!PrefUtil.getAdDisplayState(this)) {
+            System.currentTimeMillis() >= PrefUtil.getAdDisplayPauseDateTime(this)
+        } else {
+            true
+        }
         AdDisplayManager.handleMainBannerAdView(!isShowingAds, isShowingAds)
         Log.d(TAG, "Ad Visibility: " + getVisibilityState(mainAdView))
     }
@@ -272,11 +279,12 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
     override fun onPause() {
         super.onPause()
-        if (System.currentTimeMillis() < preferences.getLong(AppConstants.AD_PAUSE, 0)) {
-            val editor = PreferenceManager.getDefaultSharedPreferences(this).edit()
-            editor.putBoolean(AppConstants.ADS_SHOWN, isShowingAds)
-            editor.apply()
+        Log.d(TAG, "onPause")
+        if (System.currentTimeMillis() < PrefUtil.getAdDisplayPauseDateTime(this)) {
+            PrefUtil.setAdDisplayState(this, isShowingAds)
         }
+        timerCountDown.cancel()
+        AdDisplayManager.toggleLoadingAds()
     }
 
     override fun onDestroy() {
@@ -287,15 +295,48 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         editor.apply()
     }
 
+    override fun onBackPressed() {
+        Log.d(TAG, "BackStack Count: " + supportFragmentManager.backStackEntryCount)
+        if (supportFragmentManager.fragments.last() is MiningTimerFragment) {
+            super.onBackPressed()
+        } else {
+            Log.d(TAG, "Currently: ${navController.currentDestination}")
+            if (navController.currentDestination?.id != R.id.mining_timing_fragment) {
+                AdDisplayManager.handleMainBannerAdView(false, isShowingAds)
+                findNavController(this, R.id.navHostFragment).navigate(R.id.mining_timing_fragment)
+                val menuItem = nav_view.menu.findItem(R.id.nav_timer)
+                menuItem.isChecked = true
+                currentlySelectedMenuItemId = menuItem.itemId
+            } else {
+                Log.d(TAG, "Already on the Timer Screen")
+            }
+        }
+    }
+
+    override fun onFragmentInteraction(rewardType: String?) {
+        Log.d(TAG, "Reward: $rewardType")
+        isShowingAds = false
+        val timeCount = if (BuildConfig.DEBUG) {
+            System.currentTimeMillis() + AppConstants.FIVE_MINUTES
+        } else {
+            System.currentTimeMillis() + AppConstants.ONE_HOUR
+        }
+        PrefUtil.setAdDisplayPauseDateTime(this, timeCount)
+        PrefUtil.setAdDisplayState(this, isShowingAds)
+        AdDisplayManager.handleMainBannerAdView(true, true)
+        Log.d(TAG, "Visibility: " + getVisibilityState(mainAdView))
+    }
+
     /**
      * Used to set the Left Hand Nav to the right value
+     * @param leftHandNavId [Int]
      */
-    fun setFragment(leftNavId: Int) {
-        if (leftNavId != 0) {
-            nav_view.setCheckedItem(leftNavId)
-            currentlySelectedMenuItemId = leftNavId
+    fun setFragmentForLeftHandNav(leftHandNavId: Int) {
+        if (leftHandNavId != 0) {
+            nav_view.setCheckedItem(leftHandNavId)
+            currentlySelectedMenuItemId = leftHandNavId
             // This maybe need to convert to a switch statement as the app grows
-            if (leftNavId == R.id.nav_timer) {
+            if (leftHandNavId == R.id.nav_timer) {
                 AdDisplayManager.handleMainBannerAdView(false, isShowingAds)
             } else {
                 AdDisplayManager.handleMainBannerAdView(true, isShowingAds)
@@ -304,6 +345,10 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         }
     }
 
+    /**
+     * Set the Nav Bar Title with a string resource Id
+     * @param titleId [Int] optional
+     */
     fun setNavBarTitle(titleId: Int?) {
         val titleString = titleId?.let { getString(it) } ?: ""
         setNavBarTitle(titleString)
@@ -314,6 +359,10 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         tvTitle.text = titleText
     }
 
+    /**
+     * Set Window Flags
+     * @param isOn [Boolean]
+     */
     fun setWindowFlags(isOn : Boolean) {
         Log.d(TAG, "Window Locked On: $isOn")
         if(isOn) {
@@ -324,6 +373,10 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         }
     }
 
+    /**
+     * Get user's Ringtone for sounds
+     * @return [Ringtone]
+     */
     fun getRingtone(): Ringtone {
         return if (::ringTone.isInitialized) {
             ringTone
@@ -354,35 +407,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         startAdTimer()
     }
 
-    override fun onFragmentInteraction(rewardType: String?) {
-        Log.d(TAG, "Reward: $rewardType")
-        isShowingAds = false
-        val timeCount = System.currentTimeMillis() + AppConstants.ONE_HOUR
-        val editor = PreferenceManager.getDefaultSharedPreferences(this).edit()
-        editor.putLong(AppConstants.AD_PAUSE, timeCount)
-        editor.apply()
-        AdDisplayManager.handleMainBannerAdView(true, isShowingAds)
-        Log.d(TAG, "Visibility: " + getVisibilityState(mainAdView))
-    }
-
-    override fun onBackPressed() {
-        Log.d(TAG, "BackStack Count: " + supportFragmentManager.backStackEntryCount)
-        if (supportFragmentManager.fragments.last() is MiningTimerFragment) {
-            super.onBackPressed()
-        } else {
-            Log.d(TAG, "Currently: ${navController.currentDestination}")
-            if (navController.currentDestination?.id != R.id.mining_timing_fragment) {
-                AdDisplayManager.handleMainBannerAdView(false, isShowingAds)
-                findNavController(this, R.id.navHostFragment).navigate(R.id.mining_timing_fragment)
-                val menuItem = nav_view.menu.findItem(R.id.nav_timer)
-                menuItem.isChecked = true
-                currentlySelectedMenuItemId = menuItem.itemId
-            } else {
-                Log.d(TAG, "Already on the Timer Screen")
-            }
-        }
-    }
-
     private fun getNavController() {
         // @see Google Defect tracker https://issuetracker.google.com/issues/142847973
         val navHostFragment = supportFragmentManager.findFragmentById(R.id.navHostFragment) as NavHostFragment
@@ -400,7 +424,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     .addOnSuccessListener(this) { pendingDynamicLinkData ->
                         // Get deep link from result (may be null if no link is found)
                         // Only assign pendingDynamicLinkData.link if NOT NULL
-                        var deepLink: Uri?
+                        val deepLink: Uri?
                         if (pendingDynamicLinkData != null) {
                             deepLink = pendingDynamicLinkData.link
 //                        when

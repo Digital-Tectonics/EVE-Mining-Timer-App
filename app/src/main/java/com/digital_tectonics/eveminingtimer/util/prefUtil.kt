@@ -11,6 +11,7 @@ import android.content.SharedPreferences
 import android.preference.PreferenceManager
 import android.text.format.DateUtils
 import android.util.Log
+import com.digital_tectonics.eveminingtimer.AppConstants
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
 import com.digital_tectonics.eveminingtimer.model.DroneData
@@ -86,11 +87,14 @@ class PrefUtil {
         fun setUserAppUses(context: Context) {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
             val editor = preferences.edit()
-            preferences.getInt(USER_APP_USES, 0)
             editor.putInt(USER_APP_USES, preferences.getInt(USER_APP_USES, 0) + 1)
             editor.apply()
         }
 
+        /**
+         * Checks if the User was prompted for a Rating today
+         * @return [Boolean]
+         */
         fun didPromptUserForRatingToday(context: Context): Boolean {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
             val latestPrompt = preferences.getString(APP_RATING_PROMPT_DATE, "") ?: ""
@@ -102,18 +106,17 @@ class PrefUtil {
         }
 
         fun setAppRatingPromptDate(context: Context, date: String) {
-            val editor = PreferenceManager.getDefaultSharedPreferences(context).edit()
-            editor.putString(APP_RATING_PROMPT_DATE, date)
-            editor.apply()
+            getSharedPreferencesEditor(context)
+                    ?.putString(APP_RATING_PROMPT_DATE, date)?.apply()
         }
 
         fun setAppRatedDate(context: Context, date: String) {
-            val editor = PreferenceManager.getDefaultSharedPreferences(context).edit()
-            editor.putString(APP_RATED_DATE, date)
-            editor.apply()
+            getSharedPreferencesEditor(context)
+                    ?.putString(APP_RATED_DATE, date)?.apply()
         }
 
         /**
+         * Checks if the User was prompted for a What's New for this version
          * @param context [Context]
          * @return [Boolean]
          */
@@ -123,10 +126,56 @@ class PrefUtil {
             return RemoteConfigManager.getWhatsNewData().first > latestPrompt
         }
 
+        /**
+         * Sets the version of the app for the prompted What's New data
+         * @param context [Context]
+         * @param version [Int]
+         */
         fun setWhatsNewPromptVersion(context: Context, version: Int) {
-            val editor = PreferenceManager.getDefaultSharedPreferences(context).edit()
-            editor.putInt(WHATS_NEW_PROMPT_VERSION, version)
-            editor.apply()
+            getSharedPreferencesEditor(context)
+                    ?.putInt(WHATS_NEW_PROMPT_VERSION, version)?.apply()
+        }
+
+        /* Ads Based Methods */
+
+        /**
+         * Get the Time (ms) that the pause in Ads being displayed ends
+         * @param context [Context]
+         * @return [Long]
+         */
+        fun getAdDisplayPauseDateTime(context: Context) : Long {
+            val preferences = PreferenceManager.getDefaultSharedPreferences(context)
+            return preferences.getLong(AppConstants.AD_PAUSE, 0)
+        }
+
+        /**
+         * Set the Ad Display Pause DateTime
+         * @param context [Context]
+         * @param dateTime [Long]
+         */
+        fun setAdDisplayPauseDateTime(context: Context, dateTime: Long) {
+            getSharedPreferencesEditor(context)
+                    ?.putLong(AppConstants.AD_PAUSE, dateTime)?.apply()
+        }
+
+        /**
+         * Get Ad Display State i.e. if Ads should be shown or not
+         * @param context [Context]
+         * @return [Boolean]
+         */
+        fun getAdDisplayState(context: Context) : Boolean {
+            val preferences = PreferenceManager.getDefaultSharedPreferences(context)
+            return preferences.getBoolean(AppConstants.ADS_SHOWN, true)
+        }
+
+        /**
+         * State if Ads should be displayed to the user
+         * @param context [Context]
+         * @param areAdsToBeShown [Boolean]
+         */
+        fun setAdDisplayState(context: Context, areAdsToBeShown : Boolean) {
+            getSharedPreferencesEditor(context)
+                    ?.putBoolean(AppConstants.ADS_SHOWN, areAdsToBeShown)?.apply()
         }
 
         fun getMiningNonTimeData(context: Context): Array<Int> {
@@ -166,6 +215,11 @@ class PrefUtil {
             return PreferenceManager.getDefaultSharedPreferences(context).getLong(TIMER_FINISHES_SECONDS_ID, 0)
         }
 
+        /**
+         * Sets the value of when the timer should stop
+         * @param seconds [Long]
+         * @param context [Context]
+         */
         fun setTimerFinishDateTime(seconds: Long, context: Context) {
             val editor = PreferenceManager.getDefaultSharedPreferences(context).edit()
             editor.putLong(TIMER_FINISHES_SECONDS_ID, seconds)
@@ -308,25 +362,31 @@ class PrefUtil {
         /* Settings */
 
         fun getAlertOnCycle(context: Context): Boolean {
-            val preferences = PreferenceManager.getDefaultSharedPreferences(context)
-            return preferences.getBoolean(ALERT_ON_CYCLE, false)
+            return getSharedPreferences(context)
+                    ?.getBoolean(ALERT_ON_CYCLE, false) ?: false
         }
 
         fun getInstructionDisplay(context: Context): Boolean {
-            val preferences = PreferenceManager.getDefaultSharedPreferences(context)
-            return preferences.getBoolean(INSTRUCTION_TEXT, true)
+            return getSharedPreferences(context)
+                    ?.getBoolean(INSTRUCTION_TEXT, true) ?: true
         }
 
         /**
          * When to ignore Mining Target Capacity
+         * @return [Boolean]
          */
         fun isMiningTargetCapacityCheck(context: Context): Boolean {
-            val preferences = PreferenceManager.getDefaultSharedPreferences(context)
-            return preferences.getBoolean(MINING_TARGET_CAPACITY_CHECK, false)
+            return getSharedPreferences(context)
+                    ?.getBoolean(MINING_TARGET_CAPACITY_CHECK, false) ?: false
         }
 
+        /**
+         * Will the Cargo Hold Reset
+         * @return [Boolean]
+         */
         fun isCargoHoldReset(context: Context?): Boolean {
-            return getSharedPreferences(context)?.getBoolean(CARGO_RESET_ON_STOP, false) ?: false
+            return getSharedPreferences(context)
+                    ?.getBoolean(CARGO_RESET_ON_STOP, false) ?: false
         }
 
         /**
@@ -334,7 +394,8 @@ class PrefUtil {
          * @return [Int] if -1 no data has been saved
          */
         fun getDockDisplay(context: Context?): Int {
-            return getSharedPreferences(context)?.getInt(DOCK_COLUMN_COUNT, -1) ?: -1
+            return getSharedPreferences(context)
+                    ?.getInt(DOCK_COLUMN_COUNT, -1) ?: -1
         }
 
         /**
@@ -342,7 +403,8 @@ class PrefUtil {
          * @param columnCount [Int]
          */
         fun setDockDisplay(context: Context?, columnCount: Int) {
-            getSharedPreferencesEditor(context)?.putInt(DOCK_COLUMN_COUNT, columnCount)?.apply()
+            getSharedPreferencesEditor(context)
+                    ?.putInt(DOCK_COLUMN_COUNT, columnCount)?.apply()
         }
 
         private fun getSharedPreferences(context: Context?):

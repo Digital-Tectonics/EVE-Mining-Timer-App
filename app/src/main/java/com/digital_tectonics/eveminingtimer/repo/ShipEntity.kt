@@ -22,6 +22,7 @@ data class ShipEntity(
         @ColumnInfo(name = "itemId") var itemId: Int,
         @ColumnInfo(name = "shipName") var shipName: String = "default",
         @ColumnInfo var hullType: String,
+//        @ColumnInfo var techLevel: Int = 1,
         @ColumnInfo var laserCount: Int,
         @ColumnInfo var isIceMining: Boolean,
         @ColumnInfo var laserYieldVolume: Int,

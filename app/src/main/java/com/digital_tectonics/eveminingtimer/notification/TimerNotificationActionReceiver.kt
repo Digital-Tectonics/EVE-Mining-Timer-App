@@ -22,7 +22,7 @@ import com.digital_tectonics.eveminingtimer.util.NotificationUtil
 class TimerNotificationActionReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
-        Log.d(TAG, "Received")
+        Log.d(TAG, "onReceive: Intent: $intent")
         when (intent.action) {
             AppConstants.ACTION_STOP -> {
                 MiningTimerFragment.clearAlarm(context)

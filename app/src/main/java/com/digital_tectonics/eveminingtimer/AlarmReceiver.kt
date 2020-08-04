@@ -18,8 +18,8 @@ import android.util.Log
  */
 class AlarmReceiver : BroadcastReceiver() {
 
-    override fun onReceive(p0: Context?, p1: Intent?) {
-        Log.d(TAG, "onReceive")
+    override fun onReceive(context: Context?, intent: Intent?) {
+        Log.d(TAG, "onReceive: Intent: $intent")
     }
 
     companion object {

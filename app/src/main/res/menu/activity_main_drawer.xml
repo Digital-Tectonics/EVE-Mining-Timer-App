@@ -1,4 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?><!--
+ * Copyright (C) 2019 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+-->
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:tools="http://schemas.android.com/tools"
 	tools:showIn="navigation_view">
@@ -21,6 +26,10 @@
 			android:id="@+id/nav_efficiency_score"
 			android:icon="@drawable/ic_efficiency_24dp"
 			android:title="@string/action_efficiency" />
+		<item
+			android:id="@+id/nav_ice_timer"
+			android:icon="@drawable/ic_iceberg_24dp"
+			android:title="@string/action_ice_belt_timer" />
 		<item
 			android:id="@+id/nav_settings"
 			android:icon="@drawable/ic_settings"

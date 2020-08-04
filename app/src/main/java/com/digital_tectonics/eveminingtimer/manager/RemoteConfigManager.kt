@@ -146,21 +146,22 @@ object RemoteConfigManager {
     fun getWhatsNewData(): Pair<Int, List<String>> {
         val whatsNewObject = remoteConfigFirebase.getString(FirebaseKey.WHATS_NEW)
         Log.d(TAG, "Whats New: $whatsNewObject")
-        return if (whatsNewObject.isNotEmpty()) {
-            val info = JSONObject(whatsNewObject)
+        return if (whatsNewObject != null && whatsNewObject.isNotEmpty()) {
             val textCollection: MutableList<String> = mutableListOf()
             try {
+                val info = JSONObject(whatsNewObject)
                 val text = info.getJSONArray("text")
                 text?.let {
                     for (i in 0 until it.length()) {
-                        textCollection.add(1, it.getJSONObject(i).toString())
+                        textCollection.add(i, it.getString(i))
                     }
                 }
+                Pair(info.getInt("version"), textCollection)
             } catch (e: Exception) {
                 Log.d(TAG, "Still Text")
-                textCollection.add(0,"Bug Fixes")
+                textCollection.add(0, "Bug Fixes")
             }
-            Pair(info.getInt("version"), textCollection)
+            Pair(1, textCollection)
         } else {
             Pair(1, mutableListOf())
         }

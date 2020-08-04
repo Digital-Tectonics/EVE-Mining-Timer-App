@@ -22,5 +22,6 @@ class FirebaseKey {
         const val FEEDBACK_POLL_SHOWN = "isFeedBackPollShown"
         const val ADS_SHOWN = "areAdsShown"
         const val WHATS_NEW = "whatsNew"
+        const val ICE_BELT_TIMER_SHOWN = "isIceBeltTimerShown"
     }
 }

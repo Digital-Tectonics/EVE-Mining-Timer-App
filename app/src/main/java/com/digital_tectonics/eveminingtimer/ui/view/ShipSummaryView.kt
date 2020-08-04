@@ -11,6 +11,7 @@ import android.view.LayoutInflater
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.view.isVisible
 import androidx.navigation.findNavController
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.repo.ShipEntity
@@ -28,6 +29,7 @@ class ShipSummaryView : ConstraintLayout {
     }
     private lateinit var shipEntity: ShipEntity
     private val shipImage: ImageView
+    private val techLevelImage: ImageView
     private var labelShipName: TextView
     private var bookmarkButton: ImageView
 
@@ -36,6 +38,7 @@ class ShipSummaryView : ConstraintLayout {
                 editShipLister: OnClickListener?, sharedViewModel: SharedViewModel?) :
             super(context, null, 0) {
         val view = LayoutInflater.from(context).inflate(R.layout.view_ship_summary, this, true)
+        techLevelImage = view.findViewById(R.id.imageTechLevel)
         labelShipName = view.findViewById(R.id.tvShipName)
         shipImage = view.findViewById(R.id.imgShipCard)
 
@@ -43,6 +46,13 @@ class ShipSummaryView : ConstraintLayout {
         setViewData(shipEntity, selectShipListener, editShipLister, sharedViewModel)
     }
 
+    /**
+     * Set the Data displayed on the View
+     * @param shipEntity [ShipEntity] optional
+     * @param selectShipListener [OnClickListener] optional
+     * @param editShipLister [OnClickListener] optional
+     * @param sharedViewModel [SharedViewModel] optional
+     */
     fun setViewData(
             shipEntity: ShipEntity?,
             selectShipListener: OnClickListener?,
@@ -56,9 +66,17 @@ class ShipSummaryView : ConstraintLayout {
                 32880 -> shipImage.setImageResource(R.drawable.item_32880)
                 17478 -> shipImage.setImageResource(R.drawable.item_17478)
                 17476 -> shipImage.setImageResource(R.drawable.item_17476)
+                22546 -> shipImage.setImageResource(R.drawable.item_22546)
                 42244 -> shipImage.setImageResource(R.drawable.item_42244)
                 28606 -> shipImage.setImageResource(R.drawable.item_28606)
             }
+
+            if (shipEntity.itemId == 22546) {
+                techLevelImage.isVisible = true
+            }
+//            if (shipEntity.techLevel > 1) {
+//                techLevelImage.isVisible = true
+//            }
 
             if (selectShipListener != null) {
                 setOnClickListener(selectShipListener)
@@ -66,7 +84,7 @@ class ShipSummaryView : ConstraintLayout {
                 setOnClickListener {
                     // Select Ship ClickListener
                     sharedViewModel?.setShipData(context, this.shipEntity)
-                    sharedViewModel?.updateScreen(R.id.nav_timer)
+                    sharedViewModel?.updateScreenId(R.id.nav_timer)
                     AnalyticsUtil.sendEvent(AnalyticsUtil.DOCK, "Select", shipEntity.shipName)
                     findNavController().navigate(R.id.action_dock_fragment_to_mining_timing_fragment)
                 }
@@ -83,7 +101,7 @@ class ShipSummaryView : ConstraintLayout {
                 buttonEdit.setOnClickListener {
                     // Edit Ship ClickListener
                     sharedViewModel?.setShipData(ship = shipEntity)
-                    sharedViewModel?.updateScreen(R.id.nav_timer_setup)
+                    sharedViewModel?.updateScreenId(R.id.nav_timer_setup)
                     AnalyticsUtil.sendEvent(AnalyticsUtil.DOCK, "Edit", shipEntity.shipName)
                     findNavController().navigate(R.id.action_dock_fragment_to_mining_setup_fragment)
                 }

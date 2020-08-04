@@ -78,6 +78,20 @@ abstract class LocalShipDb : RoomDatabase() {
         ))
 
         shipDao.insert(ShipEntity(
+                itemId = 22546,
+                shipName = "Skiff",
+                hullType = "Skiff",
+//                techLevel = 2,
+                laserCount = 2,
+                isIceMining = true,
+                laserYieldVolume = 1000,
+                laserCycleTime = 60000,
+                cargoHoldVolume = 15000,
+                isDroneMining = false,
+                canDelete = false
+        ))
+
+        shipDao.insert(ShipEntity(
                 itemId = 42244,
                 shipName = "Porpoise",
                 hullType = "Porpoise",

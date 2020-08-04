@@ -1,4 +1,9 @@
-<resources>
+<resources><!--
+ * Copyright (C) 2018 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+-->
     <string name="app_name">EVE Mining Timer</string>
     <!-- Company Info -->
 	<string name="company_name" translatable="false">Digital Tectonics</string>
@@ -69,6 +74,7 @@
     <string name="action_setup">Setup</string>
     <string name="action_faq">FAQ</string>
 	<string name="action_market" translatable="false">Market</string>
+	<string name="action_ice_belt_timer" translatable="false">Ice Belt Timer</string>
     <string name="action_efficiency">Efficiency</string>
     <string name="action_settings">Settings</string>
 	<string name="action_donations">Donations</string>
@@ -114,6 +120,7 @@
 	<string name="mining_target_capacity_check_warning" translatable="false">Mining Target Capacity Check is OFF</string>
 	<string name="feedback_poll">Feedback Poll</string>
 	<string name="missing_something_text" translatable="false">Are we missing something, reach out to us via email or a playStore review</string>
+	<string name="no_ice_belt_timers_found" translatable="false">No Ice Belt Timers Found</string>
 
 	<!-- Dialog -->
 	<string name="dialog_ok">OK</string>
@@ -179,7 +186,9 @@
 	<string name="instruction_text_desc">Check if you want instructional text for countdown displayed.</string>
 
     <!-- ContentDescription -->
+	<string name="background_image" translatable="false">Background Image</string>
     <string name="mining_target_desc">Target for Mining Lasers or Drones</string>
+	<string name="add_ice_belt_timer" translatable="false">Add Ice Belt Timer</string>
 
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>

@@ -52,6 +52,7 @@ class FeedbackFragment: Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
         sharedViewModel = activity?.run {
             ViewModelProvider(this).get(SharedViewModel::class.java)
         } ?: throw Exception(AppConstants.INVALID_ACTIVITY)
@@ -68,14 +69,16 @@ class FeedbackFragment: Fragment() {
             rcvFeedbackList.visibility = View.VISIBLE
             val comingSoonText = view.findViewById<TextView>(R.id.tvUpcoming)
             comingSoonText.visibility = View.GONE
+        } else {
+            val missingSomethingText = view.findViewById<TextView>(R.id.tvMissingSomething)
+            missingSomethingText.visibility = View.GONE
         }
     }
 
-    private fun initFeedbackAdapter(list: List<FeedbackOption>) {
-        feedbackAdapter = FeedbackAdapter(list, WeakReference(this))
-        feedbackList.adapter = feedbackAdapter
-    }
-
+    /**
+     * Hide the Feedback Options
+     * @param option [String] default empty
+     */
     fun hideFeedbackOptions(option: String? = "") {
         if (::titleFeedbackList.isInitialized) {
             if (option != null && !option.isBlank()) {
@@ -89,6 +92,11 @@ class FeedbackFragment: Fragment() {
         sharedViewModel.hasGivenFeedback()
     }
 
+    private fun initFeedbackAdapter(list: List<FeedbackOption>) {
+        feedbackAdapter = FeedbackAdapter(list, WeakReference(this))
+        feedbackList.adapter = feedbackAdapter
+    }
+
     /**
      * This is for testing
      */
@@ -98,8 +106,8 @@ class FeedbackFragment: Fragment() {
 
 //        list.add(FeedbackOption("Link Ore Type"))
 //        list.add(FeedbackOption("Ore Market Data"))
-        list.add(FeedbackOption("Moon Mining Timer"))
         list.add(FeedbackOption("EVE News"))
+        list.add(FeedbackOption("Moon Mining Timer"))
         list.add(FeedbackOption("Add More Ships to Dock"))
         list.add(FeedbackOption("Record Mining Amount for Session"))
         list.add(FeedbackOption("More Languages Support"))

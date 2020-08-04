@@ -1,3 +1,9 @@
+/**
+ * Copyright (C) 2019 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+ */
 package com.digital_tectonics.eveminingtimer
 
 /**
@@ -12,10 +18,12 @@ class AppConstants {
         const val PACKAGE = "com.digital_tectonics.eveminingtimer"
         const val APP_STORE_URL = "https://play.google.com/store/apps/details?id=$PACKAGE"
         const val YOUTUBE_URL = "https://www.youtube.com/channel/UCe12XWN_kQ3v9eje-GJHYmQ"
+        const val GITHUB_URL = "https://github.com/Digital-Tectonics/EVE-Mining-Timer-App"
         const val MARKET_BASE_URL = "https://market.fuzzwork.co.uk/aggregates/"
 
         // Times
         const val ONE_SECOND: Long = 1000L
+        const val FIVE_MINUTES: Long = ONE_SECOND * 300
         const val ONE_HOUR: Long = ONE_SECOND * 3600
         const val TIME_INTERVAL: Long = ONE_SECOND
 

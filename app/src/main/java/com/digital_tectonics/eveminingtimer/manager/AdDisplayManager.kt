@@ -89,6 +89,8 @@ object AdDisplayManager {
 
     /**
      * Handles the display (visibility) of the main ad view
+     * @param willHide [Boolean]
+     * @param isShowingAds [Boolean]
      */
     fun handleMainBannerAdView(willHide : Boolean, isShowingAds: Boolean) {
         Log.d(TAG, "isShowingAds: $isShowingAds")
@@ -128,6 +130,14 @@ object AdDisplayManager {
             Log.d(TAG, "PROBLEM")
             bannerAdMobAdView.loadAd(requestAd())
         }
+    }
+
+    /**
+     * Toggle if the another Ad should be loaded
+     * @param willLoadNewAd [Boolean] default false
+     */
+    fun toggleLoadingAds(willLoadNewAd: Boolean = false) {
+
     }
 
     /**

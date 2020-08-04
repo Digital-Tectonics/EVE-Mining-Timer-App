@@ -1,3 +1,9 @@
+/**
+ * Copyright (C) 2019 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+ */
 package com.digital_tectonics.eveminingtimer.ui.view
 
 import android.content.Context
@@ -6,23 +12,16 @@ import android.graphics.Paint
 import android.graphics.RectF
 import android.util.AttributeSet
 import android.util.Log
+import android.util.TypedValue
 import android.view.View
 import com.digital_tectonics.eveminingtimer.R
-import android.util.TypedValue
 
 /**
  * CircleProgressView
  *
  * @author Daniel Randall on 2/12/19.
  */
-class CircleProgressView @JvmOverloads constructor(
-        context: Context,
-        attrs: AttributeSet? = null,
-        defStyleAttr: Int = 0
-) : View(context, attrs, defStyleAttr)  {
-    companion object {
-        private val TAG: String = CircleProgressView::class.java.simpleName
-    }
+class CircleProgressView : View {
     private var viewBounds = RectF()
     private var backgroundPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private var progressPaint = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -36,7 +35,13 @@ class CircleProgressView @JvmOverloads constructor(
     private var progressSections: Int = 3
     private val circleRotation: Float = 360f
 
-    init {
+    constructor(context: Context) : this(context, null)
+    constructor(context: Context, attrs: AttributeSet?) : this(context, attrs, 0)
+    constructor(
+            context: Context,
+            attrs: AttributeSet? = null,
+            defStyleAttr: Int = 0
+    ) : super(context, attrs, defStyleAttr) {
         val strokeWidth = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 28f, resources.displayMetrics)
         Log.d(TAG, "StrokeWidth: $strokeWidth")
         backgroundPaint.color = resources.getColor(R.color.light_gray)
@@ -64,7 +69,7 @@ class CircleProgressView @JvmOverloads constructor(
 //        // Restore View's state here
 //    }
 
-    override fun onDraw (canvas: Canvas) {
+    override fun onDraw(canvas: Canvas) {
 //        Log.d(TAG, "onDraw")
         viewBounds.set(backgroundPaint.strokeWidth, backgroundPaint.strokeWidth, width.toFloat() - backgroundPaint.strokeWidth, height.toFloat() - backgroundPaint.strokeWidth)
         canvas.drawArc(viewBounds, 270f, 360f, false, backgroundPaint)
@@ -77,42 +82,69 @@ class CircleProgressView @JvmOverloads constructor(
             canvas.drawArc(viewBounds, 270f, secondSweepAngle, false, progressSecondaryPaint)
         }
         canvas.save()
-        for(i in 1..progressSections) {
+        for (i in 1..progressSections) {
             canvas.drawLine(width / 2f - linePaint.strokeWidth / 2f, 8f, width / 2f - linePaint.strokeWidth / 2f, backgroundPaint.strokeWidth * 2f, linePaint)
             canvas.rotate(circleRotation / progressSections, width / 2f, height / 2f)
         }
         canvas.restore()
     }
 
-    fun getMaxValue() : Int {
+    /**
+     * @return [Int] max value of progress
+     */
+    fun getMaxValue(): Int {
         return maxValue.toInt()
     }
 
+    /**
+     * Set the maximum value for the progress that can be displayed
+     * @param value [Int]
+     */
     fun setMaxValue(value: Int) {
         maxValue = value.toFloat()
     }
 
+    /**
+     * Set maximum value for the progress that can be displayed
+     * @param value [Long]
+     */
     fun setMaxValue(value: Long) {
         maxValue = (value / 1000L).toFloat()
     }
 
+    /**
+     * Get the current Primary progress
+     * @return [Int]
+     */
     fun getProgress(): Int {
         return progress
     }
 
+    /**
+     * Set the Primary progress for display
+     * @param value [Int]
+     */
     fun setProgress(value: Int) {
         if (value > progress) {
             progress = value
             primeSweepAngle = (progress.toFloat() / maxValue) * circleRotation
             invalidate()
         }
-        Log.d(TAG, "progress: $progress")
+//        Log.d(TAG, "progress: $progress")
     }
 
+    /**
+     * Get the current Secondary progress
+     * @return [Int]
+     */
     fun getSecondaryProgress(): Int {
         return secondaryProgress
     }
 
+    /**
+     * Set the Secondary progress for display
+     * @param value [Int]
+     */
     fun setSecondaryProgress(value: Int) {
         if (value > secondaryProgress) {
             secondaryProgress = value
@@ -122,15 +154,34 @@ class CircleProgressView @JvmOverloads constructor(
         Log.d(TAG, "progress: $progress")
     }
 
-    fun setSections(count : Int) {
-        progressSections = if (count > 0) { count } else { 1 }
+    /**
+     * Set the number of displayed Sections
+     * @param count [Int] default is 1
+     */
+    fun setSections(count: Int) {
+        progressSections = if (count > 0) {
+            count
+        } else {
+            1
+        }
         invalidate()
     }
 
-    fun getSections() : Int {
-        return if (progressSections > 0) { progressSections } else { 1 }
+    /**
+     * Get the number of displayed Sections
+     * @return [Int] default is 1
+     */
+    fun getSections(): Int {
+        return if (progressSections > 0) {
+            progressSections
+        } else {
+            1
+        }
     }
 
+    /**
+     * Clears all progress, both Primary and Secondary
+     */
     fun softReset() {
         progress = 0
         primeSweepAngle = 0f
@@ -138,5 +189,23 @@ class CircleProgressView @JvmOverloads constructor(
         secondSweepAngle = 0f
         invalidate()
         Log.d(TAG, "reset")
+    }
+
+    /**
+     * To reduce value setting within the onDraw method
+     * TODO: Further testing as this is not working on the first draw of the view.
+     */
+    private fun reDraw() {
+        viewBounds.set(
+                backgroundPaint.strokeWidth,
+                backgroundPaint.strokeWidth,
+                width.toFloat() - backgroundPaint.strokeWidth,
+                height.toFloat() - backgroundPaint.strokeWidth
+        )
+        invalidate()
+    }
+
+    companion object {
+        private val TAG: String = CircleProgressView::class.java.simpleName
     }
 }

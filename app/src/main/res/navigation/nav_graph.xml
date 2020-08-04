@@ -43,6 +43,11 @@
 	</fragment>
 
 	<fragment
+		android:id="@+id/ice_belt_timer_fragment"
+		android:name="com.digital_tectonics.eveminingtimer.ui.IceBeltTimerFragment"
+		tools:layout="@layout/fragment_ice_belt_timer"></fragment>
+
+	<fragment
 		android:id="@+id/mining_efficiency_fragment"
 		android:name="com.digital_tectonics.eveminingtimer.ui.EfficiencyFragment"
 		android:label="@string/action_efficiency"
