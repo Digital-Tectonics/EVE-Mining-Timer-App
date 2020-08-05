@@ -96,11 +96,7 @@
 		<!-- Register the Alarm Receiver -->
 		<receiver
 			android:name=".AlarmReceiver"
-			android:enabled="true">
-			<intent-filter>
-				<action android:name="com.digital_tectonics.eveminingtimer" />
-			</intent-filter>
-		</receiver>
+			android:enabled="true" />
 		<receiver
 			android:name="notification.TimerNotificationActionReceiver"
 			android:enabled="true" />

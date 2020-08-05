@@ -12,7 +12,6 @@ import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Bundle
 import android.os.CountDownTimer
-import android.preference.PreferenceManager
 import android.util.Log
 import android.view.MenuItem
 import android.view.View
@@ -84,7 +83,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         nav_view.menu.getItem(highlightOnStartMenuIndex).isChecked = true
         nav_view.getHeaderView(0).setOnClickListener { _ ->
             CompanyDataManager.emailCompany(this@MainActivity)
-            AnalyticsUtil.sendEvent("Email", "NaV Header", "Tapped")
+            AnalyticsUtil.sendEvent("Email", "Nav Header", "Tapped")
         }
 
         // TODO: Include AdMob into AdDisplayManager
@@ -291,9 +290,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     override fun onDestroy() {
         super.onDestroy()
         Log.d(TAG, "onDestroy")
-        val editor = PreferenceManager.getDefaultSharedPreferences(this).edit()
-        editor.putBoolean(AppConstants.ADS_SHOWN, true)
-        editor.apply()
+        PrefUtil.setAdDisplayState(this,true)
     }
 
     override fun onBackPressed() {

@@ -43,10 +43,10 @@
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:adjustViewBounds="true"
-		android:minHeight="56dp"
-		android:scaleType="fitStart"
+		android:minHeight="64dp"
 		android:src="@drawable/ic_t2_corner"
 		android:visibility="gone"
+		android:importantForAccessibility="no"
 		app:layout_constraintStart_toStartOf="parent"
 		app:layout_constraintTop_toTopOf="parent"
 		tools:visibility="visible" />

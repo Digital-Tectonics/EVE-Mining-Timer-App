@@ -11,6 +11,7 @@ import android.content.Context
 import android.content.Intent
 import android.util.Log
 import com.digital_tectonics.eveminingtimer.AppConstants
+import com.digital_tectonics.eveminingtimer.manager.SystemAlarmManager
 import com.digital_tectonics.eveminingtimer.ui.MiningTimerFragment
 import com.digital_tectonics.eveminingtimer.util.NotificationUtil
 
@@ -25,7 +26,7 @@ class TimerNotificationActionReceiver : BroadcastReceiver() {
         Log.d(TAG, "onReceive: Intent: $intent")
         when (intent.action) {
             AppConstants.ACTION_STOP -> {
-                MiningTimerFragment.clearAlarm(context)
+                SystemAlarmManager.clearAlarm(context)
                 MiningTimerFragment.isTimerRunning = false
                 NotificationUtil.hideTimerNotification(context)
             }

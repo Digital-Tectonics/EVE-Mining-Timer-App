@@ -10,10 +10,10 @@
 		<item name="android:layout_gravity">center_vertical</item>
 		<item name="android:background">?android:selectableItemBackground</item>
 		<item name="android:clickable">true</item>
-		<item name="android:drawablePadding">@dimen/dimen_common</item>
+		<item name="android:drawablePadding">@dimen/card_common</item>
 		<item name="android:drawableTint">@color/gray</item>
 		<item name="android:gravity">center_vertical</item>
-		<item name="android:padding">@dimen/dimen_common</item>
+		<item name="android:padding">@dimen/card_common</item>
 		<item name="android:textStyle">italic</item>
 		<item name="android:focusable">true</item>
 	</style>
