@@ -173,7 +173,7 @@ class PrefUtil {
          * @param context [Context]
          * @param areAdsToBeShown [Boolean]
          */
-        fun setAdDisplayState(context: Context, areAdsToBeShown : Boolean) {
+        fun setAdDisplayState(context: Context, areAdsToBeShown: Boolean) {
             getSharedPreferencesEditor(context)
                     ?.putBoolean(AppConstants.ADS_SHOWN, areAdsToBeShown)?.apply()
         }

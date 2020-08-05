@@ -7,9 +7,10 @@
 package com.digital_tectonics.eveminingtimer.ui
 
 import android.annotation.SuppressLint
-import android.app.AlarmManager
-import android.app.PendingIntent
-import android.content.*
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.DialogInterface
+import android.content.IntentFilter
 import android.media.Ringtone
 import android.os.Build
 import android.os.Bundle
@@ -28,9 +29,9 @@ import com.digital_tectonics.eveminingtimer.AppConstants
 import com.digital_tectonics.eveminingtimer.MainActivity
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.dialog.DialogUtil
+import com.digital_tectonics.eveminingtimer.manager.SystemAlarmManager
 import com.digital_tectonics.eveminingtimer.model.MiningTarget
 import com.digital_tectonics.eveminingtimer.model.ShipData
-import com.digital_tectonics.eveminingtimer.notification.TimerExpiredReceiver
 import com.digital_tectonics.eveminingtimer.notification.TimerNotificationActionReceiver
 import com.digital_tectonics.eveminingtimer.ui.view.CargoHoldManagementView
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
@@ -43,7 +44,6 @@ import kotlinx.android.synthetic.main.fragment_mining_timer.*
 import kotlinx.android.synthetic.main.mining_drone_info.view.*
 import kotlinx.android.synthetic.main.mining_target_info.view.*
 import kotlinx.android.synthetic.main.view_timer.*
-import java.util.*
 
 /**
  * MiningTimerFragment
@@ -59,8 +59,7 @@ class MiningTimerFragment : Fragment() {
         var isTimerRunning: Boolean = false
 
         private const val CURRENT_MINING_CYCLE_TIME = "CURRENT_MINING_CYCLE_TIME"
-        private const val NOTIFICATION = "Notification"
-        private const val ALARM = "Alarm"
+
         private const val timerBufferAmount: Long = 5000L // Amount of Time to alarm after timer should have completed
         private var defaultTextColor: Int = 0
         private var alertTextColor: Int = 0
@@ -70,47 +69,6 @@ class MiningTimerFragment : Fragment() {
         private var miningLaserCycleTime: Long = 40900
         private var individualMiningCycleYield: Int = 0
         private var currentCargoHoldUsage: Int = 0
-
-        val nowSeconds: Long get() = Calendar.getInstance().timeInMillis / AppConstants.ONE_SECOND
-
-        /**
-         * Set an Alarm and send a Notification with the information
-         *
-         * @return [Long] wakeupTime
-         */
-        fun setAlarm(appContext: Context, nowTime: Long, secondsRemaining: Long): Long {
-            AnalyticsUtil.sendEvent(NOTIFICATION, ALARM, "Set")
-            val wakeupTime = (nowTime + secondsRemaining) * AppConstants.ONE_SECOND
-            val alarmManager = appContext.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-            val intent = Intent(appContext, TimerExpiredReceiver::class.java)
-            val pendingIntent = PendingIntent.getBroadcast(
-                    appContext,
-                    0,
-                    intent,
-                    PendingIntent. FLAG_UPDATE_CURRENT
-            )
-
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
-                alarmManager.setExact(AlarmManager.RTC_WAKEUP, wakeupTime, pendingIntent)
-            } else {
-                alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, wakeupTime, pendingIntent)
-            }
-            return wakeupTime
-        }
-
-        /**
-         * Clears any Alarm
-         * @param context [Context]
-         */
-        fun clearAlarm(context: Context) {
-            AnalyticsUtil.sendEvent(NOTIFICATION, ALARM, "Clear")
-            val intent = Intent(context, TimerExpiredReceiver::class.java)
-            val pendingIntent = PendingIntent.getBroadcast(context, 0, intent, 0)
-            val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-            if (pendingIntent != null) {
-                alarmManager.cancel(pendingIntent)
-            }
-        }
     }
 
 //    private val viewModelFactory: ViewModelProvider.Factory = ViewModelProvider.Factory
@@ -302,7 +260,7 @@ class MiningTimerFragment : Fragment() {
         }
         //TODO: remove background timer, hide notification
         context?.let {
-            clearAlarm(it)
+            SystemAlarmManager.clearAlarm(it)
             NotificationUtil.hideTimerNotification(it)
         }
         tvHoldPercentage.text = getString(R.string.d_percent, calculateHoldPercentage())
@@ -325,13 +283,17 @@ class MiningTimerFragment : Fragment() {
             Log.d(TAG, "Timer Running")
             timerCountDown.cancel()
             //TODO: start background timer and show notification
-            context?.let { currentContext: Context ->
-                val wakeUpTime = currentContext.applicationContext?.let {
-                    setAlarm(it, nowSeconds, secondsRemaining)
+            activity?.let { activityContext: Context ->
+                val wakeUpTime = activityContext.applicationContext?.let {
+                    SystemAlarmManager.setAlarm(
+                            it,
+                            SystemAlarmManager.getNowSeconds(),
+                            secondsRemaining
+                    )
                 }
                 wakeUpTime?.let { time ->
                     NotificationUtil.showTimerRunning(
-                            currentContext.applicationContext,
+                            activityContext,
                             time
                     )
                 }
@@ -350,7 +312,7 @@ class MiningTimerFragment : Fragment() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val broadcastReceiver: BroadcastReceiver = TimerNotificationActionReceiver()
             val filter = IntentFilter().apply {
-                addAction("com.digital_tectonics.eveminingtimer")
+                addAction(AppConstants.PACKAGE)
             }
             context?.let {
                 LocalBroadcastManager.getInstance(it).registerReceiver(broadcastReceiver, filter)

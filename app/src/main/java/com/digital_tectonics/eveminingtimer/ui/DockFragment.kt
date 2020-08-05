@@ -26,6 +26,7 @@ import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.lang.ref.WeakReference
 
@@ -108,6 +109,11 @@ class DockFragment : Fragment() {
         if (::localShipDb.isInitialized) {
             // Start a coroutine
             lifecycleScope.launch {
+                // As localShipDb.populateDB() can be a bit slow on first populate
+                while (localShipDb.shipDao().getShipEntityCount() < 1) {
+                    delay(AppConstants.ONE_SECOND)
+                }
+
                 initShipsAdapter(localShipDb.shipDao().getShipsInOrderOfBookmarks())
             }
         }

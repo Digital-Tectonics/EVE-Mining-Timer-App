@@ -1,3 +1,9 @@
+/**
+ * Copyright (C) 2019 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+ */
 package com.digital_tectonics.eveminingtimer.notification
 
 import android.content.BroadcastReceiver
@@ -11,7 +17,9 @@ import android.util.Log
  * @author Daniel Randall on 5/10/2019
  */
 class TimerExpiredReceiver : BroadcastReceiver() {
-    private val TAG: String = TimerExpiredReceiver::class.java.simpleName
+    companion object {
+        val TAG: String = TimerExpiredReceiver::class.java.simpleName
+    }
 
     override fun onReceive(context: Context?, intent: Intent?) {
         Log.d(TAG, "Received")

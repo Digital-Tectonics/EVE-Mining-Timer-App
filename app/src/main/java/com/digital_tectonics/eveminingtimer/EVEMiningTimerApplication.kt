@@ -65,10 +65,6 @@ class EVEMiningTimerApplication : Application() {
 
         PrefUtil.setUserAppUses(applicationContext)
 
-        NotificationUtil.createNotificationChannel(this,
-                NotificationManagerCompat.IMPORTANCE_DEFAULT, false,
-                getString(R.string.app_name), "App notification channel.")
-
         // Setup Database
         applicationScope.launch {
             val localShipDb = LocalShipDb.getDatabase(applicationContext, this)
@@ -77,6 +73,10 @@ class EVEMiningTimerApplication : Application() {
                 AnalyticsUtil.sendEvent("DatabasePopulated")
             }
         }
+
+        NotificationUtil.createNotificationChannel(this,
+                NotificationManagerCompat.IMPORTANCE_DEFAULT, false,
+                getString(R.string.app_name), "App notification channel.")
     }
 
     /**
