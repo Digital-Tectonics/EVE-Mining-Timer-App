@@ -5,4 +5,5 @@
 	<color name="gray">@android:color/darker_gray</color>
 	<color name="gray_light">#d4d4d4</color>
 	<color name="gray_very_light">#E0E0E0</color>
+	<color name="divider_background">#EEEEEE</color>
 </resources>

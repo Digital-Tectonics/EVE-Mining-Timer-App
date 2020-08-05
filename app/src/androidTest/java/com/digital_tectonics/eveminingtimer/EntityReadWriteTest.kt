@@ -10,7 +10,7 @@ import android.util.Log
 import androidx.room.Room
 import androidx.test.InstrumentationRegistry
 import androidx.test.espresso.matcher.ViewMatchers.assertThat
-import androidx.test.runner.AndroidJUnit4
+import androidx.test.internal.runner.junit4.AndroidJUnit4ClassRunner
 import com.digital_tectonics.eveminingtimer.repo.LocalShipDb
 import com.digital_tectonics.eveminingtimer.repo.ShipEntity
 import com.digital_tectonics.eveminingtimer.repo.ShipsDao
@@ -27,7 +27,7 @@ import java.io.IOException
  *
  * @author Daniel Randall on 3/7/2020
  */
-@RunWith(AndroidJUnit4::class)
+@RunWith(AndroidJUnit4ClassRunner::class)
 class EntityReadWriteTest {
     private lateinit var shipsDao: ShipsDao
     private lateinit var db: LocalShipDb

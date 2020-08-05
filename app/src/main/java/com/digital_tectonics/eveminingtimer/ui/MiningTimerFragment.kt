@@ -53,6 +53,9 @@ import java.util.*
 class MiningTimerFragment : Fragment() {
     companion object {
         val TAG: String = MiningTimerFragment::class.java.simpleName
+
+        val TITLE: Int? = R.string.action_timer
+
         var isTimerRunning: Boolean = false
 
         private const val CURRENT_MINING_CYCLE_TIME = "CURRENT_MINING_CYCLE_TIME"
@@ -148,10 +151,8 @@ class MiningTimerFragment : Fragment() {
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+        (activity as? MainActivity)?.setNavBarTitle(TITLE)
         val view = inflater.inflate(R.layout.fragment_mining_timer, container, false)
-        if (activity is MainActivity) {
-            (activity as MainActivity).setNavBarTitle(R.string.action_timer)
-        }
         defaultTextColor = resources.getColor(R.color.white)
         alertTextColor = resources.getColor(R.color.red)
 

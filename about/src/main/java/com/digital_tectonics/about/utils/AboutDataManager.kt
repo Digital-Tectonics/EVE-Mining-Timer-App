@@ -30,6 +30,7 @@ object AboutDataManager {
     var version: String = ONE
     var urlPlayStore: String = ""
     var urlYouTube: String = ""
+    var urlGitHub: String = ""
 
     lateinit var intentPrivacyPolicy: Intent
     lateinit var intentEmail: Intent
@@ -47,8 +48,9 @@ object AboutDataManager {
             companyName: String,
             urlCompany: String,
             version: String = ONE,
-            urlMarketing: String,
+            urlMarketing: String = "",
             urlYouTube: String = "",
+            urlGitHub: String = "",
             privacyPolicyIntent: Intent,
             emailIntent: Intent,
             analytics: FirebaseAnalytics?
@@ -59,6 +61,7 @@ object AboutDataManager {
         this.version = version
         this.urlPlayStore = urlMarketing
         this.urlYouTube = urlYouTube
+        this.urlGitHub = urlGitHub
 
         this.intentPrivacyPolicy = privacyPolicyIntent
         this.intentEmail = emailIntent

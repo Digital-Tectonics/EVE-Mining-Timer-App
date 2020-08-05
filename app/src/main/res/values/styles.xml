@@ -102,12 +102,15 @@
 		<item name="android:textColor">@color/light_gray</item>
 	</style>
 
-	<style name="GreenLargeBoldText" >
+	<style name="StandardLargeBoldText" >
 		<item name="android:textAlignment">center</item>
 		<item name="android:textAppearance">@style/TextAppearance.AppCompat.Medium.Inverse</item>
-		<item name="android:textColor">@color/darker_green</item>
-		<item name="android:textSize">24sp</item>
+		<item name="android:textSize">@dimen/instruction_font_size</item>
 		<item name="android:textStyle">bold</item>
+	</style>
+
+	<style name="GreenLargeBoldText" parent="StandardLargeBoldText">
+		<item name="android:textColor">@color/darker_green</item>
 	</style>
 
 	<style name="CheckBoxStyle">

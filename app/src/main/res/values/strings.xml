@@ -187,6 +187,7 @@
 
     <!-- ContentDescription -->
 	<string name="background_image" translatable="false">Background Image</string>
+	<string name="ad_view" translatable="false">Ad view</string>
     <string name="mining_target_desc">Target for Mining Lasers or Drones</string>
 	<string name="add_ice_belt_timer" translatable="false">Add Ice Belt Timer</string>
 

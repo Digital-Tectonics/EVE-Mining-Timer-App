@@ -9,6 +9,7 @@ package com.digital_tectonics.about.ui
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -54,12 +55,14 @@ class AboutFragment : Fragment(), View.OnClickListener {
         val tvCardAboutShop = view.findViewById<TextView>(R.id.tvCardAboutShop)
         val tvCardAboutEmail = view.findViewById<TextView>(R.id.tvCardAboutEmail)
         val tvCardAboutYouTube = view.findViewById<TextView>(R.id.tvCardAboutYouTube)
+        val tvCardGitHubLink = view.findViewById<TextView>(R.id.tvCardGitHubLink)
         val tvCardAboutWebsite = view.findViewById<TextView>(R.id.tvCardAboutWebsite)
         val tvCardAboutPrivacyPolicy = view.findViewById<TextView>(R.id.tvCardAboutPrivacyPolicy)
         val tvCardAboutSourceLicenses = view.findViewById<TextView>(R.id.tvCardAboutSourceLicenses)
         tvCardAboutShop.setOnClickListener(this)
         tvCardAboutEmail.setOnClickListener(this)
         tvCardAboutYouTube.setOnClickListener(this)
+        tvCardGitHubLink.setOnClickListener(this)
         tvCardAboutWebsite.setOnClickListener(this)
         tvCardAboutPrivacyPolicy.setOnClickListener(this)
         tvCardAboutSourceLicenses.setOnClickListener(this)
@@ -106,6 +109,12 @@ class AboutFragment : Fragment(), View.OnClickListener {
 
             R.id.tvCardAboutYouTube -> {
                 selectedIntent.data = Uri.parse(AboutDataManager.urlYouTube)
+                selectedIntent.action = Intent.ACTION_VIEW
+            }
+
+            R.id.tvCardGitHubLink -> {
+                Log.d(TAG, "URL: ${AboutDataManager.urlGitHub}")
+                selectedIntent.data = Uri.parse(AboutDataManager.urlGitHub)
                 selectedIntent.action = Intent.ACTION_VIEW
             }
 

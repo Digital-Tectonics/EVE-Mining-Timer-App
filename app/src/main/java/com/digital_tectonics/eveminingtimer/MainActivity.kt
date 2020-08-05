@@ -233,6 +233,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                 getDrawable(R.mipmap.ic_launcher_round), getString(R.string.company_name),
                                 getString(R.string.company_website), PrefUtil.getVersionName(this) ,
                                 AppConstants.APP_STORE_URL, AppConstants.YOUTUBE_URL,
+                                AppConstants.GITHUB_URL,
                                 Intent(applicationContext, WebActivity::class.java),
                                 CompanyDataManager.emailCompanyIntent(applicationContext),
                                 AnalyticsUtil.getAnalyticsInstance()
