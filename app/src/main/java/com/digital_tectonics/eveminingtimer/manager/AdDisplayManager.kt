@@ -7,8 +7,10 @@
 package com.digital_tectonics.eveminingtimer.manager
 
 import android.app.Activity
+import android.os.CountDownTimer
 import android.util.Log
 import android.view.View
+import com.digital_tectonics.eveminingtimer.AppConstants
 import com.digital_tectonics.eveminingtimer.manager.AdErrorCodeType.Companion.from
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil.Companion.sendEvent
 import com.google.android.gms.ads.AdListener
@@ -27,6 +29,9 @@ object AdDisplayManager {
     const val APPLOVIN_AD = "AppLovinAd"
     const val BANNER_HEIGHT_PHONE = 50
     const val BANNER_HEIGHT_TABLET = 90
+
+    private lateinit var timerCountDown: CountDownTimer
+    private var isTimerRunning: Boolean = false
 
     private lateinit var mainAdView: View
     private lateinit var bannerAdMobAdView: AdView
@@ -57,6 +62,7 @@ object AdDisplayManager {
     /**
      * Find each AdView and setup them up
      * @param adView [View]
+     * @param willLoadAd [Boolean] default true
      */
     fun setAdViews(adView: View?, willLoadAd: Boolean = true) {
         when (adView) {
@@ -66,6 +72,10 @@ object AdDisplayManager {
                     adRequest = it
                 }
                 setAdMobAdListener()
+
+                if (willLoadAd) {
+                    loadAd()
+                }
             }
 //            is AppLovinAdView -> {
 //                // AppLovin doesn't have a testing only setup
@@ -101,8 +111,12 @@ object AdDisplayManager {
 //                if (isViewRequestAdsShown && hasAdToShow) {
                 if (isViewRequestAdsShown) {
                     mainAdView.visibility = View.VISIBLE
+                    if (!isTimerRunning) {
+                        loadAd()
+                    }
                 } else {
                     mainAdView.visibility = View.GONE
+                    cancelAdLoadTimer()
                 }
                 Log.d(TAG, "Ads to be Shown: $isViewRequestAdsShown")
 //                AdMobManager.getInstance().toggleShowingAds(isViewRequestAdsShown)
@@ -110,6 +124,7 @@ object AdDisplayManager {
                 isViewRequestAdsShown = isShowingAds
                 AdMobManager.getInstance().toggleShowingAds(false)
                 mainAdView.visibility = View.GONE
+                cancelAdLoadTimer()
             }
         } else {
             Log.d(TAG, "mainAdView not set")
@@ -126,6 +141,7 @@ object AdDisplayManager {
         if (::adRequest.isInitialized) {
             bannerAdMobAdView.loadAd(adRequest)
 //        appLovinMainAdView.loadNextAd()
+            startAdTimer()
         } else {
             Log.d(TAG, "PROBLEM")
             bannerAdMobAdView.loadAd(requestAd())
@@ -138,6 +154,32 @@ object AdDisplayManager {
      */
     fun toggleLoadingAds(willLoadNewAd: Boolean = false) {
 
+    }
+
+    /**
+     *
+     */
+    fun startAdTimer() {
+        timerCountDown = object : CountDownTimer(AppConstants.AD_INTERVAL, AppConstants.TIME_INTERVAL) {
+            override fun onFinish() = onAdTimerFinished()
+
+            override fun onTick(millisUntilFinished: Long) {
+                if (!isTimerRunning) {
+                    this.cancel()
+                    Log.d(TAG, "Cancelled")
+                }
+            }
+        }.start()
+        isTimerRunning = true
+    }
+
+    /**
+     * Cancel the Timer for Ad Loading
+     */
+    fun cancelAdLoadTimer() {
+        if (::timerCountDown.isInitialized) {
+            timerCountDown.cancel()
+        }
     }
 
     /**
@@ -271,5 +313,13 @@ object AdDisplayManager {
                 requestAd()
             }
         }
+    }
+
+    private fun onAdTimerFinished() {
+        timerCountDown.cancel()
+        Log.d(TAG, "Ad Switched out")
+        // TODO: Make RC'ed
+        loadAd()
+        startAdTimer()
     }
 }

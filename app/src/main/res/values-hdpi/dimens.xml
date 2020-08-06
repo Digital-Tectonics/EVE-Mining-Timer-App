@@ -14,5 +14,8 @@
 	<dimen name="dimen_common_small">4dp</dimen>
 	<dimen name="dimen_common_very_small">2dp</dimen>
 
+	<dimen name="t2_badge_minimum_size">42dp</dimen>
+
+	<!-- Font Sizes -->
 	<dimen name="instruction_font_size">20sp</dimen>
 </resources>

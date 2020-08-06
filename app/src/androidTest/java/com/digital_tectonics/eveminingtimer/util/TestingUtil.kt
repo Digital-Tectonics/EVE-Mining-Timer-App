@@ -6,6 +6,7 @@
  */
 package com.digital_tectonics.eveminingtimer.util
 
+import android.util.Log
 import android.view.View
 import android.view.ViewGroup
 import org.hamcrest.Description
@@ -33,11 +34,11 @@ class TestingUtil {
 
             return object : TypeSafeMatcher<View>() {
                 override fun describeTo(description: Description) {
-                    description.appendText("Child at position $position in parent ")
+                    description.appendText(" Child at position $position in parent")
                     parentMatcher.describeTo(description)
                 }
 
-                public override fun matchesSafely(view: View): Boolean {
+                override fun matchesSafely(view: View): Boolean {
                     val parent = view.parent
                     return parent is ViewGroup && parentMatcher.matches(parent)
                             && view == parent.getChildAt(position)
@@ -64,10 +65,10 @@ class TestingUtil {
          * @param nestedPosition [Int]
          */
         fun nestedChildAtPosition(
-                    parentMatcher: Matcher<View>,
-                    topPosition: Int,
-                    nestedPosition: Int
-            ): Matcher<View> {
+                parentMatcher: Matcher<View>,
+                topPosition: Int,
+                nestedPosition: Int
+        ): Matcher<View> {
 
             return childAtPosition(
                     childAtPosition(
@@ -76,6 +77,60 @@ class TestingUtil {
                     ),
                     nestedPosition
             )
+        }
+
+        /**
+         * Get the count of child views within the parent
+         * @param parentMatcher [Matcher<View>]
+         * @param childViewClass [Class<T>]
+         * @return [Int]
+         */
+        fun <T> getCountOfChildOfType(parentMatcher: Matcher<View>, childViewClass: Class<T>): Int {
+            val viewSetup = object : TypeSafeMatcher<View>() {
+                var childViewCount = 0
+                override fun describeTo(description: Description) {
+                    description.appendText(" parent Found")
+                    parentMatcher.describeTo(description)
+                }
+
+                public override fun matchesSafely(view: View): Boolean {
+                    val parent = view.parent
+                    Log.d("TEST", "Parent: ${parent.javaClass}, View: ${view.javaClass}")
+                    return if (parent is ViewGroup && parentMatcher.matches(parent)
+                            && view.javaClass == childViewClass) {
+                        this.childViewCount = parent.childCount
+                        true
+                    } else {
+                        false
+                    }
+                }
+            }
+            Log.d("TEST", "Count: ${viewSetup.childViewCount}")
+            return viewSetup.childViewCount
+        }
+
+
+        fun getCountOfChildOfView(parentMatcher: Matcher<View>): Int {
+            val viewSetup = object : TypeSafeMatcher<View>() {
+                var childViewCount = 0
+                override fun describeTo(description: Description) {
+                    description.appendText(" parent Found")
+                    parentMatcher.describeTo(description)
+                }
+
+                override fun matchesSafely(view: View): Boolean {
+                    val parent = view.parent
+                    Log.d("TEST", "Parent: ${parent.javaClass}, View: ${view.javaClass}")
+                    return if (parent is ViewGroup && parentMatcher.matches(parent)) {
+                        this.childViewCount = parent.childCount
+                        true
+                    } else {
+                        false
+                    }
+                }
+            }
+            Log.d("TEST", "Count: ${viewSetup.childViewCount}")
+            return viewSetup.childViewCount
         }
     }
 }

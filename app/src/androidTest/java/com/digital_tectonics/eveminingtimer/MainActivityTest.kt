@@ -6,8 +6,6 @@
  */
 package com.digital_tectonics.eveminingtimer
 
-import android.content.SharedPreferences
-import android.preference.PreferenceManager
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.action.ViewActions.click
 import androidx.test.espresso.action.ViewActions.scrollTo
@@ -17,6 +15,7 @@ import androidx.test.filters.LargeTest
 import androidx.test.internal.runner.junit4.AndroidJUnit4ClassRunner
 import androidx.test.platform.app.InstrumentationRegistry.getInstrumentation
 import androidx.test.rule.ActivityTestRule
+import com.digital_tectonics.eveminingtimer.action.DockFragmentUIActions
 import com.digital_tectonics.eveminingtimer.action.MainActivityUIActions
 import com.digital_tectonics.eveminingtimer.action.MiningSetupFragmentUIAction
 import com.digital_tectonics.eveminingtimer.ui.DockFragment
@@ -39,13 +38,12 @@ import org.junit.runner.RunWith
 @LargeTest
 @RunWith(AndroidJUnit4ClassRunner::class)
 class MainActivityTest {
-    private lateinit var sharedPreferences: SharedPreferences
 
     @Before
     fun beforeTests() {
-        sharedPreferences = PreferenceManager.getDefaultSharedPreferences(getInstrumentation().targetContext)
+        val context = getInstrumentation().targetContext
         // Clear the Ship Data
-        PrefUtil.setShipData(getInstrumentation().targetContext, null)
+        PrefUtil.setShipData(context, null)
     }
 
     @Rule
@@ -57,9 +55,23 @@ class MainActivityTest {
      */
     @Test
     fun firstTimeAppStartup() {
+//        runBlocking {
+//            val localShipDb = LocalShipDb.getDatabase(
+//                    getInstrumentation().targetContext,
+//                    this
+//            )
+//            localShipDb.shipDao().deleteAll()
+//            localShipDb.populateDB()
+//        }
         val firstTitleId = DockFragment.TITLE ?: 0
         val toolbarTitleLabel = MainActivityUIActions.getToolbarTitleLabel()
         toolbarTitleLabel.check(matches(withText(firstTitleId)))
+        val shipsDisplayed = DockFragmentUIActions.getShipsDisplayedCount()
+        // TODO: Compare the number of Ships displayed
+//        if (EVEMiningTimerApplication.SHIP_ENTITY_DEFAULT_COUNT != shipsDisplayed) {
+//            fail("Required: ${EVEMiningTimerApplication.SHIP_ENTITY_DEFAULT_COUNT}, Found: $shipsDisplayed");
+//        }
+//        DockFragmentUIActions.compare()
     }
 
     @Test
@@ -94,7 +106,7 @@ class MainActivityTest {
 
     @Test
     fun mainActivityTest() {
-        if ((sharedPreferences.getString(PrefUtil.STORED_SHIP, "") ?: "").isEmpty()) {
+        if (PrefUtil.getStoredShips(getInstrumentation().targetContext).isNullOrEmpty()) {
             val textView = onView(
                     allOf(withId(R.id.tvTitle), withText(SETUP_TEXT),
                             TestingUtil.childAtPosition(

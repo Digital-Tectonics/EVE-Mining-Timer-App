@@ -28,6 +28,8 @@ import kotlinx.coroutines.launch
 class EVEMiningTimerApplication : Application() {
     companion object {
         private val TAG: String = EVEMiningTimerApplication::class.java.simpleName
+
+        const val SHIP_ENTITY_DEFAULT_COUNT: Int = 6
     }
 
     private val applicationScope = CoroutineScope(Dispatchers.Main)
@@ -68,7 +70,7 @@ class EVEMiningTimerApplication : Application() {
         // Setup Database
         applicationScope.launch {
             val localShipDb = LocalShipDb.getDatabase(applicationContext, this)
-            if (localShipDb.shipDao().getShipEntityCount() < 6) {
+            if (localShipDb.shipDao().getShipEntityCount() < SHIP_ENTITY_DEFAULT_COUNT) {
                 localShipDb.populateDB()
                 AnalyticsUtil.sendEvent("DatabasePopulated")
             }
@@ -79,15 +81,15 @@ class EVEMiningTimerApplication : Application() {
                 getString(R.string.app_name), "App notification channel.")
     }
 
+    override fun onTerminate() {
+        AnalyticsUtil.sendEvent("App Terminated")
+        super.onTerminate()
+    }
+
     /**
      * @return if true the device is a table
      */
     fun isTablet(): Boolean {
         return resources.getBoolean(R.bool.isTablet)
-    }
-
-    override fun onTerminate() {
-        AnalyticsUtil.sendEvent("App Terminated")
-        super.onTerminate()
     }
 }

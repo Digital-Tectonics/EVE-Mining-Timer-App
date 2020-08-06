@@ -11,7 +11,6 @@ import android.media.Ringtone
 import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Bundle
-import android.os.CountDownTimer
 import android.util.Log
 import android.view.MenuItem
 import android.view.View
@@ -30,7 +29,6 @@ import com.digital_tectonics.eveminingtimer.manager.AdMobManager
 import com.digital_tectonics.eveminingtimer.manager.CompanyDataManager
 import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
 import com.digital_tectonics.eveminingtimer.remote_config.FirebaseKey
-import com.digital_tectonics.eveminingtimer.ui.DockFragment
 import com.digital_tectonics.eveminingtimer.ui.MiningTimerFragment
 import com.digital_tectonics.eveminingtimer.ui.SupportFragment
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
@@ -58,8 +56,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     private lateinit var navController: NavController
     private var isShowingAds: Boolean = true
 
-    private lateinit var timerCountDown: CountDownTimer
-    private var isTimerRunning: Boolean = false
     private lateinit var ringTone: Ringtone
     private var highlightOnStartMenuIndex: Int = 1
     private var currentlySelectedMenuItemId: Int = 0
@@ -88,11 +84,9 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
         // TODO: Include AdMob into AdDisplayManager
         if (AdDisplayManager.setMainBannerAdView(mainAdView)) {
-            AdDisplayManager.setAdViews(adMobAdView)
+            AdDisplayManager.setAdViews(adMobAdView, false)
 
-            AdDisplayManager.loadAd()
 //            AdMobManager.getInstance().loadAdToView(adMobAdView)
-            startAdTimer()
         }
         // request RewardAd
         AdMobManager.getInstance().requestRewardAd(this@MainActivity)
@@ -106,6 +100,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         if (storedShipData == null) {
             val isDockShown = RemoteConfigManager.getBoolean(FirebaseKey.DOCK_SHOWN)
             if (isDockShown) {
+                AdDisplayManager.handleMainBannerAdView(true, false)
                 navController.navigate(R.id.dock_fragment)
                 currentlySelectedMenuItemId = nav_view.menu.findItem(R.id.nav_dock).itemId
                 nav_view.menu.findItem(R.id.nav_dock).isChecked = true
@@ -116,7 +111,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             }
         } else {
             sharedViewModel.setShipData(shipData = storedShipData)
-            onAdTimerFinished()
         }
 
         // For users that open the app second time
@@ -158,7 +152,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     } catch (error : UninitializedPropertyAccessException) {
                         AnalyticsUtil.sendEvent("Error","Dock", error.message ?: "Error")
                     }
-                    setNavBarTitle(DockFragment.TITLE)
                 }
                 R.id.nav_timer -> {
                     AdDisplayManager.handleMainBannerAdView(false, isShowingAds)
@@ -270,7 +263,10 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         } else {
             true
         }
-        AdDisplayManager.handleMainBannerAdView(!isShowingAds, isShowingAds)
+        // TODO: Review this Setup
+        if (currentlySelectedMenuItemId == 1 || currentlySelectedMenuItemId == 3) {
+            AdDisplayManager.handleMainBannerAdView(!isShowingAds, isShowingAds)
+        }
         Log.d(TAG, "Ad Visibility: " + getVisibilityState(mainAdView))
     }
 
@@ -283,7 +279,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         if (System.currentTimeMillis() < PrefUtil.getAdDisplayPauseDateTime(this)) {
             PrefUtil.setAdDisplayState(this, isShowingAds)
         }
-        timerCountDown.cancel()
+        AdDisplayManager.cancelAdLoadTimer()
         AdDisplayManager.toggleLoadingAds()
     }
 
@@ -363,7 +359,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
      */
     fun setWindowFlags(isOn : Boolean) {
         Log.d(TAG, "Window Locked On: $isOn")
-        if(isOn) {
+        if (isOn) {
             Log.d(TAG, "Window: FLAG_KEEP_SCREEN_ON")
             window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         } else {
@@ -381,28 +377,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         } else {
             RingtoneManager.getRingtone(this@MainActivity, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM))
         }
-    }
-
-    private fun startAdTimer() {
-        timerCountDown = object : CountDownTimer(AppConstants.AD_INTERVAL, AppConstants.TIME_INTERVAL) {
-            override fun onFinish() = onAdTimerFinished()
-
-            override fun onTick(millisUntilFinished: Long) {
-                if (!isTimerRunning) {
-                    this.cancel()
-                    Log.d(TAG, "Cancelled")
-                }
-            }
-        }.start()
-        isTimerRunning = true
-    }
-
-    private fun onAdTimerFinished() {
-        timerCountDown.cancel()
-        Log.d(TAG, "Ad Switched out")
-        // TODO: Make RC'ed
-        AdDisplayManager.loadAd()
-        startAdTimer()
     }
 
     private fun getNavController() {

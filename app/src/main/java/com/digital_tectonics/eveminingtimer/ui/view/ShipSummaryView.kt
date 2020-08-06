@@ -71,9 +71,7 @@ class ShipSummaryView : ConstraintLayout {
                 28606 -> shipImage.setImageResource(R.drawable.item_28606)
             }
 
-            if (shipEntity.itemId == 22546) {
-                techLevelImage.isVisible = true
-            }
+            techLevelImage.isVisible = shipEntity.itemId == 22546
 //            if (shipEntity.techLevel > 1) {
 //                techLevelImage.isVisible = true
 //            }

@@ -30,6 +30,7 @@
 
 	<!-- Min Heights -->
 	<dimen name="row_min_height">44dp</dimen>
+	<dimen name="t2_badge_minimum_size">56dp</dimen>
 
 	<!-- Settings -->
 	<dimen name="setting_box_height">108dp</dimen>
