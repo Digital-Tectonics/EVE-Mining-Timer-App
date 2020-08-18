@@ -29,7 +29,7 @@ class EVEMiningTimerApplication : Application() {
     companion object {
         private val TAG: String = EVEMiningTimerApplication::class.java.simpleName
 
-        const val SHIP_ENTITY_DEFAULT_COUNT: Int = 6
+        const val SHIP_ENTITY_DEFAULT_COUNT: Int = 8
     }
 
     private val applicationScope = CoroutineScope(Dispatchers.Main)

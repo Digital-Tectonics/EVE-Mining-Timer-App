@@ -12,8 +12,8 @@ android {
         applicationId "com.digital_tectonics.eveminingtimer"
         minSdkVersion 21
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 104
-        versionName "1.1.7.8"
+        versionCode 106
+        versionName "1.1.7.9"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
@@ -46,7 +46,6 @@ android {
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
-    // IF PROBLEMS
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version" // https://stackoverflow.com/questions/42843441/kotlin-error-could-not-find-org-jetbrains-kotlinkotlin-stdlib-jre71-0-7
     implementation 'androidx.appcompat:appcompat:1.1.0'
     implementation 'com.google.android.material:material:1.1.0'
@@ -67,7 +66,7 @@ dependencies {
     implementation "androidx.fragment:fragment-ktx:$rootProject.fragment"
     implementation "androidx.navigation:navigation-fragment-ktx:$rootProject.navigation"
     implementation "androidx.navigation:navigation-ui-ktx:$rootProject.navigation"
-
+    // Lifecycle
     implementation "androidx.lifecycle:lifecycle-common-java8:$rootProject.lifecycle"
     implementation "androidx.lifecycle:lifecycle-runtime-ktx:$rootProject.lifecycle"
     implementation "androidx.lifecycle:lifecycle-extensions:$rootProject.lifecycle"

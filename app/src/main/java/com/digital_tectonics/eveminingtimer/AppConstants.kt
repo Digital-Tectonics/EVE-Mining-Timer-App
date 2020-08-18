@@ -13,12 +13,11 @@ package com.digital_tectonics.eveminingtimer
  */
 class AppConstants {
     companion object {
-        private val TAG: String = AppConstants::class.java.simpleName
-
         const val PACKAGE = "com.digital_tectonics.eveminingtimer"
         const val APP_STORE_URL = "https://play.google.com/store/apps/details?id=$PACKAGE"
         const val YOUTUBE_URL = "https://www.youtube.com/channel/UCe12XWN_kQ3v9eje-GJHYmQ"
         const val GITHUB_URL = "https://github.com/Digital-Tectonics/EVE-Mining-Timer-App"
+        const val DISCORD_INVITE_URL = "https://discordapp.com/invite/tnvEKnS"
         const val MARKET_BASE_URL = "https://market.fuzzwork.co.uk/aggregates/"
 
         // Times
@@ -35,10 +34,6 @@ class AppConstants {
         const val MAX_CARGO_HOLD_VOLUME = 2100000
         const val MIN_CARGO_HOLD_VOLUME = 10
         const val MAX_DRONES = 5
-
-        // Extra Tags
-        const val TWITCH = "TWITCH"
-        const val DISCORD = "DISCORD"
 
         // Ads
         const val ADS_SHOWN = "adsDisplayed"

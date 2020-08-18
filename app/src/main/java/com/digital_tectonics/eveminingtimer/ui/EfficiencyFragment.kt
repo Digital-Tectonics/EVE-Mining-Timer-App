@@ -46,7 +46,7 @@ class EfficiencyFragment : Fragment(), IRowClickListener {
         while (eventType !== XmlResourceParser.END_DOCUMENT) {
             if (eventType === XmlResourceParser.START_TAG) {
                 val itemType = resourceParser.getName()
-                if (itemType == "ore") {
+                if (itemType == ORE_TAG) {
                     val oreName = resourceParser.getAttributeValue(null, "name")
                     val oreSize = resourceParser.getAttributeValue(null, "size")
                     Log.d(TAG, "Ore Data: $oreName & $oreSize")
@@ -108,5 +108,7 @@ class EfficiencyFragment : Fragment(), IRowClickListener {
         val TAG: String = EfficiencyFragment::class.java.simpleName
 
         val TITLE: Int? = R.string.action_efficiency
+
+        const val ORE_TAG = "ore"
     }
 }

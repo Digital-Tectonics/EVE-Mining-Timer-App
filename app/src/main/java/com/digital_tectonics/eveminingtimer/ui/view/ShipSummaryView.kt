@@ -30,6 +30,7 @@ class ShipSummaryView : ConstraintLayout {
     private lateinit var shipEntity: ShipEntity
     private val shipImage: ImageView
     private val techLevelImage: ImageView
+    private val deleteButton: ImageView
     private var labelShipName: TextView
     private var bookmarkButton: ImageView
 
@@ -41,7 +42,7 @@ class ShipSummaryView : ConstraintLayout {
         techLevelImage = view.findViewById(R.id.imageTechLevel)
         labelShipName = view.findViewById(R.id.tvShipName)
         shipImage = view.findViewById(R.id.imgShipCard)
-
+        deleteButton = view.findViewById(R.id.imgDelete)
         bookmarkButton = view.findViewById(R.id.imgBookmark)
         setViewData(shipEntity, selectShipListener, editShipLister, sharedViewModel)
     }
@@ -62,16 +63,23 @@ class ShipSummaryView : ConstraintLayout {
         shipEntity?.let {
             this.shipEntity = it
             labelShipName.text = shipEntity.shipName
-            when (shipEntity.itemId) {
-                32880 -> shipImage.setImageResource(R.drawable.item_32880)
-                17478 -> shipImage.setImageResource(R.drawable.item_17478)
-                17476 -> shipImage.setImageResource(R.drawable.item_17476)
-                22546 -> shipImage.setImageResource(R.drawable.item_22546)
-                42244 -> shipImage.setImageResource(R.drawable.item_42244)
-                28606 -> shipImage.setImageResource(R.drawable.item_28606)
+            val shipRecourseId = when (shipEntity.itemId) {
+                32880 -> R.drawable.item_32880
+                17478 -> R.drawable.item_17478
+                17476 -> R.drawable.item_17476
+                22544 -> R.drawable.item_22544
+                22546 -> R.drawable.item_22546
+                22548 -> R.drawable.item_22548
+                42244 -> R.drawable.item_42244
+                28606 -> R.drawable.item_28606
+                else -> R.drawable.ic_eve_mining_timer
             }
-
-            techLevelImage.isVisible = shipEntity.itemId == 22546
+            shipImage.setImageResource(shipRecourseId)
+            techLevelImage.isVisible = when (shipEntity.itemId) {
+                22544, 22546, 22548 -> true
+                else -> false
+            }
+//            techLevelImage.isVisible = shipEntity.itemId == 22546
 //            if (shipEntity.techLevel > 1) {
 //                techLevelImage.isVisible = true
 //            }
@@ -90,6 +98,7 @@ class ShipSummaryView : ConstraintLayout {
 
             if (shipEntity.canDelete) {
                 // TODO: Allow for deleting ships
+                deleteButton.isVisible = true
             }
             // Edit Button Setup
             val buttonEdit = findViewById<ImageView>(R.id.imgEdit)

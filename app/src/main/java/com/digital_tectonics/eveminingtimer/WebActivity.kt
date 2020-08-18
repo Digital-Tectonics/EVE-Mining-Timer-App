@@ -28,21 +28,23 @@ class WebActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_web)
         var destinationUrl = webpageUrl
-        var destinationLabel = "Privacy Policy"
+        var destinationLabel = PRIVACY_POLICY
 
         Log.d(TAG, "Intent Extras: ${intent.extras}")
-        val isDiscord = intent.getBooleanExtra("DISCORD", false)
-        if (isDiscord) {
-            destinationUrl = discordUrl
-            destinationLabel = "Discord"
+        when (intent.getStringExtra(DESTINATION_KEY)) {
+            TWITCH -> {
+                destinationUrl = twitchUrl
+                destinationLabel = TWITCH
+            }
+            ISSUE -> {
+                destinationUrl = githubIssueUrl
+                destinationLabel = "GitHub Issue"
+            }
+            else -> Unit
         }
-        val isTwitch = intent.getBooleanExtra("TWITCH", false)
-        if (isTwitch) {
-            destinationUrl = twitchUrl
-            destinationLabel = "Twitch"
-        }
-        AnalyticsUtil.sendEvent("WebActivity", AnalyticsUtil.DESTINATION, destinationLabel)
 
+        AnalyticsUtil.sendEvent(TAG, AnalyticsUtil.DESTINATION, destinationLabel)
+        Log.d(TAG, destinationUrl)
         webBrowser = findViewById(R.id.webView)
         webBrowser.loadUrl(destinationUrl) // Loads the Website to the Screen
         webBrowser.setLayerType(View.LAYER_TYPE_SOFTWARE, null) // Hardware accelerated canvas rendering is not supported in Chromium WebView
@@ -68,8 +70,15 @@ class WebActivity : AppCompatActivity() {
 
     companion object {
         val TAG: String = WebActivity::class.java.simpleName
+
+        const val DESTINATION_KEY = "destination_key"
+        const val PRIVACY_POLICY = "Privacy Policy"
+        const val YOUTUBE = "YouTube"
+        const val TWITCH = "Twitch"
+        const val ISSUE = "issue_key"
+
         private const val webpageUrl = "http://digital-tectonics.com/Eve-Miner-privacy_policy.html"
         private const val twitchUrl = "https://m.twitch.tv/digital_tectonics"
-        private const val discordUrl = "https://discordapp.com/invite/tnvEKnS"
+        private const val githubIssueUrl = AppConstants.GITHUB_URL + "/issues"
     }
 }

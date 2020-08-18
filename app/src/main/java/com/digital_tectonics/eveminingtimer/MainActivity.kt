@@ -190,7 +190,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 R.id.nav_view_twitch -> {
                     val intent = Intent(this, WebActivity::class.java)
                     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    intent.putExtra(AppConstants.TWITCH, true)
+                    intent.putExtra(WebActivity.DESTINATION_KEY, WebActivity.TWITCH)
                     drawer_layout.closeDrawers()
                     startActivity(intent)
                 }
@@ -201,10 +201,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
                 }
                 R.id.nav_join_discord -> {
-                    val intent = Intent(this, WebActivity::class.java)
-                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    intent.putExtra(AppConstants.DISCORD, true)
-                    drawer_layout.closeDrawers()
+                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(AppConstants.DISCORD_INVITE_URL))
                     startActivity(intent)
                 }
                 R.id.nav_donation -> {

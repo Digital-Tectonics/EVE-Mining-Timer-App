@@ -6,6 +6,7 @@
  */
 package com.digital_tectonics.eveminingtimer.ui
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -19,6 +20,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.digital_tectonics.eveminingtimer.AppConstants
 import com.digital_tectonics.eveminingtimer.MainActivity
 import com.digital_tectonics.eveminingtimer.R
+import com.digital_tectonics.eveminingtimer.WebActivity
 import com.digital_tectonics.eveminingtimer.manager.CompanyDataManager
 import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
 import com.digital_tectonics.eveminingtimer.model.FeedbackOption
@@ -45,7 +47,13 @@ class FeedbackFragment: Fragment() {
         val view = inflater.inflate(R.layout.fragment_feedback, container, false)
         view.findViewById<Button>(R.id.btnEmailFeedback)
                 .setOnClickListener { CompanyDataManager.emailCompany(context) }
-
+        view.findViewById<Button>(R.id.btnReportIssueFeedback)
+                .setOnClickListener {
+                    val intent = Intent(context, WebActivity::class.java)
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    intent.putExtra(WebActivity.DESTINATION_KEY, WebActivity.ISSUE)
+                    startActivity(intent)
+                }
         tvThankYou = view.findViewById(R.id.tvThankYou)
 
         return view

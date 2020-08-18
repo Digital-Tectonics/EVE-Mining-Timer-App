@@ -50,6 +50,10 @@
 		android:visible="true">
 		<menu>
 			<item
+				android:id="@+id/nav_join_discord"
+				android:icon="@drawable/ic_discord_logo_24dp"
+				android:title="@string/action_join_discord" />
+			<item
 				android:id="@+id/nav_rate_app"
 				android:icon="@drawable/ic_rate_review_24dp"
 				android:title="@string/action_rate_app" />
@@ -87,10 +91,6 @@
 				android:id="@+id/nav_send"
 				android:icon="@drawable/ic_menu_send"
 				android:title="Send" />
-			<item
-				android:id="@+id/nav_join_discord"
-				android:icon="@drawable/ic_discord_logo_24dp"
-				android:title="@string/action_join_discord" />
 		</menu>
 	</item>
 </menu>
