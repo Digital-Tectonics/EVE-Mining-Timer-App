@@ -141,7 +141,6 @@ class DockFragment : Fragment() {
 
     private fun updateLayoutManagerColumns(columns: Int) {
         shipsList.layoutManager = GridLayoutManager(context, columns)
-//        AnalyticsUtil.sendEvent(AnalyticsUtil.DOCK, "Menu", columns.toString())
         AnalyticsUtil.sendEvent("Column $columns")
         PrefUtil.setDockDisplay(context, columns)
     }

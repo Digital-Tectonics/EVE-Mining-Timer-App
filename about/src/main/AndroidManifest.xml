@@ -1,2 +1,1 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-	package="com.digital_tectonics.about" />
+<manifest package="com.digital_tectonics.about" />

@@ -34,11 +34,6 @@ class AboutFragment : Fragment(), View.OnClickListener {
 
         const val TEXT_PLAIN = "text/plain"
         const val ARG_COMPANY = "ARG_COMPANY"
-        const val ARG_COMPANY_URL = "ARG_COMPANY_URL"
-        const val ARG_VERSION = "VERSION"
-        const val ARG_MARKET_URL = "URL"
-        const val ARG_COMPANY_EMAIL = "ARG_COMPANY_EMAIL"
-        const val ARG_COMPANY_EMAIL_SUBJECT = "ARG_COMPANY_EMAIL_SUBJECT"
 
         const val ALPHA_ANIMATION_DURATION = 300L
         const val ALPHA_ANIMATION_START_OFFSET = 600L
@@ -77,7 +72,6 @@ class AboutFragment : Fragment(), View.OnClickListener {
         alphaAnimation.startOffset = ALPHA_ANIMATION_START_OFFSET
 
         val tvAboutVersion = view.findViewById<TextView>(R.id.tvAboutVersion)
-//        tvAboutVersion.text = arguments?.getString(ARG_VERSION)
         tvAboutVersion.text = AboutDataManager.version
         tvAboutVersion.startAnimation(alphaAnimation)
 
@@ -97,7 +91,6 @@ class AboutFragment : Fragment(), View.OnClickListener {
         var selectedIntent = Intent()
         when (view.id) {
             R.id.tvCardAboutShop -> { // Rate App on Google Play Store
-//                selectedIntent.data = Uri.parse(arguments?.getString(ARG_MARKET_URL))
                 selectedIntent.data = Uri.parse(AboutDataManager.urlPlayStore)
                 selectedIntent.action = Intent.ACTION_VIEW
             }
@@ -119,7 +112,6 @@ class AboutFragment : Fragment(), View.OnClickListener {
             }
 
             R.id.tvCardAboutWebsite -> {
-//                selectedIntent.data = Uri.parse(arguments?.getString(ARG_COMPANY_URL))
                 selectedIntent.data = Uri.parse(AboutDataManager.urlCompany)
                 selectedIntent.action = Intent.ACTION_VIEW
             }

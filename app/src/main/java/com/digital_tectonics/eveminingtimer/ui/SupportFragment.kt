@@ -13,6 +13,7 @@ import android.view.View
 import android.widget.Button
 import android.widget.ProgressBar
 import android.widget.TextView
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
@@ -172,15 +173,9 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
      * Default is loading views VISIBLE
      */
     private fun toggleLoadRewardAdDisplay(isLoaded: Boolean) {
-        if (isLoaded) {
-            labelLoading.visibility = View.GONE
-            progressRewardAdLoading.visibility = View.GONE
-            buttonReward.isEnabled = true
-        } else {
-            labelLoading.visibility = View.VISIBLE
-            progressRewardAdLoading.visibility = View.VISIBLE
-            buttonReward.isEnabled = false
-        }
+        labelLoading.isVisible = !isLoaded
+        progressRewardAdLoading.isVisible = !isLoaded
+        buttonReward.isEnabled = isLoaded
     }
 
     companion object {

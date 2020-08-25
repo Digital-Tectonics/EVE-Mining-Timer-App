@@ -82,10 +82,10 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             AnalyticsUtil.sendEvent("Email", "Nav Header", "Tapped")
         }
 
-        // TODO: Include AdMob into AdDisplayManager
         if (AdDisplayManager.setMainBannerAdView(mainAdView)) {
-            AdDisplayManager.setAdViews(adMobAdView, false)
-
+            val willShowAds = PrefUtil.getUserAppUses(this@MainActivity) >= 2
+            AdDisplayManager.setAdViews(adMobAdView, willShowAds)
+            AdDisplayManager.handleMainBannerAdView(false, willShowAds)
 //            AdMobManager.getInstance().loadAdToView(adMobAdView)
         }
         // request RewardAd
@@ -100,7 +100,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         if (storedShipData == null) {
             val isDockShown = RemoteConfigManager.getBoolean(FirebaseKey.DOCK_SHOWN)
             if (isDockShown) {
-                AdDisplayManager.handleMainBannerAdView(true, false)
+//                AdDisplayManager.handleMainBannerAdView(true, false)
                 navController.navigate(R.id.dock_fragment)
                 currentlySelectedMenuItemId = nav_view.menu.findItem(R.id.nav_dock).itemId
                 nav_view.menu.findItem(R.id.nav_dock).isChecked = true
@@ -146,8 +146,8 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
             when (item.itemId) {
                 R.id.nav_dock -> {
-                    AdDisplayManager.handleMainBannerAdView(true, isShowingAds)
                     try {
+                        AdDisplayManager.handleMainBannerAdView(true, isShowingAds)
                         findNavController(this, R.id.navHostFragment).navigate(R.id.dock_fragment)
                     } catch (error : UninitializedPropertyAccessException) {
                         AnalyticsUtil.sendEvent("Error","Dock", error.message ?: "Error")
@@ -166,7 +166,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     navController.navigate(R.id.mining_efficiency_fragment)
                 }
                 R.id.nav_ice_timer -> {
-                    AdDisplayManager.handleMainBannerAdView(true, isShowingAds)
+                    AdDisplayManager.handleMainBannerAdView(false, isShowingAds)
                     navController.navigate(R.id.ice_belt_timer_fragment)
                 }
                 R.id.nav_settings -> {
@@ -183,7 +183,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 }
                 R.id.nav_rate_app -> {
                     drawer_layout.closeDrawers()
-                    AdDisplayManager.handleMainBannerAdView(true, isShowingAds)
                     DialogUtil.showAppRatingDialog(this)
                     hasSwitchFrag = false
                 }
@@ -264,7 +263,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         if (currentlySelectedMenuItemId == 1 || currentlySelectedMenuItemId == 3) {
             AdDisplayManager.handleMainBannerAdView(!isShowingAds, isShowingAds)
         }
-        Log.d(TAG, "Ad Visibility: " + getVisibilityState(mainAdView))
+        Log.d(TAG, "Ad Visibility:   ${getVisibilityState(mainAdView)}, isShowingAds: $isShowingAds")
     }
 
     override fun onSupportNavigateUp() =
