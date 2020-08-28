@@ -150,4 +150,6 @@
 	<string name="action_support">Apoyo</string>
 	<string name="feedback_poll">Retroalimentación</string>
 	<string name="tap_a_ship_to_start">Toca un barco para iniciar</string>
+	<string name="target_current_capacity">Capacidad Actual</string>
+	<string name="select_language">seleccione el idioma</string>
 </resources>

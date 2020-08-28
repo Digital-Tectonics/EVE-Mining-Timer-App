@@ -739,15 +739,24 @@ class MiningTimerFragment : Fragment() {
         var titleStringId = R.string.add_target
         if (currentMiningTarget.targetId != -1) {
             titleStringId = R.string.update_target
+            customView.etTargetCapacity.updateInputValue(currentMiningTarget.targetCapacity)
+            if (currentMiningTarget.targetCurrentCapacity < currentMiningTarget.targetCapacity) {
+                customView.etTargetCurrentCapacity.updateInputValue(currentMiningTarget.targetCurrentCapacity)
+                customView.etTargetCurrentCapacity.isVisible = true
+            }
         }
-        customView.tvTargetCapacityCheckWarning.isVisible = isCheckingMiningTargetCapacity
+        customView.tvTargetCapacityCheckWarning.isVisible = !isCheckingMiningTargetCapacity
 
         val positiveButtonListener = { dialog: DialogInterface, which: Int ->
             AnalyticsUtil.sendEvent("MiningTargetUpdate", "Update", "Clicked")
             val miningTargetInfo = context?.let { PrefUtil.getMiningTargetData(it) } ?: MiningTarget()
             miningTargetInfo.targetId = 0
             miningTargetInfo.targetCapacity = customView.etTargetCapacity.getIntValue()
-            miningTargetInfo.targetCurrentCapacity = miningTargetInfo.targetCapacity
+            if (customView.etTargetCurrentCapacity.isVisible) {
+                miningTargetInfo.targetCurrentCapacity = customView.etTargetCurrentCapacity.getIntValue()
+            } else {
+                miningTargetInfo.targetCurrentCapacity = miningTargetInfo.targetCapacity
+            }
             miningTargetInfo.targetRadiusSize = customView.etTargetRadius.getIntValue()
             currentMiningTarget = miningTargetInfo
             // val newCycleTime = DroneMath.getDroneCycleTime(droneInfo.droneCycleTime, customView.etTargetDistance.getIntValue(), customView.etTargetRadius.getIntValue(), droneInfo.droneSpeed)

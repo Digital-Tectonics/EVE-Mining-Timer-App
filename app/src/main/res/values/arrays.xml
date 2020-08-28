@@ -1,0 +1,20 @@
+<!--
+ * Copyright (C) 2020 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.c
+-->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="ExtraTranslation">
+	<string-array name="language_options_array">
+		<item>English</item>
+		<item>Spanish</item>
+		<item>Croatian</item>
+	</string-array>
+
+	<string-array name="omega_price_array">
+		<item>$4.99</item>
+		<item>$12.99</item>
+		<item>$14.99</item>
+	</string-array>
+
+</resources>

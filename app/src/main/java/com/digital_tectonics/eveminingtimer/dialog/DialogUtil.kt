@@ -8,6 +8,7 @@
  */
 package com.digital_tectonics.eveminingtimer.dialog
 
+import android.app.Activity
 import android.app.Dialog
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -17,13 +18,14 @@ import android.net.Uri
 import android.util.Log
 import android.view.View
 import android.view.Window
-import android.widget.RatingBar
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import androidx.constraintlayout.widget.ConstraintLayout
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
+import com.google.android.play.core.review.ReviewManager
 
 /**
  * dialogUtil
@@ -73,17 +75,29 @@ class DialogUtil {
         /**
          * Dialog for App Rating
          */
-        fun showAppRatingDialog(context: Context) {
-            val dialog = Dialog(context)
+        fun showAppRatingDialog(activity: Activity, inAppReviewManager: ReviewManager) {
+            val dialog = Dialog(activity)
             dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
             dialog.setContentView(R.layout.dialog_user_review)
-            val ratingBar = dialog.findViewById<RatingBar>(R.id.rbRate)
-            ratingBar.setOnTouchListener { v, event ->
-                launchGooglePlayStore(context)
-                PrefUtil.setAppRatedDate(context,  System.currentTimeMillis().toString())
+            val mainView = dialog.findViewById<ConstraintLayout>(R.id.dialogPrimaryLayout)
+            mainView.setOnClickListener {
+                val request = inAppReviewManager.requestReviewFlow()
+                request.addOnCompleteListener { request ->
+                    if (request.isSuccessful) {
+                        val flow = inAppReviewManager.launchReviewFlow(activity, request.result)
+                        flow.addOnCompleteListener { _ ->
+                            // The flow has finished. The API does not indicate whether the user
+                            // reviewed or not, or even whether the review dialog was shown. Thus, no
+                            // matter the result, we continue our app flow.
+                        }
+                    } else {
+                        launchGooglePlayStore(activity)
+                    }
+                }
+
+                PrefUtil.setAppRatedDate(activity,  System.currentTimeMillis().toString())
                 AnalyticsUtil.sendEvent(USER_RATING_PROMPT, "Clicked", "Rate App")
                 dialog.dismiss()
-                false
             }
 
             val notNow = dialog.findViewById<TextView>(R.id.tvNotNow)
@@ -97,7 +111,7 @@ class DialogUtil {
             }
 
             dialog.show()
-            PrefUtil.setAppRatingPromptDate(context, System.currentTimeMillis().toString())
+            PrefUtil.setAppRatingPromptDate(activity, System.currentTimeMillis().toString())
         }
 
         /**

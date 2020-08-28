@@ -7,6 +7,8 @@
 package com.digital_tectonics.eveminingtimer
 
 import android.content.Intent
+import android.content.res.Configuration
+import android.content.res.Resources
 import android.media.Ringtone
 import android.media.RingtoneManager
 import android.net.Uri
@@ -35,9 +37,11 @@ import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
 import com.google.android.material.navigation.NavigationView
+import com.google.android.play.core.review.ReviewManagerFactory
 import com.google.firebase.dynamiclinks.ktx.dynamicLinks
 import com.google.firebase.ktx.Firebase
 import kotlinx.android.synthetic.main.activity_main.*
+import java.util.*
 
 /**
  * MainActivity
@@ -116,7 +120,8 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         // For users that open the app second time
         if (PrefUtil.getUserAppUses(this@MainActivity) >= 2) {
             if (!PrefUtil.didPromptUserForRatingToday(this@MainActivity)) {
-                DialogUtil.showAppRatingDialog(this@MainActivity)
+                val manager = ReviewManagerFactory.create(this)
+                DialogUtil.showAppRatingDialog(this@MainActivity, manager)
             } else if (PrefUtil.didPromptUserWithWhatsNew(this@MainActivity)) {
                 // TODO: Prompt What's New Dialog
                 DialogUtil.showWhatsNewDialog(this@MainActivity)
@@ -128,6 +133,10 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         })
 
         getFirebaseDynamicLink(intent)
+        val languageId = PrefUtil.getLanguageSelection(this)
+        if (languageId != null) {
+            setDisplayLocal(languageId)
+        }
     }
 
     override fun onNewIntent(intent: Intent?) {
@@ -183,7 +192,8 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 }
                 R.id.nav_rate_app -> {
                     drawer_layout.closeDrawers()
-                    DialogUtil.showAppRatingDialog(this)
+                    val manager = ReviewManagerFactory.create(this)
+                    DialogUtil.showAppRatingDialog(this, manager)
                     hasSwitchFrag = false
                 }
                 R.id.nav_view_twitch -> {
@@ -202,6 +212,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 R.id.nav_join_discord -> {
                     val intent = Intent(Intent.ACTION_VIEW, Uri.parse(AppConstants.DISCORD_INVITE_URL))
                     startActivity(intent)
+                    hasSwitchFrag = false
                 }
                 R.id.nav_donation -> {
                     AdDisplayManager.handleMainBannerAdView(true, isShowingAds)
@@ -350,6 +361,32 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     }
 
     /**
+     * Update the Language to the selected Value
+     * @param languageId [Int]
+     */
+    fun setDisplayLocal(languageId: Int) {
+        val languageCode = when (languageId) {
+            1 -> "es"
+            2 -> "hr"
+            else -> "en"
+        }
+        when (languageCode) {
+            Resources.getSystem().configuration.locale.language -> {
+                // System based Language selection
+                if (languageCode != resources.configuration.locale.language) {
+                    updateDisplayedLanguage(languageCode)
+                } else {
+                    PrefUtil.setLanguageSelection(this, -1)
+                }
+            }
+            resources.configuration.locale.language -> { Unit }
+            else -> {
+                updateDisplayedLanguage(languageCode)
+            }
+        }
+    }
+
+    /**
      * Set Window Flags
      * @param isOn [Boolean]
      */
@@ -404,6 +441,18 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     }
                     .addOnFailureListener(this) { e -> Log.w(TAG, "getDynamicLink:onFailure", e) }
         }
+    }
+
+    private fun updateDisplayedLanguage(languageCode: String) {
+        val locale = Locale(languageCode)
+        Locale.setDefault(locale)
+        val config = Configuration()
+        config.locale = locale
+        baseContext.resources.updateConfiguration(
+                config,
+                baseContext.resources.displayMetrics
+        )
+        this.recreate()
     }
 
     private fun getVisibilityState(view: View) : String =

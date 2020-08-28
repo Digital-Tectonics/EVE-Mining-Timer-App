@@ -23,6 +23,7 @@
 	<string name="drone_yield">Drone Yield</string>
     <string name="drone_speed">Drone Speed</string>
     <string name="target_capacity">Capacity</string>
+	<string name="target_current_capacity">Current Capacity</string>
     <string name="rock_radius">Rock Radius</string>
     <string name="target_distance">Distance</string>
     <string name="hold_size">Hold Size</string>
@@ -142,6 +143,7 @@
     <string name="save_ore_type">Save Ore Type</string>
 
     <!-- Settings -->
+	<string name="select_language">Select Language</string>
     <string name="clear_all">Clear All App Settings</string>
     <string name="reset">Reset</string>
 

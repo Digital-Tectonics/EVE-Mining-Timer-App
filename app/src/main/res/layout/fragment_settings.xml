@@ -1,4 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?><!--
+ * Copyright (C) 2019 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+-->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:app="http://schemas.android.com/apk/res-auto"
 	android:layout_width="match_parent"
@@ -27,33 +32,45 @@
 			android:layout_width="match_parent"
 			android:layout_height="0dp"
 			android:layout_marginTop="8dp"
-			android:minHeight="@dimen/setting_box_height"
 			android:background="@color/white"
+			android:minHeight="@dimen/setting_box_height"
 			app:layout_constraintBottom_toTopOf="@+id/guidelineSettings"
 			app:layout_constraintEnd_toEndOf="parent"
 			app:layout_constraintStart_toStartOf="parent"
 			app:layout_constraintTop_toTopOf="parent" />
 
+		<Button
+			android:id="@+id/languageSelectionButton"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginStart="8dp"
+			android:layout_marginTop="8dp"
+			android:layout_marginEnd="8dp"
+			android:text="@string/select_language"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintTop_toBottomOf="@+id/settingsContainer" />
+
 		<TextView
 			android:id="@+id/tvCopyright"
 			android:layout_width="0dp"
 			android:layout_height="wrap_content"
-			android:layout_marginEnd="8dp"
 			android:layout_marginStart="8dp"
 			android:layout_marginTop="8dp"
+			android:layout_marginEnd="8dp"
 			android:text="@string/ccp_copyright_notice"
 			android:textAppearance="@style/TextAppearance.AppCompat.Medium.Inverse"
 			app:layout_constraintEnd_toEndOf="parent"
 			app:layout_constraintStart_toStartOf="parent"
-			app:layout_constraintTop_toBottomOf="@+id/settingsContainer" />
+			app:layout_constraintTop_toBottomOf="@+id/languageSelectionButton" />
 
 		<Button
 			android:id="@+id/btnReset"
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
-			android:layout_marginEnd="32dp"
 			android:layout_marginStart="32dp"
 			android:layout_marginTop="8dp"
+			android:layout_marginEnd="32dp"
 			android:text="@string/clear_all"
 			app:layout_constraintEnd_toEndOf="parent"
 			app:layout_constraintHorizontal_bias="0.5"
@@ -78,4 +95,5 @@
 			app:layout_constraintGuide_percent="0.39" />
 
 	</androidx.constraintlayout.widget.ConstraintLayout>
+
 </ScrollView>

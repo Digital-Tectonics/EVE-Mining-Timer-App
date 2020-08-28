@@ -77,6 +77,7 @@ class PrefUtil {
         const val CARGO_RESET_ON_STOP = "CARGO_RESET_ON_STOP"
         const val ALERT_ON_CYCLE = "ALERT_ON_CYCLE"
         const val INSTRUCTION_TEXT = "INSTRUCTION_TEXT"
+        const val LANGUAGE_ID = "LanguageId"
         const val DOCK_COLUMN_COUNT = "DOCK_COLUMN_COUNT"
 
         fun getUserAppUses(context: Context): Int {
@@ -396,6 +397,24 @@ class PrefUtil {
         fun getDockDisplay(context: Context?): Int {
             return getSharedPreferences(context)
                     ?.getInt(DOCK_COLUMN_COUNT, -1) ?: -1
+        }
+
+        /**
+         * Set the preferred language for the user
+         */
+        fun setLanguageSelection(context: Context?, languageId: Int) {
+            getSharedPreferencesEditor(context)
+                    ?.putInt(LANGUAGE_ID, languageId)?.apply()
+        }
+
+        fun getLanguageSelection(context: Context?): Int? {
+            val value = getSharedPreferences(context)
+                    ?.getInt(LANGUAGE_ID, -1)
+            return if (value == -1) {
+                null
+            } else {
+                value
+            }
         }
 
         /**

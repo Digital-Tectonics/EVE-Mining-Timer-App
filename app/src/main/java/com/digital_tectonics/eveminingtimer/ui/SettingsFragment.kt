@@ -7,19 +7,21 @@
 package com.digital_tectonics.eveminingtimer.ui
 
 import android.annotation.SuppressLint
+import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import android.preference.PreferenceManager
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
+import android.widget.TextView
 import androidx.fragment.app.Fragment
 import com.digital_tectonics.eveminingtimer.MainActivity
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.SettingsControlFragment
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
-import kotlinx.android.synthetic.main.fragment_settings.*
 
 /**
  * SettingsFragment
@@ -27,27 +29,43 @@ import kotlinx.android.synthetic.main.fragment_settings.*
  * @author Daniel Randall on 10/27/18.
  */
 class SettingsFragment : Fragment() {
-    companion object {
-        val TAG: String = SettingsFragment::class.java.simpleName
-
-        val TITLE: Int? = R.string.action_settings
-    }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceStaste: Bundle?): View? {
         (activity as? MainActivity)?.setNavBarTitle(TITLE)
-        return inflater.inflate(R.layout.fragment_settings, container, false)
+        val view = inflater.inflate(R.layout.fragment_settings, container, false)
+        val languageSelectionButton = view.findViewById<Button>(R.id.languageSelectionButton)
+        val resetButton = view.findViewById<Button>(R.id.btnReset)
+        val versionLabel = view.findViewById<TextView>(R.id.tvVersionName)
+        languageSelectionButton.setOnClickListener {
+            val languageOptions =
+                    resources.getStringArray(R.array.language_options_array)
+            AlertDialog.Builder(context)
+                    .setTitle(getString(R.string.select_language))
+                    .setSingleChoiceItems(
+                            languageOptions,
+                            0
+                    ) { dialogInterface, i ->
+                        (activity as MainActivity).setDisplayLocal(i)
+                        PrefUtil.setLanguageSelection(it.context, i)
+                        AnalyticsUtil.sendEvent("$LANGUAGE-$i")
+                        dialogInterface.dismiss()
+                    }
+                    .setNegativeButton(getString(R.string.dialog_cancel), null)
+                    .show()
+        }
+
+        resetButton.setOnClickListener {
+            fullClearAppData()
+        }
+        versionLabel.text = context?.let { PrefUtil.getVersionName(it) }
+
+        return view
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         // Settings for Preferences
-        val ftBaseFragment = activity?.fragmentManager?.beginTransaction() // Begin the transaction
+        val ftBaseFragment = activity?.fragmentManager?.beginTransaction()
         ftBaseFragment?.add(R.id.settingsContainer, SettingsControlFragment())?.commit()
-
-        btnReset.setOnClickListener{
-            fullClearAppData()
-        }
-
-        tvVersionName.text = context?.let { PrefUtil.getVersionName(it) }
     }
 
     /**
@@ -63,5 +81,12 @@ class SettingsFragment : Fragment() {
         AnalyticsUtil.sendEvent("SettingOptionReset")
 
         Runtime.getRuntime().exit(0)
+    }
+
+    companion object {
+        val TAG: String = SettingsFragment::class.java.simpleName
+
+        val TITLE: Int? = R.string.action_settings
+        const val LANGUAGE = "Language"
     }
 }
