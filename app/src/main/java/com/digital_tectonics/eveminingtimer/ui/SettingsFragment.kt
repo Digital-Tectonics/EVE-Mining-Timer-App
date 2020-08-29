@@ -45,8 +45,8 @@ class SettingsFragment : Fragment() {
                             languageOptions,
                             0
                     ) { dialogInterface, i ->
-                        (activity as MainActivity).setDisplayLocal(i)
                         PrefUtil.setLanguageSelection(it.context, i)
+                        (activity as MainActivity).setDisplayLocal(i)
                         AnalyticsUtil.sendEvent("$LANGUAGE-$i")
                         dialogInterface.dismiss()
                     }
@@ -64,8 +64,12 @@ class SettingsFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         // Settings for Preferences
-        val ftBaseFragment = activity?.fragmentManager?.beginTransaction()
-        ftBaseFragment?.add(R.id.settingsContainer, SettingsControlFragment())?.commit()
+        // As changing the Language cause the Activity to restart the state is saved
+        // Prevent adding the fragment twice
+        if (savedInstanceState == null) {
+            val ftBaseFragment = activity?.fragmentManager?.beginTransaction()
+            ftBaseFragment?.add(R.id.settingsContainer, SettingsControlFragment())?.commit()
+        }
     }
 
     /**
