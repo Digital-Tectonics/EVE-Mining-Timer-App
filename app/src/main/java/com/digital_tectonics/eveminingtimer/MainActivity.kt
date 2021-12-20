@@ -133,9 +133,9 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         })
 
         getFirebaseDynamicLink(intent)
-        val languageId = PrefUtil.getLanguageSelection(this)
-        if (languageId != null) {
-            setDisplayLocal(languageId)
+        val languageCode = PrefUtil.getLanguageSelection(this)
+        if (languageCode != null) {
+            setDisplayLocal(languageCode)
         }
     }
 
@@ -261,6 +261,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         Log.d(TAG, "onResume")
         // Remote Config navigation
         val isDonationShown = RemoteConfigManager.getBoolean(FirebaseKey.DONATION_SHOWN)
+        Log.d(TAG, "isDonationShown: $isDonationShown")
         nav_view.menu.findItem(R.id.nav_donation).isVisible = isDonationShown
 //        val isIceBeltTimerShown = RemoteConfigManager.getBoolean(FirebaseKey.ICE_BELT_TIMER_SHOWN)
 //        nav_view.menu.findItem(R.id.nav_ice_timer).isVisible = isIceBeltTimerShown
@@ -362,21 +363,16 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
     /**
      * Update the Language to the selected Value
-     * @param languageId [Int]
+     * @param languageCode [String]
      */
-    fun setDisplayLocal(languageId: Int) {
-        val languageCode = when (languageId) {
-            1 -> "es"
-            2 -> "hr"
-            else -> "en"
-        }
+    fun setDisplayLocal(languageCode: String) {
         when (languageCode) {
             Resources.getSystem().configuration.locale.language -> {
                 // System based Language selection
                 if (languageCode != resources.configuration.locale.language) {
                     updateDisplayedLanguage(languageCode)
                 } else {
-                    PrefUtil.setLanguageSelection(this, -1)
+//                    PrefUtil.setLanguageSelection(this, -1)
                 }
             }
             resources.configuration.locale.language -> { Unit }

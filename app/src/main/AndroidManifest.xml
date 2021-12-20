@@ -15,8 +15,6 @@
 	<supports-screens
 		android:largeScreens="true"
 		android:xlargeScreens="true" />
-	<!-- IAP -->
-	<uses-permission android:name="com.android.vending.BILLING" />
 
 	<application
 		android:name=".EVEMiningTimerApplication"
@@ -59,6 +57,12 @@
 			android:parentActivityName=".MainActivity"
 			android:screenOrientation="portrait"
 			android:theme="@style/AppTheme" />
+		<activity
+			android:name=".pip.PictureInPictureActivity"
+			android:launchMode="singleTask"
+			android:screenOrientation="portrait"
+			android:supportsPictureInPicture="true"
+			android:theme="@style/AppTheme" />
 
 		<!--<activity-->
 		<!--android:name="com.applovin.adview.AppLovinInterstitialActivity"-->
@@ -95,7 +99,7 @@
 
 		<!-- Register the Alarm Receiver -->
 		<receiver
-			android:name=".AlarmReceiver"
+			android:name=".broadcastreceiver.AlarmReceiver"
 			android:enabled="true" />
 		<receiver
 			android:name="notification.TimerNotificationActionReceiver"

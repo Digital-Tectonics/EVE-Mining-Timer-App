@@ -25,9 +25,9 @@ import java.util.*
 object RemoteConfigManager {
     private val TAG = RemoteConfigManager::class.java.simpleName
 
-    private const val fetchDelayMilliseconds = 10000L
+    private const val fetchDelayMilliseconds = 10_000L
     // this is the default that Firebase uses
-    private var fetchTimeout = 43200L
+    private var fetchTimeout = 43_200L
 
     /**
      * This is the most flexible way to transfer the data of the RemoteConfig

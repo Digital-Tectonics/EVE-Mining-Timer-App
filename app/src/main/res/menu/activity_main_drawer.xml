@@ -29,8 +29,7 @@
 		<item
 			android:id="@+id/nav_ice_timer"
 			android:icon="@drawable/ic_iceberg_24dp"
-			android:title="@string/action_ice_belt_timer"
-			android:visible="false" />
+			android:title="@string/action_ice_belt_timer" />
 		<item
 			android:id="@+id/nav_settings"
 			android:icon="@drawable/ic_settings"

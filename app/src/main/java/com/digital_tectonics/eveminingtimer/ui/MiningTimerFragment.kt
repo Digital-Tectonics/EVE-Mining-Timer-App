@@ -7,10 +7,7 @@
 package com.digital_tectonics.eveminingtimer.ui
 
 import android.annotation.SuppressLint
-import android.content.BroadcastReceiver
-import android.content.Context
-import android.content.DialogInterface
-import android.content.IntentFilter
+import android.content.*
 import android.media.Ringtone
 import android.os.Build
 import android.os.Bundle
@@ -33,6 +30,7 @@ import com.digital_tectonics.eveminingtimer.manager.SystemAlarmManager
 import com.digital_tectonics.eveminingtimer.model.MiningTarget
 import com.digital_tectonics.eveminingtimer.model.ShipData
 import com.digital_tectonics.eveminingtimer.notification.TimerNotificationActionReceiver
+import com.digital_tectonics.eveminingtimer.pip.PictureInPictureActivity
 import com.digital_tectonics.eveminingtimer.ui.view.CargoHoldManagementView
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.NotificationUtil
@@ -187,7 +185,6 @@ class MiningTimerFragment : Fragment() {
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         // TODO: Observe shareViewModel
-//        sharedViewModel.timeDisplay.observe(viewLifecycleOwner)
         Log.d(TAG, "VM: " + sharedViewModel.currentShipData.value)
     }
 
@@ -338,6 +335,11 @@ class MiningTimerFragment : Fragment() {
             R.id.action_mining_target -> setupMiningTargetDialog()
             R.id.action_drones_mining -> setupMiningDroneDialog()
             R.id.action_cargo_hold -> setupCargoHoldManagerDialog()
+            R.id.action_picture_in_picture -> {
+                val intent = Intent(context, PictureInPictureActivity::class.java)
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                startActivity(intent)
+            }
             R.id.action_remove_ads -> findNavController().navigate(R.id.action_mining_timing_fragment_to_support_fragment)
         }
         AnalyticsUtil.sendEvent("TimerMenu", "Action", item.title.toString())

@@ -59,6 +59,7 @@
 	<string name="d_percent" translatable="false">%d%%</string>
 	<string name="xx_colon_yy_time" translatable="false">%d:%s</string>
     <string name="x_m3" translatable="false">%s m3</string>
+	<string name="hh_colon_mm_time" translatable="false">%1s:%2s</string>
 
     <!-- Hints -->
     <string name="sec">sec</string>
@@ -93,9 +94,11 @@
 	<!-- Menu -->
 	<string name="mining_target">Mining Target</string>
 	<string name="cargo_hold">Cargo Hold</string>
+	<string name="picture_in_picture" translatable="false">Picture-In-Picture</string>
 	<string name="remove_ads">Remove Ads?</string>
 	<string name="huge_view" translatable="false">Huge View</string>
 	<string name="grid_view" translatable="false">Grid View</string>
+	<string name="clear_reminders" translatable="false">Clear Reminders</string>
 
     <!-- Text -->
     <string name="reward_ad_explained">Watching a Reward Ad helps us both out, granting you 2 hours ad free usage.</string>
@@ -127,8 +130,16 @@
 	<string name="dialog_ok">OK</string>
 	<string name="dialog_cancel">Cancel</string>
 	<string name="dialog_close">Close</string>
+	<string name="okay" translatable="false">Okay</string>
 	<string name="share">Share</string>
 	<string name="share_with">Share with</string>
+	<string name="set_a_reminder" translatable="false"> Set a Reminder</string>
+	<string name="system_s_name" translatable="false">System\'s Name</string>
+	<string name="set" translatable="false">Set</string>
+
+	<!-- Error Messages -->
+	<string name="no_reminders_set" translatable="false">No Reminders Set</string>
+	<string name="you_need_to_enter_a_name" translatable="false">You need to enter a name</string>
 
 	<!-- Notification Text -->
 	<string name="stop">Stop</string>
@@ -164,7 +175,7 @@
 
 	<!-- String related to About -->
 	<string name="title_activity_about">About</string>
-	<string name="about_version">Version: %s</string>
+	<string name="version_colon" translatable="false">Version:</string>
 	<string name="about_email_intent">Feedback: EVE Mining Timer</string>
 	<!--<string name="about_email_intent">Feedback: Mining Market Helper</string>-->
 	<string name="about_not_found_email">Not found email app</string>
@@ -190,6 +201,7 @@
 
     <!-- ContentDescription -->
 	<string name="background_image" translatable="false">Background Image</string>
+	<string name="go_picture_in_picture" translatable="false">Go Picture-In-Picture</string>
 	<string name="ad_view" translatable="false">Ad view</string>
     <string name="mining_target_desc">Target for Mining Lasers or Drones</string>
 	<string name="add_ice_belt_timer" translatable="false">Add Ice Belt Timer</string>

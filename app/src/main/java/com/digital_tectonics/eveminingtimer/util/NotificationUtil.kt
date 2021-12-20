@@ -104,7 +104,7 @@ class NotificationUtil {
         /**
          * Hides the Timer Notification
          */
-        fun hideTimerNotification(context: Context){
+        fun hideTimerNotification(context: Context) {
             val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             notificationManager.cancel(TIMER_ID)
         }
@@ -121,7 +121,7 @@ class NotificationUtil {
             return notificationBuilder
         }
 
-        private fun <T> getPendingIntentWithStack(context: Context, javaClass: Class<T>): PendingIntent {
+        fun <T> getPendingIntentWithStack(context: Context, javaClass: Class<T>): PendingIntent {
             val resultIntent = Intent(context, javaClass)
             resultIntent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
 

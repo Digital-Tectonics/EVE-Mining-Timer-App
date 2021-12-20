@@ -9,6 +9,7 @@ package com.digital_tectonics.eveminingtimer.homewidget
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
+import android.os.CountDownTimer
 import android.util.Log
 import android.widget.RemoteViews
 import com.digital_tectonics.eveminingtimer.R
@@ -20,7 +21,8 @@ import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
  * @author Daniel Randall on 4/20/2020
  */
 class CountdownWidget: AppWidgetProvider() {
-    var timer11 = 60000L
+    var timer11 = ONE_MINUTE
+    private lateinit var timeDisplayLabel: RemoteViews
 
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
 
@@ -42,24 +44,37 @@ class CountdownWidget: AppWidgetProvider() {
 
     private fun updateAppWidget(context: Context, appWidgetManager: AppWidgetManager, appWidgetId: Int) {
         timer11 -= ONE_SECOND
-        val secondsRemaining = timer11 / ONE_SECOND
-        Log.d(TAG, "Time: $timer11")
+        // Construct the RemoteViews object
+        timeDisplayLabel = RemoteViews(context.packageName, R.layout.simple_app_widget)
+        timeDisplayLabel.setTextViewText(R.id.tvTimerTime, generateTime(timer11))
+
+        val widgetCountDownTimer: CountDownTimer = object : CountDownTimer(timer11, ONE_SECOND) {
+            override fun onTick(millisUntilFinished: Long) {
+                timeDisplayLabel.setTextViewText(R.id.tvTimerTime, generateTime(millisUntilFinished))
+            }
+
+            override fun onFinish() {
+                timeDisplayLabel.setTextViewText(R.id.tvTimerTime, "0:00")
+            }
+        }
+        // Instruct the widget manager to update the widget
+        appWidgetManager.updateAppWidget(appWidgetId, timeDisplayLabel)
+    }
+
+    private fun generateTime(timeLong: Long): String {
+        val secondsRemaining = timeLong / ONE_SECOND
+        Log.d(TAG, "Time: $timeLong")
         val minutesUntilFinished = secondsRemaining / 60
         Log.d(TAG, "Time: $minutesUntilFinished")
         val secondsInMinuteUntilFinished = secondsRemaining - minutesUntilFinished * 60
         val secondsStr = secondsInMinuteUntilFinished.toString()
-        val timeRemaining = "$minutesUntilFinished:${if (secondsStr.length == 2) secondsStr else "0$secondsStr"}"
-        // Construct the RemoteViews object
-        val views = RemoteViews(context.packageName, R.layout.simple_app_widget)
-        views.setTextViewText(R.id.tvTimerTime, timeRemaining)
-
-        // Instruct the widget manager to update the widget
-        appWidgetManager.updateAppWidget(appWidgetId, views)
+        return "$minutesUntilFinished:${if (secondsStr.length == 2) secondsStr else "0$secondsStr"}"
     }
 
     companion object {
         val TAG = CountdownWidget::class.java.simpleName
 
         const val ONE_SECOND = 1000L
+        const val ONE_MINUTE = 60000L
     }
 }

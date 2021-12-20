@@ -1,10 +1,6 @@
-package com.digital_tectonics.eveminingtimer.billingrepo.localdb
+package com.digital_tectonics.eveminingtimer.billingrepo3.localdb
 
-import androidx.room.Entity
-import androidx.room.Ignore
-import androidx.room.PrimaryKey
-import androidx.room.TypeConverter
-import androidx.room.TypeConverters
+import androidx.room.*
 import com.android.billingclient.api.BillingClient
 import com.android.billingclient.api.Purchase
 
@@ -52,7 +48,7 @@ class CachedPurchase(val data: Purchase) {
     @Ignore
     val purchaseToken = data.purchaseToken
     @Ignore
-    val sku = data.sku
+    val sku = data.skus
 
     override fun equals(other: Any?): Boolean {
         return when (other) {

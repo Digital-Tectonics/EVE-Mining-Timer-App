@@ -50,7 +50,18 @@ abstract class LocalShipDb : RoomDatabase() {
                 isDroneMining = false,
                 canDelete = false
         ))
-
+        shipDao.insert(ShipEntity(
+                itemId = 17480,
+                shipName = "Procurer",
+                hullType = "Procurer",
+                laserCount = 2,
+                isIceMining = true,
+                laserYieldVolume = 1000,
+                laserCycleTime = 60000,
+                cargoHoldVolume = 12000,
+                isDroneMining = false,
+                canDelete = false
+        ))
         shipDao.insert(ShipEntity(
                 itemId = 17478,
                 shipName = "Retriever",
@@ -152,6 +163,30 @@ abstract class LocalShipDb : RoomDatabase() {
                 droneYieldSize = 60f,
                 droneSpeed = 500,
                 droneMiningOnly = true,
+                canDelete = false
+        ))
+        shipDao.insert(ShipEntity(
+                itemId = 37135,
+                shipName = "Endurance",
+                hullType = "Endurance",
+                laserCount = 1,
+                isIceMining = false,
+                laserYieldVolume = 40,
+                laserCycleTime = 60000,
+                cargoHoldVolume = 15000,
+                isDroneMining = false,
+                canDelete = false
+        ))
+        shipDao.insert(ShipEntity(
+                itemId = 33697,
+                shipName = "Prospect",
+                hullType = "Prospect",
+                laserCount = 2,
+                isIceMining = false,
+                laserYieldVolume = 40,
+                laserCycleTime = 60000,
+                cargoHoldVolume = 10000,
+                isDroneMining = false,
                 canDelete = false
         ))
 

@@ -1,4 +1,4 @@
-package com.digital_tectonics.eveminingtimer.billingrepo.localdb
+package com.digital_tectonics.eveminingtimer.billingrepo3.localdb
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

@@ -22,7 +22,7 @@ import com.digital_tectonics.eveminingtimer.AppConstants
 import com.digital_tectonics.eveminingtimer.MainActivity
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.adapter.SkuDetailsAdapter
-import com.digital_tectonics.eveminingtimer.billingrepo.localdb.AugmentedSkuDetails
+import com.digital_tectonics.eveminingtimer.billingrepo3.localdb.AugmentedSkuDetails
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.viewmodels.BillingViewModel
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel

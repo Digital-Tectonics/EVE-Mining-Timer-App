@@ -6,6 +6,7 @@
  */
 package com.digital_tectonics.eveminingtimer.ui
 
+import android.app.Activity
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -13,6 +14,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.recyclerview.widget.RecyclerView
 import com.android.billingclient.api.*
 import com.digital_tectonics.eveminingtimer.MainActivity
@@ -29,20 +31,8 @@ import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
  * @author Daniel Randall on 5/11/2019
  */
 class DonationFragment : Fragment(), PurchasesUpdatedListener {
-    companion object {
-        val TAG: String = DonationFragment::class.java.simpleName
 
-        val TITLE: Int? = R.string.action_donations
-//        val skuList = listOf("no_more_ads_1.99")
-//        val skuList = listOf("donation_1.99","donation_4.99","donation_9.99","donation_19.99")
-        // TODO: RC this in the near future
-        val skuList = listOf("donation_002","donation_005","donation_010","donation_020")
-
-        const val DONATION = "Donation"
-        const val BILLING_CLIENT = "BillingClient"
-        const val GOOGLE_PLAY_ERROR = "Google Play In-app Billing API version is less than 3"
-    }
-    private lateinit var sharedViewModel: SharedViewModel
+    private val sharedViewModel by activityViewModels<SharedViewModel>()
     private var billingClient: BillingClient? = null
     private lateinit var donationTitle: TextView
     private lateinit var productsAdapter: ProductsAdapter
@@ -53,7 +43,7 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
         setupBillingClient()
     }
 
-    override fun onPurchasesUpdated(billingResult: BillingResult?, purchases: MutableList<Purchase>?) {
+    override fun onPurchasesUpdated(billingResult: BillingResult, purchases: MutableList<Purchase>?) {
         Log.d(TAG, "onPurchasesUpdated: $billingResult & $purchases")
         if (purchases != null) {
             donationTitle.setText(R.string.thank_you)
@@ -64,11 +54,7 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-//        sharedViewModel = activity?.run {
-//            ViewModelProvider(this).get(SharedViewModel::class.java)
-//        } ?: throw Exception(AppConstants.INVALID_ACTIVITY)
         (activity as? MainActivity)?.setNavBarTitle(TITLE)
-
         val view = inflater.inflate(R.layout.fragment_donation, container, false)
         donationTitle = view.findViewById(R.id.tvTitle)
         rcvIAPList = view.findViewById(R.id.rcvProducts)
@@ -96,8 +82,8 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
              * This is the callback for when connection to the Play [BillingClient] has been successfully
              * established. It might make sense to get [SkuDetails] and [Purchases][Purchase] at this point.
              */
-            override fun onBillingSetupFinished(billingResult: BillingResult?) {
-                when (billingResult?.responseCode) {
+            override fun onBillingSetupFinished(billingResult: BillingResult) {
+                when (billingResult.responseCode) {
                     BillingClient.BillingResponseCode.OK -> {
                         Log.d(TAG, "onBillingSetupFinished successfully")
                         Log.d(TAG, "BILLING | startConnection | RESULT OK")
@@ -157,7 +143,7 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
                     BillingClient.BillingResponseCode.OK -> {
                         Log.d(TAG, "querySkuDetailsAsync, responseCode: " + billingResult.responseCode)
                         AnalyticsUtil.sendEvent(DONATION, BILLING_CLIENT, billingResult.responseCode.toString())
-                        initProductAdapter(skuDetailsList)
+                        initProductAdapter(skuDetailsList ?: listOf())
                     }
                     else -> {
                         Log.d(TAG, "Can't querySkuDetailsAsync, responseCode: " + billingResult.responseCode)
@@ -180,9 +166,23 @@ class DonationFragment : Fragment(), PurchasesUpdatedListener {
                         .newBuilder()
                         .setSkuDetails(it)
                         .build()
-                billingClient?.launchBillingFlow(activity, billingFlowParams)
+                billingClient?.launchBillingFlow(activity as Activity, billingFlowParams)
             }
             rcvIAPList.adapter = productsAdapter
         }
+    }
+
+    companion object {
+        val TAG: String = DonationFragment::class.java.simpleName
+        val TITLE: Int = R.string.action_donations
+
+//        val skuList = listOf("no_more_ads_1.99")
+//        val skuList = listOf("donation_1.99","donation_4.99","donation_9.99","donation_19.99")
+        // TODO: RC this in the near future
+        val skuList = listOf("donation_002","donation_005","donation_010","donation_020")
+
+        const val DONATION = "Donation"
+        const val BILLING_CLIENT = "BillingClient"
+        const val GOOGLE_PLAY_ERROR = "Google Play In-app Billing API version is less than 3"
     }
 }

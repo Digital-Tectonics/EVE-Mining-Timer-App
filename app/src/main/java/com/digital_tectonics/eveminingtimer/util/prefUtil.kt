@@ -15,6 +15,7 @@ import com.digital_tectonics.eveminingtimer.AppConstants
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
 import com.digital_tectonics.eveminingtimer.model.DroneData
+import com.digital_tectonics.eveminingtimer.model.IceBeltTimer
 import com.digital_tectonics.eveminingtimer.model.MiningTarget
 import com.digital_tectonics.eveminingtimer.model.ShipData
 import com.google.gson.Gson
@@ -71,13 +72,14 @@ class PrefUtil {
 
         // Timed States
         const val DOCK_INSTRUCTION_TEXT = "DOCK_INSTRUCTION_TEXT"
+        const val ICE_BELT_TIMERS = "ICE_BELT_TIMERS"
 
         // Settings
         const val MINING_TARGET_CAPACITY_CHECK = "MINING_TARGET_CAPACITY_CHECK"
         const val CARGO_RESET_ON_STOP = "CARGO_RESET_ON_STOP"
         const val ALERT_ON_CYCLE = "ALERT_ON_CYCLE"
         const val INSTRUCTION_TEXT = "INSTRUCTION_TEXT"
-        const val LANGUAGE_ID = "LanguageId"
+        const val LANGUAGE_CODE = "LANGUAGE_CODE"
         const val DOCK_COLUMN_COUNT = "DOCK_COLUMN_COUNT"
 
         fun getUserAppUses(context: Context): Int {
@@ -360,6 +362,43 @@ class PrefUtil {
             return preferences.getBoolean(DOCK_INSTRUCTION_TEXT, true)
         }
 
+        /* Timers */
+
+        fun getIceBeltTimerList(context: Context): HashSet<String> {
+            getSharedPreferences(context)?.let {
+                return HashSet(
+                        it.getStringSet(
+                                ICE_BELT_TIMERS,
+                                HashSet<String>()
+                        )
+                )
+            }
+            return HashSet()
+        }
+
+        fun clearIceBeltTimerList(context: Context) {
+            getSharedPreferencesEditor(context)
+                    ?.putStringSet(ICE_BELT_TIMERS, hashSetOf<String>())?.apply()
+        }
+
+        fun updateIceBeltTimerList(context: Context, newIceBeltTimer: IceBeltTimer) {
+            getSharedPreferences(context)?.let { sharedPreferences ->
+                val newSet: HashSet<String> = getIceBeltTimerList(context)
+                for (it in newSet) {
+                    if (it.contains(newIceBeltTimer.iceBeltSystemName) &&
+                            it.contains(newIceBeltTimer.iceBeltTimerBeltNumber.toString())) {
+//                        it.contains("iceBeltTimerBeltNumber\":${newIceBeltTimer.iceBeltTimerBeltNumber}")) {
+                        Log.d(TAG, "Found Match: $it")
+                        newSet.remove(it)
+                        break
+                    }
+                }
+                newSet.add(newIceBeltTimer.toString())
+                Log.d(TAG, "New Set: $newSet")
+                sharedPreferences.edit().putStringSet(ICE_BELT_TIMERS, newSet).commit()
+            }
+        }
+
         /* Settings */
 
         fun getAlertOnCycle(context: Context): Boolean {
@@ -402,15 +441,15 @@ class PrefUtil {
         /**
          * Set the preferred language for the user
          */
-        fun setLanguageSelection(context: Context?, languageId: Int) {
-            getSharedPreferencesEditor(context)
-                    ?.putInt(LANGUAGE_ID, languageId)?.apply()
-        }
+//        fun setLanguageSelection(context: Context?, languageId: Int) {
+//            getSharedPreferencesEditor(context)
+//                    ?.putInt(LANGUAGE_ID, languageId)?.apply()
+//        }
 
-        fun getLanguageSelection(context: Context?): Int? {
+        fun getLanguageSelection(context: Context?): String? {
             val value = getSharedPreferences(context)
-                    ?.getInt(LANGUAGE_ID, -1)
-            return if (value == -1) {
+                    ?.getString(LANGUAGE_CODE, "")
+            return if (value == "") {
                 null
             } else {
                 value

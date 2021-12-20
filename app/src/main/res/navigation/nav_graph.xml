@@ -45,7 +45,7 @@
 	<fragment
 		android:id="@+id/ice_belt_timer_fragment"
 		android:name="com.digital_tectonics.eveminingtimer.ui.IceBeltTimerFragment"
-		tools:layout="@layout/fragment_ice_belt_timer"></fragment>
+		tools:layout="@layout/fragment_ice_belt_timer"/>
 
 	<fragment
 		android:id="@+id/mining_efficiency_fragment"
@@ -55,32 +55,32 @@
 
 	<fragment
 		android:id="@+id/settings_fragment"
-		android:name="com.digital_tectonics.eveminingtimer.ui.SettingsFragment"
+		android:name="com.digital_tectonics.eveminingtimer.SettingsControlFragment"
 		android:label="settings_fragment"
 		tools:layout="@layout/fragment_settings" />
 
 	<fragment
 		android:id="@+id/feedback_fragment"
 		android:name="com.digital_tectonics.eveminingtimer.ui.FeedbackFragment"
-		android:label="feedback_fragment"
+		android:label="@string/action_feedback"
 		tools:layout="@layout/fragment_feedback" />
 
 	<fragment
 		android:id="@+id/support_fragment"
 		android:name="com.digital_tectonics.eveminingtimer.ui.SupportFragment"
-		android:label="support_fragment"
+		android:label="@string/action_support"
 		tools:layout="@layout/fragment_support" />
 
 	<fragment
 		android:id="@+id/donation_fragment"
 		android:name="com.digital_tectonics.eveminingtimer.ui.DonationFragment"
-		android:label="donation_fragment"
+		android:label="@string/action_donations"
 		tools:layout="@layout/fragment_donation" />
 
 	<fragment
 		android:id="@+id/about_fragment"
 		android:name="com.digital_tectonics.about.ui.AboutFragment"
-		android:label="about_fragment"
+		android:label="@string/action_about"
 		tools:layout="@layout/fragment_about" />
 
 </navigation>

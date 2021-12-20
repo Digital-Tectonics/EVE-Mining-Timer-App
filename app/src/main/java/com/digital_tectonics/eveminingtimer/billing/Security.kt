@@ -1,15 +1,10 @@
-package com.digital_tectonics.eveminingtimer.billingrepo
+package com.digital_tectonics.eveminingtimer.billing
 
 import android.text.TextUtils
 import android.util.Base64
 import android.util.Log
 import java.io.IOException
-import java.security.InvalidKeyException
-import java.security.KeyFactory
-import java.security.NoSuchAlgorithmException
-import java.security.PublicKey
-import java.security.Signature
-import java.security.SignatureException
+import java.security.*
 import java.security.spec.InvalidKeySpecException
 import java.security.spec.X509EncodedKeySpec
 

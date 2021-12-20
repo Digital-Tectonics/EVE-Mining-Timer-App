@@ -9,13 +9,11 @@ package com.digital_tectonics.eveminingtimer
 import android.app.Application
 import android.util.Log
 import androidx.core.app.NotificationManagerCompat
-import com.crashlytics.android.Crashlytics
 import com.digital_tectonics.eveminingtimer.repo.LocalShipDb
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.NotificationUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import com.google.android.gms.ads.MobileAds
-import io.fabric.sdk.android.Fabric
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -23,13 +21,13 @@ import kotlinx.coroutines.launch
 /**
  * EVEMiningTimer
  *
- * @author Daniel Randall on 6/16/18.
+ * @author Daniel Randall on 6/16/18.wif
  */
 class EVEMiningTimerApplication : Application() {
     companion object {
         private val TAG: String = EVEMiningTimerApplication::class.java.simpleName
 
-        const val SHIP_ENTITY_DEFAULT_COUNT: Int = 8
+        const val SHIP_ENTITY_DEFAULT_COUNT: Int = 11
     }
 
     private val applicationScope = CoroutineScope(Dispatchers.Main)
@@ -45,13 +43,6 @@ class EVEMiningTimerApplication : Application() {
             // Actual ca-app-pub-2172108039355131~5570035461
             MobileAds.initialize(this, "ca-app-pub-2172108039355131~5570035461")
             AnalyticsUtil.setFirebaseAnalyticsInstance(this)
-
-            // As Fabric Crashlytics is shutting down on May 4th, 2020
-            try {
-                Fabric.with(this, Crashlytics())
-            } catch (e: Exception) {
-                AnalyticsUtil.sendEvent("Opened App","Fabric", " Failed")
-            }
 
             AnalyticsUtil.sendEvent("Opened App", "AppUsage", "Opened")
             if (isTablet()) {
@@ -78,7 +69,7 @@ class EVEMiningTimerApplication : Application() {
 
         NotificationUtil.createNotificationChannel(this,
                 NotificationManagerCompat.IMPORTANCE_DEFAULT, false,
-                getString(R.string.app_name), "App notification channel.")
+                "Reminder", "App notification channel.")
     }
 
     override fun onTerminate() {

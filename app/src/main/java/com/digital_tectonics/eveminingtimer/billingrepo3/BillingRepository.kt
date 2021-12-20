@@ -1,27 +1,24 @@
-package com.digital_tectonics.eveminingtimer.billingrepo
+package com.digital_tectonics.eveminingtimer.billingrepo3
 
 import android.app.Activity
 import android.app.Application
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.ViewModel
-import com.android.billingclient.api.AcknowledgePurchaseParams
-import com.android.billingclient.api.BillingClient
-import com.android.billingclient.api.BillingClientStateListener
-import com.android.billingclient.api.BillingFlowParams
-import com.android.billingclient.api.BillingResult
-import com.android.billingclient.api.ConsumeParams
-import com.android.billingclient.api.Purchase
-import com.android.billingclient.api.PurchasesUpdatedListener
-import com.android.billingclient.api.SkuDetails
-import com.android.billingclient.api.SkuDetailsParams
-import com.digital_tectonics.eveminingtimer.billingrepo.localdb.AugmentedSkuDetails
-import com.digital_tectonics.eveminingtimer.billingrepo.localdb.LocalBillingDb
+import com.android.billingclient.api.*
+import com.digital_tectonics.eveminingtimer.billing.Security
+import com.digital_tectonics.eveminingtimer.billingrepo3.BillingRepository.GameSku.CONSUMABLE_SKUS
+import com.digital_tectonics.eveminingtimer.billingrepo3.BillingRepository.GameSku.INAPP_SKUS
+import com.digital_tectonics.eveminingtimer.billingrepo3.BillingRepository.GameSku.SUBS_SKUS
+import com.digital_tectonics.eveminingtimer.billingrepo3.localdb.AugmentedSkuDetails
+import com.digital_tectonics.eveminingtimer.billingrepo3.localdb.LocalBillingDb
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import java.util.HashSet
+import java.util.*
 
 /**
  * BillingRepository
@@ -318,6 +315,7 @@ class BillingRepository private constructor(private val application: Application
 
         @Volatile
         private var INSTANCE: BillingRepository? = null
+        private val handler = Handler(Looper.getMainLooper())
 
         fun getInstance(application: Application): BillingRepository =
                 INSTANCE ?: synchronized(this) {
@@ -342,15 +340,10 @@ class BillingRepository private constructor(private val application: Application
 
     private object GameSku {
         val NO_MORE_ADS = "no_more_ads_1.99"
-        val GAS = "gas"
-        val PREMIUM_CAR = "premium_car"
-        val GOLD_MONTHLY = "gold_monthly"
-        val GOLD_YEARLY = "gold_yearly"
 
-        val INAPP_SKUS = listOf(NO_MORE_ADS, GAS, PREMIUM_CAR)
-        val SUBS_SKUS = listOf(GOLD_MONTHLY, GOLD_YEARLY)
-        val CONSUMABLE_SKUS = listOf(GAS)
-        val GOLD_STATUS_SKUS = SUBS_SKUS // coincidence that there only gold_status is a sub
+        val INAPP_SKUS = listOf(NO_MORE_ADS)
+        val SUBS_SKUS: List<String> = listOf()
+        val CONSUMABLE_SKUS: List<String> = listOf()
     }
 
     /**
@@ -369,7 +362,7 @@ class BillingRepository private constructor(private val application: Application
      * (re)created for each [Activity] or [Fragment] or is kept open for the life of the application
      * is a matter of choice.
      */
-    lateinit private var playStoreBillingClient: BillingClient
+    private lateinit var playStoreBillingClient: BillingClient
 
     /**
      * A local cache billing client is important in that the Play Store may be temporarily
@@ -385,7 +378,7 @@ class BillingRepository private constructor(private val application: Application
      * The data that lives here should be refreshed at regular intervals so that it reflects what's
      * in the Google Play Store.
      */
-    lateinit private var localCacheBillingClient: LocalBillingDb
+    private lateinit var localCacheBillingClient: LocalBillingDb
 
     /**
      * This list tells clients what subscriptions are available for sale
@@ -512,12 +505,12 @@ class BillingRepository private constructor(private val application: Application
         Log.d(TAG, "queryPurchasesAsync called")
         val purchasesResult = HashSet<Purchase>()
         var result = playStoreBillingClient.queryPurchases(BillingClient.SkuType.INAPP)
-        Log.d(TAG, "queryPurchasesAsync INAPP results: ${result?.purchasesList?.size}")
-        result?.purchasesList?.apply { purchasesResult.addAll(this) }
+        Log.d(TAG, "queryPurchasesAsync INAPP results: ${result.purchasesList?.size}")
+        result.purchasesList?.apply { purchasesResult.addAll(this) }
         if (isSubscriptionSupported()) {
             result = playStoreBillingClient.queryPurchases(BillingClient.SkuType.SUBS)
-            result?.purchasesList?.apply { purchasesResult.addAll(this) }
-            Log.d(TAG, "queryPurchasesAsync SUBS results: ${result?.purchasesList?.size}")
+            result.purchasesList?.apply { purchasesResult.addAll(this) }
+            Log.d(TAG, "queryPurchasesAsync SUBS results: ${result.purchasesList?.size}")
         }
         processPurchases(purchasesResult)
     }
@@ -533,13 +526,13 @@ class BillingRepository private constructor(private val application: Application
                             validPurchases.add(purchase)
                         }
                     } else if (purchase.purchaseState == Purchase.PurchaseState.PENDING) {
-                        Log.d(TAG, "Received a pending purchase of SKU: ${purchase.sku}")
+                        Log.d(TAG, "Received a pending purchase of SKU: ${purchase.purchaseToken}")
                         // handle pending purchases, e.g. confirm with users about the pending
                         // purchases, prompt them to complete it, etc.
                     }
                 }
                 val (consumables, nonConsumables) = validPurchases.partition {
-                    GameSku.CONSUMABLE_SKUS.contains(it.sku)
+                    GameSku.CONSUMABLE_SKUS.contains(it.purchaseToken)
                 }
                 Log.d(TAG, "processPurchases consumables content $consumables")
                 Log.d(TAG, "processPurchases non-consumables content $nonConsumables")
@@ -552,7 +545,7 @@ class BillingRepository private constructor(private val application: Application
                   disbursement.
                  */
                 val testing = localCacheBillingClient.purchaseDao().getPurchases()
-                Log.d(TAG, "processPurchases purchases in the lcl db ${testing?.size}")
+                Log.d(TAG, "processPurchases purchases in the lcl db ${testing.size}")
                 localCacheBillingClient.purchaseDao().insert(*validPurchases.toTypedArray())
                 handleConsumablePurchasesAsync(consumables)
                 acknowledgeNonConsumablePurchasesAsync(nonConsumables)
@@ -623,7 +616,7 @@ class BillingRepository private constructor(private val application: Application
      */
     private fun disburseNonConsumableEntitlement(purchase: Purchase) =
             CoroutineScope(Job() + Dispatchers.IO).launch {
-                when (purchase.sku) {
+                when (purchase.purchaseToken) {
 //                    GameSku.PREMIUM_CAR -> {
 //                        val premiumCar = PremiumCar(true)
 //                        insert(premiumCar)
@@ -689,7 +682,7 @@ class BillingRepository private constructor(private val application: Application
             when (billingResult.responseCode) {
                 BillingClient.BillingResponseCode.OK -> {
                     if (skuDetailsList.orEmpty().isNotEmpty()) {
-                        skuDetailsList.forEach {
+                        skuDetailsList?.forEach {
                             CoroutineScope(Job() + Dispatchers.IO).launch {
                                 localCacheBillingClient.skuDetailsDao().insertOrUpdate(it)
                             }
@@ -709,12 +702,13 @@ class BillingRepository private constructor(private val application: Application
      * [onPurchasesUpdated]
      */
     fun launchBillingFlow(activity: Activity, augmentedSkuDetails: AugmentedSkuDetails) =
-            launchBillingFlow(activity, SkuDetails(augmentedSkuDetails.originalJson))
+            launchBillingFlow(activity, SkuDetails(augmentedSkuDetails.originalJson ?: ""))
 
     fun launchBillingFlow(activity: Activity, skuDetails: SkuDetails) {
         val oldSku: String? = getOldSku(skuDetails.sku)
         val purchaseParams = BillingFlowParams.newBuilder().setSkuDetails(skuDetails)
-                .setOldSku(oldSku).build()
+//                .setOldSku(oldSku)
+                .build()
         playStoreBillingClient.launchBillingFlow(activity, purchaseParams)
     }
 
@@ -774,13 +768,13 @@ class BillingRepository private constructor(private val application: Application
 
     private fun disburseConsumableEntitlements(purchase: Purchase) =
             CoroutineScope(Job() + Dispatchers.IO).launch {
-                if (purchase.sku == GameSku.GAS) {
-                    /**
-                     * This disburseConsumableEntitlements method was called because Play called onConsumeResponse.
-                     * So if you think of a Purchase as a receipt, you no longer need to keep a copy of
-                     * the receipt in the local cache since the user has just consumed the product.
-                     */
-                    localCacheBillingClient.purchaseDao().delete(purchase)
-                }
+//                if (purchase.sku == GameSku.GAS) {
+//                    /**
+//                     * This disburseConsumableEntitlements method was called because Play called onConsumeResponse.
+//                     * So if you think of a Purchase as a receipt, you no longer need to keep a copy of
+//                     * the receipt in the local cache since the user has just consumed the product.
+//                     */
+//                    localCacheBillingClient.purchaseDao().delete(purchase)
+//                }
             }
 }

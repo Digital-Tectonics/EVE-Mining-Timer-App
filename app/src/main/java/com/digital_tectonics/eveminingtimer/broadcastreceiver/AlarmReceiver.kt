@@ -4,7 +4,7 @@
  * This application is the private property of Digital Tectonics
  * Any distribution of this software is unlawful and prohibited.
  */
-package com.digital_tectonics.eveminingtimer
+package com.digital_tectonics.eveminingtimer.broadcastreceiver
 
 import android.content.BroadcastReceiver
 import android.content.Context

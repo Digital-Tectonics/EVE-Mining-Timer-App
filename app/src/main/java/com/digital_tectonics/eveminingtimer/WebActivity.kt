@@ -50,7 +50,7 @@ class WebActivity : AppCompatActivity() {
         webBrowser.setLayerType(View.LAYER_TYPE_SOFTWARE, null) // Hardware accelerated canvas rendering is not supported in Chromium WebView
 
         webBrowser.webViewClient = object : WebViewClient() {
-            override fun shouldOverrideUrlLoading(view: WebView?, url: String?): Boolean {
+            override fun shouldOverrideUrlLoading(view: WebView?, url: String): Boolean {
                 view?.loadUrl(url)
                 return true
             }

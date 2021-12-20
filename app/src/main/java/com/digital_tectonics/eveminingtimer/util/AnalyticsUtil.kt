@@ -9,13 +9,10 @@ package com.digital_tectonics.eveminingtimer.util
 import android.content.Context
 import android.os.Bundle
 import android.util.Log
-import com.crashlytics.android.answers.Answers
-import com.crashlytics.android.answers.PurchaseEvent
 import com.digital_tectonics.eveminingtimer.BuildConfig
 import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
 import com.digital_tectonics.eveminingtimer.remote_config.FirebaseKey
 import com.google.firebase.analytics.FirebaseAnalytics
-import java.math.BigDecimal
 
 /**
  * AnalyticsUtil
@@ -87,25 +84,24 @@ class AnalyticsUtil {
             }
         }
 
-        @JvmStatic
-        fun sendAnswersPurchase(itemPrice: BigDecimal) {
-            if (!BuildConfig.DEBUG && ::firebaseAnalytics.isInitialized) {
-                val bundle = Bundle()
-                bundle.putString(FirebaseAnalytics.Param.ITEM_NAME, itemPrice.toString())
-                firebaseAnalytics.logEvent(FirebaseAnalytics.Event.ECOMMERCE_PURCHASE, bundle)
-            } else {
-                Log.d(TAG, "Purchase: $itemPrice")
-            }
-        }
 
-        @JvmStatic
-        fun sendAnswersPurchaseEvent(purchaseEvent: PurchaseEvent) {
-            if (!BuildConfig.DEBUG && ::firebaseAnalytics.isInitialized) {
-                Answers.getInstance().logPurchase(purchaseEvent)
-            } else {
-                Log.d(TAG, "Purchase: $purchaseEvent")
-            }
-        }
+//        fun sendAnswersPurchase(itemPrice: BigDecimal) {
+//            if (!BuildConfig.DEBUG && ::firebaseAnalytics.isInitialized) {
+//                val bundle = Bundle()
+//                bundle.putString(FirebaseAnalytics.Param.ITEM_NAME, itemPrice.toString())
+//                firebaseAnalytics.logEvent(FirebaseAnalytics.Event.ECOMMERCE_PURCHASE, bundle)
+//            } else {
+//                Log.d(TAG, "Purchase: $itemPrice")
+//            }
+//        }
+//
+//        fun sendAnswersPurchaseEvent(purchaseEvent: PurchaseEvent) {
+//            if (!BuildConfig.DEBUG && ::firebaseAnalytics.isInitialized) {
+//                Answers.getInstance().logPurchase(purchaseEvent)
+//            } else {
+//                Log.d(TAG, "Purchase: $purchaseEvent")
+//            }
+//        }
 
         //TODO: Add a func that has a state for handling logs while in debug
 

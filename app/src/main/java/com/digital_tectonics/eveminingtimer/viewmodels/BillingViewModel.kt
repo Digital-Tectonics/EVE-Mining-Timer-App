@@ -2,11 +2,11 @@ package com.digital_tectonics.eveminingtimer.viewmodels
 
 import android.app.Activity
 import android.app.Application
-import androidx.lifecycle.AndroidViewModel
 import android.util.Log
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
-import com.digital_tectonics.eveminingtimer.billingrepo.BillingRepository
-import com.digital_tectonics.eveminingtimer.billingrepo.localdb.AugmentedSkuDetails
+import com.digital_tectonics.eveminingtimer.billingrepo3.BillingRepository
+import com.digital_tectonics.eveminingtimer.billingrepo3.localdb.AugmentedSkuDetails
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -19,28 +19,21 @@ import kotlinx.coroutines.cancel
  */
 class BillingViewModel(application: Application) : AndroidViewModel(application) {
     private val TAG = BillingViewModel::class.java.simpleName
-//    val gasTankLiveData: LiveData<GasTank>
-//    val premiumCarLiveData: LiveData<PremiumCar>
-//    val goldStatusLiveData: LiveData<GoldStatus>
+
     val subsSkuDetailsListLiveData: LiveData<List<AugmentedSkuDetails>>
     val inappSkuDetailsListLiveData: LiveData<List<AugmentedSkuDetails>>
 
     private val viewModelScope = CoroutineScope(Job() + Dispatchers.Main)
-    private val repository: BillingRepository
+    private val repository: BillingRepository = BillingRepository.getInstance(application)
 
     init {
-        repository = BillingRepository.getInstance(application)
         repository.startDataSourceConnections()
-//        gasTankLiveData = repository.gasTankLiveData
-//        premiumCarLiveData = repository.premiumCarLiveData
-//        goldStatusLiveData = repository.goldStatusLiveData
         subsSkuDetailsListLiveData = repository.subsSkuDetailsListLiveData
         inappSkuDetailsListLiveData = repository.inappSkuDetailsListLiveData
     }
 
     /**
-     * Not used in this sample app. But you may want to force refresh in your own app (e.g.
-     * pull-to-refresh)
+     * Not used currently
      */
     fun queryPurchases() = repository.queryPurchasesAsync()
 

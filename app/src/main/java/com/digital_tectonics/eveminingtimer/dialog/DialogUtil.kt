@@ -28,7 +28,7 @@ import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import com.google.android.play.core.review.ReviewManager
 
 /**
- * dialogUtil
+ * DialogUtil
  *
  * @author Daniel Randall on 3/30/2019
  */
@@ -52,6 +52,30 @@ class DialogUtil {
                     .setPositiveButton(positiveButtonStringId, positiveButtonListener)
                     .create()
             updateDialog.show()
+        }
+
+        /**
+         * @param context [Context]
+         * @param titleStringId [Int]
+         */
+        fun createAlertDialogCustomView(
+                context: Context, titleStringId: Int, customViewId: Int,
+                positiveButtonStringId: Int = 0,
+                positiveButtonListener: View.OnClickListener
+        ) : AlertDialog {
+            val customDialogBuilder = AlertDialog.Builder(context)
+                    .setTitle(titleStringId)
+                    .setView(customViewId)
+                    .setNegativeButton(android.R.string.cancel, null)
+            if (positiveButtonStringId != 0) {
+                customDialogBuilder.setPositiveButton(R.string.okay, null)
+            }
+            val customDialog = customDialogBuilder.create()
+            customDialog.show()
+            val positiveButton = customDialog.getButton(AlertDialog.BUTTON_POSITIVE)
+            positiveButton.setOnClickListener(positiveButtonListener)
+
+            return customDialog
         }
 
         /**

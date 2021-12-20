@@ -70,7 +70,7 @@ class DockFragment : Fragment() {
         shipsList = view.findViewById(R.id.rcvShipList)
         var columnCount = PrefUtil.getDockDisplay(context)
         if (columnCount == -1) {
-            columnCount = if (isTablet) 2 else 1
+            columnCount = 2
         }
         shipsList.layoutManager = GridLayoutManager(context, columnCount)
 

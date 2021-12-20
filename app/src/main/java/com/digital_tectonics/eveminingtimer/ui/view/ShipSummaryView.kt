@@ -65,6 +65,7 @@ class ShipSummaryView : ConstraintLayout {
             labelShipName.text = shipEntity.shipName
             val shipRecourseId = when (shipEntity.itemId) {
                 32880 -> R.drawable.item_32880
+                17480 -> R.drawable.item_17480
                 17478 -> R.drawable.item_17478
                 17476 -> R.drawable.item_17476
                 22544 -> R.drawable.item_22544
@@ -72,11 +73,13 @@ class ShipSummaryView : ConstraintLayout {
                 22548 -> R.drawable.item_22548
                 42244 -> R.drawable.item_42244
                 28606 -> R.drawable.item_28606
+                33697 -> R.drawable.item_33697
+                37135 -> R.drawable.item_37135
                 else -> R.drawable.ic_eve_mining_timer
             }
             shipImage.setImageResource(shipRecourseId)
             techLevelImage.isVisible = when (shipEntity.itemId) {
-                22544, 22546, 22548 -> true
+                22544, 22546, 22548, 37135, 33697 -> true
                 else -> false
             }
 //            techLevelImage.isVisible = shipEntity.itemId == 22546

@@ -3,6 +3,7 @@
 	<dimen name="activity_horizontal_margin">16dp</dimen>
 	<dimen name="activity_vertical_margin">16dp</dimen>
 	<!-- Common -->
+	<dimen name="dimen_common_double">32dp</dimen>
 	<dimen name="dimen_common">16dp</dimen>
 	<dimen name="dimen_common_medium">12dp</dimen>
 	<dimen name="dimen_common_small">8dp</dimen>

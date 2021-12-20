@@ -12,7 +12,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.digital_tectonics.eveminingtimer.R
-import com.digital_tectonics.eveminingtimer.billingrepo.localdb.AugmentedSkuDetails
+import com.digital_tectonics.eveminingtimer.billingrepo3.localdb.AugmentedSkuDetails
 import kotlinx.android.synthetic.main.inventory_item.view.*
 
 /**
