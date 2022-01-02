@@ -14,6 +14,7 @@ import android.view.View
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.appcompat.app.AppCompatActivity
+import com.digital_tectonics.eveminingtimer.constant.GITHUB_URL
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 
 /**
@@ -79,6 +80,6 @@ class WebActivity : AppCompatActivity() {
 
         private const val webpageUrl = "http://digital-tectonics.com/Eve-Miner-privacy_policy.html"
         private const val twitchUrl = "https://m.twitch.tv/digital_tectonics"
-        private const val githubIssueUrl = AppConstants.GITHUB_URL + "/issues"
+        private const val githubIssueUrl = "$GITHUB_URL/issues"
     }
 }

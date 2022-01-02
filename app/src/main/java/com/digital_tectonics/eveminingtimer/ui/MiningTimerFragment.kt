@@ -22,9 +22,10 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.fragment.findNavController
-import com.digital_tectonics.eveminingtimer.AppConstants
 import com.digital_tectonics.eveminingtimer.MainActivity
+import com.digital_tectonics.eveminingtimer.constant.APP_PACKAGE
 import com.digital_tectonics.eveminingtimer.R
+import com.digital_tectonics.eveminingtimer.constant.TIME_INTERVAL
 import com.digital_tectonics.eveminingtimer.dialog.DialogUtil
 import com.digital_tectonics.eveminingtimer.manager.SystemAlarmManager
 import com.digital_tectonics.eveminingtimer.model.MiningTarget
@@ -309,7 +310,7 @@ class MiningTimerFragment : Fragment() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val broadcastReceiver: BroadcastReceiver = TimerNotificationActionReceiver()
             val filter = IntentFilter().apply {
-                addAction(AppConstants.PACKAGE)
+                addAction(APP_PACKAGE)
             }
             context?.let {
                 LocalBroadcastManager.getInstance(it).registerReceiver(broadcastReceiver, filter)
@@ -365,7 +366,7 @@ class MiningTimerFragment : Fragment() {
         secondsRemaining = if (isTimerRunning) {
             activity?.baseContext?.let {
                 Log.d(TAG, "Finish: " + PrefUtil.getTimerFinishDateTime(it) + " System: " + System.currentTimeMillis())
-                (PrefUtil.getTimerFinishDateTime(it) - System.currentTimeMillis()) / AppConstants.TIME_INTERVAL
+                (PrefUtil.getTimerFinishDateTime(it) - System.currentTimeMillis()) / TIME_INTERVAL
             } ?: 0L
         } else {
             timerLengthMilliSeconds / 1000
@@ -386,7 +387,7 @@ class MiningTimerFragment : Fragment() {
          * CountDownTimer amount is based on Time Remaining + LongestMiningCycleTime (To allow for an overflow)
          * + timerBufferAmount (Allow for Alarm to be heard)
          */
-        timerCountDown = object : CountDownTimer((secondsRemaining * 1000) + longestMiningCycleTime + timerBufferAmount, AppConstants.TIME_INTERVAL) {
+        timerCountDown = object : CountDownTimer((secondsRemaining * 1000) + longestMiningCycleTime + timerBufferAmount, TIME_INTERVAL) {
             override fun onFinish() = onTimerFinished()
 
             override fun onTick(millisUntilFinished: Long) {
@@ -428,7 +429,7 @@ class MiningTimerFragment : Fragment() {
                         updateCountdownUI()
                     }
                     if (shipData.laserCount > 0) {
-                        currentMiningLaserCycleTime -= AppConstants.TIME_INTERVAL
+                        currentMiningLaserCycleTime -= TIME_INTERVAL
                         if (currentMiningLaserCycleTime <= 0) {
                             Log.d(TAG, "Current Cargo Hold: $currentCargoHoldUsage")
                             // Reset the currentMiningLaserCycleTime
@@ -444,7 +445,7 @@ class MiningTimerFragment : Fragment() {
                         }
                     }
                     if (shipData.isDroneMining && shipData.droneCount > 0) {
-                        currentMiningDroneCycleTime -= AppConstants.TIME_INTERVAL
+                        currentMiningDroneCycleTime -= TIME_INTERVAL
                         if (currentMiningDroneCycleTime <= 0) {
                             Log.d(TAG, "Current Cargo Hold: $currentCargoHoldUsage")
                             // Reset the currentMiningLaserCycleTime

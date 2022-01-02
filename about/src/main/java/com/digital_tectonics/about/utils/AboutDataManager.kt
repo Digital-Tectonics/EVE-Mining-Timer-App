@@ -7,10 +7,10 @@
 package com.digital_tectonics.about.utils
 
 import android.content.Intent
-import android.graphics.drawable.Drawable
 import android.os.Bundle
 import android.util.Log
 import com.digital_tectonics.about.BuildConfig
+import com.digital_tectonics.about.data.AboutData
 import com.google.firebase.analytics.FirebaseAnalytics
 
 /**
@@ -20,17 +20,11 @@ import com.google.firebase.analytics.FirebaseAnalytics
  */
 object AboutDataManager {
     val TAG: String = AboutDataManager::class.java.simpleName
-    private const val ONE = "1.0"
+
     const val DESTINATION = "Destination"
 
     var isPopulated = false
-    var appIcon: Drawable? = null
-    var companyName: String = ""
-    var urlCompany: String = ""
-    var version: String = ONE
-    var urlPlayStore: String = ""
-    var urlYouTube: String = ""
-    var urlGitHub: String = ""
+    var aboutData: AboutData = AboutData()
 
     lateinit var intentPrivacyPolicy: Intent
     lateinit var intentEmail: Intent
@@ -41,27 +35,15 @@ object AboutDataManager {
     /**
      * Set Data for the About Fragment
      *
-     * @param appIcon [Drawable]
+     * @param aboutData [AboutData]
      */
     fun setAboutData(
-            appIcon: Drawable?,
-            companyName: String,
-            urlCompany: String,
-            version: String = ONE,
-            urlMarketing: String = "",
-            urlYouTube: String = "",
-            urlGitHub: String = "",
+            aboutData: AboutData,
             privacyPolicyIntent: Intent,
             emailIntent: Intent,
-            analytics: FirebaseAnalytics?
+            analytics: FirebaseAnalytics?,
     ) {
-        this.appIcon = appIcon
-        this.companyName = companyName
-        this.urlCompany = urlCompany
-        this.version = version
-        this.urlPlayStore = urlMarketing
-        this.urlYouTube = urlYouTube
-        this.urlGitHub = urlGitHub
+        this.aboutData = aboutData
 
         this.intentPrivacyPolicy = privacyPolicyIntent
         this.intentEmail = emailIntent

@@ -63,7 +63,7 @@ class AboutFragment : Fragment(), View.OnClickListener {
         tvCardAboutSourceLicenses.setOnClickListener(this)
 
         val appIconView = view.findViewById<ImageView>(R.id.imgCardAbout)
-        appIconView.setImageDrawable(AboutDataManager.appIcon)
+        appIconView.setImageDrawable(AboutDataManager.aboutData.appIcon)
         val fab = view.findViewById<FloatingActionButton>(R.id.fabAboutShare)
         fab.setOnClickListener(this)
 
@@ -72,7 +72,7 @@ class AboutFragment : Fragment(), View.OnClickListener {
         alphaAnimation.startOffset = ALPHA_ANIMATION_START_OFFSET
 
         val tvAboutVersion = view.findViewById<TextView>(R.id.tvAboutVersion)
-        tvAboutVersion.text = AboutDataManager.version
+        tvAboutVersion.text = AboutDataManager.aboutData.version
         tvAboutVersion.startAnimation(alphaAnimation)
 
         val tvDesignedBy = view.findViewById<TextView>(R.id.tvDesignedBy)
@@ -80,7 +80,7 @@ class AboutFragment : Fragment(), View.OnClickListener {
         designedByText = if (arguments != null) {
             arguments?.getString(ARG_COMPANY)
         } else {
-            AboutDataManager.companyName
+            AboutDataManager.aboutData.companyName
         }
         tvDesignedBy.text = getString(R.string.app_designed_by_x, designedByText)
 
@@ -91,7 +91,7 @@ class AboutFragment : Fragment(), View.OnClickListener {
         var selectedIntent = Intent()
         when (view.id) {
             R.id.tvCardAboutShop -> { // Rate App on Google Play Store
-                selectedIntent.data = Uri.parse(AboutDataManager.urlPlayStore)
+                selectedIntent.data = Uri.parse(AboutDataManager.aboutData.urlPlayStore)
                 selectedIntent.action = Intent.ACTION_VIEW
             }
 
@@ -101,18 +101,18 @@ class AboutFragment : Fragment(), View.OnClickListener {
             }
 
             R.id.tvCardAboutYouTube -> {
-                selectedIntent.data = Uri.parse(AboutDataManager.urlYouTube)
+                selectedIntent.data = Uri.parse(AboutDataManager.aboutData.urlYouTube)
                 selectedIntent.action = Intent.ACTION_VIEW
             }
 
             R.id.tvCardGitHubLink -> {
-                Log.d(TAG, "URL: ${AboutDataManager.urlGitHub}")
-                selectedIntent.data = Uri.parse(AboutDataManager.urlGitHub)
+                Log.d(TAG, "URL: ${AboutDataManager.aboutData.urlGitHub}")
+                selectedIntent.data = Uri.parse(AboutDataManager.aboutData.urlGitHub)
                 selectedIntent.action = Intent.ACTION_VIEW
             }
 
             R.id.tvCardAboutWebsite -> {
-                selectedIntent.data = Uri.parse(AboutDataManager.urlCompany)
+                selectedIntent.data = Uri.parse(AboutDataManager.aboutData.urlCompany)
                 selectedIntent.action = Intent.ACTION_VIEW
             }
 

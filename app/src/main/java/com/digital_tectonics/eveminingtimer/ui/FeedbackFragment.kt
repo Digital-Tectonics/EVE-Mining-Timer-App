@@ -17,10 +17,8 @@ import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.RecyclerView
-import com.digital_tectonics.eveminingtimer.AppConstants
-import com.digital_tectonics.eveminingtimer.MainActivity
-import com.digital_tectonics.eveminingtimer.R
-import com.digital_tectonics.eveminingtimer.WebActivity
+import com.digital_tectonics.eveminingtimer.*
+import com.digital_tectonics.eveminingtimer.constant.INVALID_ACTIVITY
 import com.digital_tectonics.eveminingtimer.manager.CompanyDataManager
 import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
 import com.digital_tectonics.eveminingtimer.model.FeedbackOption
@@ -63,7 +61,7 @@ class FeedbackFragment: Fragment() {
         super.onViewCreated(view, savedInstanceState)
         sharedViewModel = activity?.run {
             ViewModelProvider(this).get(SharedViewModel::class.java)
-        } ?: throw Exception(AppConstants.INVALID_ACTIVITY)
+        } ?: throw Exception(INVALID_ACTIVITY)
 
         val isFeedbackPollShown = RemoteConfigManager.getBoolean(FirebaseKey.FEEDBACK_POLL_SHOWN)
         Log.d(TAG, "Firebase Feedback: $isFeedbackPollShown")

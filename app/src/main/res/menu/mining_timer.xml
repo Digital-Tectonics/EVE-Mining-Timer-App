@@ -5,34 +5,35 @@
  * Any distribution of this software is unlawful and prohibited.
 -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
-	xmlns:app="http://schemas.android.com/apk/res-auto">
-	<item
-		android:icon="@drawable/ic_options_menu_white"
-		android:orderInCategory="100"
-		android:title=""
-		app:showAsAction="always">
-		<menu>
-			<item
-				android:id="@+id/action_mining_target"
-				android:icon="@drawable/ic_target"
-				android:title="@string/mining_target" />
-			<item
-				android:id="@+id/action_drones_mining"
-				android:icon="@drawable/ic_drone"
-				android:title="@string/drone_mining" />
-			<item
-				android:id="@+id/action_cargo_hold"
-				android:icon="@drawable/ic_cargo_hold"
-				android:title="@string/cargo_hold" />
-			<item
-				android:id="@+id/action_picture_in_picture"
-				android:contentDescription="@string/go_picture_in_picture"
-				android:icon="@drawable/ic_picture_in_picture_24dp"
-				android:title="@string/picture_in_picture" />
-			<item
-				android:id="@+id/action_remove_ads"
-				android:icon="@drawable/ic_remove"
-				android:title="@string/remove_ads" />
-		</menu>
-	</item>
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:icon="@drawable/ic_options_menu_white"
+        android:orderInCategory="100"
+        android:title=""
+        app:showAsAction="always">
+        <menu>
+            <item
+                android:id="@+id/action_mining_target"
+                android:icon="@drawable/ic_target"
+                android:title="@string/mining_target" />
+            <item
+                android:id="@+id/action_drones_mining"
+                android:icon="@drawable/ic_drone"
+                android:title="@string/drone_mining" />
+            <item
+                android:id="@+id/action_cargo_hold"
+                android:icon="@drawable/ic_cargo_hold"
+                android:title="@string/cargo_hold" />
+            <item
+                android:id="@+id/action_picture_in_picture"
+                android:contentDescription="@string/go_picture_in_picture"
+                android:icon="@drawable/ic_picture_in_picture_24dp"
+                android:title="@string/picture_in_picture"
+                android:visible="false" />
+            <item
+                android:id="@+id/action_remove_ads"
+                android:icon="@drawable/ic_remove"
+                android:title="@string/remove_ads" />
+        </menu>
+    </item>
 </menu>

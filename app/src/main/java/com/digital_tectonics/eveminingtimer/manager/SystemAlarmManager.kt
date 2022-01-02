@@ -11,7 +11,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.Build
-import com.digital_tectonics.eveminingtimer.AppConstants
+import com.digital_tectonics.eveminingtimer.constant.ONE_SECOND
 import com.digital_tectonics.eveminingtimer.notification.TimerExpiredReceiver
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import java.util.*
@@ -38,7 +38,7 @@ class SystemAlarmManager {
          */
         fun setAlarm(appContext: Context, nowTime: Long, secondsRemaining: Long): Long {
             AnalyticsUtil.sendEvent(NOTIFICATION, ALARM, "Set")
-            val wakeupTime = (nowTime + secondsRemaining) * AppConstants.ONE_SECOND
+            val wakeupTime = (nowTime + secondsRemaining) * ONE_SECOND
             val alarmManager = appContext.getSystemService(Context.ALARM_SERVICE) as AlarmManager
             val intent = Intent(appContext, TimerExpiredReceiver::class.java)
             val pendingIntent = PendingIntent.getBroadcast(
@@ -74,7 +74,7 @@ class SystemAlarmManager {
          * @return [Long]
          */
         fun getNowSeconds(): Long {
-            return Calendar.getInstance().timeInMillis / AppConstants.ONE_SECOND
+            return Calendar.getInstance().timeInMillis / ONE_SECOND
         }
     }
 }

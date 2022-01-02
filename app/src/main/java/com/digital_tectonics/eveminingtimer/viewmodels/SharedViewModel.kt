@@ -14,7 +14,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
-import com.digital_tectonics.eveminingtimer.AppConstants
+import com.digital_tectonics.eveminingtimer.constant.ONE_SECOND
 import com.digital_tectonics.eveminingtimer.model.DroneData
 import com.digital_tectonics.eveminingtimer.model.MiningTarget
 import com.digital_tectonics.eveminingtimer.model.MiningTimerDisplay
@@ -97,7 +97,7 @@ class SharedViewModel(application: Application) : AndroidViewModel(application) 
 
     fun generateContinuousTimer() {
         if (!::timer.isInitialized) {
-            timer = object : CountDownTimer(COUNTDOWN_TIME_MIN, AppConstants.ONE_SECOND) {
+            timer = object : CountDownTimer(COUNTDOWN_TIME_MIN, ONE_SECOND) {
                 override fun onTick(millisUntilFinished: Long) {
 
                 }
@@ -254,7 +254,7 @@ class SharedViewModel(application: Application) : AndroidViewModel(application) 
         val TAG: String = SharedViewModel::class.java.simpleName
 
         // Designed to run for 4 hours
-        const val COUNTDOWN_TIME_MIN = 4 * 3600 * AppConstants.ONE_SECOND
+        const val COUNTDOWN_TIME_MIN = 4 * 3600 * ONE_SECOND
 
         val defaultShipData = ShipData(17478,"Retriever", 2, true, 1000, 60000,
                 22000, false, 0, null)

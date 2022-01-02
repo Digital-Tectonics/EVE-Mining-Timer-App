@@ -11,7 +11,8 @@ import android.content.SharedPreferences
 import android.preference.PreferenceManager
 import android.text.format.DateUtils
 import android.util.Log
-import com.digital_tectonics.eveminingtimer.AppConstants
+import com.digital_tectonics.eveminingtimer.constant.ADS_SHOWN
+import com.digital_tectonics.eveminingtimer.constant.AD_PAUSE
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
 import com.digital_tectonics.eveminingtimer.model.DroneData
@@ -148,7 +149,7 @@ class PrefUtil {
          */
         fun getAdDisplayPauseDateTime(context: Context) : Long {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
-            return preferences.getLong(AppConstants.AD_PAUSE, 0)
+            return preferences.getLong(AD_PAUSE, 0)
         }
 
         /**
@@ -158,7 +159,7 @@ class PrefUtil {
          */
         fun setAdDisplayPauseDateTime(context: Context, dateTime: Long) {
             getSharedPreferencesEditor(context)
-                    ?.putLong(AppConstants.AD_PAUSE, dateTime)?.apply()
+                    ?.putLong(AD_PAUSE, dateTime)?.apply()
         }
 
         /**
@@ -168,7 +169,7 @@ class PrefUtil {
          */
         fun getAdDisplayState(context: Context) : Boolean {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
-            return preferences.getBoolean(AppConstants.ADS_SHOWN, true)
+            return preferences.getBoolean(ADS_SHOWN, true)
         }
 
         /**
@@ -178,7 +179,7 @@ class PrefUtil {
          */
         fun setAdDisplayState(context: Context, areAdsToBeShown: Boolean) {
             getSharedPreferencesEditor(context)
-                    ?.putBoolean(AppConstants.ADS_SHOWN, areAdsToBeShown)?.apply()
+                    ?.putBoolean(ADS_SHOWN, areAdsToBeShown)?.apply()
         }
 
         fun getMiningNonTimeData(context: Context): Array<Int> {

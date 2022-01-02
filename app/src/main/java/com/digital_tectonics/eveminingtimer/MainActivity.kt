@@ -24,7 +24,9 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.NavController
 import androidx.navigation.Navigation.findNavController
 import androidx.navigation.fragment.NavHostFragment
+import com.digital_tectonics.about.data.AboutData
 import com.digital_tectonics.about.utils.AboutDataManager
+import com.digital_tectonics.eveminingtimer.constant.*
 import com.digital_tectonics.eveminingtimer.dialog.DialogUtil
 import com.digital_tectonics.eveminingtimer.manager.AdDisplayManager
 import com.digital_tectonics.eveminingtimer.manager.AdMobManager
@@ -49,7 +51,7 @@ import java.util.*
  * @author Daniel Randall on 6/17/18.
  */
 class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener,
-        SupportFragment.OnFragmentInteractionListener {
+    SupportFragment.OnFragmentInteractionListener {
     companion object {
         private val TAG: String = MainActivity::class.java.simpleName
 
@@ -96,7 +98,10 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         AdMobManager.getInstance().requestRewardAd(this@MainActivity)
 
         // RingtoneManager.TYPE_NOTIFICATION
-        ringTone = RingtoneManager.getRingtone(this@MainActivity, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM))
+        ringTone = RingtoneManager.getRingtone(
+            this@MainActivity,
+            RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
+        )
 
         getNavController()
 
@@ -158,8 +163,8 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     try {
                         AdDisplayManager.handleMainBannerAdView(true, isShowingAds)
                         findNavController(this, R.id.navHostFragment).navigate(R.id.dock_fragment)
-                    } catch (error : UninitializedPropertyAccessException) {
-                        AnalyticsUtil.sendEvent("Error","Dock", error.message ?: "Error")
+                    } catch (error: UninitializedPropertyAccessException) {
+                        AnalyticsUtil.sendEvent("Error", "Dock", error.message ?: "Error")
                     }
                 }
                 R.id.nav_timer -> {
@@ -210,7 +215,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
                 }
                 R.id.nav_join_discord -> {
-                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(AppConstants.DISCORD_INVITE_URL))
+                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(DISCORD_INVITE_URL))
                     startActivity(intent)
                     hasSwitchFrag = false
                 }
@@ -227,15 +232,20 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     // TODO: Move this to a Nav graph system
                     AdDisplayManager.handleMainBannerAdView(true, isShowingAds)
 
-                    if (!AboutDataManager.isPopulated)  {
+                    if (!AboutDataManager.isPopulated) {
                         AboutDataManager.setAboutData(
-                                getDrawable(R.mipmap.ic_launcher_round), getString(R.string.company_name),
-                                getString(R.string.company_website), PrefUtil.getVersionName(this) ,
-                                AppConstants.APP_STORE_URL, AppConstants.YOUTUBE_URL,
-                                AppConstants.GITHUB_URL,
-                                Intent(applicationContext, WebActivity::class.java),
-                                CompanyDataManager.emailCompanyIntent(applicationContext),
-                                AnalyticsUtil.getAnalyticsInstance()
+                            AboutData(
+                                getDrawable(R.mipmap.ic_launcher_round),
+                                getString(R.string.company_name),
+                                getString(R.string.company_website),
+                                PrefUtil.getVersionName(this),
+                                APP_STORE_URL,
+                                YOUTUBE_URL,
+                                GITHUB_URL,
+                            ),
+                            Intent(applicationContext, WebActivity::class.java),
+                            CompanyDataManager.emailCompanyIntent(applicationContext),
+                            AnalyticsUtil.getAnalyticsInstance(),
                         )
                     }
                     setNavBarTitle(R.string.action_about)
@@ -244,9 +254,9 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             }
         }
         AnalyticsUtil.sendEvent(
-                AnalyticsUtil.LEFT_NAV,
-                AnalyticsUtil.DESTINATION,
-                item.title.toString()
+            AnalyticsUtil.LEFT_NAV,
+            AnalyticsUtil.DESTINATION,
+            item.title.toString()
         )
         if (hasSwitchFrag) {
             currentlySelectedMenuItemId = item.itemId
@@ -275,11 +285,14 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         if (currentlySelectedMenuItemId == 1 || currentlySelectedMenuItemId == 3) {
             AdDisplayManager.handleMainBannerAdView(!isShowingAds, isShowingAds)
         }
-        Log.d(TAG, "Ad Visibility:   ${getVisibilityState(mainAdView)}, isShowingAds: $isShowingAds")
+        Log.d(
+            TAG,
+            "Ad Visibility:   ${getVisibilityState(mainAdView)}, isShowingAds: $isShowingAds"
+        )
     }
 
     override fun onSupportNavigateUp() =
-            findNavController(this, R.id.navHostFragment).navigateUp()
+        findNavController(this, R.id.navHostFragment).navigateUp()
 
     override fun onPause() {
         super.onPause()
@@ -294,7 +307,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     override fun onDestroy() {
         super.onDestroy()
         Log.d(TAG, "onDestroy")
-        PrefUtil.setAdDisplayState(this,true)
+        PrefUtil.setAdDisplayState(this, true)
     }
 
     override fun onBackPressed() {
@@ -319,9 +332,9 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         Log.d(TAG, "Reward: $rewardType")
         isShowingAds = false
         val timeCount = if (BuildConfig.DEBUG) {
-            System.currentTimeMillis() + AppConstants.FIVE_MINUTES
+            System.currentTimeMillis() + FIVE_MINUTES
         } else {
-            System.currentTimeMillis() + AppConstants.ONE_HOUR
+            System.currentTimeMillis() + ONE_HOUR
         }
         PrefUtil.setAdDisplayPauseDateTime(this, timeCount)
         PrefUtil.setAdDisplayState(this, isShowingAds)
@@ -375,7 +388,9 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 //                    PrefUtil.setLanguageSelection(this, -1)
                 }
             }
-            resources.configuration.locale.language -> { Unit }
+            resources.configuration.locale.language -> {
+                Unit
+            }
             else -> {
                 updateDisplayedLanguage(languageCode)
             }
@@ -386,7 +401,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
      * Set Window Flags
      * @param isOn [Boolean]
      */
-    fun setWindowFlags(isOn : Boolean) {
+    fun setWindowFlags(isOn: Boolean) {
         Log.d(TAG, "Window Locked On: $isOn")
         if (isOn) {
             Log.d(TAG, "Window: FLAG_KEEP_SCREEN_ON")
@@ -404,13 +419,17 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         return if (::ringTone.isInitialized) {
             ringTone
         } else {
-            RingtoneManager.getRingtone(this@MainActivity, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM))
+            RingtoneManager.getRingtone(
+                this@MainActivity,
+                RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
+            )
         }
     }
 
     private fun getNavController() {
         // @see Google Defect tracker https://issuetracker.google.com/issues/142847973
-        val navHostFragment = supportFragmentManager.findFragmentById(R.id.navHostFragment) as NavHostFragment
+        val navHostFragment =
+            supportFragmentManager.findFragmentById(R.id.navHostFragment) as NavHostFragment
         navController = navHostFragment.navController
     }
 
@@ -421,21 +440,21 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     private fun getFirebaseDynamicLink(intent: Intent?) {
         intent?.let {
             Firebase.dynamicLinks
-                    .getDynamicLink(it)
-                    .addOnSuccessListener(this) { pendingDynamicLinkData ->
-                        // Get deep link from result (may be null if no link is found)
-                        // Only assign pendingDynamicLinkData.link if NOT NULL
-                        val deepLink: Uri?
-                        if (pendingDynamicLinkData != null) {
-                            deepLink = pendingDynamicLinkData.link
+                .getDynamicLink(it)
+                .addOnSuccessListener(this) { pendingDynamicLinkData ->
+                    // Get deep link from result (may be null if no link is found)
+                    // Only assign pendingDynamicLinkData.link if NOT NULL
+                    val deepLink: Uri?
+                    if (pendingDynamicLinkData != null) {
+                        deepLink = pendingDynamicLinkData.link
 //                        when
-                            Log.d(TAG, "Deep Link: $deepLink")
-                            if (deepLink?.lastPathSegment?.equals(FEEDBACK) == true) {
-                                navController.navigate(R.id.feedback_fragment)
-                            }
+                        Log.d(TAG, "Deep Link: $deepLink")
+                        if (deepLink?.lastPathSegment?.equals(FEEDBACK) == true) {
+                            navController.navigate(R.id.feedback_fragment)
                         }
                     }
-                    .addOnFailureListener(this) { e -> Log.w(TAG, "getDynamicLink:onFailure", e) }
+                }
+                .addOnFailureListener(this) { e -> Log.w(TAG, "getDynamicLink:onFailure", e) }
         }
     }
 
@@ -445,12 +464,14 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         val config = Configuration()
         config.locale = locale
         baseContext.resources.updateConfiguration(
-                config,
-                baseContext.resources.displayMetrics
+            config,
+            baseContext.resources.displayMetrics
         )
         this.recreate()
     }
 
-    private fun getVisibilityState(view: View) : String =
-        if (view.visibility == 0) { "Visible" } else "GONE"
+    private fun getVisibilityState(view: View): String =
+        if (view.visibility == 0) {
+            "VISIBLE"
+        } else "GONE"
 }
