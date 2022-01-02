@@ -15,10 +15,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.digital_tectonics.eveminingtimer.AppConstants
-import com.digital_tectonics.eveminingtimer.EVEMiningTimerApplication
-import com.digital_tectonics.eveminingtimer.MainActivity
-import com.digital_tectonics.eveminingtimer.R
+import com.digital_tectonics.eveminingtimer.*
+import com.digital_tectonics.eveminingtimer.constant.INVALID_ACTIVITY
+import com.digital_tectonics.eveminingtimer.constant.ONE_SECOND
 import com.digital_tectonics.eveminingtimer.repo.LocalShipDb
 import com.digital_tectonics.eveminingtimer.repo.ShipEntity
 import com.digital_tectonics.eveminingtimer.ui.adapter.ShipsAdapter
@@ -52,7 +51,7 @@ class DockFragment : Fragment() {
         setHasOptionsMenu(true)
         sharedViewModel = activity?.run {
             ViewModelProvider(this).get(SharedViewModel::class.java)
-        } ?: throw Exception(AppConstants.INVALID_ACTIVITY)
+        } ?: throw Exception(INVALID_ACTIVITY)
 
         isTablet = activity?.run {
             (this.application as EVEMiningTimerApplication).isTablet()
@@ -111,7 +110,7 @@ class DockFragment : Fragment() {
             lifecycleScope.launch {
                 // As localShipDb.populateDB() can be a bit slow on first populate
                 while (localShipDb.shipDao().getShipEntityCount() < 1) {
-                    delay(AppConstants.ONE_SECOND)
+                    delay(ONE_SECOND)
                 }
 
                 initShipsAdapter(localShipDb.shipDao().getShipsInOrderOfBookmarks())

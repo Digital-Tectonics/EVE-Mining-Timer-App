@@ -17,8 +17,8 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.RecyclerView
-import com.digital_tectonics.eveminingtimer.AppConstants
 import com.digital_tectonics.eveminingtimer.BuildConfig
+import com.digital_tectonics.eveminingtimer.constant.INVALID_ACTIVITY
 import com.digital_tectonics.eveminingtimer.MainActivity
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.dialog.DialogUtil
@@ -52,7 +52,7 @@ class IceBeltTimerFragment : Fragment() {
         setHasOptionsMenu(true)
         sharedViewModel = activity?.run {
             ViewModelProvider(this).get(SharedViewModel::class.java)
-        } ?: throw Exception(AppConstants.INVALID_ACTIVITY)
+        } ?: throw Exception(INVALID_ACTIVITY)
 
         val storedIceBeltTimerHashSet = PrefUtil.getIceBeltTimerList(requireContext())
         val storeReminderList = ArrayList<IceBeltTimer>()

@@ -12,7 +12,7 @@ import androidx.test.espresso.ViewInteraction
 import androidx.test.espresso.action.ViewActions
 import androidx.test.espresso.assertion.ViewAssertions
 import androidx.test.espresso.matcher.ViewMatchers
-import com.digital_tectonics.eveminingtimer.AppConstants
+import com.digital_tectonics.eveminingtimer.constant.AppConstants
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.util.TestingUtil
 import org.hamcrest.Matchers

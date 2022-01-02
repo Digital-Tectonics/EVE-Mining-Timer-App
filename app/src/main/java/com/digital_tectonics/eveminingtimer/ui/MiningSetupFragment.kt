@@ -19,16 +19,15 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
-import com.digital_tectonics.eveminingtimer.AppConstants
-import com.digital_tectonics.eveminingtimer.MainActivity
-import com.digital_tectonics.eveminingtimer.R
+import com.digital_tectonics.eveminingtimer.*
+import com.digital_tectonics.eveminingtimer.constant.*
 import com.digital_tectonics.eveminingtimer.databinding.FragmentMiningSetupBinding
 import com.digital_tectonics.eveminingtimer.model.DroneData
 import com.digital_tectonics.eveminingtimer.model.MiningTarget
 import com.digital_tectonics.eveminingtimer.model.ShipData
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
-import com.digital_tectonics.eveminingtimer.util.DroneMath
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
+import com.digital_tectonics.eveminingtimer.util.getDroneCycleTime
 import com.digital_tectonics.eveminingtimer.viewmodels.SetupViewModel
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
 import com.google.android.material.snackbar.Snackbar
@@ -60,7 +59,7 @@ class MiningSetupFragment : Fragment() {
         super.onCreate(savedInstanceState)
         sharedViewModel = activity?.run {
             ViewModelProvider(this).get(SharedViewModel::class.java)
-        } ?: throw Exception(AppConstants.INVALID_ACTIVITY)
+        } ?: throw Exception(INVALID_ACTIVITY)
         setupViewModel.setShipData(sharedViewModel.currentShipData.value)
     }
 
@@ -154,7 +153,7 @@ class MiningSetupFragment : Fragment() {
                     shipLaserCount = 0
                 }
                 if (cbDroneMining.isChecked) {
-                    Log.d(TAG, (DroneMath.getDroneCycleTime(etDroneDuration.getLongValue(), etTargetDistance.getIntValue(), etTargetRadius.getIntValue(), etDroneSpeed.getIntValue()).toString()))
+                    Log.d(TAG, (getDroneCycleTime(etDroneDuration.getLongValue(), etTargetDistance.getIntValue(), etTargetRadius.getIntValue(), etDroneSpeed.getIntValue()).toString()))
                     droneInfo = DroneData(etDroneDuration.getLongValue(), etDroneYield.getText().toFloat(), etDroneSpeed.getIntValue())
                     // TODO: Allow for Target Volumes to be added
                     val miningTarget = MiningTarget(-1,-1, etCargoholdVolume.getIntValue(), etCargoholdVolume.getIntValue(), etTargetRadius.getIntValue(), etTargetDistance.getIntValue())
@@ -235,22 +234,24 @@ class MiningSetupFragment : Fragment() {
      */
     private fun validate(): Boolean {
         if (cbLaserMining.isChecked) {
-            if (etMiningLaserCount.getIntValue() > AppConstants.MAX_MINING_LASERS || etMiningLaserCount.getIntValue() < 1) {
+            if (etMiningLaserCount.getIntValue() > MAX_MINING_LASERS || etMiningLaserCount.getIntValue() < 1) {
                 etMiningLaserCount.setTitleColor(warningColorId)
                 return false
             }
-            if (etMiningCycleTime.getLongValue() > AppConstants.MAX_MINING_LASER_CYCLE_TIME ||
-                    etMiningCycleTime.getLongValue() < AppConstants.MIN_MINING_LASER_CYCLE_TIME) {
+            if (etMiningCycleTime.getLongValue() > MAX_MINING_LASER_CYCLE_TIME ||
+                    etMiningCycleTime.getLongValue() < MIN_MINING_LASER_CYCLE_TIME
+            ) {
                 etMiningCycleTime.setTitleColor(warningColorId)
                 return false
             }
-            if (etMiningYield.getIntValue() < AppConstants.MIN_MINING_LASER_YIELD) {
+            if (etMiningYield.getIntValue() < MIN_MINING_LASER_YIELD) {
                 etMiningYield.setTitleColor(warningColorId)
                 return false
             }
         }
-        if (etCargoholdVolume.getIntValue() > AppConstants.MAX_CARGO_HOLD_VOLUME ||
-                etCargoholdVolume.getIntValue() < AppConstants.MIN_CARGO_HOLD_VOLUME) {
+        if (etCargoholdVolume.getIntValue() > MAX_CARGO_HOLD_VOLUME ||
+                etCargoholdVolume.getIntValue() < MIN_CARGO_HOLD_VOLUME
+        ) {
             etCargoholdVolume.setTitleColor(warningColorId)
             return false
         }
@@ -265,7 +266,7 @@ class MiningSetupFragment : Fragment() {
         }
         // TODO: Add Mining Drone Input Check Logic
         if (cbDroneMining.isChecked) {
-            if (etDroneCount.getIntValue() > AppConstants.MAX_DRONES) {
+            if (etDroneCount.getIntValue() > MAX_DRONES) {
                 etDroneCount.setTitleColor(warningColorId)
                 return false
             }

@@ -17,7 +17,7 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
-import com.digital_tectonics.eveminingtimer.AppConstants
+import com.digital_tectonics.eveminingtimer.constant.INVALID_ACTIVITY
 import com.digital_tectonics.eveminingtimer.MainActivity
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.manager.AdMobManager
@@ -63,7 +63,7 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         sharedViewModel = activity?.run {
             ViewModelProvider(this).get(SharedViewModel::class.java)
-        } ?: throw Exception(AppConstants.INVALID_ACTIVITY)
+        } ?: throw Exception(INVALID_ACTIVITY)
         (activity as? MainActivity)?.setNavBarTitle(TITLE)
         rewardedVideoAd = AdMobManager.getInstance().rewardedVideoAd
         rewardedVideoAd.rewardedVideoAdListener = this
@@ -181,7 +181,7 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
     companion object {
         val TAG: String = SupportFragment::class.java.simpleName
 
-        val TITLE: Int? = R.string.action_support
+        val TITLE: Int = R.string.action_support
         private const val REWARD_AD = "RewardAd"
         const val MAX_RELOADS = 2
     }

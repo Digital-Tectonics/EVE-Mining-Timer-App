@@ -13,8 +13,8 @@ import android.content.Intent
 import android.util.Log
 import android.widget.Toast
 import androidx.core.app.NotificationCompat
-import com.digital_tectonics.eveminingtimer.AppConstants
 import com.digital_tectonics.eveminingtimer.MainActivity
+import com.digital_tectonics.eveminingtimer.constant.APP_PACKAGE
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.util.NotificationUtil
 import com.digital_tectonics.eveminingtimer.util.RemindersUtil.Companion.TIMER_SYSTEM_BELT_NUMBER
@@ -29,7 +29,7 @@ class TimerExpiredReceiver : BroadcastReceiver() {
     companion object {
         val TAG: String = TimerExpiredReceiver::class.java.simpleName
 
-        const val CHANNEL_ID_TIMER = AppConstants.PACKAGE + "-Reminder"
+        const val CHANNEL_ID_TIMER = APP_PACKAGE + "-Reminder"
         const val CHANNEL_NAME_TIMER = "EVE Mining Timer"
     }
 

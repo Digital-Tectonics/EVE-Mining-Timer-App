@@ -10,7 +10,8 @@ import android.app.Activity
 import android.os.CountDownTimer
 import android.util.Log
 import android.view.View
-import com.digital_tectonics.eveminingtimer.AppConstants
+import com.digital_tectonics.eveminingtimer.constant.AD_INTERVAL
+import com.digital_tectonics.eveminingtimer.constant.TIME_INTERVAL
 import com.digital_tectonics.eveminingtimer.manager.AdErrorCodeType.Companion.from
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil.Companion.sendEvent
 import com.google.android.gms.ads.AdListener
@@ -160,7 +161,7 @@ object AdDisplayManager {
      *
      */
     fun startAdTimer() {
-        timerCountDown = object : CountDownTimer(AppConstants.AD_INTERVAL, AppConstants.TIME_INTERVAL) {
+        timerCountDown = object : CountDownTimer(AD_INTERVAL, TIME_INTERVAL) {
             override fun onFinish() = onAdTimerFinished()
 
             override fun onTick(millisUntilFinished: Long) {

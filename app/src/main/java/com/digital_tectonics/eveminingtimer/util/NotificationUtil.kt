@@ -14,9 +14,10 @@ import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Build
 import androidx.core.app.NotificationCompat
-import com.digital_tectonics.eveminingtimer.AppConstants
-import com.digital_tectonics.eveminingtimer.MainActivity
-import com.digital_tectonics.eveminingtimer.R
+import com.digital_tectonics.eveminingtimer.*
+import com.digital_tectonics.eveminingtimer.constant.ACTION_EMPTY
+import com.digital_tectonics.eveminingtimer.constant.ACTION_START
+import com.digital_tectonics.eveminingtimer.constant.APP_PACKAGE
 import com.digital_tectonics.eveminingtimer.notification.TimerNotificationActionReceiver
 import java.text.SimpleDateFormat
 import java.util.*
@@ -50,14 +51,14 @@ class NotificationUtil {
 
         fun showTimerExpired(context: Context) {
             val startIntent = Intent(context, TimerNotificationActionReceiver::class.java)
-            startIntent.action = AppConstants.ACTION_START
+            startIntent.action = ACTION_START
             val startPendingIntent = PendingIntent.getBroadcast(context, 0, startIntent, PendingIntent.FLAG_UPDATE_CURRENT)
             
             val notificationBuilder = getBasicNotificationBuilder(context, CHANNEL_ID_TIMER, true)
             notificationBuilder.setContentTitle(context.getString(R.string.mining_cycle_complete))
                     .setContentText(context.getString(R.string.start_mining_again))
                     .setContentIntent(getPendingIntentWithStack(context, MainActivity::class.java))
-                    .addAction(R.drawable.ic_launcher_foreground, AppConstants.ACTION_START, startPendingIntent)
+                    .addAction(R.drawable.ic_launcher_foreground, ACTION_START, startPendingIntent)
 
             val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             notificationManager.createNotificationChannel(CHANNEL_ID_TIMER, CHANNEL_NAME_TIMER, true)
@@ -71,7 +72,7 @@ class NotificationUtil {
         fun showTimerRunning(context: Context, wakeUpTime: Long) {
             val stopIntent = Intent(context, TimerNotificationActionReceiver::class.java).apply {
 //                action = AppConstants.ACTION_STOP
-                action = AppConstants.PACKAGE
+                action = APP_PACKAGE
                 flags = Intent.FLAG_INCLUDE_STOPPED_PACKAGES
                 putExtra(EXTRA_NOTIFICATION_ID, TIMER_ID)
             }
@@ -81,7 +82,7 @@ class NotificationUtil {
                 PendingIntent.getBroadcast(context, 0, stopIntent, 0)
             }
             val emptyIntent = Intent(context, TimerNotificationActionReceiver::class.java)
-            emptyIntent.action = AppConstants.ACTION_EMPTY
+            emptyIntent.action = ACTION_EMPTY
             val emptyPendingIntent = PendingIntent.getBroadcast(context, 0, emptyIntent, PendingIntent.FLAG_UPDATE_CURRENT)
 
             val dateFormat = SimpleDateFormat.getTimeInstance(SimpleDateFormat.SHORT)

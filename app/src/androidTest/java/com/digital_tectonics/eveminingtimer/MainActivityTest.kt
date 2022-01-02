@@ -18,6 +18,7 @@ import androidx.test.rule.ActivityTestRule
 import com.digital_tectonics.eveminingtimer.action.DockFragmentUIActions
 import com.digital_tectonics.eveminingtimer.action.MainActivityUIActions
 import com.digital_tectonics.eveminingtimer.action.MiningSetupFragmentUIAction
+import com.digital_tectonics.eveminingtimer.constant.AppConstants
 import com.digital_tectonics.eveminingtimer.ui.DockFragment
 import com.digital_tectonics.eveminingtimer.ui.MiningSetupFragment
 import com.digital_tectonics.eveminingtimer.ui.MiningTimerFragment
