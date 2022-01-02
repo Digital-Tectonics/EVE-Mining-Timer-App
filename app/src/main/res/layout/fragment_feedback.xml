@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+ * Copyright (C) 2019 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent">
+
+	<TextView
+		android:id="@+id/tvFeedbackDescription"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		app:layout_constraintTop_toTopOf="parent"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintEnd_toEndOf="parent"/>
+
+	<Button
+		android:id="@+id/btnEmailFeedback"
+		style="@style/Widget.MaterialComponents.Button.Icon"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:layout_margin="12dp"
+		android:text="@string/about_email"
+		app:backgroundTint="@color/dark_green"
+		app:icon="@drawable/ic_email_black_24dp"
+		app:iconGravity="textStart"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintTop_toBottomOf="@+id/tvFeedbackDescription" />
+
+	<Button
+		android:id="@+id/btnReportIssueFeedback"
+		style="@style/Widget.MaterialComponents.Button.Icon"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:layout_margin="12dp"
+		android:text="@string/report_issue"
+		app:backgroundTint="@color/dark_green"
+		app:icon="@drawable/ic_report_issue_24dp"
+		app:iconGravity="textStart"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintTop_toBottomOf="@+id/btnEmailFeedback" />
+
+	<TextView
+		android:id="@+id/tvThankYou"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_marginEnd="32dp"
+		android:layout_marginStart="32dp"
+		android:layout_marginTop="12dp"
+		android:text="@string/thank_you"
+		android:textAppearance="@style/TextAppearance.AppCompat.Large.Inverse"
+		android:visibility="gone"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintTop_toBottomOf="@+id/btnReportIssueFeedback" />
+
+	<TextView
+		android:id="@+id/tvFeedbackListTitle"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="12dp"
+		android:textAppearance="@style/TextAppearance.AppCompat.Large.Inverse"
+		android:text="@string/feedback_poll"
+		android:visibility="gone"
+		app:layout_constraintTop_toBottomOf="@+id/tvThankYou"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintEnd_toEndOf="parent"/>
+
+	<androidx.recyclerview.widget.RecyclerView
+		android:id="@+id/rcvFeedbackList"
+		android:layout_width="0dp"
+		android:layout_height="0dp"
+		android:layout_margin="8dp"
+		android:visibility="gone"
+		app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+		app:layout_constraintBottom_toTopOf="@+id/tvMissingSomething"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintTop_toBottomOf="@+id/tvFeedbackListTitle"
+		app:layout_constraintVertical_bias="1.0" />
+
+	<TextView
+		android:id="@+id/tvMissingSomething"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:layout_margin="12dp"
+		android:text="@string/missing_something_text"
+		android:textAlignment="center"
+		android:textColor="@color/darker_green"
+		android:textSize="18sp"
+		android:textStyle="bold"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintTop_toBottomOf="@+id/rcvFeedbackList"
+		app:layout_constraintBottom_toTopOf="@+id/tvUpcoming" />
+
+	<TextView
+		android:id="@+id/tvUpcoming"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:layout_marginBottom="8dp"
+		android:layout_marginEnd="32dp"
+		android:layout_marginStart="32dp"
+		android:text="@string/upcoming"
+		android:textAlignment="center"
+		android:textAppearance="@style/TextAppearance.AppCompat.Medium.Inverse"
+		app:layout_constraintBottom_toBottomOf="parent"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

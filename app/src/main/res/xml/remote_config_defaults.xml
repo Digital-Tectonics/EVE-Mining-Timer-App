@@ -1,7 +1,32 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?><!--
+ * Copyright (C) 2019 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+-->
 <defaultsMap>
+	<entry>
+		<key>isDockShown</key>
+		<value>true</value>
+	</entry>
+	<entry>
+		<key>isDonationShown</key>
+		<value>false</value>
+	</entry>
 	<entry>
 		<key>isStoreShown</key>
 		<value>false</value>
+	</entry>
+	<entry>
+		<key>isFeedBackPollShown</key>
+		<value>false</value>
+	</entry>
+	<entry>
+		<key>areAdsShown</key>
+		<value>true</value>
+	</entry>
+	<entry>
+		<key>useFirebaseAnalytics</key>
+		<value>true</value>
 	</entry>
 </defaultsMap>

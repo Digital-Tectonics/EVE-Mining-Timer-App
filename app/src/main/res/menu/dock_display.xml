@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+ * Copyright (C) 2020 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.c
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto">
+	<item
+		android:icon="@drawable/ic_options_menu_white"
+		android:orderInCategory="100"
+		android:title=""
+		app:showAsAction="always">
+		<menu>
+			<item
+				android:id="@+id/action_huge_view"
+				android:icon="@drawable/ic_huge_view"
+				android:title="@string/huge_view" />
+			<item
+				android:id="@+id/action_grid_view"
+				android:icon="@drawable/ic_grid"
+				android:title="@string/grid_view" />
+		</menu>
+	</item>
+</menu>

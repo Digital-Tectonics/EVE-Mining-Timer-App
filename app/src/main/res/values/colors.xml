@@ -1,4 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?><!--
+ * Copyright (C) 2019 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+-->
 <resources>
     <color name="colorPrimary">#3F51B5</color>
     <color name="colorPrimaryDark">@color/gray</color>
@@ -8,17 +13,19 @@
     <color name="icon_color">@android:color/black</color>
 
     <color name="black">@android:color/black</color>
+	<color name="nearly_black">#212121</color>
     <color name="darker_gray">#605F5F</color>
     <color name="gray">@android:color/darker_gray</color>
     <color name="light_gray">#d4d4d4</color>
     <color name="blue">#17A1E6</color>
     <color name="dark_blue">#056496</color>
-    <color name="darker_green">#29b95e</color>
+    <color name="darker_green">#29B95E</color>
+	<color name="dark_green">#1F8344</color>
     <color name="red">@android:color/holo_red_light</color>
+	<color name="orange">#D17A28</color>
     <color name="pink">#ff4081</color>
     <color name="purple">#303f9f</color>
     <color name="white">#FFFFFF</color>
-
 	<color name="gray_very_light">#E0E0E0</color>
 
 	<!-- InAppPurchase -->

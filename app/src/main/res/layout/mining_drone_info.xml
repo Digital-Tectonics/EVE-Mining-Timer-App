@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
-    <com.digital_tectonics.eveminingtimer.ui.TitledInputView
+    <com.digital_tectonics.eveminingtimer.ui.view.TitledInputView
         android:id="@+id/etRockRadius"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -21,7 +21,7 @@
         custom:viewTitle="@string/rock_radius"
         custom:invertColors="true" />
 
-    <com.digital_tectonics.eveminingtimer.ui.TitledInputView
+    <com.digital_tectonics.eveminingtimer.ui.view.TitledInputView
         android:id="@+id/etTargetDistance"
         android:layout_width="0dp"
         android:layout_height="wrap_content"

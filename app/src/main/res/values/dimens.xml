@@ -1,19 +1,24 @@
 <resources>
-    <!-- Default screen margins, per the Android Design guidelines. -->
-    <dimen name="activity_horizontal_margin">16dp</dimen>
-    <dimen name="activity_vertical_margin">16dp</dimen>
+	<!-- Default screen margins, per the Android Design guidelines. -->
+	<dimen name="activity_horizontal_margin">16dp</dimen>
+	<dimen name="activity_vertical_margin">16dp</dimen>
 	<!-- Common -->
+	<dimen name="dimen_common_double">32dp</dimen>
 	<dimen name="dimen_common">16dp</dimen>
 	<dimen name="dimen_common_medium">12dp</dimen>
 	<dimen name="dimen_common_small">8dp</dimen>
 	<dimen name="dimen_common_very_small">4dp</dimen>
 
-    <dimen name="nav_header_vertical_spacing">8dp</dimen>
-    <dimen name="nav_header_height">176dp</dimen>
-    <dimen name="fab_margin">16dp</dimen>
-    <dimen name="fab_bigger_margin">64dp</dimen>
-    <dimen name="view_timer_max_size">302dp</dimen>
-    <dimen name="view_timer_margin">8dp</dimen>
+	<dimen name="nav_header_vertical_spacing">8dp</dimen>
+	<dimen name="nav_header_height">176dp</dimen>
+	<dimen name="fab_margin">16dp</dimen>
+	<dimen name="fab_bigger_margin">64dp</dimen>
+	<dimen name="view_timer_max_size">302dp</dimen>
+	<dimen name="view_timer_margin">8dp</dimen>
+
+	<!-- Cards -->
+	<dimen name="card_title_margin">16dp</dimen>
+	<dimen name="card_button_margin">8dp</dimen>
 
 	<!-- InAppPurchases -->
 	<dimen name="margin_std">16dp</dimen>
@@ -21,4 +26,22 @@
 	<dimen name="margin_std_2x">32dp</dimen>
 	<dimen name="cardview_padding">8dp</dimen>
 	<dimen name="cardview_corner_radius">8dp</dimen>
+
+	<dimen name="smaller_button_size">48dp</dimen>
+
+	<!-- Min Heights -->
+	<dimen name="row_min_height">44dp</dimen>
+	<dimen name="t2_badge_minimum_size">56dp</dimen>
+
+	<!-- Settings -->
+	<dimen name="setting_box_height">108dp</dimen>
+
+	<!--
+Refer to App Widget Documentation for margin information
+http://developer.android.com/guide/topics/appwidgets/index.html#CreatingLayout
+    -->
+	<dimen name="widget_margin">8dp</dimen>
+
+	<!-- Font Sizes -->
+	<dimen name="instruction_font_size">24sp</dimen>
 </resources>

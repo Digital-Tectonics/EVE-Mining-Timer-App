@@ -5,7 +5,7 @@
     <!-- The background color, preferably the same as your normal theme -->
     <item android:drawable="@color/icon_color"/>
 
-    <!-- App product logo - 144dp color version of your app icon -->
+    <!-- App product logo - 144dp color version of app icon -->
     <item android:left="48dp" android:right="48dp">
         <bitmap
             android:gravity="center"

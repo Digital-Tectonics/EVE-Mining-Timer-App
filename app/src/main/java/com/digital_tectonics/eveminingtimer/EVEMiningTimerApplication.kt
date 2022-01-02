@@ -1,27 +1,36 @@
+/**
+ * Copyright (C) 2018 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+ */
 package com.digital_tectonics.eveminingtimer
 
 import android.app.Application
-import androidx.core.app.NotificationManagerCompat
 import android.util.Log
-import com.crashlytics.android.Crashlytics
-import com.crashlytics.android.answers.Answers
-import com.crashlytics.android.answers.CustomEvent
+import androidx.core.app.NotificationManagerCompat
+import com.digital_tectonics.eveminingtimer.repo.LocalShipDb
+import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
+import com.digital_tectonics.eveminingtimer.util.NotificationUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import com.google.android.gms.ads.MobileAds
-import com.applovin.sdk.AppLovinSdk
-import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
-import com.digital_tectonics.eveminingtimer.util.NotificationUtil
-import io.fabric.sdk.android.Fabric
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 /**
  * EVEMiningTimer
  *
- * @author Daniel Randall on 6/16/18.
+ * @author Daniel Randall on 6/16/18.wif
  */
 class EVEMiningTimerApplication : Application() {
     companion object {
         private val TAG: String = EVEMiningTimerApplication::class.java.simpleName
+
+        const val SHIP_ENTITY_DEFAULT_COUNT: Int = 11
     }
+
+    private val applicationScope = CoroutineScope(Dispatchers.Main)
 
     override fun onCreate() {
         super.onCreate()
@@ -33,32 +42,45 @@ class EVEMiningTimerApplication : Application() {
         } else {
             // Actual ca-app-pub-2172108039355131~5570035461
             MobileAds.initialize(this, "ca-app-pub-2172108039355131~5570035461")
-            Fabric.with(this, Crashlytics())
-            Answers.getInstance().logCustom(CustomEvent("Opened App")
-                    .putCustomAttribute("AppUsage", "Opened"))
-            Answers.getInstance().logCustom(CustomEvent("Device Type")
-                    .putCustomAttribute("Tablet", isTablet().toString()))
+            AnalyticsUtil.setFirebaseAnalyticsInstance(this)
+
+            AnalyticsUtil.sendEvent("Opened App", "AppUsage", "Opened")
+            if (isTablet()) {
+                AnalyticsUtil.sendEvent("TabletUser")
+            }
         }
         // Setup Remote Config Firebase
-        RemoteConfigManager.getInstance()
+        // ???
 
-        AppLovinSdk.initializeSdk(this)
+        // TODO: RC this
+        // Chartboost
+//        Chartboost.startWithAppId(this, "5e702b04288b430a4dcb281f", "004ae89af53dbab5df090651a38499c8b72e5999")
+
         PrefUtil.setUserAppUses(applicationContext)
 
-//        NotificationUtil.createNotificationChannel(this,
-//                NotificationManagerCompat.IMPORTANCE_DEFAULT, false,
-//                getString(R.string.app_name), "App notification channel.")
-    }
+        // Setup Database
+        applicationScope.launch {
+            val localShipDb = LocalShipDb.getDatabase(applicationContext, this)
+            if (localShipDb.shipDao().getShipEntityCount() < SHIP_ENTITY_DEFAULT_COUNT) {
+                localShipDb.populateDB()
+                AnalyticsUtil.sendEvent("DatabasePopulated")
+            }
+        }
 
-    fun isTablet(): Boolean {
-        return resources.getBoolean(R.bool.isTablet)
+        NotificationUtil.createNotificationChannel(this,
+                NotificationManagerCompat.IMPORTANCE_DEFAULT, false,
+                "Reminder", "App notification channel.")
     }
 
     override fun onTerminate() {
+        AnalyticsUtil.sendEvent("App Terminated")
         super.onTerminate()
-        if (!BuildConfig.DEBUG) {
-            Answers.getInstance().logCustom(CustomEvent("App Terminated")
-                    .putCustomAttribute("AppUsage", "Terminated"))
-        }
+    }
+
+    /**
+     * @return if true the device is a table
+     */
+    fun isTablet(): Boolean {
+        return resources.getBoolean(R.bool.isTablet)
     }
 }

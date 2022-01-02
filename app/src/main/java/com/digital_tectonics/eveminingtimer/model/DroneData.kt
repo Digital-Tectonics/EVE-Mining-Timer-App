@@ -1,5 +1,12 @@
+/**
+ * Copyright (C) 2019 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+ */
 package com.digital_tectonics.eveminingtimer.model
 
+import com.digital_tectonics.eveminingtimer.util.DroneMath
 import com.google.gson.annotations.SerializedName
 
 /**
@@ -9,5 +16,10 @@ import com.google.gson.annotations.SerializedName
  */
 data class DroneData (
         @SerializedName("droneCycleTime") var droneCycleTime: Long,
+        @SerializedName("droneYieldSize") var droneYieldSize: Float,
         @SerializedName("droneSpeed") var droneSpeed: Int
-)
+) {
+    fun calculateTrueCycleTime(miningTarget: MiningTarget): Long? {
+        return (droneCycleTime + (1000L * ((miningTarget.targetDistance - DroneMath.DRONE_FLIGHT_RADIUS + (3.14 * DroneMath.TARGET_DISTANCE_ROUND_TRIP_FACTOR * miningTarget.targetRadiusSize)) / droneSpeed))).toLong()
+    }
+}

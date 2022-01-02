@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+ * Copyright (C) 2020 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.c
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:icon="@drawable/ic_options_menu_white"
+        android:orderInCategory="100"
+        android:title=""
+        app:showAsAction="always">
+    <menu>
+        <item
+            android:id="@+id/action_clear_reminders"
+            android:icon="@drawable/ic_delete_24dp"
+            android:title="@string/clear_reminders" />
+        <item
+            android:id="@+id/action_remove_ads"
+            android:icon="@drawable/ic_remove"
+            android:title="@string/remove_ads" />
+    </menu>
+    </item>
+</menu>

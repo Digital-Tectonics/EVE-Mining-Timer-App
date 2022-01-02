@@ -17,10 +17,6 @@
         {
           "client_id": "124201104745-618p7j3ef5h1ckp9n215dterdjl874n2.apps.googleusercontent.com",
           "client_type": 3
-        },
-        {
-          "client_id": "124201104745-618p7j3ef5h1ckp9n215dterdjl874n2.apps.googleusercontent.com",
-          "client_type": 3
         }
       ],
       "api_key": [
@@ -29,17 +25,16 @@
         }
       ],
       "services": {
-        "analytics_service": {
-          "status": 1
-        },
         "appinvite_service": {
-          "status": 1,
-          "other_platform_oauth_client": []
-        },
-        "ads_service": {
-          "status": 2
+          "other_platform_oauth_client": [
+            {
+              "client_id": "124201104745-618p7j3ef5h1ckp9n215dterdjl874n2.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
-      }
+      },
+      "admob_app_id": "ca-app-pub-2172108039355131~5570035461"
     }
   ],
   "configuration_version": "1"

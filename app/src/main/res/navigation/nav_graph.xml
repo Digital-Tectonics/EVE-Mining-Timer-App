@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/nav_graph"
+	app:startDestination="@id/mining_timing_fragment">
+
+	<fragment
+		android:id="@+id/dock_fragment"
+		android:name="com.digital_tectonics.eveminingtimer.ui.DockFragment"
+		android:label="@string/action_dock"
+		tools:layout="@layout/fragment_dock">
+
+		<action
+			android:id="@+id/action_dock_fragment_to_mining_setup_fragment"
+			app:destination="@id/mining_setup_fragment" />
+
+		<action
+			android:id="@+id/action_dock_fragment_to_mining_timing_fragment"
+			app:destination="@id/mining_timing_fragment" />
+	</fragment>
+
+	<fragment
+		android:id="@+id/mining_setup_fragment"
+		android:name="com.digital_tectonics.eveminingtimer.ui.MiningSetupFragment"
+		android:label="setup_fragment"
+		tools:layout="@layout/fragment_mining_setup">
+
+		<action
+			android:id="@+id/action_mining_setup_fragment_to_mining_timing_fragment"
+			app:destination="@id/mining_timing_fragment" />
+	</fragment>
+
+	<fragment
+		android:id="@+id/mining_timing_fragment"
+		android:name="com.digital_tectonics.eveminingtimer.ui.MiningTimerFragment"
+		android:label="mining_timing_fragment"
+		tools:layout="@layout/fragment_mining_timer">
+
+		<action
+			android:id="@+id/action_mining_timing_fragment_to_support_fragment"
+			app:destination="@id/support_fragment" />
+	</fragment>
+
+	<fragment
+		android:id="@+id/ice_belt_timer_fragment"
+		android:name="com.digital_tectonics.eveminingtimer.ui.IceBeltTimerFragment"
+		tools:layout="@layout/fragment_ice_belt_timer"/>
+
+	<fragment
+		android:id="@+id/mining_efficiency_fragment"
+		android:name="com.digital_tectonics.eveminingtimer.ui.EfficiencyFragment"
+		android:label="@string/action_efficiency"
+		tools:layout="@layout/fragment_mining_efficiency" />
+
+	<fragment
+		android:id="@+id/settings_fragment"
+		android:name="com.digital_tectonics.eveminingtimer.SettingsControlFragment"
+		android:label="settings_fragment"
+		tools:layout="@layout/fragment_settings" />
+
+	<fragment
+		android:id="@+id/feedback_fragment"
+		android:name="com.digital_tectonics.eveminingtimer.ui.FeedbackFragment"
+		android:label="@string/action_feedback"
+		tools:layout="@layout/fragment_feedback" />
+
+	<fragment
+		android:id="@+id/support_fragment"
+		android:name="com.digital_tectonics.eveminingtimer.ui.SupportFragment"
+		android:label="@string/action_support"
+		tools:layout="@layout/fragment_support" />
+
+	<fragment
+		android:id="@+id/donation_fragment"
+		android:name="com.digital_tectonics.eveminingtimer.ui.DonationFragment"
+		android:label="@string/action_donations"
+		tools:layout="@layout/fragment_donation" />
+
+	<fragment
+		android:id="@+id/about_fragment"
+		android:name="com.digital_tectonics.about.ui.AboutFragment"
+		android:label="@string/action_about"
+		tools:layout="@layout/fragment_about" />
+
+</navigation>

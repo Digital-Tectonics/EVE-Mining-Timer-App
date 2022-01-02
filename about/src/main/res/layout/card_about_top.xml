@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+ * Copyright (C) 2019 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+-->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:layout_marginLeft="@dimen/activity_horizontal_margin"
+	android:layout_marginTop="@dimen/card_common_small"
+	android:layout_marginRight="@dimen/activity_horizontal_margin"
+	android:layout_marginBottom="@dimen/card_common_small">
+
+	<RelativeLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:background="?android:selectableItemBackgroundBorderless"
+		android:clickable="true"
+		android:focusable="true">
+
+		<ImageView
+			android:id="@+id/imgCardAbout"
+			android:layout_width="64dp"
+			android:layout_height="128dp"
+			android:background="@color/gray_very_light"
+			android:padding="@dimen/card_common_small"
+			android:scaleType="centerInside" />
+
+		<RelativeLayout
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_centerVertical="true"
+			android:layout_marginStart="@dimen/card_common"
+			android:layout_marginEnd="@dimen/card_common"
+			android:layout_toEndOf="@id/imgCardAbout">
+
+			<TextView
+				android:id="@+id/tvCardAboutMessage"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="@string/about_card_top_message"
+				android:textColor="@color/colorAccent"
+				android:textStyle="bold" />
+
+			<TextView
+				android:id="@+id/tvAboutVersion"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_below="@id/tvCardAboutMessage"
+				android:layout_marginTop="@dimen/card_common_small"
+				android:textStyle="italic" />
+
+		</RelativeLayout>
+
+	</RelativeLayout>
+</com.google.android.material.card.MaterialCardView>

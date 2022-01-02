@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+ * Copyright (C) 2019 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+-->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+	android:id="@+id/card_about_body"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:layout_marginLeft="@dimen/activity_horizontal_margin"
+	android:layout_marginTop="@dimen/card_common_small"
+	android:layout_marginRight="@dimen/activity_horizontal_margin"
+	android:layout_marginBottom="@dimen/card_common_large">
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="vertical">
+
+		<TextView
+			android:id="@+id/tvCardAboutTitle"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:padding="@dimen/card_common"
+			android:text="@string/about_card2_title"
+			android:textColor="@color/colorAccent"
+			android:textStyle="bold" />
+
+		<View
+			android:id="@+id/viewCardAboutDivider"
+			android:layout_width="match_parent"
+			android:layout_height="1dp"
+			android:background="@color/divider_background" />
+
+		<TextView
+			android:id="@+id/tvCardAboutShop"
+			style="@style/AboutBodyItem"
+			android:layout_width="match_parent"
+			android:drawableStart="@drawable/ic_shop_black_24dp"
+			android:text="@string/about_google_play"
+			android:tag="@string/rating" />
+
+		<TextView
+			android:id="@+id/tvCardAboutEmail"
+			style="@style/AboutBodyItem"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:drawableStart="@drawable/ic_email_black_24dp"
+			android:text="@string/about_email"
+			android:tag="@string/email" />
+
+		<TextView
+			android:id="@+id/tvCardAboutYouTube"
+			style="@style/AboutBodyItem"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:drawableStart="@drawable/ic_video_black_24dp"
+			android:text="@string/about_youtube"
+			android:tag="@string/youtube" />
+
+		<TextView
+			android:id="@+id/tvCardGitHubLink"
+			style="@style/AboutBodyItem"
+			android:layout_width="match_parent"
+			android:drawableStart="@drawable/ic_web_black_24dp"
+			android:text="@string/about_github"
+			android:tag="@string/github" />
+
+		<TextView
+			android:id="@+id/tvCardAboutWebsite"
+			style="@style/AboutBodyItem"
+			android:layout_width="match_parent"
+			android:drawableStart="@drawable/ic_web_black_24dp"
+			android:text="@string/about_website"
+			android:tag="@string/website" />
+
+		<TextView
+			android:id="@+id/tvCardAboutPrivacyPolicy"
+			style="@style/AboutBodyItem"
+			android:layout_width="match_parent"
+			android:drawableStart="@drawable/ic_privacy_black_24dp"
+			android:text="@string/privacy_policy"
+			android:tag="@string/policy" />
+
+		<TextView
+			android:id="@+id/tvCardAboutSourceLicenses"
+			style="@style/AboutBodyItem"
+			android:layout_width="match_parent"
+			android:drawableStart="@drawable/ic_copyright_black_24dp"
+			android:text="@string/open_source_licenses"
+			android:visibility="gone"
+			android:tag="@string/open_source" />
+
+	</LinearLayout>
+</com.google.android.material.card.MaterialCardView>

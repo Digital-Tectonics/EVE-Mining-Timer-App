@@ -1,0 +1,42 @@
+<!--
+ * Copyright (C) 2018 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+-->
+<resources>
+	<!-- Company Info -->
+	<string name="company_name" translatable="false">Digital Tectonics</string>
+	<string name="company_website" translatable="false">http://digital-tectonics.com/</string>
+	<string name="company_email" translatable="false">digitaltectonicsinfo@gmail.com</string>
+	<string name="app_designed_by_x">Designed by %s</string>
+
+	<!-- FAB Message -->
+	<string name="share_with">Share with</string>
+
+	<!-- String related to About -->
+	<string name="title_activity_about">About</string>
+	<string name="about_version">Version: %s</string>
+	<string name="about_email_intent">Feedback: EVE Mining Timer</string>
+	<string name="about_email_app_not_found">Email App Not Found</string>
+	<string name="about_card1_title">Mining Market Helper</string>
+	<string name="about_card_top_message">Hey, glad to see you!</string>
+	<string name="about_card2_title">If you liked the app, feel free to contact us.</string>
+	<string name="about_google_play">Rate on Google play</string>
+	<string name="about_email">Feedback by E-mail</string>
+	<string name="about_youtube">Watch on YouTube</string>
+	<string name="about_website">View our Website</string>
+	<string name="about_github" translatable="false">View our GitHub page</string>
+	<string name="privacy_policy">Privacy Policy</string>
+	<string name="open_source_licenses">Open source licenses</string>
+
+	<!-- TAGs -->
+	<string name="rating" translatable="false">Rating</string>
+	<string name="email" translatable="false">email</string>
+	<string name="youtube" translatable="false">YouTube</string>
+	<string name="github" translatable="false">GitHub</string>
+	<string name="website" translatable="false">Website</string>
+	<string name="policy" translatable="false">Policy</string>
+	<string name="open_source" translatable="false">OpenSource</string>
+	<string name="share" translatable="false">Share</string>
+</resources>

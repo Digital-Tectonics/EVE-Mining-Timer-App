@@ -1,0 +1,21 @@
+<!--
+	* Copyright (C) 2020 Digital Tectonics
+	*
+	* This application is the private property of Digital Tectonics
+	* Any distribution of this software is unlawful and prohibited.
+-->
+<resources>
+	<!-- Default screen margins, per the Android Design guidelines. -->
+	<dimen name="activity_horizontal_margin">8dp</dimen>
+	<dimen name="activity_vertical_margin">8dp</dimen>
+	<!-- Common -->
+	<dimen name="dimen_common">8dp</dimen>
+	<dimen name="dimen_common_medium">6dp</dimen>
+	<dimen name="dimen_common_small">4dp</dimen>
+	<dimen name="dimen_common_very_small">2dp</dimen>
+
+	<dimen name="t2_badge_minimum_size">42dp</dimen>
+
+	<!-- Font Sizes -->
+	<dimen name="instruction_font_size">20sp</dimen>
+</resources>

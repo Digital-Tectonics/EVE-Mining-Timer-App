@@ -1,0 +1,20 @@
+<resources><!--
+ * Copyright (C) 2019 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+-->
+	<style name="AboutBodyItem">
+		<item name="android:layout_width">match_parent</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:layout_gravity">center_vertical</item>
+		<item name="android:background">?android:selectableItemBackground</item>
+		<item name="android:clickable">true</item>
+		<item name="android:drawablePadding">@dimen/card_common</item>
+		<item name="android:drawableTint">@color/gray</item>
+		<item name="android:gravity">center_vertical</item>
+		<item name="android:padding">@dimen/card_common</item>
+		<item name="android:textStyle">italic</item>
+		<item name="android:focusable">true</item>
+	</style>
+</resources>

@@ -1,5 +1,15 @@
+<!--
+	* Copyright (C) 2019 Digital Tectonics
+	*
+	* This application is the private property of Digital Tectonics
+	* Any distribution of this software is unlawful and prohibited.
+-->
 <resources>
     <!-- Changes for 7" tablets and up. -->
     <dimen name="view_timer_max_size">408dp</dimen>
     <dimen name="view_timer_margin">32dp</dimen>
+	<dimen name="smaller_button_size">64dp</dimen>
+
+	<!-- Settings -->
+	<dimen name="setting_box_height">168dp</dimen>
 </resources>

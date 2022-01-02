@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:orientation="vertical"
+	android:background="@color/black">
+
+	<TextView
+		android:id="@+id/tvInstruction"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="8dp"
+		android:text="@string/time_until_final_cycle"
+		android:textColor="@color/white"
+		android:textStyle="bold"
+		android:gravity="center" />
+
+	<TextView
+		android:id="@+id/tvTimerTime"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:layout_margin="16dp"
+		android:contentDescription="@string/company_name"
+		android:gravity="center"
+		android:text="@string/company_name"
+		android:textColor="@color/darker_green"
+		android:textSize="24sp"
+		android:textStyle="bold|italic" />
+
+</LinearLayout>
