@@ -3,13 +3,16 @@
  */
 package com.digital_tectonics.eveminingtimer.adapter
 
-import android.view.LayoutInflater
+import android.util.Log
+import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
-import androidx.cardview.widget.CardView
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.android.billingclient.api.SkuDetails
 import com.digital_tectonics.eveminingtimer.R
+import com.digital_tectonics.eveminingtimer.inflate
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 
 /**
@@ -17,37 +20,43 @@ import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
  *
  * @author Daniel Randall on 5/11/2019
  */
-class ProductsAdapter(private var list: List<SkuDetails>, private val onProductClicked: (SkuDetails) -> Unit) :
-        RecyclerView.Adapter<ProductsAdapter.ViewHolder>() {
+class ProductsAdapter(private val onProductClicked: (SkuDetails) -> Unit) :
+    ListAdapter<SkuDetails, ProductsAdapter.RowHolder>(DiffCallback) {
+
     companion object {
         val TAG: String = ProductsAdapter::class.java.simpleName
     }
 
-    override fun getItemCount(): Int = list.size
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ProductsAdapter.RowHolder {
+        return RowHolder(parent.inflate(R.layout.product_item, false))
+    }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ProductsAdapter.ViewHolder {
-        val cardView = LayoutInflater.from(parent.context).inflate(R.layout.product_item, parent, false) as CardView
-        val viewHolder = ViewHolder(cardView)
-        cardView.setOnClickListener {
-            onProductClicked(list[viewHolder.adapterPosition])
-            AnalyticsUtil.sendEvent("Donation", "Clicked", list[viewHolder.adapterPosition].title)
+    override fun onBindViewHolder(holder: RowHolder, position: Int) =
+        holder.bindData(getItem(position))
+
+    private object DiffCallback : DiffUtil.ItemCallback<SkuDetails>() {
+        override fun areItemsTheSame(oldItem: SkuDetails, newItem: SkuDetails): Boolean {
+            return oldItem.sku == newItem.sku
         }
-        return viewHolder
+
+        override fun areContentsTheSame(oldItem: SkuDetails, newItem: SkuDetails): Boolean {
+            return oldItem == newItem
+        }
     }
 
-    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.iapName.setText(R.string.donation)
-        holder.iapPrice.text = list[position].price
-    }
+    inner class RowHolder(view: View) : RecyclerView.ViewHolder(view) {
+        private val iapName: TextView = view.findViewById(R.id.tvIAPName)
+        private val iapPrice: TextView = view.findViewById(R.id.tvIAPPrice)
 
-    fun setData(data: List<SkuDetails>) {
-        list = data
-        list.sortedBy { it.price }
-        notifyDataSetChanged()
-    }
+        fun bindData(skuDetails: SkuDetails) {
+            Log.d("RowHolder", "SkuDetails: $skuDetails")
+            iapName.setText(R.string.donation)
+            iapPrice.text = skuDetails.price
 
-    class ViewHolder(view: CardView) : RecyclerView.ViewHolder(view) {
-        val iapName: TextView = view.findViewById(R.id.tvIAPName)
-        val iapPrice: TextView = view.findViewById(R.id.tvIAPPrice)
+            itemView.setOnClickListener {
+                onProductClicked(skuDetails)
+                AnalyticsUtil.sendEvent("Donation", "Clicked", skuDetails.title)
+            }
+        }
     }
 }
