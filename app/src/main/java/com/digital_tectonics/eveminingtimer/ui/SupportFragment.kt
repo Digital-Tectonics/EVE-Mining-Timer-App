@@ -15,6 +15,7 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import com.digital_tectonics.eveminingtimer.constant.INVALID_ACTIVITY
@@ -33,14 +34,15 @@ import com.google.android.gms.ads.reward.RewardedVideoAdListener
  * @author Daniel Randall on 10/27/18.
  */
 class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdListener {
-    private var isFirstResume = true
-    private var reloadAttempts: Int = 0
-    private lateinit var sharedViewModel: SharedViewModel
+
+    private val sharedViewModel by activityViewModels<SharedViewModel>()
     private lateinit var rewardedVideoAd: RewardedVideoAd
     private lateinit var labelLoading: TextView
     private lateinit var buttonReward: Button
     private lateinit var tvThankYou: TextView
     private lateinit var progressRewardAdLoading: ProgressBar
+    private var isFirstResume = true
+    private var reloadAttempts: Int = 0
 
     private var interactionListener: OnFragmentInteractionListener? = null
 
@@ -61,9 +63,6 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        sharedViewModel = activity?.run {
-            ViewModelProvider(this).get(SharedViewModel::class.java)
-        } ?: throw Exception(INVALID_ACTIVITY)
         (activity as? MainActivity)?.setNavBarTitle(TITLE)
         rewardedVideoAd = AdMobManager.getInstance().rewardedVideoAd
         rewardedVideoAd.rewardedVideoAdListener = this
@@ -83,6 +82,7 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
         }
 
         view.findViewById<Button>(R.id.btnFeedBackPoll).setOnClickListener {
+            sharedViewModel.updateScreenId(R.id.nav_feedback)
             findNavController().navigate(R.id.feedback_fragment)
         }
     }
@@ -173,6 +173,7 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
      * Default is loading views VISIBLE
      */
     private fun toggleLoadRewardAdDisplay(isLoaded: Boolean) {
+        Log.d(TAG, "toggleLoadRewardAdDisplay isLoaded: $isLoaded")
         labelLoading.isVisible = !isLoaded
         progressRewardAdLoading.isVisible = !isLoaded
         buttonReward.isEnabled = isLoaded
@@ -181,7 +182,7 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
     companion object {
         val TAG: String = SupportFragment::class.java.simpleName
 
-        val TITLE: Int = R.string.action_support
+        private val TITLE: Int = R.string.action_support
         private const val REWARD_AD = "RewardAd"
         const val MAX_RELOADS = 2
     }

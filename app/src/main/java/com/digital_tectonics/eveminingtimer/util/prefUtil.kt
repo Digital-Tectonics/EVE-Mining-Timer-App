@@ -34,12 +34,15 @@ class PrefUtil {
         const val APP_RATED_DATE = "APP_RATED_DATE"
         const val WHATS_NEW_PROMPT_VERSION = "WHATS_NEW_PROMPT_VERSION"
         private const val TIMER_STATE_ID = "com.digital_tectonics.eveminingtimer.timer_state"
-        private const val SECONDS_REMAINING_ID = "com.digital_tectonics.eveminingtimer.seconds_remaining"
-        private const val PREVIOUS_TIMER_LENGTH_SECONDS_ID = "com.digital_tectonics.eveminingtimer.previous_timer_length_seconds"
-        private const val TIMER_FINISHES_SECONDS_ID = "com.digital_tectonics.eveminingtimer.timer_finishes_seconds"
+        private const val SECONDS_REMAINING_ID =
+            "com.digital_tectonics.eveminingtimer.seconds_remaining"
+        private const val PREVIOUS_TIMER_LENGTH_SECONDS_ID =
+            "com.digital_tectonics.eveminingtimer.previous_timer_length_seconds"
+        private const val TIMER_FINISHES_SECONDS_ID =
+            "com.digital_tectonics.eveminingtimer.timer_finishes_seconds"
 
         // Version
-        fun getVersionName(context: Context) : String {
+        fun getVersionName(context: Context): String {
             return try {
                 val manager = context.packageManager
                 val info = manager.getPackageInfo(context.packageName, 0)
@@ -53,6 +56,7 @@ class PrefUtil {
 
         const val STORED_SHIP = "STORED_SHIP"
         const val STORED_SHIPS = "STORED_SHIPS"
+
         // Ship Values
         const val CURRENT_SHIP_INDEX = "CURRENT_SHIP_INDEX"
         const val ITEM_ID = "ITEM_ID"
@@ -105,18 +109,20 @@ class PrefUtil {
             val latestRating = preferences.getString(APP_RATED_DATE, "") ?: ""
             // Allow the Review to be shown once per week
             // if User hasn't been prompted, prompt was more than a week ago and not rated, or rated more than 5 weeks ago
-            return !(latestPrompt.isEmpty() || (System.currentTimeMillis() - java.lang.Long.parseLong(latestPrompt) > DateUtils.WEEK_IN_MILLIS && latestRating.isEmpty())
-                    || (System.currentTimeMillis() - java.lang.Long.parseLong(latestPrompt) > (DateUtils.WEEK_IN_MILLIS * 5) && latestRating.isNotEmpty()))
+            return !(latestPrompt.isEmpty() || (System.currentTimeMillis() - java.lang.Long.parseLong(
+                latestPrompt
+            ) > DateUtils.WEEK_IN_MILLIS && latestRating.isEmpty())
+                || (System.currentTimeMillis() - java.lang.Long.parseLong(latestPrompt) > (DateUtils.WEEK_IN_MILLIS * 5) && latestRating.isNotEmpty()))
         }
 
         fun setAppRatingPromptDate(context: Context, date: String) {
             getSharedPreferencesEditor(context)
-                    ?.putString(APP_RATING_PROMPT_DATE, date)?.apply()
+                ?.putString(APP_RATING_PROMPT_DATE, date)?.apply()
         }
 
         fun setAppRatedDate(context: Context, date: String) {
             getSharedPreferencesEditor(context)
-                    ?.putString(APP_RATED_DATE, date)?.apply()
+                ?.putString(APP_RATED_DATE, date)?.apply()
         }
 
         /**
@@ -137,7 +143,7 @@ class PrefUtil {
          */
         fun setWhatsNewPromptVersion(context: Context, version: Int) {
             getSharedPreferencesEditor(context)
-                    ?.putInt(WHATS_NEW_PROMPT_VERSION, version)?.apply()
+                ?.putInt(WHATS_NEW_PROMPT_VERSION, version)?.apply()
         }
 
         /* Ads Based Methods */
@@ -147,7 +153,7 @@ class PrefUtil {
          * @param context [Context]
          * @return [Long]
          */
-        fun getAdDisplayPauseDateTime(context: Context) : Long {
+        fun getAdDisplayPauseDateTime(context: Context): Long {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
             return preferences.getLong(AD_PAUSE, 0)
         }
@@ -159,7 +165,7 @@ class PrefUtil {
          */
         fun setAdDisplayPauseDateTime(context: Context, dateTime: Long) {
             getSharedPreferencesEditor(context)
-                    ?.putLong(AD_PAUSE, dateTime)?.apply()
+                ?.putLong(AD_PAUSE, dateTime)?.apply()
         }
 
         /**
@@ -167,7 +173,7 @@ class PrefUtil {
          * @param context [Context]
          * @return [Boolean]
          */
-        fun getAdDisplayState(context: Context) : Boolean {
+        fun getAdDisplayState(context: Context): Boolean {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
             return preferences.getBoolean(ADS_SHOWN, true)
         }
@@ -179,7 +185,7 @@ class PrefUtil {
          */
         fun setAdDisplayState(context: Context, areAdsToBeShown: Boolean) {
             getSharedPreferencesEditor(context)
-                    ?.putBoolean(ADS_SHOWN, areAdsToBeShown)?.apply()
+                ?.putBoolean(ADS_SHOWN, areAdsToBeShown)?.apply()
         }
 
         fun getMiningNonTimeData(context: Context): Array<Int> {
@@ -197,26 +203,29 @@ class PrefUtil {
 
         fun getTimerLength(context: Context): Array<Long> {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
-            val miningOutputVolume: Int = if (!preferences.getString(MINING_TARGET_DATA, "").isNullOrEmpty()) {
-                val miningTargetInfo = getMiningTargetData(context)
-                miningTargetInfo.targetCapacity
-            } else {
-                preferences.getInt(CARGO_HOLD_VOLUME, 5000)
-            }
+            val miningOutputVolume: Int =
+                if (!preferences.getString(MINING_TARGET_DATA, "").isNullOrEmpty()) {
+                    val miningTargetInfo = getMiningTargetData(context)
+                    miningTargetInfo.targetCapacity
+                } else {
+                    preferences.getInt(CARGO_HOLD_VOLUME, 5000)
+                }
             val miningLaserCount: Int = preferences.getInt(LASER_COUNT, 2)
             val miningLaserYield: Int = preferences.getInt(LASER_YIELD_VOLUME, 1000)
             val miningLaserCycleTime: Long = preferences.getLong(LASER_CYCLE_TIME, 200000)
-            val nonFullCycleCount: Int = if (miningOutputVolume / (miningLaserCount * miningLaserYield) < 1) {
-                1
-            } else {
-                (miningOutputVolume / (miningLaserCount * miningLaserYield))
-            }
+            val nonFullCycleCount: Int =
+                if (miningOutputVolume / (miningLaserCount * miningLaserYield) < 1) {
+                    1
+                } else {
+                    (miningOutputVolume / (miningLaserCount * miningLaserYield))
+                }
             Log.d(TAG, nonFullCycleCount.toString())
             return arrayOf((miningLaserCycleTime * nonFullCycleCount), miningLaserCycleTime)
         }
 
         fun getTimerFinishDateTime(context: Context): Long {
-            return PreferenceManager.getDefaultSharedPreferences(context).getLong(TIMER_FINISHES_SECONDS_ID, 0)
+            return PreferenceManager.getDefaultSharedPreferences(context)
+                .getLong(TIMER_FINISHES_SECONDS_ID, 0)
         }
 
         /**
@@ -283,15 +292,21 @@ class PrefUtil {
          * Save the Current Ship into Shared Preferences
          */
         fun setShipData(context: Context, shipData: ShipData?) {
-            val editor = PreferenceManager.getDefaultSharedPreferences(context).edit()
-            editor.putString(STORED_SHIP, Gson().toJson(shipData))
-            editor.apply()
+            val editor = getSharedPreferencesEditor(context)
+            editor?.putString(
+                STORED_SHIP, if (shipData == null) {
+                    Gson().toJson(shipData)
+                } else {
+                    null
+                }
+            )
+            editor?.apply()
         }
 
         /**
          * For Multiple Ship Storage
          */
-        fun getStoredShips(context: Context) : String? {
+        fun getStoredShips(context: Context): String? {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
             return preferences.getString(STORED_SHIPS, "")
         }
@@ -307,7 +322,7 @@ class PrefUtil {
             val preferences = PreferenceManager.getDefaultSharedPreferences(context)
             val json = preferences.getString(DRONE_DATA, "")
             return if (json.isNullOrEmpty()) {
-                DroneData(60000L,33F, 500)
+                DroneData(60000L, 33F, 500)
             } else {
                 Gson().fromJson(json, DroneData::class.java)
             }
@@ -328,7 +343,7 @@ class PrefUtil {
                 editor.apply()
                 // Setup MiningTarget Data
                 val targetVolume = preferences.getInt(CARGO_HOLD_VOLUME, 5000)
-                MiningTarget(-1,1, targetVolume, targetVolume,100, 1000)
+                MiningTarget(-1, 1, targetVolume, targetVolume, 100, 1000)
             } else {
                 Gson().fromJson(json, MiningTarget::class.java)
             }
@@ -368,10 +383,10 @@ class PrefUtil {
         fun getIceBeltTimerList(context: Context): HashSet<String> {
             getSharedPreferences(context)?.let {
                 return HashSet(
-                        it.getStringSet(
-                                ICE_BELT_TIMERS,
-                                HashSet<String>()
-                        )
+                    it.getStringSet(
+                        ICE_BELT_TIMERS,
+                        HashSet<String>()
+                    )
                 )
             }
             return HashSet()
@@ -379,7 +394,7 @@ class PrefUtil {
 
         fun clearIceBeltTimerList(context: Context) {
             getSharedPreferencesEditor(context)
-                    ?.putStringSet(ICE_BELT_TIMERS, hashSetOf<String>())?.apply()
+                ?.putStringSet(ICE_BELT_TIMERS, hashSetOf<String>())?.apply()
         }
 
         fun updateIceBeltTimerList(context: Context, newIceBeltTimer: IceBeltTimer) {
@@ -387,7 +402,8 @@ class PrefUtil {
                 val newSet: HashSet<String> = getIceBeltTimerList(context)
                 for (it in newSet) {
                     if (it.contains(newIceBeltTimer.iceBeltSystemName) &&
-                            it.contains(newIceBeltTimer.iceBeltTimerBeltNumber.toString())) {
+                        it.contains(newIceBeltTimer.iceBeltTimerBeltNumber.toString())
+                    ) {
 //                        it.contains("iceBeltTimerBeltNumber\":${newIceBeltTimer.iceBeltTimerBeltNumber}")) {
                         Log.d(TAG, "Found Match: $it")
                         newSet.remove(it)
@@ -404,12 +420,12 @@ class PrefUtil {
 
         fun getAlertOnCycle(context: Context): Boolean {
             return getSharedPreferences(context)
-                    ?.getBoolean(ALERT_ON_CYCLE, false) ?: false
+                ?.getBoolean(ALERT_ON_CYCLE, false) ?: false
         }
 
         fun getInstructionDisplay(context: Context): Boolean {
             return getSharedPreferences(context)
-                    ?.getBoolean(INSTRUCTION_TEXT, true) ?: true
+                ?.getBoolean(INSTRUCTION_TEXT, true) ?: true
         }
 
         /**
@@ -418,7 +434,7 @@ class PrefUtil {
          */
         fun isMiningTargetCapacityCheck(context: Context): Boolean {
             return getSharedPreferences(context)
-                    ?.getBoolean(MINING_TARGET_CAPACITY_CHECK, false) ?: false
+                ?.getBoolean(MINING_TARGET_CAPACITY_CHECK, false) ?: false
         }
 
         /**
@@ -427,7 +443,7 @@ class PrefUtil {
          */
         fun isCargoHoldReset(context: Context?): Boolean {
             return getSharedPreferences(context)
-                    ?.getBoolean(CARGO_RESET_ON_STOP, false) ?: false
+                ?.getBoolean(CARGO_RESET_ON_STOP, false) ?: false
         }
 
         /**
@@ -436,7 +452,7 @@ class PrefUtil {
          */
         fun getDockDisplay(context: Context?): Int {
             return getSharedPreferences(context)
-                    ?.getInt(DOCK_COLUMN_COUNT, -1) ?: -1
+                ?.getInt(DOCK_COLUMN_COUNT, -1) ?: -1
         }
 
         /**
@@ -449,7 +465,7 @@ class PrefUtil {
 
         fun getLanguageSelection(context: Context?): String? {
             val value = getSharedPreferences(context)
-                    ?.getString(LANGUAGE_CODE, "")
+                ?.getString(LANGUAGE_CODE, "")
             return if (value == "") {
                 null
             } else {
@@ -463,16 +479,16 @@ class PrefUtil {
          */
         fun setDockDisplay(context: Context?, columnCount: Int) {
             getSharedPreferencesEditor(context)
-                    ?.putInt(DOCK_COLUMN_COUNT, columnCount)?.apply()
+                ?.putInt(DOCK_COLUMN_COUNT, columnCount)?.apply()
         }
 
         private fun getSharedPreferences(context: Context?):
-                SharedPreferences? = context?.let {
+            SharedPreferences? = context?.let {
             PreferenceManager.getDefaultSharedPreferences(it)
         }
 
         private fun getSharedPreferencesEditor(context: Context?):
-                SharedPreferences.Editor? = context?.let {
+            SharedPreferences.Editor? = context?.let {
             PreferenceManager.getDefaultSharedPreferences(it)?.edit()
         }
     }

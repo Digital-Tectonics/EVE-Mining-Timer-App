@@ -94,7 +94,7 @@ class AnalyticsUtil {
 //                Log.d(TAG, "Purchase: $itemPrice")
 //            }
 //        }
-//
+
 //        fun sendAnswersPurchaseEvent(purchaseEvent: PurchaseEvent) {
 //            if (!BuildConfig.DEBUG && ::firebaseAnalytics.isInitialized) {
 //                Answers.getInstance().logPurchase(purchaseEvent)

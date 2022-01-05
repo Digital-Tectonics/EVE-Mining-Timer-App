@@ -32,10 +32,10 @@ class DockFragmentUIActions {
     companion object {
         val TAG: String = DockFragmentUIActions::class.java.simpleName
 
+        // TODO: Make this work
         fun getShipsDisplayedCount(): Int {
             val test = TestingUtil.childAtPosition(ViewMatchers.withId(R.id.rcvShipList), 1)
             ViewMatchers.withId(R.id.rcvShipList).toString()
-//            return TestingUtil.getCountOfChildOfType(ViewMatchers.withId(R.id.rcvShipList), ShipSummaryView::class.java)
             return TestingUtil.getCountOfChildOfView(ViewMatchers.withId(R.id.rcvShipList))
         }
 

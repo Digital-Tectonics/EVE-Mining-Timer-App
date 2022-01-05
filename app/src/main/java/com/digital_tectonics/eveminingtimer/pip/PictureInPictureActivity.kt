@@ -70,7 +70,7 @@ class PictureInPictureActivity : AppCompatActivity() {
 
     override fun onPictureInPictureModeChanged(
         isInPictureInPictureMode: Boolean,
-        newConfig: Configuration
+        newConfig: Configuration,
     ) {
         if (isInPictureInPictureMode) {
             registerReceiver(inputReceiver, intentFilter)

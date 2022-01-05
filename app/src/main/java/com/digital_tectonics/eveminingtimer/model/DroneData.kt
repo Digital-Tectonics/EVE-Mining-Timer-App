@@ -15,10 +15,10 @@ import com.google.gson.annotations.SerializedName
  *
  * @author Daniel Randall on 3/16/2019
  */
-data class DroneData (
-        @SerializedName("droneCycleTime") var droneCycleTime: Long,
-        @SerializedName("droneYieldSize") var droneYieldSize: Float,
-        @SerializedName("droneSpeed") var droneSpeed: Int,
+data class DroneData(
+    @SerializedName("droneCycleTime") var droneCycleTime: Long = 330000L,
+    @SerializedName("droneYieldSize") var droneYieldSize: Float = 1000f,
+    @SerializedName("droneSpeed") var droneSpeed: Int = 200,
 ) {
     fun calculateTrueCycleTime(miningTarget: MiningTarget): Long? {
         return (droneCycleTime + (1000L * ((miningTarget.targetDistance - DRONE_FLIGHT_RADIUS + (3.14 * TARGET_DISTANCE_ROUND_TRIP_FACTOR * miningTarget.targetRadiusSize)) / droneSpeed))).toLong()
