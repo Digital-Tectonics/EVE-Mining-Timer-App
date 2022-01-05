@@ -57,7 +57,7 @@ class DonationFragment : Fragment() {
                 donationTitle.setText(R.string.thank_you)
                 AnalyticsUtil.sendEvent("Purchase", "Purchase Successful", purchases.toString())
                 // TODO: Add Purchase Analytics
-//            AnalyticsUtil.sendAnswersPurchase(purchases)
+//                AnalyticsUtil.sendAnswersPurchase(purchases)
             }
         }
     private var billingClient: BillingClient? = null

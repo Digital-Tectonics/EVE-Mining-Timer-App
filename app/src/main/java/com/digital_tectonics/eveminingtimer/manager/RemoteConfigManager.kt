@@ -163,7 +163,7 @@ object RemoteConfigManager {
             }
             Pair(1, textCollection)
         } else {
-            Pair(1, mutableListOf())
+            Pair(1, mutableListOf("Bug Fixes"))
         }
     }
 }

@@ -13,8 +13,8 @@ android {
         applicationId "com.digital_tectonics.eveminingtimer"
         minSdkVersion 21
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 118
-        versionName "1.1.8.2"
+        versionCode 119
+        versionName "1.1.8.2.1"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
@@ -29,6 +29,15 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }
+//    sourceSets {
+//        def shared_test_material  = "src/sharedTest/java"
+//        androidTest {
+//            java.srcDirs += shared_test_material
+//        }
+//        test {
+//            java.srcDirs += shared_test_material
+//        }
+//    }
 //    configurations {
 //        all*.exclude group: 'com.google.guava', module: 'listenablefuture'
 //    }

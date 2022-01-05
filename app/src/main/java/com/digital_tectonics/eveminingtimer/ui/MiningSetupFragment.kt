@@ -15,9 +15,11 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
 import android.widget.CheckBox
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import com.digital_tectonics.eveminingtimer.*
 import com.digital_tectonics.eveminingtimer.constant.*
@@ -46,20 +48,18 @@ class MiningSetupFragment : Fragment() {
         val TITLE: Int? = R.string.action_setup
     }
 
+    private val sharedViewModel by activityViewModels<SharedViewModel>()
+    private val setupViewModel by viewModels<SetupViewModel>()
     private var isFirstResume = true
     private var warningColorId = R.color.red
     private lateinit var fragmentMiningSetupBinding: FragmentMiningSetupBinding
-    private lateinit var sharedViewModel: SharedViewModel
     private lateinit var cbLaserMining: CheckBox
     private lateinit var cbIceMining: CheckBox
     private lateinit var cbDroneMining: CheckBox
-    private val setupViewModel: SetupViewModel by lazy { ViewModelProvider(this).get(SetupViewModel::class.java) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        sharedViewModel = activity?.run {
-            ViewModelProvider(this).get(SharedViewModel::class.java)
-        } ?: throw Exception(INVALID_ACTIVITY)
+
         setupViewModel.setShipData(sharedViewModel.currentShipData.value)
     }
 
@@ -89,55 +89,41 @@ class MiningSetupFragment : Fragment() {
         cbIceMining = fragmentMiningSetupBinding.cbIceMining
         cbDroneMining = fragmentMiningSetupBinding.cbDroneMining
         setupViewModel.laserMiningState.observe(viewLifecycleOwner, Observer { isVisible ->
-            if (isVisible) {
-                if (!cbIceMining.isChecked) {
-                    fragmentMiningSetupBinding.etMiningYield.visibility = View.VISIBLE
-                }
-                fragmentMiningSetupBinding.groupLaserData.visibility = View.VISIBLE
-            } else {
-                if (!cbIceMining.isChecked) {
-                    fragmentMiningSetupBinding.etMiningYield.visibility = View.GONE
-                }
-                fragmentMiningSetupBinding.groupLaserData.visibility = View.GONE
+            if (!cbIceMining.isChecked) {
+                fragmentMiningSetupBinding.etMiningYield.isVisible = isVisible
             }
+            fragmentMiningSetupBinding.groupLaserData.isVisible = isVisible
         })
 
         setupViewModel.iceMiningState.observe(viewLifecycleOwner, Observer { isVisible ->
             if (isVisible) {
                 etMiningYield.isEnabled = false
-                etMiningYield.visibility = View.GONE
-                etDroneYield.visibility = View.GONE
+                etMiningYield.isVisible = false
+                etDroneYield.isVisible = false
                 etDroneCount.updateInputValue("1")
                 etDroneYield.updateInputValue("1000")
                 etDroneDuration.updateInputValue("330")
                 etDroneSpeed.updateInputValue("200")
             } else {
-                if (cbLaserMining.isChecked) {
-                    etMiningYield.visibility = View.VISIBLE
-                    etMiningYield.isEnabled = true
-                }
+                etMiningYield.isVisible = cbLaserMining.isChecked
+                etMiningYield.isEnabled = cbLaserMining.isChecked
+
                 updateDroneData(setupViewModel.shipData.value?.droneData)
-                if (cbDroneMining.isChecked) {
-                    etDroneYield.visibility = View.VISIBLE
-                }
+                etDroneYield.isVisible = cbDroneMining.isChecked
             }
         })
 
         cbIceMining.isChecked = setupViewModel.iceMiningState.value ?: false
 
         setupViewModel.droneMiningState.observe(viewLifecycleOwner, Observer { isVisible ->
-            if(isVisible) {
-                fragmentMiningSetupBinding.groupDroneData.visibility = View.VISIBLE
-            } else {
-                fragmentMiningSetupBinding.groupDroneData.visibility = View.GONE
-            }
+            fragmentMiningSetupBinding.groupDroneData.isVisible = isVisible
         })
         Log.d(TAG, "ShipData: " + setupViewModel.shipData.value?.laserCount)
 
         Log.d(TAG, "Mining Laser: " + cbLaserMining.isChecked)
         // Check if there is saved data for Drone Mining
         if (cbDroneMining.isChecked) {
-            val droneInfo = context?.let { PrefUtil.getDroneData(it) } ?: DroneData(330000L, 1000f, 200)
+            val droneInfo = context?.let { PrefUtil.getDroneData(it) } ?: DroneData()
             etDroneDuration.updateInputValue(droneInfo.droneCycleTime)
             etDroneSpeed.updateInputValue(droneInfo.droneSpeed)
         }
@@ -175,10 +161,10 @@ class MiningSetupFragment : Fragment() {
                     PrefUtil.setCargoHoldSize(it, etCargoholdVolume.getIntValue())
                 }
                 sharedViewModel.setShipData(shipData = shipSetupInfo)
+                sharedViewModel.updateScreenId(R.id.nav_timer)
                 AnalyticsUtil.sendEvent("DroneMining", "DroneMining", view::class.java.simpleName)
                 closeKeyboard()
                 findNavController().navigate(R.id.mining_timing_fragment)
-//                (activity as MainActivity).setFragment(MiningTimerFragment(), MiningTimerFragment.TAG, R.id.nav_timer)
             } else {
                 val snackbar = Snackbar.make(view, R.string.something_is_off_check_your_setup, Snackbar.LENGTH_LONG)
                 snackbar.show()

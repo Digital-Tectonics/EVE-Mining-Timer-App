@@ -9,14 +9,14 @@ package com.digital_tectonics.eveminingtimer.ui
 import android.os.Bundle
 import android.view.*
 import android.widget.TextView
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProvider
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.digital_tectonics.eveminingtimer.*
-import com.digital_tectonics.eveminingtimer.constant.INVALID_ACTIVITY
 import com.digital_tectonics.eveminingtimer.constant.ONE_SECOND
 import com.digital_tectonics.eveminingtimer.repo.LocalShipDb
 import com.digital_tectonics.eveminingtimer.repo.ShipEntity
@@ -39,7 +39,7 @@ class DockFragment : Fragment() {
         val TAG: String = DockFragment::class.java.simpleName
         val TITLE: Int? = R.string.action_dock
     }
-    private lateinit var sharedViewModel: SharedViewModel
+    private val sharedViewModel by activityViewModels<SharedViewModel>()
     private lateinit var localShipDb: LocalShipDb
     private lateinit var shipsList: RecyclerView
     private lateinit var shipsAdapter: ShipsAdapter
@@ -49,9 +49,6 @@ class DockFragment : Fragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setHasOptionsMenu(true)
-        sharedViewModel = activity?.run {
-            ViewModelProvider(this).get(SharedViewModel::class.java)
-        } ?: throw Exception(INVALID_ACTIVITY)
 
         isTablet = activity?.run {
             (this.application as EVEMiningTimerApplication).isTablet()
@@ -82,7 +79,7 @@ class DockFragment : Fragment() {
             }
         }
         newShipFAB = view.findViewById(R.id.newShipFAB)
-        newShipFAB.visibility = View.GONE // Temp
+        newShipFAB.isVisible = false // Temp
         newShipFAB.setOnClickListener {
             sharedViewModel.updateScreenId(R.id.nav_timer_setup)
             findNavController().navigate(R.id.action_dock_fragment_to_mining_setup_fragment)

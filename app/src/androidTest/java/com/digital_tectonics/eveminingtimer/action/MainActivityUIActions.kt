@@ -12,7 +12,7 @@ import androidx.test.espresso.ViewInteraction
 import androidx.test.espresso.action.ViewActions
 import androidx.test.espresso.assertion.ViewAssertions
 import androidx.test.espresso.matcher.ViewMatchers
-import com.digital_tectonics.eveminingtimer.constant.AppConstants
+import com.digital_tectonics.eveminingtimer.MainActivityTest
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.util.TestingUtil
 import org.hamcrest.Matchers
@@ -96,11 +96,11 @@ class MainActivityUIActions {
          * @param toolbarTitleId [Int]
          */
         fun goToFragment(@StringRes itemTextId: Int, toolbarTitleId: Int) {
-            Thread.sleep(AppConstants.ONE_SECOND)
+            Thread.sleep(MainActivityTest.ONE_SECOND)
             val lefHandNavMenu = getLeftHandNavMenuButton()
             lefHandNavMenu.perform(ViewActions.click())
 
-            Thread.sleep(AppConstants.ONE_SECOND)
+            Thread.sleep(MainActivityTest.ONE_SECOND)
             getLeftHandNavHeaderView()
             clickLeftHandNavItem(itemTextId)
             val toolbarTitleLabel = getToolbarTitleLabel()

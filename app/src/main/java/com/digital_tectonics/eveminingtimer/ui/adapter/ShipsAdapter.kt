@@ -30,9 +30,7 @@ class ShipsAdapter(
     override fun getItemCount(): Int = list.size
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val shipSummaryView = ShipSummaryView(parent.context)
-        val viewHolder = ViewHolder(shipSummaryView)
-        return viewHolder
+        return ViewHolder(ShipSummaryView(parent.context))
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {

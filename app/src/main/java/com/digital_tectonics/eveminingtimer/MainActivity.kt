@@ -17,6 +17,7 @@ import android.util.Log
 import android.view.MenuItem
 import android.view.View
 import android.view.WindowManager
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.GravityCompat
 import androidx.lifecycle.Observer
@@ -37,6 +38,7 @@ import com.digital_tectonics.eveminingtimer.ui.MiningTimerFragment
 import com.digital_tectonics.eveminingtimer.ui.SupportFragment
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
+import com.digital_tectonics.eveminingtimer.viewmodels.AdsViewModel
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
 import com.google.android.material.navigation.NavigationView
 import com.google.android.play.core.review.ReviewManagerFactory
@@ -59,8 +61,8 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     }
 
     private lateinit var sharedViewModel: SharedViewModel
+    private val adsViewModel by viewModels<AdsViewModel>()
     private lateinit var navController: NavController
-    private var isShowingAds: Boolean = true
 
     private lateinit var ringTone: Ringtone
     private var highlightOnStartMenuIndex: Int = 1
@@ -109,7 +111,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         if (storedShipData == null) {
             val isDockShown = RemoteConfigManager.getBoolean(FirebaseKey.DOCK_SHOWN)
             if (isDockShown) {
-//                AdDisplayManager.handleMainBannerAdView(true, false)
                 navController.navigate(R.id.dock_fragment)
                 currentlySelectedMenuItemId = nav_view.menu.findItem(R.id.nav_dock).itemId
                 nav_view.menu.findItem(R.id.nav_dock).isChecked = true
@@ -158,41 +159,34 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         if (item.itemId != currentlySelectedMenuItemId) {
             hasSwitchFrag = true
 
+            adsViewModel.handleMainBannerAdViewDisplay(item.itemId)
             when (item.itemId) {
                 R.id.nav_dock -> {
                     try {
-                        AdDisplayManager.handleMainBannerAdView(true, isShowingAds)
                         findNavController(this, R.id.navHostFragment).navigate(R.id.dock_fragment)
                     } catch (error: UninitializedPropertyAccessException) {
                         AnalyticsUtil.sendEvent("Error", "Dock", error.message ?: "Error")
                     }
                 }
                 R.id.nav_timer -> {
-                    AdDisplayManager.handleMainBannerAdView(false, isShowingAds)
                     navController.navigate(R.id.mining_timing_fragment)
                 }
                 R.id.nav_timer_setup -> {
-                    AdDisplayManager.handleMainBannerAdView(true, isShowingAds)
                     navController.navigate(R.id.mining_setup_fragment)
                 }
                 R.id.nav_efficiency_score -> {
-                    AdDisplayManager.handleMainBannerAdView(false, isShowingAds)
                     navController.navigate(R.id.mining_efficiency_fragment)
                 }
                 R.id.nav_ice_timer -> {
-                    AdDisplayManager.handleMainBannerAdView(false, isShowingAds)
                     navController.navigate(R.id.ice_belt_timer_fragment)
                 }
                 R.id.nav_settings -> {
-                    AdDisplayManager.handleMainBannerAdView(true, isShowingAds)
                     navController.navigate(R.id.settings_fragment)
                 }
                 R.id.nav_feedback -> {
-                    AdDisplayManager.handleMainBannerAdView(true, isShowingAds)
                     navController.navigate(R.id.feedback_fragment)
                 }
                 R.id.nav_support -> {
-                    AdDisplayManager.handleMainBannerAdView(true, isShowingAds)
                     navController.navigate(R.id.support_fragment)
                 }
                 R.id.nav_rate_app -> {
@@ -220,7 +214,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     hasSwitchFrag = false
                 }
                 R.id.nav_donation -> {
-                    AdDisplayManager.handleMainBannerAdView(true, isShowingAds)
                     navController.navigate(R.id.donation_fragment)
                 }
                 R.id.nav_whats_new -> {
@@ -229,9 +222,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     hasSwitchFrag = false
                 }
                 R.id.nav_about -> {
-                    // TODO: Move this to a Nav graph system
-                    AdDisplayManager.handleMainBannerAdView(true, isShowingAds)
-
                     if (!AboutDataManager.isPopulated) {
                         AboutDataManager.setAboutData(
                             AboutData(
@@ -273,21 +263,25 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         val isDonationShown = RemoteConfigManager.getBoolean(FirebaseKey.DONATION_SHOWN)
         Log.d(TAG, "isDonationShown: $isDonationShown")
         nav_view.menu.findItem(R.id.nav_donation).isVisible = isDonationShown
-//        val isIceBeltTimerShown = RemoteConfigManager.getBoolean(FirebaseKey.ICE_BELT_TIMER_SHOWN)
-//        nav_view.menu.findItem(R.id.nav_ice_timer).isVisible = isIceBeltTimerShown
+
         // Ads
-        isShowingAds = if (!PrefUtil.getAdDisplayState(this)) {
-            System.currentTimeMillis() >= PrefUtil.getAdDisplayPauseDateTime(this)
-        } else {
-            true
-        }
+        adsViewModel.setAdsShowingStatus(
+            if (!PrefUtil.getAdDisplayState(this)) {
+                System.currentTimeMillis() >= PrefUtil.getAdDisplayPauseDateTime(this)
+            } else {
+                true
+            }
+        )
         // TODO: Review this Setup
         if (currentlySelectedMenuItemId == 1 || currentlySelectedMenuItemId == 3) {
-            AdDisplayManager.handleMainBannerAdView(!isShowingAds, isShowingAds)
+            AdDisplayManager.handleMainBannerAdView(
+                !adsViewModel.getWillAdsShown(),
+                adsViewModel.getWillAdsShown()
+            )
         }
         Log.d(
             TAG,
-            "Ad Visibility:   ${getVisibilityState(mainAdView)}, isShowingAds: $isShowingAds"
+            "Ad Visibility: ${getVisibilityState(mainAdView)}, isShowingAds: ${adsViewModel.getWillAdsShown()}"
         )
     }
 
@@ -298,7 +292,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         super.onPause()
         Log.d(TAG, "onPause")
         if (System.currentTimeMillis() < PrefUtil.getAdDisplayPauseDateTime(this)) {
-            PrefUtil.setAdDisplayState(this, isShowingAds)
+            PrefUtil.setAdDisplayState(this, adsViewModel.getWillAdsShown())
         }
         AdDisplayManager.cancelAdLoadTimer()
         AdDisplayManager.toggleLoadingAds()
@@ -317,7 +311,8 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         } else {
             Log.d(TAG, "Currently: ${navController.currentDestination}")
             if (navController.currentDestination?.id != R.id.mining_timing_fragment) {
-                AdDisplayManager.handleMainBannerAdView(false, isShowingAds)
+//                AdDisplayManager.handleMainBannerAdView(false, isShowingAds)
+                adsViewModel.handleMainBannerAdViewDisplay(navController.currentDestination?.id ?: 0)
                 findNavController(this, R.id.navHostFragment).navigate(R.id.mining_timing_fragment)
                 val menuItem = nav_view.menu.findItem(R.id.nav_timer)
                 menuItem.isChecked = true
@@ -330,14 +325,14 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
     override fun onFragmentInteraction(rewardType: String?) {
         Log.d(TAG, "Reward: $rewardType")
-        isShowingAds = false
+        adsViewModel.setAdsShowingStatus(false)
         val timeCount = if (BuildConfig.DEBUG) {
             System.currentTimeMillis() + FIVE_MINUTES
         } else {
             System.currentTimeMillis() + ONE_HOUR
         }
         PrefUtil.setAdDisplayPauseDateTime(this, timeCount)
-        PrefUtil.setAdDisplayState(this, isShowingAds)
+        PrefUtil.setAdDisplayState(this, adsViewModel.getWillAdsShown())
         AdDisplayManager.handleMainBannerAdView(true, true)
         Log.d(TAG, "Visibility: " + getVisibilityState(mainAdView))
     }
@@ -350,13 +345,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         if (leftHandNavId != 0) {
             nav_view.setCheckedItem(leftHandNavId)
             currentlySelectedMenuItemId = leftHandNavId
-            // This maybe need to convert to a switch statement as the app grows
-            if (leftHandNavId == R.id.nav_timer) {
-                AdDisplayManager.handleMainBannerAdView(false, isShowingAds)
-            } else {
-                AdDisplayManager.handleMainBannerAdView(true, isShowingAds)
-            }
-//            nav_view.menu.findItem(leftNavId).isChecked = true
+            adsViewModel.handleMainBannerAdViewDisplay(leftHandNavId)
         }
     }
 

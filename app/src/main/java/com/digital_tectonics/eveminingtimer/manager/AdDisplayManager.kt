@@ -6,6 +6,7 @@
  */
 package com.digital_tectonics.eveminingtimer.manager
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.os.CountDownTimer
 import android.util.Log
@@ -23,6 +24,7 @@ import com.google.android.gms.ads.AdView
  *
  * @author Daniel Randall on 3/14/2020
  */
+@SuppressLint("StaticFieldLeak")
 object AdDisplayManager {
     val TAG: String = AdDisplayManager::class.java.simpleName
     const val AD_VIEW = "AdView"

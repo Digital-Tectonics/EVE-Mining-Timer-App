@@ -89,6 +89,7 @@ public class AdMobManager {
 	}
 
 	public void requestRewardAd(Activity activity) {
+		Log.d(TAG, "requestRewardAd()");
 		rewardedVideoAd = MobileAds.getRewardedVideoAdInstance(activity);
 //        rewardedVideoAd.rewardedVideoAdListener = this
 		String adId = "ca-app-pub-3940256099942544/5224354917";
