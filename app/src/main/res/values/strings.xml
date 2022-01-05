@@ -7,7 +7,7 @@
     <string name="app_name">EVE Mining Timer</string>
     <!-- Company Info -->
 	<string name="company_name" translatable="false">Digital Tectonics</string>
-	<string name="company_website" translatable="false">http://digital-tectonics.com/</string>
+	<string name="company_website" translatable="false">https://digital-tectonics.com/</string>
 	<string name="company_email" translatable="false">digitaltectonicsinfo@gmail.com</string>
 
     <!-- Inputs -->

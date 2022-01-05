@@ -53,7 +53,7 @@ object Security {
      * of their own and then fake messages from the server.
      */
 
-    val BASE_64_ENCODED_PUBLIC_KEY = "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAlSP5SUKv4iRGt" +
+    const val BASE_64_ENCODED_PUBLIC_KEY = "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAlSP5SUKv4iRGt" +
             "nMiqocRJhh4J4p7+ObQKtFgZQUqj2/6yHpUQwP6Bj1pWwXMQkaOfldlqT6i" +
             "PdWIYoR+V6dAVH+zpKhqoXotLj8yzYW5AdxDGpllTZPBS+GnMWwwda64ZhNDxi3ScL2s0iwrlsA+E" +
             "b2S/t9Kf8MhVEs7aqoqzGU9FtBZoYaPzXqo1BB3" +
