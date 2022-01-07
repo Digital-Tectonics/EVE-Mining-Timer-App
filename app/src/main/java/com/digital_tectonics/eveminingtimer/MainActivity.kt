@@ -27,11 +27,12 @@ import androidx.navigation.Navigation.findNavController
 import androidx.navigation.fragment.NavHostFragment
 import com.digital_tectonics.about.data.AboutData
 import com.digital_tectonics.about.utils.AboutDataManager
+import com.digital_tectonics.about.utils.createEmailCompanyIntent
+import com.digital_tectonics.about.utils.getVersionName
 import com.digital_tectonics.eveminingtimer.constant.*
 import com.digital_tectonics.eveminingtimer.dialog.DialogUtil
 import com.digital_tectonics.eveminingtimer.manager.AdDisplayManager
 import com.digital_tectonics.eveminingtimer.manager.AdMobManager
-import com.digital_tectonics.eveminingtimer.manager.CompanyDataManager
 import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
 import com.digital_tectonics.eveminingtimer.remote_config.FirebaseKey
 import com.digital_tectonics.eveminingtimer.ui.MiningTimerFragment
@@ -86,7 +87,11 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         currentlySelectedMenuItemId = nav_view.menu.getItem(highlightOnStartMenuIndex).itemId
         nav_view.menu.getItem(highlightOnStartMenuIndex).isChecked = true
         nav_view.getHeaderView(0).setOnClickListener { _ ->
-            CompanyDataManager.emailCompany(this@MainActivity)
+            val emailIntent = createEmailCompanyIntent(
+                getString(R.string.company_email),
+                getString(R.string.about_email_intent),
+            )
+            startActivity(emailIntent)
             AnalyticsUtil.sendEvent("Email", "Nav Header", "Tapped")
         }
 
@@ -110,6 +115,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         val storedShipData = this.let { PrefUtil.getShipData(it) }
         if (storedShipData == null) {
             val isDockShown = RemoteConfigManager.getBoolean(FirebaseKey.DOCK_SHOWN)
+            // TODO: Handle Deeplink navigation as this currently will override it
             if (isDockShown) {
                 navController.navigate(R.id.dock_fragment)
                 currentlySelectedMenuItemId = nav_view.menu.findItem(R.id.nav_dock).itemId
@@ -228,13 +234,16 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                 getDrawable(R.mipmap.ic_launcher_round),
                                 getString(R.string.company_name),
                                 getString(R.string.company_website),
-                                PrefUtil.getVersionName(this),
+                                this.getVersionName(),
                                 APP_STORE_URL,
                                 YOUTUBE_URL,
                                 GITHUB_URL,
                             ),
                             Intent(applicationContext, WebActivity::class.java),
-                            CompanyDataManager.emailCompanyIntent(applicationContext),
+                            createEmailCompanyIntent(
+                                getString(R.string.company_email),
+                                getString(R.string.about_email_intent)
+                            ),
                             AnalyticsUtil.getAnalyticsInstance(),
                         )
                     }
@@ -312,7 +321,9 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             Log.d(TAG, "Currently: ${navController.currentDestination}")
             if (navController.currentDestination?.id != R.id.mining_timing_fragment) {
 //                AdDisplayManager.handleMainBannerAdView(false, isShowingAds)
-                adsViewModel.handleMainBannerAdViewDisplay(navController.currentDestination?.id ?: 0)
+                adsViewModel.handleMainBannerAdViewDisplay(
+                    navController.currentDestination?.id ?: 0
+                )
                 findNavController(this, R.id.navHostFragment).navigate(R.id.mining_timing_fragment)
                 val menuItem = nav_view.menu.findItem(R.id.nav_timer)
                 menuItem.isChecked = true

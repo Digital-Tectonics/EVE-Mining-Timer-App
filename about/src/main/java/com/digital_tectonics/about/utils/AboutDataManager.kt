@@ -38,10 +38,10 @@ object AboutDataManager {
      * @param aboutData [AboutData]
      */
     fun setAboutData(
-            aboutData: AboutData,
-            privacyPolicyIntent: Intent,
-            emailIntent: Intent,
-            analytics: FirebaseAnalytics?,
+        aboutData: AboutData,
+        privacyPolicyIntent: Intent,
+        emailIntent: Intent,
+        analytics: FirebaseAnalytics?,
     ) {
         this.aboutData = aboutData
 

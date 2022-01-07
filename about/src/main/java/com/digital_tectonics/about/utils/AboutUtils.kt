@@ -6,24 +6,43 @@
  */
 package com.digital_tectonics.about.utils
 
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import com.digital_tectonics.about.R
 
 /**
  * AboutUtils
  *
  * @author Daniel Randall on 3/7/2020
  */
-class AboutUtils {
-    companion object {
-        private val TAG: String = AboutUtils::class.java.simpleName
 
-        fun emailCompanyIntent(companyEmail: String, emailSubject: String?): Intent {
-            val intent = Intent(Intent.ACTION_SENDTO,
-                    Uri.parse("mailto:$companyEmail"))
-            intent.putExtra(Intent.EXTRA_SUBJECT, emailSubject)
+/**
+ * Generates an email Company Intent
+ *
+ * @param companyEmail [String]
+ * @param emailSubject [String] optional
+ *
+ * @return [Intent]
+ */
+fun createEmailCompanyIntent(companyEmail: String, emailSubject: String?): Intent {
+    val intent = Intent(Intent.ACTION_SENDTO,
+        Uri.parse("mailto:$companyEmail"))
+    intent.putExtra(Intent.EXTRA_SUBJECT, emailSubject)
 
-            return intent
+    return intent
+}
+
+fun Context?.getVersionName(): String {
+    return this?.run {
+        return try {
+            val manager = this.packageManager
+            val info = manager.getPackageInfo(this.packageName, 0)
+            val version = info.versionName
+            this.getString(R.string.about_version, version)
+        } catch (e: Exception) {
+            e.printStackTrace()
+            ""
         }
-    }
+    } ?: ""
 }

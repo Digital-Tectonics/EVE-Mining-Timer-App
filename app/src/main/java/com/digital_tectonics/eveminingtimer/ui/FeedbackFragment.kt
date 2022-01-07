@@ -17,6 +17,7 @@ import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.RecyclerView
+import com.digital_tectonics.about.utils.createEmailCompanyIntent
 import com.digital_tectonics.eveminingtimer.*
 import com.digital_tectonics.eveminingtimer.constant.INVALID_ACTIVITY
 import com.digital_tectonics.eveminingtimer.manager.CompanyDataManager
@@ -33,25 +34,35 @@ import java.lang.ref.WeakReference
  *
  * @author Daniel Randall on 5/16/2020
  */
-class FeedbackFragment: Fragment() {
+class FeedbackFragment : Fragment() {
     private lateinit var sharedViewModel: SharedViewModel
     private lateinit var tvThankYou: TextView
     private lateinit var titleFeedbackList: TextView
     private lateinit var feedbackList: RecyclerView
     private lateinit var feedbackAdapter: FeedbackAdapter
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?,
+    ): View? {
         (activity as? MainActivity)?.setNavBarTitle(TITLE)
         val view = inflater.inflate(R.layout.fragment_feedback, container, false)
         view.findViewById<Button>(R.id.btnEmailFeedback)
-                .setOnClickListener { CompanyDataManager.emailCompany(context) }
+            .setOnClickListener {
+                val emailIntent = createEmailCompanyIntent(
+                    getString(R.string.company_email),
+                    getString(R.string.about_email_intent),
+                )
+                startActivity(emailIntent)
+            }
         view.findViewById<Button>(R.id.btnReportIssueFeedback)
-                .setOnClickListener {
-                    val intent = Intent(context, WebActivity::class.java)
-                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    intent.putExtra(WebActivity.DESTINATION_KEY, WebActivity.ISSUE)
-                    startActivity(intent)
-                }
+            .setOnClickListener {
+                val intent = Intent(context, WebActivity::class.java)
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                intent.putExtra(WebActivity.DESTINATION_KEY, WebActivity.ISSUE)
+                startActivity(intent)
+            }
         tvThankYou = view.findViewById(R.id.tvThankYou)
 
         return view

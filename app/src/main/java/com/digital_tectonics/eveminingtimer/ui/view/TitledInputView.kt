@@ -22,9 +22,7 @@ import kotlinx.android.synthetic.main.input_titled.view.*
  * @author Daniel Randall on 6/16/18.
  */
 class TitledInputView(context: Context, attrs: AttributeSet?) : ConstraintLayout(context, attrs) {
-    companion object {
-        private val TAG: String = TitledInputView::class.java.simpleName
-    }
+
     private var valueDefault: String
     private var textColor: Int = resources.getColor(R.color.white)
     private var valueCanBeZero: Boolean = false
@@ -43,11 +41,12 @@ class TitledInputView(context: Context, attrs: AttributeSet?) : ConstraintLayout
             val colorDisplay = attrs.getBoolean(R.styleable.TitledInputView_invertColors, false)
             tvTitle.text = viewTitle
             etInput.setText(valueDefault)
-            if(!inputType) {
-                etInput.inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
+            if (!inputType) {
+                etInput.inputType =
+                    InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
             }
             etInput.setOnFocusChangeListener { view, _ ->
-                if(view.isFocused && tvTitle.currentTextColor != textColor) {
+                if (view.isFocused && tvTitle.currentTextColor != textColor) {
                     tvTitle.setTextColor(textColor)
                 } else {
                     validateValue()
@@ -61,7 +60,7 @@ class TitledInputView(context: Context, attrs: AttributeSet?) : ConstraintLayout
                 tvInputUnit.setTextColor(textColor)
             }
             val mValueUnits = attrs.getString(R.styleable.TitledInputView_valueUnit)
-            if(mValueUnits != null) {
+            if (mValueUnits != null) {
                 tvInputUnit.text = mValueUnits
                 tvInputUnit.visibility = View.VISIBLE
             }
@@ -75,7 +74,9 @@ class TitledInputView(context: Context, attrs: AttributeSet?) : ConstraintLayout
     }
 
     private fun validateValue() {
-        if(etInput.text.toString() == "0" || etInput.text.toString().isEmpty() || etInput.text.length > 6) {
+        if (etInput.text.toString() == "0" || etInput.text.toString()
+                .isEmpty() || etInput.text.length > 6
+        ) {
             etInput.setText(valueDefault)
         }
     }
@@ -114,7 +115,7 @@ class TitledInputView(context: Context, attrs: AttributeSet?) : ConstraintLayout
         return (etInput.text.toString().toFloat() * 1000L).toLong()
     }
 
-    override fun setEnabled(enabled : Boolean) {
+    override fun setEnabled(enabled: Boolean) {
         etInput.isEnabled = enabled
     }
 }

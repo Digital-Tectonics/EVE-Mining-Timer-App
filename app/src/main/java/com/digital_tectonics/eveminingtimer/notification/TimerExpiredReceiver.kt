@@ -29,7 +29,7 @@ class TimerExpiredReceiver : BroadcastReceiver() {
     companion object {
         val TAG: String = TimerExpiredReceiver::class.java.simpleName
 
-        const val CHANNEL_ID_TIMER = APP_PACKAGE + "-Reminder"
+        const val CHANNEL_ID_TIMER = "$APP_PACKAGE-Reminder"
         const val CHANNEL_NAME_TIMER = "EVE Mining Timer"
     }
 
@@ -43,7 +43,7 @@ class TimerExpiredReceiver : BroadcastReceiver() {
         intent?.let {
             val systemName = it.getStringExtra(TIMER_SYSTEM_NAME) ?: ""
             val iceBeltNumber = it.getIntExtra(TIMER_SYSTEM_BELT_NUMBER, 1)
-            var notificationIconId = R.drawable.ic_iceberg_24dp
+            val notificationIconId = R.drawable.ic_iceberg_24dp
 //            val contentText = when (reminderType) {
 //                1 -> {
 //                    notificationIconId = R.drawable.ic_skill_24dp

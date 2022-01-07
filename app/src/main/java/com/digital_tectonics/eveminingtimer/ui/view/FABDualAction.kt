@@ -34,7 +34,7 @@ class FABDualAction : FloatingActionButton {
         return actionDisplayedState
     }
 
-    fun toggleFABAaction() {
+    fun toggleFABAction() {
         if(actionDisplayedState == 0) {
             actionDisplayedState = 1
             setImageDrawable(resources.getDrawable(secondActionImageId))

@@ -44,6 +44,21 @@ ext {
     billing = '4.0.0'
 }
 
+task testDeeplink(type: Exec) {
+    OperatingSystem os = org.gradle.nativeplatform.platform.internal.DefaultNativePlatform.currentOperatingSystem;
+    // windows
+    if (os.isWindows()) {
+        commandLine 'cmd', '/c', 'adb', 'shell', 'am', 'start',
+                '-a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d "https://digital-tectonics.com/reward"',
+                'com.digital_tectonics.swingtrades/.MainActivity'
+    } else {
+        // Mac & linux
+        commandLine 'adb', 'shell', 'am', 'start',
+                '-a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d "https://digital-tectonics.com/reward"',
+                'com.digital_tectonics.eveminingtimer/.MainActivity'
+    }
+}
+
 task clean(type: Delete) {
     delete rootProject.buildDir
 }

@@ -12,6 +12,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.widget.Toast
+import com.digital_tectonics.eveminingtimer.constant.ONE_HOUR
 import com.digital_tectonics.eveminingtimer.model.IceBeltTimer
 import com.digital_tectonics.eveminingtimer.notification.TimerExpiredReceiver
 import com.digital_tectonics.eveminingtimer.unwrapActivity
@@ -39,7 +40,7 @@ class RemindersUtil {
                 context: Context?,
                 systemName: String,
                 iceBeltNumber: Int = 1,
-                timeInterval: Long = (4 * 3600 * 1000L)
+                timeInterval: Long = (4 * ONE_HOUR),
         ): IceBeltTimer {
             val intent = Intent(context?.applicationContext, TimerExpiredReceiver::class.java)
             intent.putExtra(TIMER_SYSTEM_NAME, systemName)
