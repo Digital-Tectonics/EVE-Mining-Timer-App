@@ -21,7 +21,7 @@ import com.digital_tectonics.eveminingtimer.R
  * @author Daniel Randall on 3/16/2019
  */
 class MiningDroneUpdateDialog : AppCompatDialogFragment() {
-    lateinit var customView: View;
+    lateinit var customView: View
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {

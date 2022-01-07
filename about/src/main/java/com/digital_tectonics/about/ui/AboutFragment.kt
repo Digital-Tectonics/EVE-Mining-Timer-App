@@ -17,6 +17,7 @@ import android.view.animation.AlphaAnimation
 import android.view.animation.AnimationUtils
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.core.view.isVisible
 import androidx.core.widget.NestedScrollView
 import androidx.fragment.app.Fragment
 import com.digital_tectonics.about.R
@@ -40,6 +41,14 @@ class AboutFragment : Fragment(), View.OnClickListener {
     }
 
     private var designedByText: String? = ""
+    private val isRunningTest : Boolean by lazy {
+        try {
+            Class.forName("android.support.test.espresso.Espresso")
+            true
+        } catch (e: ClassNotFoundException) {
+            false
+        }
+    }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         val view = inflater.inflate(R.layout.fragment_about, container, false)
@@ -61,6 +70,9 @@ class AboutFragment : Fragment(), View.OnClickListener {
         tvCardAboutWebsite.setOnClickListener(this)
         tvCardAboutPrivacyPolicy.setOnClickListener(this)
         tvCardAboutSourceLicenses.setOnClickListener(this)
+
+        // Due to GitHub not playing nice with Espresso testing it needs to be hidden
+        tvCardGitHubLink.isVisible = !isRunningTest
 
         val appIconView = view.findViewById<ImageView>(R.id.imgCardAbout)
         appIconView.setImageDrawable(AboutDataManager.aboutData.appIcon)

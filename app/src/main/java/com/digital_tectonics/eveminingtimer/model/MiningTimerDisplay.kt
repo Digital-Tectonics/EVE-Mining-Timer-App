@@ -9,8 +9,8 @@ package com.digital_tectonics.eveminingtimer.model
  * @author Daniel Randall on 2/9/2020
  */
 data class MiningTimerDisplay(
-        var shipData: ShipData,
-        var miningTarget: MiningTarget
+    var shipData: ShipData,
+    var miningTarget: MiningTarget,
 ) {
 
     fun calculateLongestMiningCycleTime(): Long {

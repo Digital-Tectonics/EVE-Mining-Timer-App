@@ -21,6 +21,7 @@ import com.digital_tectonics.eveminingtimer.BuildConfig
 import com.digital_tectonics.eveminingtimer.constant.INVALID_ACTIVITY
 import com.digital_tectonics.eveminingtimer.MainActivity
 import com.digital_tectonics.eveminingtimer.R
+import com.digital_tectonics.eveminingtimer.constant.ONE_SECOND
 import com.digital_tectonics.eveminingtimer.dialog.DialogUtil
 import com.digital_tectonics.eveminingtimer.model.IceBeltTimer
 import com.digital_tectonics.eveminingtimer.ui.adapter.IceBeltTimerAdapter
@@ -84,7 +85,7 @@ class IceBeltTimerFragment : Fragment() {
                         RemindersUtil.setIceBeltTimer(
                                 context = context,
                                 systemName = inputString,
-                                timeInterval = 30000L
+                                timeInterval = 30 * ONE_SECOND
                         )
                     } else {
                         RemindersUtil.setIceBeltTimer(context, inputString)

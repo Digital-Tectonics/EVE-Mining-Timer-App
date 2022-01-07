@@ -16,7 +16,7 @@ import com.google.gson.Gson
 data class IceBeltTimer (
         val iceBeltSystemName: String,
         val iceBeltTimerBeltNumber: Int,
-        val iceBeltAlarmDate: Long
+        val iceBeltAlarmDate: Long,
 ) {
     // Allow this to be stored in a HashSet<String>
     override fun toString(): String {

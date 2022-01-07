@@ -62,6 +62,11 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
         }
     }
 
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        Log.d(TAG, "onCreate()")
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         (activity as? MainActivity)?.setNavBarTitle(TITLE)
         rewardedVideoAd = AdMobManager.getInstance().rewardedVideoAd

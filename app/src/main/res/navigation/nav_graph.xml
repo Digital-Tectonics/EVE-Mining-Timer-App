@@ -69,7 +69,11 @@
 		android:id="@+id/support_fragment"
 		android:name="com.digital_tectonics.eveminingtimer.ui.SupportFragment"
 		android:label="@string/action_support"
-		tools:layout="@layout/fragment_support" />
+		tools:layout="@layout/fragment_support">
+		<deepLink
+			android:id="@+id/deepLink"
+			app:uri="digital-tectonics.com/reward" />
+	</fragment>
 
 	<fragment
 		android:id="@+id/donation_fragment"

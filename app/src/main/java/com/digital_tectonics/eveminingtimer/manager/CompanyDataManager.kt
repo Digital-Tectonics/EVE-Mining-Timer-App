@@ -17,6 +17,7 @@ import com.digital_tectonics.eveminingtimer.R
  *
  * @author Daniel Randall on 8/10/2019
  */
+@Deprecated("Will look to reuse for EVE Corps")
 class CompanyDataManager {
     companion object {
         val TAG: String = CompanyDataManager::class.java.simpleName

@@ -12,5 +12,5 @@ package com.digital_tectonics.eveminingtimer.model
  * @author Daniel Randall on 4/26/2020
  */
 data class FeedbackOption(
-        val feedbackTitle: String
+    val feedbackTitle: String
 )
