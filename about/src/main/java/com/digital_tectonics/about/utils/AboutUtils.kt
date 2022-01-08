@@ -6,6 +6,7 @@
  */
 package com.digital_tectonics.about.utils
 
+import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -31,6 +32,14 @@ fun createEmailCompanyIntent(companyEmail: String, emailSubject: String?): Inten
     intent.putExtra(Intent.EXTRA_SUBJECT, emailSubject)
 
     return intent
+}
+
+fun Activity?.launchEmailActivity(companyEmail: String, emailSubject: String?) {
+    this ?: return
+    val intent = createEmailCompanyIntent(companyEmail, emailSubject)
+    if (intent.resolveActivity(this.packageManager) != null) {
+        startActivity(intent)
+    }
 }
 
 fun Context?.getVersionName(): String {

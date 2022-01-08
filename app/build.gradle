@@ -15,6 +15,12 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 120
         versionName "1.1.8.2.1"
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments += ["room.schemaLocation":
+                                      "$projectDir/schemas".toString()]
+            }
+        }
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
@@ -29,7 +35,10 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }
-//    sourceSets {
+    sourceSets {
+        // Add exported schema location as testing assets.
+        androidTest.assets.srcDirs += files("$projectDir/schemas".toString())
+
 //        def shared_test_material  = "src/sharedTest/java"
 //        androidTest {
 //            java.srcDirs += shared_test_material
@@ -37,7 +46,7 @@ android {
 //        test {
 //            java.srcDirs += shared_test_material
 //        }
-//    }
+    }
 //    configurations {
 //        all*.exclude group: 'com.google.guava', module: 'listenablefuture'
 //    }
@@ -71,7 +80,7 @@ dependencies {
     // Room Components
     implementation "androidx.room:room-runtime:$rootProject.roomVersion"
     implementation "androidx.room:room-ktx:$rootProject.roomVersion"
-    kapt "androidx.room:room-compiler:$rootProject.roomVersion"
+    kapt "androidx.room:room-compiler:$rootProject.roomCompilerVersion"
     // Navigation
     implementation "androidx.fragment:fragment-ktx:$rootProject.fragment"
     implementation "androidx.navigation:navigation-fragment-ktx:$rootProject.navigation"

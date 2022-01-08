@@ -27,9 +27,9 @@ allprojects {
 
 ext {
     // Project
-    compileSdkVersion = 30
-    buildToolsVersion = "30.0.3"
-    targetSdkVersion = 30
+    compileSdkVersion = 31
+    buildToolsVersion = "31.0.0"
+    targetSdkVersion = 31
 
     // About Library Info
     libVersionCode = 2
@@ -37,6 +37,7 @@ ext {
     // Android X
     fragment = '1.2.4'
     // Google Things
+    roomCompilerVersion = '2.2.5'
     roomVersion = '2.2.5'
     coroutines = '1.4.3'
     lifecycle = '2.2.0'
