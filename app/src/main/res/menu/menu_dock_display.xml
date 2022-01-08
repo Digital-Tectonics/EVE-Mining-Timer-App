@@ -20,6 +20,10 @@
 				android:id="@+id/action_grid_view"
 				android:icon="@drawable/ic_grid"
 				android:title="@string/grid_view" />
+			<item
+				android:id="@+id/action_remove_ads"
+				android:icon="@drawable/ic_remove"
+				android:title="@string/remove_ads" />
 		</menu>
 	</item>
 </menu>
