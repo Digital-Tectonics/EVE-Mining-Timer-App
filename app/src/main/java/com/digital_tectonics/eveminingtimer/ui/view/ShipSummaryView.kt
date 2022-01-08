@@ -19,7 +19,7 @@ import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
 
 /**
- * ShipCardView
+ * ShipSummaryView
  *
  * @author Daniel Randall on 9/1/2019
  */
@@ -78,14 +78,8 @@ class ShipSummaryView : ConstraintLayout {
                 else -> R.drawable.ic_eve_mining_timer
             }
             shipImage.setImageResource(shipRecourseId)
-            techLevelImage.isVisible = when (shipEntity.itemId) {
-                22544, 22546, 22548, 37135, 33697 -> true
-                else -> false
-            }
-//            techLevelImage.isVisible = shipEntity.itemId == 22546
-//            if (shipEntity.techLevel > 1) {
-//                techLevelImage.isVisible = true
-//            }
+
+            techLevelImage.isVisible = shipEntity.techLevel > 1
 
             if (selectShipListener != null) {
                 setOnClickListener(selectShipListener)

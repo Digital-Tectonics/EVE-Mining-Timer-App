@@ -22,11 +22,14 @@ import kotlinx.coroutines.CoroutineScope
 internal const val DATABASE_NAME = "mining.db"
 
 @Database(
-        entities = [
-            ShipEntity::class
-        ],
-        version = 1,
-        exportSchema = false
+    entities = [
+        ShipEntity::class
+    ],
+    version = 2,
+//    exportSchema = false,
+//    autoMigrations = [
+//        AutoMigration(from = 1, to = 2)
+//    ],
 )
 @TypeConverters(ShipDataConverter::class)
 abstract class LocalShipDb : RoomDatabase() {
@@ -38,7 +41,8 @@ abstract class LocalShipDb : RoomDatabase() {
         shipDao.deleteAll()
 
         // Add default Ships
-        shipDao.insert(ShipEntity(
+        shipDao.insert(
+            ShipEntity(
                 itemId = 32880,
                 shipName = "Venture",
                 hullType = "Venture",
@@ -49,8 +53,10 @@ abstract class LocalShipDb : RoomDatabase() {
                 cargoHoldVolume = 5000,
                 isDroneMining = false,
                 canDelete = false
-        ))
-        shipDao.insert(ShipEntity(
+            )
+        )
+        shipDao.insert(
+            ShipEntity(
                 itemId = 17480,
                 shipName = "Procurer",
                 hullType = "Procurer",
@@ -61,8 +67,10 @@ abstract class LocalShipDb : RoomDatabase() {
                 cargoHoldVolume = 12000,
                 isDroneMining = false,
                 canDelete = false
-        ))
-        shipDao.insert(ShipEntity(
+            )
+        )
+        shipDao.insert(
+            ShipEntity(
                 itemId = 17478,
                 shipName = "Retriever",
                 hullType = "Retriever",
@@ -73,9 +81,11 @@ abstract class LocalShipDb : RoomDatabase() {
                 cargoHoldVolume = 22000,
                 isDroneMining = false,
                 canDelete = false
-        ))
+            )
+        )
 
-        shipDao.insert(ShipEntity(
+        shipDao.insert(
+            ShipEntity(
                 itemId = 17476,
                 shipName = "Covetor",
                 hullType = "Covetor",
@@ -86,13 +96,15 @@ abstract class LocalShipDb : RoomDatabase() {
                 cargoHoldVolume = 7000,
                 isDroneMining = false,
                 canDelete = false
-        ))
+            )
+        )
 
-        shipDao.insert(ShipEntity(
+        shipDao.insert(
+            ShipEntity(
                 itemId = 22546,
                 shipName = "Skiff",
                 hullType = "Skiff",
-//                techLevel = 2,
+                techLevel = 2,
                 laserCount = 2,
                 isIceMining = true,
                 laserYieldVolume = 1000,
@@ -100,13 +112,15 @@ abstract class LocalShipDb : RoomDatabase() {
                 cargoHoldVolume = 15000,
                 isDroneMining = false,
                 canDelete = false
-        ))
+            )
+        )
 
-        shipDao.insert(ShipEntity(
+        shipDao.insert(
+            ShipEntity(
                 itemId = 22544,
                 shipName = "Hulk",
                 hullType = "Hulk",
-//                techLevel = 2,
+                techLevel = 2,
                 laserCount = 2,
                 isIceMining = true,
                 laserYieldVolume = 1000,
@@ -114,13 +128,15 @@ abstract class LocalShipDb : RoomDatabase() {
                 cargoHoldVolume = 8500,
                 isDroneMining = false,
                 canDelete = false
-        ))
+            )
+        )
 
-        shipDao.insert(ShipEntity(
+        shipDao.insert(
+            ShipEntity(
                 itemId = 22548,
                 shipName = "Mackinaw",
                 hullType = "Mackinaw",
-//                techLevel = 2,
+                techLevel = 2,
                 laserCount = 2,
                 isIceMining = true,
                 laserYieldVolume = 1000,
@@ -128,9 +144,11 @@ abstract class LocalShipDb : RoomDatabase() {
                 cargoHoldVolume = 28000,
                 isDroneMining = false,
                 canDelete = false
-        ))
+            )
+        )
 
-        shipDao.insert(ShipEntity(
+        shipDao.insert(
+            ShipEntity(
                 itemId = 42244,
                 shipName = "Porpoise",
                 hullType = "Porpoise",
@@ -146,9 +164,11 @@ abstract class LocalShipDb : RoomDatabase() {
                 droneSpeed = 500,
                 droneMiningOnly = true,
                 canDelete = false
-        ))
+            )
+        )
 
-        shipDao.insert(ShipEntity(
+        shipDao.insert(
+            ShipEntity(
                 itemId = 28606,
                 shipName = "Orca",
                 hullType = "Orca",
@@ -164,12 +184,14 @@ abstract class LocalShipDb : RoomDatabase() {
                 droneSpeed = 500,
                 droneMiningOnly = true,
                 canDelete = false
-        ))
-        shipDao.insert(ShipEntity(
+            )
+        )
+        shipDao.insert(
+            ShipEntity(
                 itemId = 37135,
                 shipName = "Endurance",
                 hullType = "Endurance",
-//                techLevel = 2,
+                techLevel = 2,
                 laserCount = 1,
                 isIceMining = false,
                 laserYieldVolume = 40,
@@ -177,12 +199,14 @@ abstract class LocalShipDb : RoomDatabase() {
                 cargoHoldVolume = 15000,
                 isDroneMining = false,
                 canDelete = false
-        ))
-        shipDao.insert(ShipEntity(
+            )
+        )
+        shipDao.insert(
+            ShipEntity(
                 itemId = 33697,
                 shipName = "Prospect",
                 hullType = "Prospect",
-//                techLevel = 2,
+                techLevel = 2,
                 laserCount = 2,
                 isIceMining = false,
                 laserYieldVolume = 40,
@@ -190,7 +214,8 @@ abstract class LocalShipDb : RoomDatabase() {
                 cargoHoldVolume = 10000,
                 isDroneMining = false,
                 canDelete = false
-        ))
+            )
+        )
 
         Log.d("Test", shipDao.toString())
     }
@@ -208,12 +233,13 @@ abstract class LocalShipDb : RoomDatabase() {
         fun getDatabase(context: Context, scope: CoroutineScope?): LocalShipDb {
             return INSTANCE ?: synchronized(this) {
                 val instance = Room.databaseBuilder(
-                        context.applicationContext,
-                        LocalShipDb::class.java,
-                        DATABASE_NAME
+                    context.applicationContext,
+                    LocalShipDb::class.java,
+                    DATABASE_NAME
                 )
+                    .addMigrations(MIGRATION_1_2)
 //                        .addCallback(ShipsDatabaseCallback(scope))
-                        .build()
+                    .build()
                 INSTANCE = instance
                 // return instance
                 instance
