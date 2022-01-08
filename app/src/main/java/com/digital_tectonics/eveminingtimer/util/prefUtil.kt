@@ -33,6 +33,7 @@ class PrefUtil {
         const val APP_RATING_PROMPT_DATE = "APP_RATING_PROMPT_DATE"
         const val APP_RATED_DATE = "APP_RATED_DATE"
         const val WHATS_NEW_PROMPT_VERSION = "WHATS_NEW_PROMPT_VERSION"
+        const val APP_ENTITLEMENTS = "APP_ENTITLEMENTS"
         private const val TIMER_STATE_ID = "com.digital_tectonics.eveminingtimer.timer_state"
         private const val SECONDS_REMAINING_ID =
             "com.digital_tectonics.eveminingtimer.seconds_remaining"
@@ -123,6 +124,15 @@ class PrefUtil {
         fun setAppRatedDate(context: Context, date: String) {
             getSharedPreferencesEditor(context)
                 ?.putString(APP_RATED_DATE, date)?.apply()
+        }
+
+        fun setAppEntitlements(context: Context, isEntitled: Boolean) {
+            getSharedPreferencesEditor(context)
+                ?.putBoolean(APP_ENTITLEMENTS, isEntitled)?.apply()
+        }
+
+        fun getAppEntitlements(context: Context) : Boolean {
+            return getSharedPreferences(context)?.getBoolean(APP_ENTITLEMENTS, false) ?: false
         }
 
         /**
