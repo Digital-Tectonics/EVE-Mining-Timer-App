@@ -7,6 +7,7 @@
 package com.digital_tectonics.eveminingtimer.ui.view
 
 import android.content.Context
+import android.util.Log
 import android.view.LayoutInflater
 import android.widget.ImageView
 import android.widget.TextView
@@ -27,6 +28,7 @@ class ShipSummaryView : ConstraintLayout {
     companion object {
         val TAG: String = ShipSummaryView::class.java.simpleName
     }
+
     private lateinit var shipEntity: ShipEntity
     private val shipImage: ImageView
     private val techLevelImage: ImageView
@@ -34,10 +36,12 @@ class ShipSummaryView : ConstraintLayout {
     private var labelShipName: TextView
     private var bookmarkButton: ImageView
 
-    constructor(context: Context) : this(context, null, null, null,null)
-    constructor(context: Context, shipEntity: ShipEntity?, selectShipListener: OnClickListener?,
-                editShipLister: OnClickListener?, sharedViewModel: SharedViewModel?) :
-            super(context, null, 0) {
+    constructor(context: Context) : this(context, null, null, null, null)
+    constructor(
+        context: Context, shipEntity: ShipEntity?, selectShipListener: OnClickListener?,
+        editShipLister: OnClickListener?, sharedViewModel: SharedViewModel?
+    ) :
+        super(context, null, 0) {
         val view = LayoutInflater.from(context).inflate(R.layout.view_ship_summary, this, true)
         techLevelImage = view.findViewById(R.id.imageTechLevel)
         labelShipName = view.findViewById(R.id.tvShipName)
@@ -55,29 +59,26 @@ class ShipSummaryView : ConstraintLayout {
      * @param sharedViewModel [SharedViewModel] optional
      */
     fun setViewData(
-            shipEntity: ShipEntity?,
-            selectShipListener: OnClickListener?,
-            editShipLister: OnClickListener?,
-            sharedViewModel: SharedViewModel?
+        shipEntity: ShipEntity?,
+        selectShipListener: OnClickListener?,
+        editShipLister: OnClickListener?,
+        sharedViewModel: SharedViewModel?,
     ) {
         shipEntity?.let {
             this.shipEntity = it
             labelShipName.text = shipEntity.shipName
-            val shipRecourseId = when (shipEntity.itemId) {
-                32880 -> R.drawable.item_32880
-                17480 -> R.drawable.item_17480
-                17478 -> R.drawable.item_17478
-                17476 -> R.drawable.item_17476
-                22544 -> R.drawable.item_22544
-                22546 -> R.drawable.item_22546
-                22548 -> R.drawable.item_22548
-                42244 -> R.drawable.item_42244
-                28606 -> R.drawable.item_28606
-                33697 -> R.drawable.item_33697
-                37135 -> R.drawable.item_37135
-                else -> R.drawable.ic_eve_mining_timer
+            val shipDrawableId = resources.getIdentifier(
+                "item_${shipEntity.itemId}",
+                "drawable",
+                context.packageName,
+            )
+
+            if (shipDrawableId != 0) {
+                Log.d(TAG, "ItemId: ${shipEntity.itemId}, thing: $shipDrawableId")
+                shipImage.setImageResource(shipDrawableId)
+            } else {
+                shipImage.setImageResource(R.drawable.ic_eve_mining_timer)
             }
-            shipImage.setImageResource(shipRecourseId)
 
             techLevelImage.isVisible = shipEntity.techLevel > 1
 
@@ -115,8 +116,8 @@ class ShipSummaryView : ConstraintLayout {
                 shipEntity.run {
                     shipEntity.isBookmarked = !shipEntity.isBookmarked
                     sharedViewModel?.bookmarkShip(
-                            shipEntity.shipId,
-                            shipEntity.isBookmarked
+                        shipEntity.shipId,
+                        shipEntity.isBookmarked
                     )
                     updateBookmarkStateDisplay()
                 }

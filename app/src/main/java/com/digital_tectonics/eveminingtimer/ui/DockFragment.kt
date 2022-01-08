@@ -118,13 +118,14 @@ class DockFragment : Fragment() {
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
         super.onCreateOptionsMenu(menu, inflater)
         menu.clear()
-        inflater.inflate(R.menu.dock_display, menu)
+        inflater.inflate(R.menu.menu_dock_display, menu)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.action_huge_view -> updateLayoutManagerColumns(1)
             R.id.action_grid_view -> updateLayoutManagerColumns(2)
+            R.id.action_remove_ads -> findNavController().navigate(R.id.support_fragment)
         }
 
         return false
