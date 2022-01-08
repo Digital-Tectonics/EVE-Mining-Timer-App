@@ -76,6 +76,7 @@
 	<string name="loading">Učitavanje...</string>
 	<string name="watch_ad">Gledaj Oglas</string>
 	<string name="thank_you">Hvala</string>
+	<string name="thank_you_for_your_purchase">Hvala \nVaša donacija pomaže da ova aplikacija bude ažurirana.</string>
 	<string name="upcoming">Dodat ćemo sustav povratne informacije u sljedeći oblik kako bi korisnici mogli glasati.</string>
 	<string name="update">Ažuriranje</string>
 	<string name="add_target">Dodaj Cilj</string>

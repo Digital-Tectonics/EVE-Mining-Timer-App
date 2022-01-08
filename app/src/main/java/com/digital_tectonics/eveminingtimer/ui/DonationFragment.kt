@@ -33,6 +33,7 @@ import androidx.annotation.NonNull
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MediatorLiveData
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -54,12 +55,28 @@ class DonationFragment : Fragment() {
         PurchasesUpdatedListener { billingResult, purchases ->
             Log.d(TAG, "onPurchasesUpdated: $billingResult & $purchases")
             if (purchases != null) {
-                donationTitle.setText(R.string.thank_you)
+                Log.d(TAG, "Purchase: $purchases")
                 AnalyticsUtil.sendEvent("Purchase", "Purchase Successful", purchases.toString())
                 // TODO: Add Purchase Analytics
 //                AnalyticsUtil.sendAnswersPurchase(purchases)
+                purchases.forEach { purchase ->
+                    if (purchase.purchaseState == Purchase.PurchaseState.PURCHASED) {
+                        // Implement server verification
+                        // If purchase token is OK, then unlock user access to the content
+//                        acknowledgePurchase(purchase)
+                        // TODO: Switch to Consume Purchase
+                        if (!purchase.isAcknowledged) {
+                            acknowledgePurchase(purchase.purchaseToken)
+                        }
+                    }
+                    // TODO: Add PENDING Purchase State handling
+                }
             }
         }
+    private val consumeResponseListener = ConsumeResponseListener { billingResult, purchaseToken ->
+
+    }
+
     private var billingClient: BillingClient? = null
 
     // known SKUs (used to query sku data and validate responses)
@@ -163,8 +180,8 @@ class DonationFragment : Fragment() {
 
 //    private fun connectToPlayBillingService(): Boolean {
 //        Log.d(TAG, "connectToPlayBillingService")
-//        if (!billingClient.isReady) {
-//            billingClient.startConnection(this)
+//        if (!billingClient?.isReady) {
+//            billingClient?.startConnection(this)
 //            return true
 //        }
 //        return false
@@ -222,6 +239,50 @@ class DonationFragment : Fragment() {
             }
         } else {
             AnalyticsUtil.sendEvent(DONATION, BILLING_CLIENT, "Not ready")
+        }
+    }
+
+    private fun acknowledgePurchase(purchaseToken: String) {
+        val acknowledgePurchaseParams = AcknowledgePurchaseParams.newBuilder()
+            .setPurchaseToken(purchaseToken)
+            .build()
+
+        billingClient?.acknowledgePurchase(
+            acknowledgePurchaseParams
+        ) { billingResult ->
+            when (billingResult.responseCode) {
+                BillingClient.BillingResponseCode.OK -> {
+                    Log.d(TAG, "Purchase Acknowledged")
+                    // Entitle User to Purchased Products
+                    PrefUtil.setAppEntitlements(requireContext(), true)
+                    donationTitle.setText(R.string.thank_you)
+                }
+                else -> {
+                    Log.e(BILLING_CLIENT, "Failed to acknowledge purchase $billingResult")
+                }
+            }
+        }
+    }
+
+    private fun consumePurchase(purchaseToken: String) {
+        val params = ConsumeParams.newBuilder()
+            .setPurchaseToken(purchaseToken)
+            .build()
+
+        billingClient?.consumeAsync(
+            params
+        ) { billingResult, token ->
+            when (billingResult.responseCode) {
+                BillingClient.BillingResponseCode.OK -> {
+                    Log.d(TAG, "Purchase Consumed")
+                    // Entitle User to Purchased Products
+                    PrefUtil.setAppEntitlements(requireContext(), true)
+                    donationTitle.setText(R.string.thank_you)
+                }
+                else -> {
+                    Log.e("BillingClient", "Failed to consume purchase $billingResult")
+                }
+            }
         }
     }
 
