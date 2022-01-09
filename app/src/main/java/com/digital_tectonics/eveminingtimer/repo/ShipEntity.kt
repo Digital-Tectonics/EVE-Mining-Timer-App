@@ -13,7 +13,7 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
 /**
- * Ships
+ * ShipEntity
  *
  * @author Daniel Randall on 3/7/2020
  */
@@ -58,7 +58,7 @@ val MIGRATION_1_2 = object : Migration(1, 2) {
             UPDATE new_ship_data 
             SET techLevel = 2
             WHERE itemId IN (22544, 22546, 22548, 37135, 33697)
-            """".trimIndent())
+            """.trimIndent())
         database.execSQL("DROP TABLE ship_data")
         database.execSQL("ALTER TABLE new_ship_data RENAME TO ship_data")
     }
