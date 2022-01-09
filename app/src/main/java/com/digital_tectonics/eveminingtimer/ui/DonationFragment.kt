@@ -24,19 +24,11 @@ import com.digital_tectonics.eveminingtimer.adapter.ProductsAdapter
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.viewmodels.BillingViewModel
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
-import android.text.SpannableString
 
-import android.text.Spanned
-
-import android.text.style.URLSpan
-import androidx.annotation.NonNull
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MediatorLiveData
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.json.JSONObject
 
 /**
  * DonationFragment
@@ -54,6 +46,10 @@ class DonationFragment : Fragment() {
     private val purchasesUpdatedListener =
         PurchasesUpdatedListener { billingResult, purchases ->
             Log.d(TAG, "onPurchasesUpdated: $billingResult & $purchases")
+            if (billingResult.responseCode == BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED) {
+                Log.d(TAG, "ITEM_ALREADY_OWNED")
+                // TODO: Add Purchase Analytics - for ITEM_ALREADY_OWNED
+            }
             if (purchases != null) {
                 Log.d(TAG, "Purchase: $purchases")
                 AnalyticsUtil.sendEvent("Purchase", "Purchase Successful", purchases.toString())
@@ -64,8 +60,10 @@ class DonationFragment : Fragment() {
                         // Implement server verification
                         // If purchase token is OK, then unlock user access to the content
 //                        acknowledgePurchase(purchase)
-                        // TODO: Switch to Consume Purchase
-                        if (!purchase.isAcknowledged) {
+                        if (checkPurchaseForConsumption(purchase.originalJson)) {
+                            consumePurchase(purchase.purchaseToken)
+                        } else {
+//                        if (!purchase.isAcknowledged) {
                             acknowledgePurchase(purchase.purchaseToken)
                         }
                     }
@@ -73,14 +71,13 @@ class DonationFragment : Fragment() {
                 }
             }
         }
+
     private val consumeResponseListener = ConsumeResponseListener { billingResult, purchaseToken ->
 
     }
 
     private var billingClient: BillingClient? = null
-
-    // known SKUs (used to query sku data and validate responses)
-    private val knownInappSKUs: List<String> = listOf("donation_002")
+    private lateinit var selectedIAPSkuDetails: SkuDetails
 
     private lateinit var donationTitle: TextView
     private lateinit var productsAdapter: ProductsAdapter
@@ -102,12 +99,20 @@ class DonationFragment : Fragment() {
         rcvIAPList = view.findViewById(R.id.rcvProducts)
         rcvIAPList.setHasFixedSize(true)
         productsAdapter = ProductsAdapter {
+            Log.d(TAG, "Product Selected: $it")
+            selectedIAPSkuDetails = it
             val billingFlowParams = BillingFlowParams
                 .newBuilder()
                 .setSkuDetails(it)
                 .build()
-            billingClient?.launchBillingFlow(activity as Activity, billingFlowParams)
+            val billingResult =
+                billingClient?.launchBillingFlow(activity as Activity, billingFlowParams)
+            if (billingResult?.responseCode == BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED) {
+                Log.d(TAG, "ITEM_ALREADY_OWNED")
+                checkPurchaseForConsumptionBySku(it.sku)
+            }
         }
+
         rcvIAPList.adapter = productsAdapter
         return view
     }
@@ -138,7 +143,21 @@ class DonationFragment : Fragment() {
                         // The BillingClient is ready. You can query purchases here.
                         Log.d(TAG, "onBillingSetupFinished successfully")
                         Log.d(TAG, "BILLING | startConnection | RESULT OK")
+                        // TODO: Review if history needs to be accessed
+//                        queryPurchaseHistoryAsync()
                         loadProducts()
+                        billingClient?.queryPurchases(BillingClient.SkuType.INAPP)?.run {
+                            for (purchase in this.purchasesList ?: emptyList()) {
+                                if (checkPurchaseForConsumption(purchase.originalJson)) {
+                                    val consumeParams = ConsumeParams.newBuilder()
+                                            .setPurchaseToken(purchase.purchaseToken)
+                                            .build()
+                                    billingClient?.consumeAsync(consumeParams) { billingResultAfterConsumed, string ->
+                                        //Talk to your server / local database to deliver the consumable to the user
+                                    }
+                                }
+                            }
+                        }
                     }
                     BillingClient.BillingResponseCode.BILLING_UNAVAILABLE -> {
                         //Some apps may choose to make decisions based on this knowledge.
@@ -217,16 +236,19 @@ class DonationFragment : Fragment() {
                 when (billingResult.responseCode) {
                     BillingClient.BillingResponseCode.OK -> {
                         Log.d(
-                            TAG,
-                            "querySkuDetailsAsync, responseCode: " + billingResult.responseCode
+                            TAG, "querySkuDetailsAsync, responseCode: ${billingResult.responseCode}"
                         )
                         AnalyticsUtil.sendEvent(
                             DONATION,
                             BILLING_CLIENT,
-                            billingResult.responseCode.toString()
+                            billingResult.responseCode.toString(),
                         )
                         Log.d(TAG, "SKU List: $skuDetailsList")
                         productsAdapter.submitList(skuDetailsList ?: listOf())
+                    }
+                    BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED -> {
+                        Log.d(TAG, "ITEM_ALREADY_OWNED")
+//                        checkPurchaseForConsumption(it.sku)
                     }
                     else -> {
                         Log.d(
@@ -240,6 +262,10 @@ class DonationFragment : Fragment() {
         } else {
             AnalyticsUtil.sendEvent(DONATION, BILLING_CLIENT, "Not ready")
         }
+    }
+
+    private fun getPurchaseHistory() {
+
     }
 
     private fun acknowledgePurchase(purchaseToken: String) {
@@ -264,7 +290,16 @@ class DonationFragment : Fragment() {
         }
     }
 
+    private fun checkPurchaseForConsumption(purchaseJSONString: String): Boolean {
+        return checkPurchaseForConsumptionBySku(JSONObject(purchaseJSONString).getString("productId"))
+    }
+
+    private fun checkPurchaseForConsumptionBySku(sku: String): Boolean {
+        return sku.startsWith("donation_")
+    }
+
     private fun consumePurchase(purchaseToken: String) {
+        Log.d(TAG, "consumePurchase()")
         val params = ConsumeParams.newBuilder()
             .setPurchaseToken(purchaseToken)
             .build()

@@ -13,8 +13,8 @@ android {
         applicationId "com.digital_tectonics.eveminingtimer"
         minSdkVersion 21
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 121
-        versionName "1.1.8.2.1"
+        versionCode 122
+        versionName "1.1.8.3"
         javaCompileOptions {
             annotationProcessorOptions {
                 arguments += ["room.schemaLocation":
