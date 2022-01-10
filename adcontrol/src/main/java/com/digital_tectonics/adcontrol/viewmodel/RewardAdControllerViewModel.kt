@@ -53,6 +53,7 @@ class RewardAdControllerViewModel : ViewModel() {
         rewardedVideoAd.rewardedVideoAdListener = this.rewardedVideoAdListener
         var rewardedVideoAdId = adId
         if (isDebugBuild) {
+            Log.d("RewardAdController", "Debug")
             rewardedVideoAdId = "ca-app-pub-3940256099942544/5224354917"
         }
         analyticsEvent = analyticsCallback
