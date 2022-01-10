@@ -20,6 +20,7 @@ import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.digital_tectonics.adcontrol.REWARD_AD
+import com.digital_tectonics.adcontrol.util.OnFragmentInteractionListener
 import com.digital_tectonics.adcontrol.viewmodel.AdControllerViewModel
 import com.digital_tectonics.adcontrol.viewmodel.RewardAdControllerViewModel
 import com.digital_tectonics.eveminingtimer.BuildConfig
@@ -48,15 +49,6 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
     private var reloadAttempts: Int = 0
 
     private var interactionListener: OnFragmentInteractionListener? = null
-
-    /**
-     * This interface must be implemented by activities that contain this fragment to allow an
-     * interaction in this fragment to be communicated to the activity and potentially other
-     * fragments contained in that activity.
-     */
-    interface OnFragmentInteractionListener {
-        fun onFragmentInteraction(rewardType: String?)
-    }
 
     override fun onAttach(context: Context) {
         super.onAttach(context)

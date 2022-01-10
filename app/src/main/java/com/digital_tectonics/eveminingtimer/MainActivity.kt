@@ -21,7 +21,6 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.GravityCompat
 import androidx.core.view.isVisible
-import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.NavController
 import androidx.navigation.Navigation.findNavController
@@ -30,13 +29,13 @@ import com.digital_tectonics.about.data.AboutData
 import com.digital_tectonics.about.utils.AboutDataManager
 import com.digital_tectonics.about.utils.createEmailCompanyIntent
 import com.digital_tectonics.about.utils.getVersionName
+import com.digital_tectonics.adcontrol.util.OnFragmentInteractionListener
 import com.digital_tectonics.adcontrol.viewmodel.AdControllerViewModel
 import com.digital_tectonics.eveminingtimer.constant.*
 import com.digital_tectonics.eveminingtimer.dialog.DialogUtil
 import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
 import com.digital_tectonics.eveminingtimer.remote_config.FirebaseKey
 import com.digital_tectonics.eveminingtimer.ui.MiningTimerFragment
-import com.digital_tectonics.eveminingtimer.ui.SupportFragment
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
@@ -54,7 +53,7 @@ import java.util.*
  * @author Daniel Randall on 6/17/18.
  */
 class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener,
-    SupportFragment.OnFragmentInteractionListener {
+    OnFragmentInteractionListener {
     companion object {
         private val TAG: String = MainActivity::class.java.simpleName
 
