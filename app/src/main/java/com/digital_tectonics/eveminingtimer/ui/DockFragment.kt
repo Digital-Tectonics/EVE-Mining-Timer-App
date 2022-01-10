@@ -37,8 +37,9 @@ import java.lang.ref.WeakReference
 class DockFragment : Fragment() {
     companion object {
         val TAG: String = DockFragment::class.java.simpleName
-        val TITLE: Int? = R.string.action_dock
+        private val TITLE: Int? = R.string.action_dock
     }
+
     private val sharedViewModel by activityViewModels<SharedViewModel>()
     private lateinit var localShipDb: LocalShipDb
     private lateinit var shipsList: RecyclerView
@@ -56,11 +57,15 @@ class DockFragment : Fragment() {
 
         lifecycleScope.launch {
 //                localShipDb = withContext(Dispatchers.IO) { LocalShipDb.getDatabase(it, this) }
-                localShipDb = LocalShipDb.getDatabase(requireContext(),this)
+            localShipDb = LocalShipDb.getDatabase(requireContext(), this)
         }
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         (activity as? MainActivity)?.setNavBarTitle(TITLE)
         val view = inflater.inflate(R.layout.fragment_dock, container, false)
         shipsList = view.findViewById(R.id.rcvShipList)
@@ -74,7 +79,7 @@ class DockFragment : Fragment() {
         context?.let {
             when {
                 !PrefUtil.getDockInstructionDisplay(it) ||
-                !PrefUtil.getInstructionDisplay(it) -> instructionLabel.visibility = View.GONE
+                    !PrefUtil.getInstructionDisplay(it) -> instructionLabel.visibility = View.GONE
                 else -> PrefUtil.setDockInstructionDisplay(it)
             }
         }

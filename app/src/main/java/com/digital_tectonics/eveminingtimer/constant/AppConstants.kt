@@ -20,17 +20,18 @@ const val DISCORD_INVITE_URL = "https://discordapp.com/invite/tnvEKnS"
 const val MARKET_BASE_URL = "https://market.fuzzwork.co.uk/aggregates/"
 
 // Times
-const val ONE_SECOND: Long = 1000L
+const val ONE_SECOND: Long = 1_000L
+const val ONE_MINUTES: Long = 60 * ONE_SECOND
 const val FIVE_MINUTES: Long = ONE_SECOND * 300
 const val ONE_HOUR: Long = ONE_SECOND * 3600
 const val TIME_INTERVAL: Long = ONE_SECOND
 
 // Ship Data
 const val MAX_MINING_LASERS = 8
-const val MAX_MINING_LASER_CYCLE_TIME = 200000L
-const val MIN_MINING_LASER_CYCLE_TIME = 2000L
+const val MAX_MINING_LASER_CYCLE_TIME = 200_000L
+const val MIN_MINING_LASER_CYCLE_TIME = 2_000L
 const val MIN_MINING_LASER_YIELD = 10
-const val MAX_CARGO_HOLD_VOLUME = 2100000
+const val MAX_CARGO_HOLD_VOLUME = 2_100_000
 const val MIN_CARGO_HOLD_VOLUME = 10
 const val MAX_DRONES = 5
 

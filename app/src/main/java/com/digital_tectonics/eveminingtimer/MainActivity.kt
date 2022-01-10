@@ -20,6 +20,7 @@ import android.view.WindowManager
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.GravityCompat
+import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.NavController
@@ -29,18 +30,17 @@ import com.digital_tectonics.about.data.AboutData
 import com.digital_tectonics.about.utils.AboutDataManager
 import com.digital_tectonics.about.utils.createEmailCompanyIntent
 import com.digital_tectonics.about.utils.getVersionName
+import com.digital_tectonics.adcontrol.viewmodel.AdControllerViewModel
 import com.digital_tectonics.eveminingtimer.constant.*
 import com.digital_tectonics.eveminingtimer.dialog.DialogUtil
-import com.digital_tectonics.eveminingtimer.manager.AdDisplayManager
-import com.digital_tectonics.eveminingtimer.manager.AdMobManager
 import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
 import com.digital_tectonics.eveminingtimer.remote_config.FirebaseKey
 import com.digital_tectonics.eveminingtimer.ui.MiningTimerFragment
 import com.digital_tectonics.eveminingtimer.ui.SupportFragment
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
-import com.digital_tectonics.eveminingtimer.viewmodels.AdsViewModel
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
+import com.google.android.gms.ads.AdView
 import com.google.android.material.navigation.NavigationView
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.google.firebase.dynamiclinks.ktx.dynamicLinks
@@ -62,12 +62,27 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     }
 
     private lateinit var sharedViewModel: SharedViewModel
-    private val adsViewModel by viewModels<AdsViewModel>()
+    private val adsViewModel by viewModels<AdControllerViewModel>()
     private lateinit var navController: NavController
+    private lateinit var adMobAdView: AdView
 
     private lateinit var ringTone: Ringtone
     private var highlightOnStartMenuIndex: Int = 1
     private var currentlySelectedMenuItemId: Int = 0
+    /* TODO: Refactor this out */
+    private val viewAdsState = mapOf<Int, Boolean>(
+        R.id.nav_dock to true,
+        R.id.nav_timer to false,
+        R.id.nav_timer_setup to true,
+        R.id.nav_efficiency_score to false,
+        R.id.nav_ice_timer to false,
+        R.id.nav_settings to true,
+        R.id.nav_feedback to true,
+        R.id.nav_support to true,
+        R.id.nav_donation to true,
+        R.id.nav_about to true,
+        0 to false,
+    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.AppTheme)
@@ -94,15 +109,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             startActivity(emailIntent)
             AnalyticsUtil.sendEvent("Email", "Nav Header", "Tapped")
         }
-
-        if (AdDisplayManager.setMainBannerAdView(mainAdView)) {
-            val willShowAds = PrefUtil.getUserAppUses(this@MainActivity) >= 2
-            AdDisplayManager.setAdViews(adMobAdView, willShowAds)
-            AdDisplayManager.handleMainBannerAdView(false, willShowAds)
-//            AdMobManager.getInstance().loadAdToView(adMobAdView)
-        }
-        // request RewardAd
-        AdMobManager.getInstance().requestRewardAd(this@MainActivity)
 
         // RingtoneManager.TYPE_NOTIFICATION
         ringTone = RingtoneManager.getRingtone(
@@ -140,8 +146,14 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             }
         }
 
-        sharedViewModel.fragmentId.observe(this, Observer<Int> { fragmentId ->
+        adMobAdView = findViewById(R.id.adMobAdView)
+
+        sharedViewModel.fragmentId.observe(this, { fragmentId ->
             setFragmentForLeftHandNav(fragmentId)
+        })
+
+        adsViewModel.isShowingAds.observe(this, {
+            adMobAdView.isVisible = it
         })
 
         getFirebaseDynamicLink(intent)
@@ -165,7 +177,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         if (item.itemId != currentlySelectedMenuItemId) {
             hasSwitchFrag = true
 
-            adsViewModel.handleMainBannerAdViewDisplay(item.itemId)
+            handleMainBannerAdViewDisplay(item.itemId)
             when (item.itemId) {
                 R.id.nav_dock -> {
                     try {
@@ -275,19 +287,14 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
         // Ads
         adsViewModel.setAdsShowingStatus(
-            if (!PrefUtil.getAdDisplayState(this)) {
-                System.currentTimeMillis() >= PrefUtil.getAdDisplayPauseDateTime(this)
+            if (System.currentTimeMillis() < PrefUtil.getAdDisplayPauseDateTime(this)) {
+                false
             } else {
+                PrefUtil.setAdDisplayState(this, true)
                 true
             }
         )
-        // TODO: Review this Setup
-        if (currentlySelectedMenuItemId == 1 || currentlySelectedMenuItemId == 3) {
-            AdDisplayManager.handleMainBannerAdView(
-                !adsViewModel.getWillAdsShown(),
-                adsViewModel.getWillAdsShown()
-            )
-        }
+        handleMainBannerAdViewDisplay(currentlySelectedMenuItemId)
         Log.d(
             TAG,
             "Ad Visibility: ${getVisibilityState(mainAdView)}, isShowingAds: ${adsViewModel.getWillAdsShown()}"
@@ -303,8 +310,8 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         if (System.currentTimeMillis() < PrefUtil.getAdDisplayPauseDateTime(this)) {
             PrefUtil.setAdDisplayState(this, adsViewModel.getWillAdsShown())
         }
-        AdDisplayManager.cancelAdLoadTimer()
-        AdDisplayManager.toggleLoadingAds()
+        adsViewModel.cancelAdLoadTimer()
+        adsViewModel.setAdsShowingStatus(false)
     }
 
     override fun onDestroy() {
@@ -320,8 +327,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         } else {
             Log.d(TAG, "Currently: ${navController.currentDestination}")
             if (navController.currentDestination?.id != R.id.mining_timing_fragment) {
-//                AdDisplayManager.handleMainBannerAdView(false, isShowingAds)
-                adsViewModel.handleMainBannerAdViewDisplay(
+                handleMainBannerAdViewDisplay(
                     navController.currentDestination?.id ?: 0
                 )
                 findNavController(this, R.id.navHostFragment).navigate(R.id.mining_timing_fragment)
@@ -338,13 +344,13 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         Log.d(TAG, "Reward: $rewardType")
         adsViewModel.setAdsShowingStatus(false)
         val timeCount = if (BuildConfig.DEBUG) {
-            System.currentTimeMillis() + FIVE_MINUTES
+            System.currentTimeMillis() + ONE_MINUTES
         } else {
             System.currentTimeMillis() + ONE_HOUR
         }
         PrefUtil.setAdDisplayPauseDateTime(this, timeCount)
         PrefUtil.setAdDisplayState(this, adsViewModel.getWillAdsShown())
-        AdDisplayManager.handleMainBannerAdView(true, true)
+
         Log.d(TAG, "Visibility: " + getVisibilityState(mainAdView))
     }
 
@@ -356,7 +362,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         if (leftHandNavId != 0) {
             nav_view.setCheckedItem(leftHandNavId)
             currentlySelectedMenuItemId = leftHandNavId
-            adsViewModel.handleMainBannerAdViewDisplay(leftHandNavId)
+            handleMainBannerAdViewDisplay(leftHandNavId)
         }
     }
 
@@ -468,6 +474,17 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             baseContext.resources.displayMetrics
         )
         this.recreate()
+    }
+
+    private fun handleMainBannerAdViewDisplay(locationId: Int) {
+        if (viewAdsState.containsKey(locationId)) {
+            if (adsViewModel.getWillAdsShown()) {
+                adsViewModel.setAdViews(adMobAdView, AnalyticsUtil::sendEvent)
+            } else {
+                adMobAdView.isVisible = false
+                adsViewModel.cancelAdLoadTimer()
+            }
+        }
     }
 
     private fun getVisibilityState(view: View): String =

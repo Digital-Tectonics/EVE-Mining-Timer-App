@@ -125,7 +125,7 @@ object AdDisplayManager {
 //                AdMobManager.getInstance().toggleShowingAds(isViewRequestAdsShown)
             } else {
                 isViewRequestAdsShown = isShowingAds
-                AdMobManager.getInstance().toggleShowingAds(false)
+//                AdMobManager.getInstance().toggleShowingAds(false)
                 mainAdView.visibility = View.GONE
                 cancelAdLoadTimer()
             }

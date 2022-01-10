@@ -1,0 +1,201 @@
+/*
+ * Copyright (C) 2022 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+ */
+package com.digital_tectonics.adcontrol.viewmodel
+
+import android.os.CountDownTimer
+import android.util.Log
+import android.view.View
+import androidx.core.view.isVisible
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
+import com.digital_tectonics.adcontrol.*
+import com.digital_tectonics.adcontrol.util.AdErrorCodeType
+import com.google.android.gms.ads.AdListener
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.AdView
+
+/**
+ * AdControllerViewModel
+ *
+ * @author Daniel Randall on 2022-01-05.
+ */
+class AdControllerViewModel : ViewModel() {
+
+    // Is there an Ad to be shown to the user
+    private val _hasAdToShow: MutableLiveData<Boolean> = MutableLiveData()
+    val hasAdToShow: LiveData<Boolean> get() = _hasAdToShow
+
+    // Is the AdView being displayed
+    private val _isShowingAds: MutableLiveData<Boolean> = MutableLiveData(true)
+    val isShowingAds: LiveData<Boolean> get() = _isShowingAds
+
+    private lateinit var timerCountDown: CountDownTimer
+    private var isTimerRunning: Boolean = false
+    private lateinit var adRequest: AdRequest
+
+    private var adRotationInterval = AD_INTERVAL_DEFAULT
+
+    // Does the view want Ads to be shown
+    private var isViewRequestAdsShown = false
+
+    // Optional Analytic
+    private var analyticsEvent: AnalyticsEvent? = null
+
+    fun setAdsShowingStatus(willShow: Boolean) {
+        _isShowingAds.value = willShow
+    }
+
+    fun getWillAdsShown(): Boolean {
+        return isShowingAds.value ?: true
+    }
+
+    /**
+     * Find each AdView and setup them up
+     * @param adView [View]
+     * @param willLoadAd [Boolean] default true
+     */
+    fun setAdViews(
+        adView: View?,
+        analyticsCallback: AnalyticsEvent? = null,
+        willLoadAd: Boolean = getWillAdsShown(),
+    ) {
+        adView ?: return
+        if (adView is AdView) {
+            requestAd()?.let {
+                adRequest = it
+                setAdMobAdListener(adView)
+
+                if (willLoadAd) {
+                    loadAd(adView)
+                }
+
+                if (analyticsCallback != null) {
+                    analyticsEvent = analyticsCallback
+                }
+            }
+        }
+    }
+
+    /**
+     * Load an Ad
+     * TODO: allow for either network with an ad available to be displayed
+     * TODO: RC the order preference
+     */
+    fun loadAd(adView: AdView) {
+        Log.d(TAG, "loadAd()")
+        if (::adRequest.isInitialized) {
+            adView.loadAd(adRequest)
+//        appLovinMainAdView.loadNextAd()
+            startAdTimer(adView)
+        } else {
+            Log.d(TAG, "PROBLEM")
+            adView.loadAd(requestAd())
+        }
+    }
+
+    /**
+     *
+     */
+    fun startAdTimer(adView: AdView, adInterval: Long = AD_INTERVAL_DEFAULT) {
+        this.adRotationInterval = adInterval
+        timerCountDown = object : CountDownTimer(adInterval, TIME_INTERVAL) {
+            override fun onFinish() = onAdTimerFinished(adView)
+
+            override fun onTick(millisUntilFinished: Long) {
+                if (!isTimerRunning) {
+                    this.cancel()
+                    Log.d(TAG, "Cancelled")
+                }
+            }
+        }.start()
+        isTimerRunning = true
+    }
+
+    /**
+     * Cancel the Timer for Ad Loading
+     */
+    fun cancelAdLoadTimer() {
+        if (::timerCountDown.isInitialized) {
+            timerCountDown.cancel()
+        }
+    }
+
+    fun toggleShowingAds(willShowAds: Boolean) {
+        _isShowingAds.value = willShowAds;
+    }
+
+    /**
+     * Request AdMob Ad
+     */
+    private fun requestAd(): AdRequest? {
+        adRequest = AdRequest.Builder().build()
+//        sendEvent(AD_VIEW, ADMOB_AD, "Request Ad")
+        return adRequest
+    }
+
+    /**
+     * Creates Ad Listeners for AdMob Ads and attaches it if view is Initialized
+     */
+    private fun setAdMobAdListener(adView: AdView) {
+        val listenerAdMob = object : AdListener() {
+            override fun onAdLoaded() {
+                if (isViewRequestAdsShown) {
+                    _hasAdToShow.value = true
+                    sendEvent("Ad Loaded")
+                    Log.d(TAG, "Ad to be shown")
+                    displayAdMobAdToView(adView)
+                }
+            }
+
+            override fun onAdFailedToLoad(errorCode: Int) { // Code to be executed when an ad request fails.
+                val reasonString = AdErrorCodeType.from(errorCode).displayText
+                Log.e(TAG, "onAdFailedToLoad Error: $reasonString type: $errorCode")
+                sendEvent(ADMOB_AD, "FailedToLoad: $reasonString")
+                adView.isVisible = false
+                requestAd()
+            }
+
+            override fun onAdOpened() { // Code to be executed when an ad opens an overlay that covers the screen.
+            }
+
+            override fun onAdLeftApplication() { // Code to be executed when the user has left the app.
+            }
+
+            override fun onAdClosed() { // Code to be executed when when the user is about to return
+                // to the app after tapping on an ad.
+            }
+        }
+
+        adView.adListener = listenerAdMob
+    }
+
+    private fun displayAdMobAdToView(adView: AdView) {
+        if (_hasAdToShow.value == true) {
+            adView.isVisible = true
+        } else {
+            requestAd()
+        }
+    }
+
+    private fun onAdTimerFinished(adView: AdView) {
+        timerCountDown.cancel()
+        Log.d(TAG, "Ad Switched out")
+        loadAd(adView)
+        startAdTimer(adView)
+    }
+
+    private fun sendEvent(attrName: String = "", attrData: String = "") {
+        if (analyticsEvent != null) {
+            analyticsEvent?.invoke(AD_VIEW, attrName, attrData)
+        }
+    }
+
+    companion object {
+        val TAG: String = AdControllerViewModel::class.java.simpleName
+    }
+}
