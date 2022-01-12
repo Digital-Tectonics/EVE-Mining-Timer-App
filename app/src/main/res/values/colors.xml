@@ -22,6 +22,7 @@
     <color name="darker_green">#29B95E</color>
 	<color name="dark_green">#1F8344</color>
     <color name="red">@android:color/holo_red_light</color>
+    <color name="error_red">#930320</color>
 	<color name="orange">#D17A28</color>
     <color name="pink">#ff4081</color>
     <color name="purple">#303f9f</color>
