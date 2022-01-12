@@ -29,6 +29,7 @@ import com.digital_tectonics.about.data.AboutData
 import com.digital_tectonics.about.utils.AboutDataManager
 import com.digital_tectonics.about.utils.createEmailCompanyIntent
 import com.digital_tectonics.about.utils.getVersionName
+import com.digital_tectonics.adcontrol.AD_INTERVAL_DEFAULT
 import com.digital_tectonics.adcontrol.util.OnFragmentInteractionListener
 import com.digital_tectonics.adcontrol.viewmodel.AdControllerViewModel
 import com.digital_tectonics.eveminingtimer.constant.*
@@ -68,6 +69,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     private lateinit var ringTone: Ringtone
     private var highlightOnStartMenuIndex: Int = 1
     private var currentlySelectedMenuItemId: Int = 0
+
     /* TODO: Refactor this out */
     private val viewAdsState = mapOf<Int, Boolean>(
         R.id.nav_dock to true,
@@ -449,9 +451,8 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 .addOnSuccessListener(this) { pendingDynamicLinkData ->
                     // Get deep link from result (may be null if no link is found)
                     // Only assign pendingDynamicLinkData.link if NOT NULL
-                    val deepLink: Uri?
                     if (pendingDynamicLinkData != null) {
-                        deepLink = pendingDynamicLinkData.link
+                        val deepLink: Uri? = pendingDynamicLinkData.link
 //                        when
                         Log.d(TAG, "Deep Link: $deepLink")
                         if (deepLink?.lastPathSegment?.equals(FEEDBACK) == true) {
@@ -478,7 +479,15 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     private fun handleMainBannerAdViewDisplay(locationId: Int) {
         if (viewAdsState.containsKey(locationId)) {
             if (adsViewModel.getWillAdsShown()) {
-                adsViewModel.setAdViews(adMobAdView, AnalyticsUtil::sendEvent)
+                val adRotationLength = RemoteConfigManager.getInt(
+                    FirebaseKey.AD_ROTATIONAL_LENGTH,
+                    30
+                ) * ONE_SECOND
+                adsViewModel.setAdViews(
+                    adView = adMobAdView,
+                    analyticsCallback = AnalyticsUtil::sendEvent,
+                    adInterval = adRotationLength,
+                )
             } else {
                 adMobAdView.isVisible = false
                 adsViewModel.cancelAdLoadTimer()

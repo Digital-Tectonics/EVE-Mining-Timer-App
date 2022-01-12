@@ -26,6 +26,10 @@
 		<value>true</value>
 	</entry>
 	<entry>
+		<key>adRotationLength</key>
+		<value>30</value>
+	</entry>
+	<entry>
 		<key>useFirebaseAnalytics</key>
 		<value>true</value>
 	</entry>

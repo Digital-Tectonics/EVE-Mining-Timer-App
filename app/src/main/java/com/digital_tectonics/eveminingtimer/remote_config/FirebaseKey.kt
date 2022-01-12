@@ -18,6 +18,7 @@ object FirebaseKey {
     const val STORE_SHOWN = "isStoreShown"
     const val FEEDBACK_POLL_SHOWN = "isFeedBackPollShown"
     const val ADS_SHOWN = "areAdsShown"
+    const val AD_ROTATIONAL_LENGTH = "adRotationLength"
     const val WHATS_NEW = "whatsNew"
     const val ICE_BELT_TIMER_SHOWN = "isIceBeltTimerShown"
 }

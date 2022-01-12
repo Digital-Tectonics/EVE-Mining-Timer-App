@@ -63,6 +63,7 @@ class AdControllerViewModel : ViewModel() {
         adView: View?,
         analyticsCallback: AnalyticsEvent? = null,
         willLoadAd: Boolean = getWillAdsShown(),
+        adInterval: Long = AD_INTERVAL_DEFAULT,
     ) {
         adView ?: return
         if (adView is AdView) {
@@ -71,7 +72,7 @@ class AdControllerViewModel : ViewModel() {
                 setAdMobAdListener(adView)
 
                 if (willLoadAd) {
-                    loadAd(adView)
+                    loadAd(adView, adInterval)
                 }
 
                 if (analyticsCallback != null) {
@@ -86,12 +87,12 @@ class AdControllerViewModel : ViewModel() {
      * TODO: allow for either network with an ad available to be displayed
      * TODO: RC the order preference
      */
-    fun loadAd(adView: AdView) {
+    fun loadAd(adView: AdView, adInterval: Long = AD_INTERVAL_DEFAULT) {
         Log.d(TAG, "loadAd()")
         if (::adRequest.isInitialized) {
             adView.loadAd(adRequest)
 //        appLovinMainAdView.loadNextAd()
-            startAdTimer(adView)
+            startAdTimer(adView, adInterval)
         } else {
             Log.d(TAG, "PROBLEM")
             adView.loadAd(requestAd())
