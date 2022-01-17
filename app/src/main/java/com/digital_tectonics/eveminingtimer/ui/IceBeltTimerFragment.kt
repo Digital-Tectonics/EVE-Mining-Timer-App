@@ -21,6 +21,8 @@ import com.digital_tectonics.eveminingtimer.BuildConfig
 import com.digital_tectonics.eveminingtimer.constant.INVALID_ACTIVITY
 import com.digital_tectonics.eveminingtimer.MainActivity
 import com.digital_tectonics.eveminingtimer.R
+import com.digital_tectonics.eveminingtimer.constant.FOUR_HOURS
+import com.digital_tectonics.eveminingtimer.constant.ONE_HOUR
 import com.digital_tectonics.eveminingtimer.constant.ONE_SECOND
 import com.digital_tectonics.eveminingtimer.dialog.DialogUtil
 import com.digital_tectonics.eveminingtimer.model.IceBeltTimer
@@ -58,13 +60,17 @@ class IceBeltTimerFragment : Fragment() {
         val storedIceBeltTimerHashSet = PrefUtil.getIceBeltTimerList(requireContext())
         val storeReminderList = ArrayList<IceBeltTimer>()
         val gson = Gson()
-        storedIceBeltTimerHashSet.forEach{
+        storedIceBeltTimerHashSet.forEach {
             storeReminderList.add(gson.fromJson(it, IceBeltTimer::class.java))
         }
         iceBeltTimerListAdapter = IceBeltTimerAdapter(storeReminderList)
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         (activity as? MainActivity)?.setNavBarTitle(TITLE)
         val view = inflater.inflate(R.layout.fragment_ice_belt_timer, container, false)
         iceBeltTimerList = view.findViewById(R.id.rcvIceBeltListView)
@@ -77,20 +83,21 @@ class IceBeltTimerFragment : Fragment() {
 //                val reminderTypeView =
 //                        addNewIceBeltTimerDialog.findViewById<TabLayout>(R.id.reminderTypeTabLayout)
                 val inputView =
-                        addNewIceBeltTimerDialog.findViewById<TextInputEditText>(R.id.systemBeltInput)
+                    addNewIceBeltTimerDialog.findViewById<TextInputEditText>(R.id.systemBeltInput)
                 if (!inputView?.text.isNullOrBlank()) {
 //                    val reminderTypeSelection = (reminderTypeView?.selectedTabPosition ?: 0) + 1
                     val inputString = inputView?.text.toString().replace("\n", "")
-                    val newReminder = if (BuildConfig.DEBUG) {
+                    iceBeltTimerListAdapter.updateContent(
                         RemindersUtil.setIceBeltTimer(
-                                context = context,
-                                systemName = inputString,
-                                timeInterval = 30 * ONE_SECOND
+                            context = context,
+                            systemName = inputString,
+                            timeInterval = if (BuildConfig.DEBUG) {
+                                30 * ONE_SECOND
+                            } else {
+                                FOUR_HOURS
+                            }
                         )
-                    } else {
-                        RemindersUtil.setIceBeltTimer(context, inputString)
-                    }
-                    iceBeltTimerListAdapter.updateContent(newReminder)
+                    )
                     if (iceBeltListErrorMessage.isVisible) {
                         iceBeltListErrorMessage.isVisible = false
                     }
@@ -98,27 +105,26 @@ class IceBeltTimerFragment : Fragment() {
                 } else {
                     // TODO: Add some error info
                     Log.d(TAG, "No Name Input Found")
-                    val inputLayout =
-                            addNewIceBeltTimerDialog.findViewById<TextInputLayout>(R.id.setupPilotReminderLayout)
-                    inputLayout?.error = resources.getString(R.string.you_need_to_enter_a_name)
+                    addNewIceBeltTimerDialog.findViewById<TextInputLayout>(R.id.setupPilotReminderLayout)?.error = resources.getString(R.string.you_need_to_enter_a_name)
                 }
             }
         }
         fabAdd.setOnClickListener {
             addNewIceBeltTimerDialog = DialogUtil.createAlertDialogCustomView(
-                    requireContext(),
-                    R.string.set_a_reminder,
-                    R.layout.dialog_reminder_input,
-                    R.string.set,
-                    addReminderInputListener
+                requireContext(),
+                R.string.set_a_reminder,
+                R.layout.dialog_reminder_input,
+                R.string.set,
+                addReminderInputListener
             )
             val positiveButton = addNewIceBeltTimerDialog.getButton(AlertDialog.BUTTON_POSITIVE)
-            val inputView = addNewIceBeltTimerDialog.findViewById<TextInputEditText>(R.id.systemBeltInput)
+            val inputView =
+                addNewIceBeltTimerDialog.findViewById<TextInputEditText>(R.id.systemBeltInput)
             inputView?.setOnKeyListener { view, keyCode, keyEvent ->
                 Log.d(TAG, "Key: $keyCode")
                 return@setOnKeyListener if (
-                        keyCode == KeyEvent.KEYCODE_ENTER &&
-                        keyEvent.action == KeyEvent.ACTION_UP
+                    keyCode == KeyEvent.KEYCODE_ENTER &&
+                    keyEvent.action == KeyEvent.ACTION_UP
                 ) {
                     Log.d(TAG, "Enter")
                     positiveButton.performClick()
@@ -151,7 +157,7 @@ class IceBeltTimerFragment : Fragment() {
         when (item.itemId) {
             R.id.action_clear_reminders -> {
                 PrefUtil.clearIceBeltTimerList(requireContext())
-                iceBeltTimerListAdapter =  IceBeltTimerAdapter(listOf())
+                iceBeltTimerListAdapter = IceBeltTimerAdapter(listOf())
                 iceBeltTimerList.adapter = iceBeltTimerListAdapter
                 iceBeltListErrorMessage.isVisible = true
             }

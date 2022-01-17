@@ -7,6 +7,7 @@
 package com.digital_tectonics.eveminingtimer.pip.ui
 
 import android.app.PendingIntent
+import android.app.PendingIntent.FLAG_MUTABLE
 import android.app.RemoteAction
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -71,7 +72,7 @@ class TimerPipFragment : BasePipFragment() {
         val actionIntentReset = Intent(RESET_TIMER_ACTION)
         val pendingIntentReset = PendingIntent.getBroadcast(
             context,
-            TIMER_DISPLAY_REQUEST_CODE, actionIntentReset, 0
+            TIMER_DISPLAY_REQUEST_CODE, actionIntentReset, FLAG_MUTABLE
         )
         actions.add(
             RemoteAction(

@@ -52,7 +52,7 @@ class NotificationUtil {
         fun showTimerExpired(context: Context) {
             val startIntent = Intent(context, TimerNotificationActionReceiver::class.java)
             startIntent.action = ACTION_START
-            val startPendingIntent = PendingIntent.getBroadcast(context, 0, startIntent, PendingIntent.FLAG_UPDATE_CURRENT)
+            val startPendingIntent = PendingIntent.getBroadcast(context, 0, startIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             
             val notificationBuilder = getBasicNotificationBuilder(context, CHANNEL_ID_TIMER, true)
             notificationBuilder.setContentTitle(context.getString(R.string.mining_cycle_complete))
@@ -77,13 +77,13 @@ class NotificationUtil {
                 putExtra(EXTRA_NOTIFICATION_ID, TIMER_ID)
             }
             val stopPendingIntent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                PendingIntent.getBroadcast(context, 0, stopIntent, PendingIntent.FLAG_UPDATE_CURRENT)
+                PendingIntent.getBroadcast(context, 0, stopIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             } else {
-                PendingIntent.getBroadcast(context, 0, stopIntent, 0)
+                PendingIntent.getBroadcast(context, 0, stopIntent,  PendingIntent.FLAG_IMMUTABLE)
             }
             val emptyIntent = Intent(context, TimerNotificationActionReceiver::class.java)
             emptyIntent.action = ACTION_EMPTY
-            val emptyPendingIntent = PendingIntent.getBroadcast(context, 0, emptyIntent, PendingIntent.FLAG_UPDATE_CURRENT)
+            val emptyPendingIntent = PendingIntent.getBroadcast(context, 0, emptyIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 
             val dateFormat = SimpleDateFormat.getTimeInstance(SimpleDateFormat.SHORT)
 

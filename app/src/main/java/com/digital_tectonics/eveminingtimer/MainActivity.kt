@@ -29,7 +29,6 @@ import com.digital_tectonics.about.data.AboutData
 import com.digital_tectonics.about.utils.AboutDataManager
 import com.digital_tectonics.about.utils.createEmailCompanyIntent
 import com.digital_tectonics.about.utils.getVersionName
-import com.digital_tectonics.adcontrol.AD_INTERVAL_DEFAULT
 import com.digital_tectonics.adcontrol.util.OnFragmentInteractionListener
 import com.digital_tectonics.adcontrol.viewmodel.AdControllerViewModel
 import com.digital_tectonics.eveminingtimer.constant.*

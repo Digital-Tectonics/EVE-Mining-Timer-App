@@ -24,6 +24,7 @@ const val ONE_SECOND: Long = 1_000L
 const val ONE_MINUTES: Long = 60 * ONE_SECOND
 const val FIVE_MINUTES: Long = ONE_SECOND * 300
 const val ONE_HOUR: Long = ONE_SECOND * 3600
+const val FOUR_HOURS: Long = 4 * ONE_HOUR
 const val TIME_INTERVAL: Long = ONE_SECOND
 
 // Ship Data
@@ -38,7 +39,6 @@ const val MAX_DRONES = 5
 // Ads
 const val ADS_SHOWN = "adsDisplayed"
 const val AD_PAUSE = "AdPause"
-const val AD_INTERVAL = 30 * ONE_SECOND
 
 // Notification
 const val ACTION_START = "action_start"

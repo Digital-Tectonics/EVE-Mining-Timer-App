@@ -40,18 +40,21 @@ class SystemAlarmManager {
             AnalyticsUtil.sendEvent(NOTIFICATION, ALARM, "Set")
             val wakeupTime = (nowTime + secondsRemaining) * ONE_SECOND
             val alarmManager = appContext.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-            val intent = Intent(appContext, TimerExpiredReceiver::class.java)
             val pendingIntent = PendingIntent.getBroadcast(
-                    appContext,
-                    0,
-                    intent,
-                    PendingIntent. FLAG_UPDATE_CURRENT
+                appContext,
+                0,
+                Intent(appContext, TimerExpiredReceiver::class.java),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
 
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
                 alarmManager.setExact(AlarmManager.RTC_WAKEUP, wakeupTime, pendingIntent)
             } else {
-                alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, wakeupTime, pendingIntent)
+                alarmManager.setExactAndAllowWhileIdle(
+                    AlarmManager.RTC_WAKEUP,
+                    wakeupTime,
+                    pendingIntent
+                )
             }
             return wakeupTime
         }
@@ -62,11 +65,14 @@ class SystemAlarmManager {
          */
         fun clearAlarm(context: Context) {
             AnalyticsUtil.sendEvent(NOTIFICATION, ALARM, "Clear")
-            val intent = Intent(context, TimerExpiredReceiver::class.java)
-            val pendingIntent = PendingIntent.getBroadcast(context, 0, intent, 0)
-            val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-            if (pendingIntent != null) {
-                alarmManager.cancel(pendingIntent)
+            val pendingIntent = PendingIntent.getBroadcast(
+                context,
+                0,
+                Intent(context, TimerExpiredReceiver::class.java),
+                PendingIntent.FLAG_IMMUTABLE,
+            )
+            pendingIntent?.run {
+                (context.getSystemService(Context.ALARM_SERVICE) as AlarmManager).cancel(this)
             }
         }
 

@@ -53,8 +53,7 @@ class AboutFragment : Fragment(), View.OnClickListener {
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         val view = inflater.inflate(R.layout.fragment_about, container, false)
         val animation = AnimationUtils.loadAnimation(context, R.anim.about_show_animation)
-        val scrollAbout = view.findViewById<NestedScrollView>(R.id.scroll_about)
-        scrollAbout.startAnimation(animation)
+        view.findViewById<NestedScrollView>(R.id.scroll_about).startAnimation(animation)
 
         val tvCardAboutShop = view.findViewById<TextView>(R.id.tvCardAboutShop)
         val tvCardAboutEmail = view.findViewById<TextView>(R.id.tvCardAboutEmail)
