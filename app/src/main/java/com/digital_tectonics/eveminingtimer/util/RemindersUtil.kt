@@ -12,6 +12,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.widget.Toast
+import com.digital_tectonics.eveminingtimer.constant.FOUR_HOURS
 import com.digital_tectonics.eveminingtimer.constant.ONE_HOUR
 import com.digital_tectonics.eveminingtimer.model.IceBeltTimer
 import com.digital_tectonics.eveminingtimer.notification.TimerExpiredReceiver
@@ -40,13 +41,14 @@ class RemindersUtil {
                 context: Context?,
                 systemName: String,
                 iceBeltNumber: Int = 1,
-                timeInterval: Long = (4 * ONE_HOUR),
+                timeInterval: Long = FOUR_HOURS,
         ): IceBeltTimer {
-            val intent = Intent(context?.applicationContext, TimerExpiredReceiver::class.java)
-            intent.putExtra(TIMER_SYSTEM_NAME, systemName)
-            intent.putExtra(TIMER_SYSTEM_BELT_NUMBER, iceBeltNumber)
+            val intent = Intent(context?.applicationContext, TimerExpiredReceiver::class.java).apply {
+                putExtra(TIMER_SYSTEM_NAME, systemName)
+                putExtra(TIMER_SYSTEM_BELT_NUMBER, iceBeltNumber)
+            }
             val pendingIntent = PendingIntent.getBroadcast(
-                    context?.unwrapActivity, 1313, intent, PendingIntent.FLAG_CANCEL_CURRENT
+                    context?.unwrapActivity, 1313, intent, PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
 
             val alarmManager =
@@ -66,7 +68,7 @@ class RemindersUtil {
             val newIceBeltTimer = IceBeltTimer(systemName, iceBeltNumber, iceBeltTimeStamp)
             PrefUtil.updateIceBeltTimerList(context, newIceBeltTimer)
 
-            AnalyticsUtil.sendEvent("IceBeltTimerSet")
+            AnalyticsUtil.sendEvent("IceBeltTimerSet", "System", systemName)
             Toast.makeText(
                     context, "Notification will be sent in 4 hours",
                     Toast.LENGTH_SHORT
