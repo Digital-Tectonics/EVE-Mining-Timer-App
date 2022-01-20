@@ -14,6 +14,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.RecyclerView
@@ -26,6 +27,7 @@ import com.digital_tectonics.eveminingtimer.model.FeedbackOption
 import com.digital_tectonics.eveminingtimer.remote_config.FirebaseKey
 import com.digital_tectonics.eveminingtimer.ui.adapter.FeedbackAdapter
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
+import com.google.android.material.tabs.TabLayout
 import kotlinx.android.synthetic.main.fragment_feedback.*
 import java.lang.ref.WeakReference
 
@@ -47,7 +49,21 @@ class FeedbackFragment : Fragment() {
         savedInstanceState: Bundle?,
     ): View? {
         (activity as? MainActivity)?.setNavBarTitle(TITLE)
-        val view = inflater.inflate(R.layout.fragment_feedback, container, false)
+        val view = inflater.inflate(R.layout.fragment_feedback_and_support, container, false)
+        view.findViewById<TabLayout>(R.id.tabsFeedbackAndSupportSelector)
+            .addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
+
+                override fun onTabSelected(tab: TabLayout.Tab?) {
+                    when (tab?.position) {
+//                        0 -> // Feedback
+//                        else -> // Support
+                    }
+                }
+
+                override fun onTabReselected(tab: TabLayout.Tab?) {}
+
+                override fun onTabUnselected(tab: TabLayout.Tab?) {}
+            })
         view.findViewById<Button>(R.id.btnEmailFeedback)
             .setOnClickListener {
                 val emailIntent = createEmailCompanyIntent(
@@ -80,15 +96,12 @@ class FeedbackFragment : Fragment() {
         if (isFeedbackPollShown && !sharedViewModel.hasGivenFeedback) {
             // TODO: Populate the poll remotely
             titleFeedbackList = view.findViewById(R.id.tvFeedbackListTitle)
-            titleFeedbackList.visibility = View.VISIBLE
+            titleFeedbackList.isVisible = true
             feedbackList = view.findViewById(R.id.rcvFeedbackList)
             initFeedbackAdapter(generateFeedbackOptionList())
-            rcvFeedbackList.visibility = View.VISIBLE
-            val comingSoonText = view.findViewById<TextView>(R.id.tvUpcoming)
-            comingSoonText.visibility = View.GONE
+            rcvFeedbackList.isVisible = true
         } else {
-            val missingSomethingText = view.findViewById<TextView>(R.id.tvMissingSomething)
-            missingSomethingText.visibility = View.GONE
+            view.findViewById<TextView>(R.id.tvMissingSomething).isVisible = false
         }
     }
 
@@ -101,7 +114,7 @@ class FeedbackFragment : Fragment() {
             if (option != null && !option.isBlank()) {
                 titleFeedbackList.text = option
             } else {
-                titleFeedbackList.visibility = View.GONE
+                titleFeedbackList.isVisible = false
             }
         }
         feedbackList.visibility = View.GONE
@@ -119,17 +132,16 @@ class FeedbackFragment : Fragment() {
      */
     private fun generateFeedbackOptionList(): List<FeedbackOption> {
         val list = ArrayList<FeedbackOption>()
-//        list.add(FeedbackOption("Ice Belt Spawn Timer"))
 
 //        list.add(FeedbackOption("Link Ore Type"))
-//        list.add(FeedbackOption("Ore Market Data"))
-        list.add(FeedbackOption("EVE News"))
+        list.add(FeedbackOption("Ore Market Data"))
+//        list.add(FeedbackOption("EVE News"))
         list.add(FeedbackOption("Moon Mining Timer"))
-        list.add(FeedbackOption("Add More Ships to Dock"))
-        list.add(FeedbackOption("Record Mining Amount for Session"))
-        list.add(FeedbackOption("More Languages Support"))
-        list.add(FeedbackOption("InApp Corp Advertisements"))
-//        list.add(FeedbackOption("Rorqual Mining"))
+//        list.add(FeedbackOption("Allow User to Save Ships"))
+        list.add(FeedbackOption("Record Mining Session Data"))
+//        list.add(FeedbackOption("More Languages Support"))
+//        list.add(FeedbackOption("In App Corp Advertisements"))
+        list.add(FeedbackOption("Rorqual Mining"))
 
         return list
     }
@@ -137,6 +149,6 @@ class FeedbackFragment : Fragment() {
     companion object {
         val TAG: String = FeedbackFragment::class.java.simpleName
 
-        val TITLE: Int? = R.string.action_feedback
+        val TITLE: Int = R.string.action_feedback_and_support
     }
 }

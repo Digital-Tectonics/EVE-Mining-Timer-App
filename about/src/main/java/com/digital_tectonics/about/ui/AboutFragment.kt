@@ -99,7 +99,7 @@ class AboutFragment : Fragment(), View.OnClickListener {
     }
 
     override fun onClick(view: View) {
-        var selectedIntent = Intent()
+        var  selectedIntent = Intent()
         when (view.id) {
             R.id.tvCardAboutShop -> { // Rate App on Google Play Store
                 selectedIntent.data = Uri.parse(AboutDataManager.aboutData.urlPlayStore)

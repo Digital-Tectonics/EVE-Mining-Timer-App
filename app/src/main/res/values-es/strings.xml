@@ -43,6 +43,7 @@
 	<string name="action_setup">Configuración</string>
 	<string name="action_faq">Preguntas frecuentes</string>
 	<string name="action_efficiency">Eficiencia</string>
+	<string name="action_feedback_and_support">Comentarios y soporte</string>
 	<string name="action_settings">Configuración</string>
 	<string name="action_donations">Donaciones</string>
 	<string name="action_store">Tienda</string>
@@ -155,4 +156,5 @@
 	<string name="hello_blank_fragment">Hola fragment en blanco</string>
 	<string name="fun_products">Productos divertidios</string>
 	<string name="fun_subscriptions">Suscripciones divertidas</string>
+    <string name="feedback_via_email">Correo electrónico</string>
 </resources>

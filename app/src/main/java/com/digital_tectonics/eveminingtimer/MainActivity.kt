@@ -72,15 +72,15 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     /* TODO: Refactor this out */
     private val viewAdsState = mapOf<Int, Boolean>(
         R.id.nav_dock to true,
-        R.id.nav_timer to false,
+        R.id.nav_timer to true,
         R.id.nav_timer_setup to true,
         R.id.nav_efficiency_score to false,
         R.id.nav_ice_timer to false,
-        R.id.nav_settings to true,
+        R.id.nav_settings to false,
         R.id.nav_feedback to true,
-        R.id.nav_support to true,
         R.id.nav_donation to true,
         R.id.nav_about to true,
+        R.id.nav_donation to false,
         0 to false,
     )
 
@@ -204,9 +204,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 R.id.nav_feedback -> {
                     navController.navigate(R.id.feedback_fragment)
                 }
-                R.id.nav_support -> {
-                    navController.navigate(R.id.support_fragment)
-                }
                 R.id.nav_rate_app -> {
                     drawer_layout.closeDrawers()
                     val manager = ReviewManagerFactory.create(this)
@@ -281,9 +278,9 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         super.onResume()
         Log.d(TAG, "onResume")
         // Remote Config navigation
-        val isDonationShown = RemoteConfigManager.getBoolean(FirebaseKey.DONATION_SHOWN)
-        Log.d(TAG, "isDonationShown: $isDonationShown")
-        nav_view.menu.findItem(R.id.nav_donation).isVisible = isDonationShown
+//        val isDonationShown = RemoteConfigManager.getBoolean(FirebaseKey.DONATION_SHOWN)
+//        Log.d(TAG, "isDonationShown: $isDonationShown")
+//        nav_view.menu.findItem(R.id.nav_donation).isVisible = isDonationShown
 
         // Ads
         adsViewModel.setAdsShowingStatus(
@@ -477,19 +474,31 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
     private fun handleMainBannerAdViewDisplay(locationId: Int) {
         if (viewAdsState.containsKey(locationId)) {
-            if (adsViewModel.getWillAdsShown()) {
-                val adRotationLength = RemoteConfigManager.getInt(
-                    FirebaseKey.AD_ROTATIONAL_LENGTH,
-                    30
-                ) * ONE_SECOND
-                adsViewModel.setAdViews(
-                    adView = adMobAdView,
-                    analyticsCallback = AnalyticsUtil::sendEvent,
-                    adInterval = adRotationLength,
-                )
-            } else {
-                adMobAdView.isVisible = false
-                adsViewModel.cancelAdLoadTimer()
+            when {
+                viewAdsState[locationId] == false -> {
+                    adMobAdView.isVisible = false
+                    adsViewModel.cancelAdLoadTimer()
+                }
+                adsViewModel.getWillAdsShown() -> {
+                    if (adsViewModel.hasAdToShow.value == true) {
+                        adsViewModel.startAdTimer(adMobAdView)
+                    } else {
+                        val adRotationLength = RemoteConfigManager.getInt(
+                            FirebaseKey.AD_ROTATIONAL_LENGTH,
+                            30
+                        ) * ONE_SECOND
+                        adsViewModel.setAdViews(
+                            adView = adMobAdView,
+                            analyticsCallback = AnalyticsUtil::sendEvent,
+                            adInterval = adRotationLength,
+                        )
+                    }
+                    adMobAdView.isVisible = true
+                }
+                else -> {
+                    adMobAdView.isVisible = false
+                    adsViewModel.cancelAdLoadTimer()
+                }
             }
         }
     }

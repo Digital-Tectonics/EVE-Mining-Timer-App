@@ -48,6 +48,7 @@
 	<string name="action_setup">Postavke</string>
 	<string name="action_faq">FAQ</string>
 	<string name="action_efficiency">Učinkovitost</string>
+	<string name="action_feedback_and_support">Povratne informacije i podrška</string>
 	<string name="action_settings">Postavke</string>
 	<string name="action_dock">Pristanište</string>
 	<string name="action_support">Potpora</string>
@@ -154,4 +155,5 @@
 	<string name="fun_products">Zabavni Proizvodi</string>
 	<string name="fun_subscriptions">Zabavne Pretplate</string>
 	<string name="target_current_capacity">Trenutni Kapacitet</string>
+    <string name="feedback_via_email">E-mail</string>
 </resources>
