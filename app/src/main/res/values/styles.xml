@@ -206,7 +206,7 @@
 		<item name="backgroundTint">@color/darker_green</item>
 		<item name="srcCompat">@drawable/ic_plus_24dp</item>
 		<item name="tint">@color/white</item>
-		<item name="contentDescription">@string/stop</item>
+		<item name="contentDescription">@string/add_ship</item>
 	</style>
 
 	<style name="ExtendedFAB">
