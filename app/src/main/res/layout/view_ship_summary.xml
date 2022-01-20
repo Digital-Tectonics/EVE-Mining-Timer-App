@@ -53,11 +53,12 @@
 
 	<ImageView
 		android:id="@+id/imgDelete"
+		style="@style/ShipDockButton"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
-		android:minHeight="@dimen/row_min_height"
 		android:padding="@dimen/dimen_common_medium"
 		android:src="@drawable/ic_delete_black_24dp"
+		android:contentDescription="@string/delete"
 		android:visibility="gone"
 		app:layout_constraintTop_toTopOf="parent"
 		app:layout_constraintEnd_toEndOf="parent"
@@ -65,11 +66,9 @@
 
 	<ImageView
 		android:id="@+id/imgEdit"
+		style="@style/ShipDockButton"
 		android:layout_width="0dp"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="2dp"
-		android:layout_marginBottom="2dp"
-		android:background="?attr/selectableItemBackgroundBorderless"
 		android:clickable="true"
 		android:focusable="true"
 		android:padding="@dimen/dimen_common_small"
@@ -83,11 +82,9 @@
 
 	<ImageView
 		android:id="@+id/imgBookmark"
+		style="@style/ShipDockButton"
 		android:layout_width="0dp"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="2dp"
-		android:layout_marginBottom="2dp"
-		android:background="?attr/selectableItemBackgroundBorderless"
 		android:clickable="true"
 		android:focusable="true"
 		android:padding="@dimen/dimen_common_small"
@@ -101,11 +98,9 @@
 
 	<ImageView
 		android:id="@+id/imgShare"
+		style="@style/ShipDockButton"
 		android:layout_width="0dp"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="2dp"
-		android:layout_marginBottom="2dp"
-		android:background="?attr/selectableItemBackgroundBorderless"
 		android:clickable="true"
 		android:focusable="true"
 		android:padding="@dimen/dimen_common_small"

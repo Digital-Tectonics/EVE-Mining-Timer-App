@@ -12,8 +12,12 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.content.ContextCompat.getDrawable
 import androidx.recyclerview.widget.RecyclerView
 import com.digital_tectonics.eveminingtimer.R
+import com.digital_tectonics.eveminingtimer.constant.ONE_MINUTES
+import com.digital_tectonics.eveminingtimer.constant.ONE_SECOND
 import com.digital_tectonics.eveminingtimer.model.IceBeltTimer
 import com.digital_tectonics.eveminingtimer.util.RemindersUtil
 
@@ -22,8 +26,8 @@ import com.digital_tectonics.eveminingtimer.util.RemindersUtil
  *
  * @author Daniel Randall on 9/5/2020
  */
-class IceBeltTimerAdapter (
-        private var list: List<IceBeltTimer>
+class IceBeltTimerAdapter(
+    private var list: List<IceBeltTimer>
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     private val systemName: HashMap<String, IceBeltTimer> = hashMapOf()
 
@@ -31,7 +35,7 @@ class IceBeltTimerAdapter (
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         val oreTypeInfoView = LayoutInflater.from(parent.context)
-                .inflate(R.layout.card_reminder, parent, false)
+            .inflate(R.layout.card_reminder, parent, false)
 
         return ReminderViewHolder(oreTypeInfoView)
     }
@@ -66,7 +70,8 @@ class IceBeltTimerAdapter (
 
     class ReminderViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         private val reminderTypeImage = view.findViewById<ImageView>(R.id.reminderTypeImage)
-        private val reminderCharacterNameLabel = view.findViewById<TextView>(R.id.reminderCharacterNameLabel)
+        private val reminderCharacterNameLabel =
+            view.findViewById<TextView>(R.id.reminderCharacterNameLabel)
         private val reminderTimeDisplay = view.findViewById<TextView>(R.id.reminderTimeDisplay)
 
         fun setContent(iceBeltTimer: IceBeltTimer) {
@@ -80,16 +85,32 @@ class IceBeltTimerAdapter (
 //            }
             reminderTypeImage.setImageResource(R.drawable.ic_iceberg_24dp)
             reminderCharacterNameLabel.text = iceBeltTimer.iceBeltSystemName
-            reminderTimeDisplay.text =
-                    generateFormat(iceBeltTimer.iceBeltAlarmDate - System.currentTimeMillis())
+            val remainingTime = iceBeltTimer.iceBeltAlarmDate - System.currentTimeMillis()
+            reminderTimeDisplay.text = generateFormat(remainingTime)
+
+            itemView.findViewById<ConstraintLayout>(R.id.innerLayout).background = getDrawable(
+                this.itemView.context,
+                when {
+                    remainingTime <= 0 -> R.color.error_red
+                    remainingTime <= 5 * ONE_MINUTES ->
+                        R.color.orange
+                    else -> R.color.dark_green
+                }
+            )
 
             itemView.setOnClickListener {
-                setContent(RemindersUtil.setIceBeltTimer(itemView.context, iceBeltTimer.iceBeltSystemName, iceBeltTimer.iceBeltTimerBeltNumber))
+                setContent(
+                    RemindersUtil.setIceBeltTimer(
+                        itemView.context,
+                        iceBeltTimer.iceBeltSystemName,
+                        iceBeltTimer.iceBeltTimerBeltNumber
+                    )
+                )
             }
         }
 
         private fun generateFormat(timeLong: Long): String {
-            val secondsRemaining = timeLong / 1000L
+            val secondsRemaining = timeLong / ONE_SECOND
             val hoursUntilFinished = if (secondsRemaining < 3600) {
                 0
             } else {
@@ -100,13 +121,17 @@ class IceBeltTimerAdapter (
             } else {
                 (secondsRemaining % 3600 / 60)
             }
-            val secondsInMinuteUntilFinished = secondsRemaining - minutesUntilFinished * 60 - hoursUntilFinished * 3600
-            Log.d(TAG, "Time- Hours: $hoursUntilFinished, $minutesUntilFinished, $secondsInMinuteUntilFinished")
+            val secondsInMinuteUntilFinished =
+                secondsRemaining - minutesUntilFinished * 60 - hoursUntilFinished * 3600
+            Log.d(
+                TAG,
+                "Time- Hours: $hoursUntilFinished, $minutesUntilFinished, $secondsInMinuteUntilFinished"
+            )
 
             return itemView.context.getString(
-                    R.string.hh_colon_mm_time,
-                    numberAsString(hoursUntilFinished),
-                    numberAsString(minutesUntilFinished)
+                R.string.hh_colon_mm_time,
+                numberAsString(hoursUntilFinished),
+                numberAsString(minutesUntilFinished)
             )
         }
 
@@ -115,6 +140,7 @@ class IceBeltTimerAdapter (
             return if (numberString.length == 2) numberString else "0$numberString".trim()
         }
     }
+
     companion object {
         val TAG: String = IceBeltTimerAdapter::class.java.simpleName
     }

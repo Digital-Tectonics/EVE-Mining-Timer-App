@@ -31,8 +31,13 @@ class RewardAdControllerViewModel : ViewModel() {
     private lateinit var rewardedVideoAd: RewardedVideoAd
     private lateinit var rewardedVideoAdListener: RewardedVideoAdListener
 
+    // TODO: Review handling Request reloads here
+
     // Optional Analytic
     private var analyticsEvent: AnalyticsEvent? = null
+
+    // TEST AD
+    private val TEST_AD_UNIT_ID = "ca-app-pub-3940256099942544/5224354917"
 
     /**
      * Request to load a Reward Ad
@@ -54,7 +59,7 @@ class RewardAdControllerViewModel : ViewModel() {
         var rewardedVideoAdId = adId
         if (isDebugBuild) {
             Log.d("RewardAdController", "Debug")
-            rewardedVideoAdId = "ca-app-pub-3940256099942544/5224354917"
+            rewardedVideoAdId = TEST_AD_UNIT_ID
         }
         analyticsEvent = analyticsCallback
         rewardedVideoAd.loadAd(rewardedVideoAdId, AdRequest.Builder().build())

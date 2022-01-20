@@ -5,11 +5,15 @@
 	* Any distribution of this software is unlawful and prohibited.
 -->
 <resources>
+    <!-- Default screen margins, per the Android Design guidelines. -->
+    <dimen name="activity_horizontal_margin">16dp</dimen>
+    <dimen name="activity_vertical_margin">16dp</dimen>
     <!-- Changes for 7" tablets and up. -->
     <dimen name="view_timer_max_size">408dp</dimen>
     <dimen name="view_timer_margin">32dp</dimen>
 	<dimen name="smaller_button_size">64dp</dimen>
-
+    <!-- Common -->
+    <dimen name="dimen_common">32dp</dimen>
     <dimen name="dimen_common_small">16dp</dimen>
 
 	<!-- Settings -->
