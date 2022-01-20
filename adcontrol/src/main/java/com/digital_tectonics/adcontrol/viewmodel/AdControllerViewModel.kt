@@ -30,7 +30,7 @@ class AdControllerViewModel : ViewModel() {
     private val _hasAdToShow: MutableLiveData<Boolean> = MutableLiveData()
     val hasAdToShow: LiveData<Boolean> get() = _hasAdToShow
 
-    // Is the AdView being displayed
+    // Is the AdView being requested to displayed
     private val _isShowingAds: MutableLiveData<Boolean> = MutableLiveData(true)
     val isShowingAds: LiveData<Boolean> get() = _isShowingAds
 
@@ -40,8 +40,10 @@ class AdControllerViewModel : ViewModel() {
 
     private var adRotationInterval = AD_INTERVAL_DEFAULT
 
+    // TODO: Add more ways to trouble shoot
+
     // Does the view want Ads to be shown
-    private var isViewRequestAdsShown = false
+    private var hasViewRequestAdsShown = false
 
     // Optional Analytic
     private var analyticsEvent: AnalyticsEvent? = null
@@ -63,12 +65,15 @@ class AdControllerViewModel : ViewModel() {
         adView: View?,
         analyticsCallback: AnalyticsEvent? = null,
         willLoadAd: Boolean = getWillAdsShown(),
-        adInterval: Long = AD_INTERVAL_DEFAULT,
+        adInterval: Long = adRotationInterval,
     ) {
         adView ?: return
         if (adView is AdView) {
-            requestAd()?.let {
-                adRequest = it
+            requestAd()?.run {
+                adRequest = this
+//                if (adRequest.isTestDevice(adView.context)) {
+//                    Log.d(TAG, "This is a test device")
+//                }
                 setAdMobAdListener(adView)
 
                 if (willLoadAd) {
@@ -78,7 +83,7 @@ class AdControllerViewModel : ViewModel() {
                 if (analyticsCallback != null) {
                     analyticsEvent = analyticsCallback
                 }
-            }
+            } ?: loadAd(adView, adInterval)
         }
     }
 
@@ -87,7 +92,7 @@ class AdControllerViewModel : ViewModel() {
      * TODO: allow for either network with an ad available to be displayed
      * TODO: RC the order preference
      */
-    fun loadAd(adView: AdView, adInterval: Long = AD_INTERVAL_DEFAULT) {
+    fun loadAd(adView: AdView, adInterval: Long = adRotationInterval) {
         Log.d(TAG, "loadAd()")
         if (::adRequest.isInitialized) {
             adView.loadAd(adRequest)
@@ -102,8 +107,10 @@ class AdControllerViewModel : ViewModel() {
     /**
      *
      */
-    fun startAdTimer(adView: AdView, adInterval: Long = AD_INTERVAL_DEFAULT) {
-        this.adRotationInterval = adInterval
+    fun startAdTimer(adView: AdView, adInterval: Long = adRotationInterval) {
+        if (adRotationInterval != adInterval) {
+            adRotationInterval = adInterval
+        }
         timerCountDown = object : CountDownTimer(adInterval, TIME_INTERVAL) {
             override fun onFinish() = onAdTimerFinished(adView)
 
@@ -127,7 +134,11 @@ class AdControllerViewModel : ViewModel() {
     }
 
     fun toggleShowingAds(willShowAds: Boolean) {
-        _isShowingAds.value = willShowAds;
+        _isShowingAds.value = willShowAds
+        if (!willShowAds) {
+            cancelAdLoadTimer()
+        }
+        // TODO: Review if restarting ads here is the right thing
     }
 
     /**
@@ -145,7 +156,7 @@ class AdControllerViewModel : ViewModel() {
     private fun setAdMobAdListener(adView: AdView) {
         val listenerAdMob = object : AdListener() {
             override fun onAdLoaded() {
-                if (isViewRequestAdsShown) {
+                if (hasViewRequestAdsShown) {
                     _hasAdToShow.value = true
                     sendEvent("Ad Loaded")
                     Log.d(TAG, "Ad to be shown")
@@ -157,6 +168,7 @@ class AdControllerViewModel : ViewModel() {
                 val reasonString = AdErrorCodeType.from(errorCode).displayText
                 Log.e(TAG, "onAdFailedToLoad Error: $reasonString type: $errorCode")
                 sendEvent(ADMOB_AD, "FailedToLoad: $reasonString")
+                _hasAdToShow.value = false
                 adView.isVisible = false
                 requestAd()
             }

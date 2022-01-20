@@ -48,6 +48,7 @@
 	<string name="image_of_the_ship" translatable="false">Image of the ship</string>
 	<string name="edit" translatable="false">Edit</string>
 	<string name="bookmark" translatable="false">Bookmark</string>
+	<string name="delete" translatable="false">Delete</string>
 
     <!-- Test / Default -->
     <string name="zero_time" translatable="false">0:00</string>

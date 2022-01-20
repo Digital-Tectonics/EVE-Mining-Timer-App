@@ -112,8 +112,7 @@ class SupportFragment : Fragment(R.layout.fragment_support), RewardedVideoAdList
         requestNewRewardAd()
     }
 
-    override fun onRewardedVideoAdLeftApplication() {
-    }
+    override fun onRewardedVideoAdLeftApplication() {}
 
     override fun onRewardedVideoAdLoaded() {
         AnalyticsUtil.sendEvent(REWARD_AD, REWARD_AD, "Ad Loaded")
