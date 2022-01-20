@@ -106,6 +106,8 @@ class AdControllerViewModel : ViewModel() {
 
     /**
      *
+     * @param adView [AdView]
+     * @param adInterval [Long]
      */
     fun startAdTimer(adView: AdView, adInterval: Long = adRotationInterval) {
         if (adRotationInterval != adInterval) {

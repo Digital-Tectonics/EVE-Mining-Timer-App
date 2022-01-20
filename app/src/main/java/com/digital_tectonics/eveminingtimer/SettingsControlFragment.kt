@@ -12,6 +12,7 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import androidx.preference.*
+import com.digital_tectonics.eveminingtimer.ui.SupportFragment
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
 
@@ -33,6 +34,7 @@ class SettingsControlFragment : PreferenceFragmentCompat(), Preference.OnPrefere
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        (activity as? MainActivity)?.setNavBarTitle(TITLE)
         view.setBackgroundColor(resources.getColor(R.color.white))
     }
 
@@ -96,7 +98,7 @@ class SettingsControlFragment : PreferenceFragmentCompat(), Preference.OnPrefere
 
     companion object {
         private val TAG = SettingsControlFragment::class.java.simpleName
-
+        private val TITLE: Int = R.string.action_settings
         const val RESET = "RESET"
         const val VERSION = "VERSION"
     }
