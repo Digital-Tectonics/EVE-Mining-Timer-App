@@ -14,6 +14,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.RecyclerView
@@ -80,15 +81,12 @@ class FeedbackFragment : Fragment() {
         if (isFeedbackPollShown && !sharedViewModel.hasGivenFeedback) {
             // TODO: Populate the poll remotely
             titleFeedbackList = view.findViewById(R.id.tvFeedbackListTitle)
-            titleFeedbackList.visibility = View.VISIBLE
+            titleFeedbackList.isVisible = true
             feedbackList = view.findViewById(R.id.rcvFeedbackList)
             initFeedbackAdapter(generateFeedbackOptionList())
-            rcvFeedbackList.visibility = View.VISIBLE
-            val comingSoonText = view.findViewById<TextView>(R.id.tvUpcoming)
-            comingSoonText.visibility = View.GONE
+            rcvFeedbackList.isVisible = true
         } else {
-            val missingSomethingText = view.findViewById<TextView>(R.id.tvMissingSomething)
-            missingSomethingText.visibility = View.GONE
+            view.findViewById<TextView>(R.id.tvMissingSomething).isVisible = false
         }
     }
 
@@ -101,7 +99,7 @@ class FeedbackFragment : Fragment() {
             if (option != null && !option.isBlank()) {
                 titleFeedbackList.text = option
             } else {
-                titleFeedbackList.visibility = View.GONE
+                titleFeedbackList.isVisible = false
             }
         }
         feedbackList.visibility = View.GONE
@@ -119,17 +117,16 @@ class FeedbackFragment : Fragment() {
      */
     private fun generateFeedbackOptionList(): List<FeedbackOption> {
         val list = ArrayList<FeedbackOption>()
-//        list.add(FeedbackOption("Ice Belt Spawn Timer"))
 
 //        list.add(FeedbackOption("Link Ore Type"))
-//        list.add(FeedbackOption("Ore Market Data"))
-        list.add(FeedbackOption("EVE News"))
+        list.add(FeedbackOption("Ore Market Data"))
+//        list.add(FeedbackOption("EVE News"))
         list.add(FeedbackOption("Moon Mining Timer"))
-        list.add(FeedbackOption("Add More Ships to Dock"))
-        list.add(FeedbackOption("Record Mining Amount for Session"))
-        list.add(FeedbackOption("More Languages Support"))
-        list.add(FeedbackOption("InApp Corp Advertisements"))
-//        list.add(FeedbackOption("Rorqual Mining"))
+//        list.add(FeedbackOption("Allow User to Save Ships"))
+        list.add(FeedbackOption("Record Mining Session Data"))
+//        list.add(FeedbackOption("More Languages Support"))
+//        list.add(FeedbackOption("In App Corp Advertisements"))
+        list.add(FeedbackOption("Rorqual Mining"))
 
         return list
     }

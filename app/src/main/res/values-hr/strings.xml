@@ -90,6 +90,7 @@
 	<string name="share">Dijeli</string>
 	<string name="share_with">Dijeli sa</string>
 	<string name="feedback_poll">Povratna informacija</string>
+	<string name="feedback_via_email">E-mail</string>
 
 	<!-- Notification Text -->
 	<string name="stop">Zaustavi</string>
