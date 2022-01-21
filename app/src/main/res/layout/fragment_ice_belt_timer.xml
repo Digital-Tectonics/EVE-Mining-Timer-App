@@ -5,47 +5,48 @@
  * Any distribution of this software is unlawful and prohibited.
 -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-	xmlns:app="http://schemas.android.com/apk/res-auto"
-	android:layout_width="match_parent"
-	android:layout_height="match_parent"
-	xmlns:tools="http://schemas.android.com/tools">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
 
-	<androidx.recyclerview.widget.RecyclerView
-		android:id="@+id/rcvIceBeltListView"
-		android:layout_width="match_parent"
-		android:layout_height="match_parent"
-		android:importantForAccessibility="yes"
-		android:layout_marginStart="@dimen/margin_std_half"
-		android:layout_marginEnd="@dimen/margin_std_half"
-		app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rcvIceBeltListView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginStart="@dimen/margin_std_half"
+        android:layout_marginEnd="@dimen/margin_std_half"
+        android:importantForAccessibility="yes"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
-	<TextView
-		android:id="@+id/iceBeltListErrorMessage"
-		style="@style/ErrorMessageText"
-		android:layout_width="match_parent"
-		android:layout_height="match_parent"
-		android:text="@string/no_ice_belt_timers_found"
-		android:visibility="gone"
-		tools:visibility="visible" />
+    <TextView
+        android:id="@+id/iceBeltListErrorMessage"
+        style="@style/ErrorMessageText"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:text="@string/no_ice_belt_timers_found"
+        android:visibility="gone"
+        tools:visibility="visible" />
 
-	<ProgressBar
-		android:id="@+id/iceBeltListProgressBar"
-		android:layout_width="wrap_content"
-		android:layout_height="wrap_content"
-		app:layout_constraintBottom_toBottomOf="parent"
-		app:layout_constraintEnd_toEndOf="parent"
-		app:layout_constraintStart_toStartOf="parent"
-		app:layout_constraintTop_toTopOf="parent" />
+    <ProgressBar
+        android:id="@+id/iceBeltListProgressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-	<com.google.android.material.floatingactionbutton.FloatingActionButton
-		android:id="@+id/iceBeltAddTimerFab"
-		style="@style/AddFAB"
-		android:layout_width="wrap_content"
-		android:layout_height="wrap_content"
-		android:layout_marginEnd="16dp"
-		android:layout_marginBottom="16dp"
-		android:contentDescription="@string/add_ice_belt_timer"
-		app:layout_constraintBottom_toBottomOf="parent"
-		app:layout_constraintEnd_toEndOf="parent" />
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/iceBeltAddTimerFab"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/margin_std"
+        android:layout_marginBottom="@dimen/margin_std"
+        android:contentDescription="@string/add_ice_belt_timer"
+        app:backgroundTint="@color/darker_green"
+        android:src="@drawable/ic_add_alert_24dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

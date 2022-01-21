@@ -127,6 +127,7 @@
 	<string name="feedback_poll">Feedback Poll</string>
 	<string name="missing_something_text" translatable="false">Are we missing something, reach out to us via email or a playStore review</string>
 	<string name="no_ice_belt_timers_found" translatable="false">No Ice Belt Timers Found</string>
+	<string name="new_timer" translatable="false">New Timer</string>
 
 	<!-- Dialog -->
 	<string name="dialog_ok">OK</string>
