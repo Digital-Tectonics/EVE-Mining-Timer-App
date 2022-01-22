@@ -54,11 +54,6 @@ import java.util.*
  */
 class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener,
     OnFragmentInteractionListener {
-    companion object {
-        private val TAG: String = MainActivity::class.java.simpleName
-
-        const val FEEDBACK = "Feedback"
-    }
 
     private lateinit var sharedViewModel: SharedViewModel
     private val adsViewModel by viewModels<AdControllerViewModel>()
@@ -75,7 +70,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         R.id.nav_timer to true,
         R.id.nav_timer_setup to true,
         R.id.nav_efficiency_score to false,
-        R.id.nav_ice_timer to false,
+        R.id.nav_ice_timer to true,
         R.id.nav_settings to false,
         R.id.nav_feedback to true,
         R.id.nav_support to false,
@@ -511,4 +506,10 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         if (view.visibility == 0) {
             "VISIBLE"
         } else "GONE"
+
+    companion object {
+        private val TAG: String = MainActivity::class.java.simpleName
+
+        const val FEEDBACK = "Feedback"
+    }
 }

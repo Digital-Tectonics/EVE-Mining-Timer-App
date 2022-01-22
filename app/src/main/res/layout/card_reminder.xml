@@ -6,10 +6,11 @@
 -->
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="@dimen/dimen_common_very_small"
-    android:layout_marginBottom="@dimen/dimen_common_very_small"
+    android:layout_marginTop="@dimen/margin_std_half"
+    android:layout_marginBottom="@dimen/margin_std_half"
     app:cardCornerRadius="@dimen/dimen_common_small">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -17,8 +18,8 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/dark_green"
-        android:padding="@dimen/dimen_common_small"
-        android:minHeight="48dp">
+        android:minHeight="48dp"
+        android:padding="@dimen/dimen_common_small">
 
         <ImageView
             android:id="@+id/reminderTypeImage"
@@ -27,22 +28,34 @@
             android:layout_margin="@dimen/dimen_common_very_small"
             android:adjustViewBounds="true"
             android:src="@drawable/ic_iceberg_24dp"
-	        android:tint="@color/white"
+            android:tint="@color/white"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
-            android:id="@+id/reminderCharacterNameLabel"
+            android:id="@+id/reminderSystemNameLabel"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/dimen_common_small"
+            android:layout_marginStart="@dimen/margin_std_half"
             android:textColor="@color/white"
             android:textSize="18sp"
-            app:layout_constraintStart_toEndOf="@+id/reminderTypeImage"
             app:layout_constraintEnd_toStartOf="@+id/reminderTimeDisplay"
+            app:layout_constraintStart_toEndOf="@+id/reminderTypeImage"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent" />
+            tools:text="Jarzalad" />
+
+        <TextView
+            android:id="@+id/reminderMiningLocationLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_std"
+            android:text="Ice Belt 1"
+            android:textColor="@color/light_gray"
+            android:textSize="14sp"
+            app:layout_constraintEnd_toStartOf="@+id/reminderTimeDisplay"
+            app:layout_constraintStart_toEndOf="@+id/reminderTypeImage"
+            app:layout_constraintTop_toBottomOf="@+id/reminderSystemNameLabel" />
 
         <TextView
             android:id="@+id/reminderTimeDisplay"
@@ -51,9 +64,11 @@
             android:textColor="@color/white"
             android:textSize="22sp"
             android:textStyle="bold"
+            android:layout_marginEnd="@dimen/dimen_common_small"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent" />
+            tools:text="04:00" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

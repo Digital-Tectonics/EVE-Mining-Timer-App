@@ -13,7 +13,7 @@ import android.content.Intent
 import android.os.Build
 import android.widget.Toast
 import com.digital_tectonics.eveminingtimer.constant.FOUR_HOURS
-import com.digital_tectonics.eveminingtimer.constant.ONE_HOUR
+import com.digital_tectonics.eveminingtimer.extension.generateTimeAsWordsString
 import com.digital_tectonics.eveminingtimer.model.IceBeltTimer
 import com.digital_tectonics.eveminingtimer.notification.TimerExpiredReceiver
 import com.digital_tectonics.eveminingtimer.unwrapActivity
@@ -70,7 +70,7 @@ class RemindersUtil {
 
             AnalyticsUtil.sendEvent("IceBeltTimerSet", "System", systemName)
             Toast.makeText(
-                    context, "Notification will be sent in 4 hours",
+                    context, "Notification will be sent in ${timeInterval.generateTimeAsWordsString()}",
                     Toast.LENGTH_SHORT
             ).show()
 

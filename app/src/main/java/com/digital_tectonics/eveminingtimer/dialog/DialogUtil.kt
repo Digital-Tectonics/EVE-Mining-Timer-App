@@ -43,14 +43,16 @@ class DialogUtil {
         /**
          * NegativeButton is set to cancel and do nothing
          */
-        fun createAlertDialogCustomView(context: Context, titleStringId: Int, customView: View,
-                                        positiveButtonStringId: Int, positiveButtonListener: (DialogInterface, Int) -> Unit) {
+        fun createAlertDialogCustomView(
+            context: Context, titleStringId: Int, customView: View,
+            positiveButtonStringId: Int, positiveButtonListener: (DialogInterface, Int) -> Unit
+        ) {
             val updateDialog = AlertDialog.Builder(context)
-                    .setTitle(titleStringId)
-                    .setView(customView)
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .setPositiveButton(positiveButtonStringId, positiveButtonListener)
-                    .create()
+                .setTitle(titleStringId)
+                .setView(customView)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(positiveButtonStringId, positiveButtonListener)
+                .create()
             updateDialog.show()
         }
 
@@ -59,14 +61,14 @@ class DialogUtil {
          * @param titleStringId [Int]
          */
         fun createAlertDialogCustomView(
-                context: Context, titleStringId: Int, customViewId: Int,
-                positiveButtonStringId: Int = 0,
-                positiveButtonListener: View.OnClickListener
-        ) : AlertDialog {
+            context: Context, titleStringId: Int, customViewId: Int,
+            positiveButtonStringId: Int = 0,
+            positiveButtonListener: View.OnClickListener
+        ): AlertDialog {
             val customDialogBuilder = AlertDialog.Builder(context)
-                    .setTitle(titleStringId)
-                    .setView(customViewId)
-                    .setNegativeButton(android.R.string.cancel, null)
+                .setTitle(titleStringId)
+                .setView(customViewId)
+                .setNegativeButton(android.R.string.cancel, null)
             if (positiveButtonStringId != 0) {
                 customDialogBuilder.setPositiveButton(R.string.okay, null)
             }
@@ -82,17 +84,17 @@ class DialogUtil {
          * NegativeButton is set to cancel and do nothing
          */
         fun createAlertDialog3OptionCustomView(
-                context: Context, titleStringId: Int, customView: View,
-                neutralButtonStringId: Int, neutralButtonListener: (DialogInterface, Int) -> Unit,
-                positiveButtonStringId: Int, positiveButtonListener: (DialogInterface, Int) -> Unit
+            context: Context, titleStringId: Int, customView: View,
+            neutralButtonStringId: Int, neutralButtonListener: (DialogInterface, Int) -> Unit,
+            positiveButtonStringId: Int, positiveButtonListener: (DialogInterface, Int) -> Unit
         ) {
             val updateDialog = AlertDialog.Builder(context)
-                    .setTitle(titleStringId)
-                    .setView(customView)
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .setNeutralButton(neutralButtonStringId, neutralButtonListener)
-                    .setPositiveButton(positiveButtonStringId, positiveButtonListener)
-                    .create()
+                .setTitle(titleStringId)
+                .setView(customView)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setNeutralButton(neutralButtonStringId, neutralButtonListener)
+                .setPositiveButton(positiveButtonStringId, positiveButtonListener)
+                .create()
             updateDialog.show()
         }
 
@@ -119,7 +121,7 @@ class DialogUtil {
                     }
                 }
 
-                PrefUtil.setAppRatedDate(activity,  System.currentTimeMillis().toString())
+                PrefUtil.setAppRatedDate(activity, System.currentTimeMillis().toString())
                 AnalyticsUtil.sendEvent(USER_RATING_PROMPT, "Clicked", "Rate App")
                 dialog.dismiss()
             }
@@ -180,13 +182,20 @@ class DialogUtil {
             val goToMarket = Intent(Intent.ACTION_VIEW, uri)
             // The following intent flags aid in counting with Play market backstack,
             // Pressing the back button, the user will be to taken back to our application.
-            goToMarket.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY or
+            goToMarket.addFlags(
+                Intent.FLAG_ACTIVITY_NO_HISTORY or
                     Intent.FLAG_ACTIVITY_NEW_DOCUMENT or
-                    Intent.FLAG_ACTIVITY_MULTIPLE_TASK)
+                    Intent.FLAG_ACTIVITY_MULTIPLE_TASK
+            )
             try {
                 context.startActivity(goToMarket)
             } catch (e: ActivityNotFoundException) {
-                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("http://play.google.com/store/apps/details?id=" + context.packageName)))
+                context.startActivity(
+                    Intent(
+                        Intent.ACTION_VIEW,
+                        Uri.parse("http://play.google.com/store/apps/details?id=" + context.packageName)
+                    )
+                )
             }
         }
     }

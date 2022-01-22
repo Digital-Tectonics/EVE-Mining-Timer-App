@@ -22,7 +22,6 @@ import com.digital_tectonics.eveminingtimer.constant.INVALID_ACTIVITY
 import com.digital_tectonics.eveminingtimer.MainActivity
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.constant.FOUR_HOURS
-import com.digital_tectonics.eveminingtimer.constant.ONE_HOUR
 import com.digital_tectonics.eveminingtimer.constant.ONE_SECOND
 import com.digital_tectonics.eveminingtimer.dialog.DialogUtil
 import com.digital_tectonics.eveminingtimer.model.IceBeltTimer
@@ -80,12 +79,9 @@ class IceBeltTimerFragment : Fragment() {
 
         val addReminderInputListener = View.OnClickListener {
             if (::addNewIceBeltTimerDialog.isInitialized) {
-//                val reminderTypeView =
-//                        addNewIceBeltTimerDialog.findViewById<TabLayout>(R.id.reminderTypeTabLayout)
-                val inputView =
+               val inputView =
                     addNewIceBeltTimerDialog.findViewById<TextInputEditText>(R.id.systemBeltInput)
                 if (!inputView?.text.isNullOrBlank()) {
-//                    val reminderTypeSelection = (reminderTypeView?.selectedTabPosition ?: 0) + 1
                     val inputString = inputView?.text.toString().replace("\n", "")
                     iceBeltTimerListAdapter.updateContent(
                         RemindersUtil.setIceBeltTimer(
@@ -150,7 +146,7 @@ class IceBeltTimerFragment : Fragment() {
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
         super.onCreateOptionsMenu(menu, inflater)
         menu.clear()
-        inflater.inflate(R.menu.reminder_menu, menu)
+        inflater.inflate(R.menu.menu_reminder, menu)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
