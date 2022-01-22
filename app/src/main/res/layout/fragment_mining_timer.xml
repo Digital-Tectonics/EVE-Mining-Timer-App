@@ -5,35 +5,35 @@
  * Any distribution of this software is unlawful and prohibited.
 -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-	xmlns:app="http://schemas.android.com/apk/res-auto"
-	android:layout_width="match_parent"
-	android:layout_height="match_parent"
-	android:keepScreenOn="true">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:keepScreenOn="true">
 
-<!-- Move this to a custom view -->
-	<include
-		android:id="@+id/include_TimerView"
-		layout="@layout/view_timer"
-		android:layout_width="0dp"
-		android:layout_height="0dp"
-		android:layout_marginBottom="8dp"
-		app:layout_constraintBottom_toTopOf="@id/cargoHoldProgressView"
-		app:layout_constraintEnd_toEndOf="parent"
-		app:layout_constraintStart_toStartOf="parent"
-		app:layout_constraintTop_toTopOf="parent"
-		app:layout_constraintVertical_bias="1.0" />
+    <!-- Move this to a custom view -->
+    <include
+        android:id="@+id/include_TimerView"
+        layout="@layout/view_timer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginBottom="8dp"
+        app:layout_constraintBottom_toTopOf="@id/cargoHoldProgressView"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="1.0" />
 
-	<ImageButton
+    <ImageButton
         android:id="@+id/btnMiningDrone"
-		android:layout_width="@dimen/smaller_button_size"
-		android:layout_height="@dimen/smaller_button_size"
+        android:layout_width="@dimen/smaller_button_size"
+        android:layout_height="@dimen/smaller_button_size"
         android:layout_marginStart="8dp"
         android:layout_marginTop="@dimen/dimen_common"
         android:background="@drawable/round_background"
+        android:contentDescription="@string/update_drones"
         android:cropToPadding="false"
         android:src="@drawable/ic_drone"
         android:visibility="gone"
-        android:contentDescription="@string/update_drones"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -51,76 +51,89 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-	<com.google.android.material.floatingactionbutton.FloatingActionButton
-		android:id="@+id/fab_go"
-		style="@style/GoFAB"
-		android:layout_width="wrap_content"
-		android:layout_height="wrap_content"
-		android:layout_marginEnd="@dimen/dimen_common"
-		android:contentDescription="@string/tap_to_start"
-		app:layout_constraintBottom_toBottomOf="@+id/include_TimerView"
-		app:layout_constraintEnd_toEndOf="parent" />
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_go"
+        style="@style/GoFAB"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/dimen_common"
+        android:contentDescription="@string/tap_to_start"
+        app:layout_constraintBottom_toBottomOf="@+id/include_TimerView"
+        app:layout_constraintEnd_toEndOf="parent" />
 
-	<com.google.android.material.floatingactionbutton.FloatingActionButton
-		android:id="@+id/fab_pause"
-		style="@style/PauseFAB"
-		android:layout_width="wrap_content"
-		android:layout_height="wrap_content"
-		android:layout_marginEnd="16dp"
-		android:contentDescription="@string/pause_timer"
-		app:layout_constraintBottom_toBottomOf="@+id/include_TimerView"
-		app:layout_constraintEnd_toEndOf="parent" />
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_pause"
+        style="@style/PauseFAB"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp"
+        android:contentDescription="@string/pause_timer"
+        app:layout_constraintBottom_toBottomOf="@+id/include_TimerView"
+        app:layout_constraintEnd_toEndOf="parent" />
 
-	<com.google.android.material.floatingactionbutton.FloatingActionButton
-		android:id="@+id/fab_stop"
-		style="@style/StopFAB"
-		android:layout_width="wrap_content"
-		android:layout_height="wrap_content"
-		android:layout_marginStart="@dimen/dimen_common"
-		android:contentDescription="@string/stop_timer"
-		app:layout_constraintBottom_toBottomOf="@id/include_TimerView"
-		app:layout_constraintStart_toStartOf="parent" />
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_stop"
+        style="@style/StopFAB"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/dimen_common"
+        android:contentDescription="@string/stop_timer"
+        app:layout_constraintBottom_toBottomOf="@id/include_TimerView"
+        app:layout_constraintStart_toStartOf="parent" />
 
-	<!-- Move this to a custom view -->
-	<androidx.constraintlayout.widget.ConstraintLayout
-		android:id="@+id/cargoHoldProgressView"
-		android:layout_width="match_parent"
-		android:layout_height="wrap_content"
-		android:layout_marginStart="@dimen/dimen_common_small"
-		android:layout_marginEnd="@dimen/dimen_common_small"
-		app:layout_constraintBottom_toBottomOf="parent"
-		app:layout_constraintEnd_toEndOf="parent"
-		app:layout_constraintStart_toStartOf="parent">
+    <!-- Move this to a custom view -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cargoHoldProgressView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/dimen_common_small"
+        android:layout_marginEnd="@dimen/dimen_common_small"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
 
-		<ProgressBar
-			android:id="@+id/progressHoldPercentage"
-			style="?android:attr/progressBarStyleHorizontal"
-			android:layout_width="0dp"
-			android:layout_height="@dimen/dimen_common_double"
-			android:layout_marginStart="@dimen/dimen_common_double"
-			android:layout_marginTop="@dimen/dimen_common"
-			android:layout_marginBottom="@dimen/dimen_common"
-			android:progressBackgroundTint="@color/white"
-			android:scaleY="6"
-			app:layout_constraintBottom_toBottomOf="parent"
-			app:layout_constraintEnd_toStartOf="@+id/tvHoldPercentage"
-			app:layout_constraintStart_toStartOf="parent"
-			app:layout_constraintTop_toTopOf="parent" />
+        <ProgressBar
+            android:id="@+id/progressHoldPercentage"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/dimen_common_double"
+            android:layout_marginStart="@dimen/dimen_common_double"
+            android:layout_marginTop="@dimen/dimen_common"
+            android:layout_marginBottom="@dimen/dimen_common"
+            android:progressBackgroundTint="@color/white"
+            android:scaleY="6"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/tvHoldPercentage"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
-		<TextView
-			android:id="@+id/tvHoldPercentage"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:layout_marginStart="@dimen/dimen_common_small"
-			android:layout_marginEnd="@dimen/dimen_common_very_small"
-			android:minWidth="48dp"
-			android:text="@string/zero_percent"
-			android:textAlignment="textEnd"
-			android:textAppearance="@style/TextAppearance.AppCompat.Medium.Inverse"
-			app:layout_constraintBottom_toBottomOf="@+id/progressHoldPercentage"
-			app:layout_constraintEnd_toEndOf="parent"
-			app:layout_constraintTop_toTopOf="@+id/progressHoldPercentage" />
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/cargo_hold"
+            android:textAlignment="center"
+            android:textColor="@color/white"
+            android:paddingBottom="@dimen/dimen_common_very_small"
+            app:layout_constraintBottom_toBottomOf="@+id/progressHoldPercentage"
+            app:layout_constraintEnd_toEndOf="@+id/progressHoldPercentage"
+            app:layout_constraintStart_toStartOf="@+id/progressHoldPercentage"
+            app:layout_constraintTop_toTopOf="@+id/progressHoldPercentage" />
 
-	</androidx.constraintlayout.widget.ConstraintLayout>
+        <TextView
+            android:id="@+id/tvHoldPercentage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/dimen_common_small"
+            android:layout_marginEnd="@dimen/dimen_common_very_small"
+            android:paddingBottom="@dimen/dimen_common_very_small"
+            android:minWidth="48dp"
+            android:text="@string/zero_percent"
+            android:textAlignment="textEnd"
+            android:textAppearance="@style/TextAppearance.AppCompat.Medium.Inverse"
+            app:layout_constraintBottom_toBottomOf="@+id/progressHoldPercentage"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/progressHoldPercentage" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
