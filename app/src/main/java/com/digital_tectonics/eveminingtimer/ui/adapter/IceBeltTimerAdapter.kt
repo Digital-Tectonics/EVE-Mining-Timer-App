@@ -6,18 +6,21 @@
  */
 package com.digital_tectonics.eveminingtimer.ui.adapter
 
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.SeekBar
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat.getDrawable
 import androidx.recyclerview.widget.RecyclerView
 import com.digital_tectonics.eveminingtimer.R
+import com.digital_tectonics.eveminingtimer.constant.FOUR_HOURS
 import com.digital_tectonics.eveminingtimer.constant.ONE_MINUTES
-import com.digital_tectonics.eveminingtimer.constant.ONE_SECOND
+import com.digital_tectonics.eveminingtimer.dialog.DialogUtil
+import com.digital_tectonics.eveminingtimer.extension.generateFormattedTimeString
 import com.digital_tectonics.eveminingtimer.model.IceBeltTimer
 import com.digital_tectonics.eveminingtimer.util.RemindersUtil
 
@@ -71,8 +74,10 @@ class IceBeltTimerAdapter(
     class ReminderViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         private val reminderTypeImage = view.findViewById<ImageView>(R.id.reminderTypeImage)
         private val reminderCharacterNameLabel =
-            view.findViewById<TextView>(R.id.reminderCharacterNameLabel)
+            view.findViewById<TextView>(R.id.reminderSystemNameLabel)
         private val reminderTimeDisplay = view.findViewById<TextView>(R.id.reminderTimeDisplay)
+        private lateinit var updateIceBeltTimerDialog: AlertDialog
+        private var inputViewValue: Long = FOUR_HOURS
 
         fun setContent(iceBeltTimer: IceBeltTimer) {
 //            val iconId = when (reminder.reminderType) {
@@ -86,7 +91,7 @@ class IceBeltTimerAdapter(
             reminderTypeImage.setImageResource(R.drawable.ic_iceberg_24dp)
             reminderCharacterNameLabel.text = iceBeltTimer.iceBeltSystemName
             val remainingTime = iceBeltTimer.iceBeltAlarmDate - System.currentTimeMillis()
-            reminderTimeDisplay.text = generateFormat(remainingTime)
+            reminderTimeDisplay.text = remainingTime.generateFormattedTimeString()
 
             itemView.findViewById<ConstraintLayout>(R.id.innerLayout).background = getDrawable(
                 this.itemView.context,
@@ -99,45 +104,54 @@ class IceBeltTimerAdapter(
             )
 
             itemView.setOnClickListener {
-                setContent(
-                    RemindersUtil.setIceBeltTimer(
-                        itemView.context,
-                        iceBeltTimer.iceBeltSystemName,
-                        iceBeltTimer.iceBeltTimerBeltNumber
-                    )
-                )
-            }
-        }
+                if (!::updateIceBeltTimerDialog.isInitialized) {
+                    updateIceBeltTimerDialog = DialogUtil.createAlertDialogCustomView(
+                        it.context,
+                        R.string.set_a_reminder,
+                        R.layout.dialog_manual_time,
+                        R.string.set,
+                    ) {
+                        if (::updateIceBeltTimerDialog.isInitialized) {
+                            setContent(
+                                RemindersUtil.setIceBeltTimer(
+                                    itemView.context,
+                                    iceBeltTimer.iceBeltSystemName,
+                                    iceBeltTimer.iceBeltTimerBeltNumber,
+                                    timeInterval = inputViewValue,
+                                )
+                            )
+                            updateIceBeltTimerDialog.dismiss()
+                        }
+                    }
+                } else {
+                    updateIceBeltTimerDialog.show()
+                }
 
-        private fun generateFormat(timeLong: Long): String {
-            val secondsRemaining = timeLong / ONE_SECOND
-            val hoursUntilFinished = if (secondsRemaining < 3600) {
-                0
-            } else {
-                (secondsRemaining / 3600L)
-            }
-            val minutesUntilFinished = if (secondsRemaining < 60) {
-                0
-            } else {
-                (secondsRemaining % 3600 / 60)
-            }
-            val secondsInMinuteUntilFinished =
-                secondsRemaining - minutesUntilFinished * 60 - hoursUntilFinished * 3600
-            Log.d(
-                TAG,
-                "Time- Hours: $hoursUntilFinished, $minutesUntilFinished, $secondsInMinuteUntilFinished"
-            )
+                val lengthDisplay =
+                    updateIceBeltTimerDialog.findViewById<TextView>(R.id.reminderTimeDisplay)
+                lengthDisplay?.text = reminderTimeDisplay.text
+                updateIceBeltTimerDialog.findViewById<SeekBar>(R.id.seekBarTimeLength)?.apply {
+                        progress = ((remainingTime.toFloat() / FOUR_HOURS.toFloat()) * 100).toInt()
+                        setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                            override fun onProgressChanged(
+                                seekBar: SeekBar?,
+                                progress: Int,
+                                fromUser: Boolean
+                            ) {
+                                inputViewValue = if (progress <= 0) {
+                                    0L
+                                } else {
+                                    FOUR_HOURS * progress / 100
+                                }
+                                lengthDisplay?.text = inputViewValue.generateFormattedTimeString()
+                            }
 
-            return itemView.context.getString(
-                R.string.hh_colon_mm_time,
-                numberAsString(hoursUntilFinished),
-                numberAsString(minutesUntilFinished)
-            )
-        }
+                            override fun onStartTrackingTouch(seekBar: SeekBar?) {}
 
-        private fun numberAsString(number: Long): String {
-            val numberString = number.toString()
-            return if (numberString.length == 2) numberString else "0$numberString".trim()
+                            override fun onStopTrackingTouch(seekBar: SeekBar?) {}
+                        })
+                    }
+            }
         }
     }
 

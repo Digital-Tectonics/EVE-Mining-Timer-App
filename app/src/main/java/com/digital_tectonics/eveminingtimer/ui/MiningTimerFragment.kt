@@ -692,7 +692,7 @@ class MiningTimerFragment : Fragment() {
     private fun setupCargoHoldManagerDialog() {
         Log.d(TAG, "setupCargoHoldManagerDialog")
         // TODO: Double check this true/false logic
-        val isReset = context?.let { PrefUtil.isCargoHoldReset(it) } ?: false
+        val isReset = context?.run { PrefUtil.isCargoHoldReset(this) } ?: false
         if (!isReset) {
             // If user doesn't want the cargo hold reset on timer do it on tap
             context?.let {

@@ -10,6 +10,7 @@ import android.content.Context
 import androidx.constraintlayout.widget.ConstraintLayout
 import android.text.InputType
 import android.util.AttributeSet
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.EditText
@@ -23,6 +24,7 @@ import kotlinx.android.synthetic.main.input_titled.view.*
  */
 class TitledInputView(context: Context, attrs: AttributeSet?) : ConstraintLayout(context, attrs) {
 
+    private val ZERO = "0"
     private var valueDefault: String
     private var textColor: Int = resources.getColor(R.color.white)
     private var valueCanBeZero: Boolean = false
@@ -73,12 +75,8 @@ class TitledInputView(context: Context, attrs: AttributeSet?) : ConstraintLayout
         }
     }
 
-    private fun validateValue() {
-        if (etInput.text.toString() == "0" || etInput.text.toString()
-                .isEmpty() || etInput.text.length > 6
-        ) {
-            etInput.setText(valueDefault)
-        }
+    override fun setEnabled(enabled: Boolean) {
+        etInput.isEnabled = enabled
     }
 
     /**
@@ -107,7 +105,12 @@ class TitledInputView(context: Context, attrs: AttributeSet?) : ConstraintLayout
 
     fun getIntValue(): Int {
         validateValue()
-        return etInput.text.toString().toInt()
+        return try {
+            etInput.text.toString().toInt()
+        } catch (exception: java.lang.Exception) {
+            Log.d(TitledInputView::class.java.simpleName, "Exception: $exception")
+            etInput.text.toString().toFloat().toInt()
+        }
     }
 
     fun getLongValue(): Long {
@@ -115,7 +118,11 @@ class TitledInputView(context: Context, attrs: AttributeSet?) : ConstraintLayout
         return (etInput.text.toString().toFloat() * 1000L).toLong()
     }
 
-    override fun setEnabled(enabled: Boolean) {
-        etInput.isEnabled = enabled
+    private fun validateValue() {
+        if (etInput.text.toString() == ZERO || etInput.text.toString()
+                .isEmpty() || etInput.text.length > 6
+        ) {
+            etInput.setText(valueDefault)
+        }
     }
 }

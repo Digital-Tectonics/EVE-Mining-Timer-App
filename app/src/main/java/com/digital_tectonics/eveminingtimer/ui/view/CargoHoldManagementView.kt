@@ -62,9 +62,6 @@ class CargoHoldManagementView(
     }
 
     fun isValidate(): Boolean {
-        if (cargoHoldMaxVolume != -1 && cargoHoldCurrentVolume != -1 && cargoHoldMaxVolume > cargoHoldUpdateVolume && cargoHoldUpdateVolume >= 0) {
-            return true
-        }
-        return false
+        return (cargoHoldMaxVolume != -1 && cargoHoldCurrentVolume != -1 && cargoHoldMaxVolume > cargoHoldUpdateVolume && cargoHoldUpdateVolume >= 0)
     }
 }
