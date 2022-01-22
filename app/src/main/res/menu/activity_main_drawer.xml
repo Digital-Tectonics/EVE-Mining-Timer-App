@@ -20,7 +20,7 @@
 			android:title="@string/action_timer" />
 		<item
 			android:id="@+id/nav_timer_setup"
-			android:icon="@drawable/ic_menu_manage"
+			android:icon="@drawable/ic_setup_32dp"
 			android:title="@string/action_setup" />
 		<item
 			android:id="@+id/nav_efficiency_score"

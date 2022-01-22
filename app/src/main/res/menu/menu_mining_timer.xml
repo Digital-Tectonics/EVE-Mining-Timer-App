@@ -13,6 +13,14 @@
         app:showAsAction="always">
         <menu>
             <item
+                android:id="@+id/action_setup"
+                android:icon="@drawable/ic_setup_32dp"
+                android:title="@string/action_setup" />
+            <item
+                android:id="@+id/action_cargo_hold"
+                android:icon="@drawable/ic_cargo_hold"
+                android:title="@string/cargo_hold" />
+            <item
                 android:id="@+id/action_mining_target"
                 android:icon="@drawable/ic_target"
                 android:title="@string/mining_target" />
@@ -20,10 +28,6 @@
                 android:id="@+id/action_drones_mining"
                 android:icon="@drawable/ic_drone"
                 android:title="@string/drone_mining" />
-            <item
-                android:id="@+id/action_cargo_hold"
-                android:icon="@drawable/ic_cargo_hold"
-                android:title="@string/cargo_hold" />
             <item
                 android:id="@+id/action_picture_in_picture"
                 android:contentDescription="@string/go_picture_in_picture"

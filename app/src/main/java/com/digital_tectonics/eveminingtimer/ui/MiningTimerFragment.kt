@@ -328,14 +328,15 @@ class MiningTimerFragment : Fragment() {
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
         super.onCreateOptionsMenu(menu, inflater)
         menu.clear()
-        inflater.inflate(R.menu.mining_timer, menu)
+        inflater.inflate(R.menu.menu_mining_timer, menu)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
+            R.id.action_setup -> findNavController().navigate(R.id.mining_setup_fragment)
+            R.id.action_cargo_hold -> setupCargoHoldManagerDialog()
             R.id.action_mining_target -> setupMiningTargetDialog()
             R.id.action_drones_mining -> setupMiningDroneDialog()
-            R.id.action_cargo_hold -> setupCargoHoldManagerDialog()
             R.id.action_picture_in_picture -> {
                 val intent = Intent(context, PictureInPictureActivity::class.java)
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
