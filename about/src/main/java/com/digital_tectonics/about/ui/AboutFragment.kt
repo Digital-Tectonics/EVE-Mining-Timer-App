@@ -30,15 +30,9 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton
  * @author Daniel Randall on 8/8/2019
  */
 class AboutFragment : Fragment(), View.OnClickListener {
-    companion object {
-        val TAG: String = AboutFragment::class.java.simpleName
 
-        const val TEXT_PLAIN = "text/plain"
-        const val ARG_COMPANY = "ARG_COMPANY"
-
-        const val ALPHA_ANIMATION_DURATION = 300L
-        const val ALPHA_ANIMATION_START_OFFSET = 600L
-    }
+    private val ALPHA_ANIMATION_DURATION = 300L
+    private val ALPHA_ANIMATION_START_OFFSET = 600L
 
     private var designedByText: String? = ""
     private val isRunningTest : Boolean by lazy {
@@ -153,5 +147,12 @@ class AboutFragment : Fragment(), View.OnClickListener {
         }
         startActivity(selectedIntent)
         AboutDataManager.sendEvent(TAG, AboutDataManager.DESTINATION, view.tag.toString())
+    }
+
+    companion object {
+        val TAG: String = AboutFragment::class.java.simpleName
+
+        const val TEXT_PLAIN = "text/plain"
+        const val ARG_COMPANY = "ARG_COMPANY"
     }
 }
