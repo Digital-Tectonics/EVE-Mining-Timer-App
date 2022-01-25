@@ -110,6 +110,17 @@ class NotificationUtil {
             notificationManager.cancel(TIMER_ID)
         }
 
+        fun <T> getPendingIntentWithStack(context: Context, javaClass: Class<T>): PendingIntent {
+            val resultIntent = Intent(context, javaClass)
+            resultIntent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+
+            val stackBuilder = TaskStackBuilder.create(context)
+            stackBuilder.addParentStack(javaClass)
+            stackBuilder.addNextIntent(resultIntent)
+
+            return stackBuilder.getPendingIntent(0, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        }
+
         private fun getBasicNotificationBuilder(context: Context, channelId: String, playSound: Boolean): NotificationCompat.Builder {
             val notificationSound: Uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
             val notificationBuilder = NotificationCompat.Builder(context, channelId)
@@ -120,17 +131,6 @@ class NotificationUtil {
             if (playSound) notificationBuilder.setSound(notificationSound)
 
             return notificationBuilder
-        }
-
-        fun <T> getPendingIntentWithStack(context: Context, javaClass: Class<T>): PendingIntent {
-            val resultIntent = Intent(context, javaClass)
-            resultIntent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
-
-            val stackBuilder = TaskStackBuilder.create(context)
-            stackBuilder.addParentStack(javaClass)
-            stackBuilder.addNextIntent(resultIntent)
-
-            return stackBuilder.getPendingIntent(0, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         }
 
         private fun NotificationManager.createNotificationChannel(channelId: String, channelName: String, playSound: Boolean) {

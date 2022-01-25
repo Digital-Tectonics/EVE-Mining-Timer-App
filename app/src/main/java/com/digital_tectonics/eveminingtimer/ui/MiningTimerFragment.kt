@@ -150,13 +150,8 @@ class MiningTimerFragment : Fragment() {
             AnalyticsUtil.sendEvent("FAB_Pause")
         }
 
-        if (shipData.isDroneMining) {
-            btnMiningDrone.visibility = View.VISIBLE
-            btnMiningDrone.setOnClickListener {
-                Log.d(TAG, "Mining Drone Update Tapped")
-                // TODO: Preset Dialog with current values and allow them to be updated
-                setupMiningDroneDialog()
-            }
+        btnMiningSetup.setOnClickListener {
+            findNavController().navigate(R.id.mining_setup_fragment)
         }
 
         val buttonMiningTarget = view.findViewById<ImageButton>(R.id.btnMiningTarget)
@@ -181,6 +176,15 @@ class MiningTimerFragment : Fragment() {
             individualMiningCycleYield = shipData.laserYieldVolume
         }
         progressHoldPercentage.max = shipData.cargoHoldVolume
+
+        if (shipData.isDroneMining) {
+            btnMiningDrone.isVisible = true
+            btnMiningDrone.setOnClickListener {
+                Log.d(TAG, "Mining Drone Update Tapped")
+                // TODO: Preset Dialog with current values and allow them to be updated
+                setupMiningDroneDialog()
+            }
+        }
     }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {

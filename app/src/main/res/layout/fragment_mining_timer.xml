@@ -6,6 +6,7 @@
 -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:keepScreenOn="true">
@@ -24,16 +25,15 @@
         app:layout_constraintVertical_bias="1.0" />
 
     <ImageButton
-        android:id="@+id/btnMiningDrone"
+        android:id="@+id/btnMiningSetup"
         android:layout_width="@dimen/smaller_button_size"
         android:layout_height="@dimen/smaller_button_size"
-        android:layout_marginStart="8dp"
+        android:layout_marginStart="@dimen/margin_std_half"
         android:layout_marginTop="@dimen/dimen_common"
+        android:adjustViewBounds="true"
         android:background="@drawable/round_background"
-        android:contentDescription="@string/update_drones"
-        android:cropToPadding="false"
-        android:src="@drawable/ic_drone"
-        android:visibility="gone"
+        android:contentDescription="@string/mining_target_desc"
+        android:src="@drawable/ic_setup_32dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -42,7 +42,7 @@
         android:layout_width="@dimen/smaller_button_size"
         android:layout_height="@dimen/smaller_button_size"
         android:layout_marginTop="@dimen/dimen_common"
-        android:layout_marginEnd="8dp"
+        android:layout_marginEnd="@dimen/margin_std_half"
         android:adjustViewBounds="false"
         android:background="@drawable/round_background"
         android:contentDescription="@string/mining_target_desc"
@@ -51,22 +51,38 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <ImageButton
+        android:id="@+id/btnMiningDrone"
+        android:layout_width="@dimen/smaller_button_size"
+        android:layout_height="@dimen/smaller_button_size"
+        android:layout_marginTop="@dimen/margin_std_half"
+        android:layout_marginEnd="@dimen/margin_std_half"
+        android:background="@drawable/round_background"
+        android:contentDescription="@string/update_drones"
+        android:cropToPadding="false"
+        android:src="@drawable/ic_drone"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btnMiningTarget"
+        tools:visibility="visible" />
+
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fab_go"
         style="@style/GoFAB"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="@dimen/dimen_common"
+        android:layout_marginEnd="@dimen/margin_std"
         android:contentDescription="@string/tap_to_start"
         app:layout_constraintBottom_toBottomOf="@+id/include_TimerView"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:ignore="DuplicateClickableBoundsCheck" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fab_pause"
         style="@style/PauseFAB"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="16dp"
+        android:layout_marginEnd="@dimen/margin_std"
         android:contentDescription="@string/pause_timer"
         app:layout_constraintBottom_toBottomOf="@+id/include_TimerView"
         app:layout_constraintEnd_toEndOf="parent" />
@@ -76,7 +92,7 @@
         style="@style/StopFAB"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/dimen_common"
+        android:layout_marginStart="@dimen/margin_std"
         android:contentDescription="@string/stop_timer"
         app:layout_constraintBottom_toBottomOf="@id/include_TimerView"
         app:layout_constraintStart_toStartOf="parent" />
@@ -110,10 +126,10 @@
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:paddingBottom="@dimen/dimen_common_very_small"
             android:text="@string/cargo_hold"
             android:textAlignment="center"
             android:textColor="@color/white"
-            android:paddingBottom="@dimen/dimen_common_very_small"
             app:layout_constraintBottom_toBottomOf="@+id/progressHoldPercentage"
             app:layout_constraintEnd_toEndOf="@+id/progressHoldPercentage"
             app:layout_constraintStart_toStartOf="@+id/progressHoldPercentage"
@@ -125,8 +141,8 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/dimen_common_small"
             android:layout_marginEnd="@dimen/dimen_common_very_small"
-            android:paddingBottom="@dimen/dimen_common_very_small"
             android:minWidth="48dp"
+            android:paddingBottom="@dimen/dimen_common_very_small"
             android:text="@string/zero_percent"
             android:textAlignment="textEnd"
             android:textAppearance="@style/TextAppearance.AppCompat.Medium.Inverse"
