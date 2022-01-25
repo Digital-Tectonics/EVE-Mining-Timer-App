@@ -59,7 +59,8 @@ class MiningTimerFragment : Fragment() {
 
         private const val CURRENT_MINING_CYCLE_TIME = "CURRENT_MINING_CYCLE_TIME"
 
-        private const val timerBufferAmount: Long = 5000L // Amount of Time to alarm after timer should have completed
+        private const val timerBufferAmount: Long =
+            5000L // Amount of Time to alarm after timer should have completed
         private var defaultTextColor: Int = 0
         private var alertTextColor: Int = 0
         private var timerLengthMilliSeconds: Long = 0
@@ -85,6 +86,7 @@ class MiningTimerFragment : Fragment() {
     private var timerFinishDateTime: Long = 0
     private var currentMiningLaserCycleTime: Long = 0
     private var currentMiningDroneCycleTime: Long = -1
+
     // TODO: Make these Floats
     private var individualMiningDroneCycleYield: Int = 0
     private var totalMiningDroneCycleYield: Int = 0
@@ -107,7 +109,11 @@ class MiningTimerFragment : Fragment() {
         Log.d(TAG, "Shared ViewModel: $sharedViewModel")
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         (activity as? MainActivity)?.setNavBarTitle(TITLE)
         val view = inflater.inflate(R.layout.fragment_mining_timer, container, false)
         defaultTextColor = resources.getColor(R.color.white)
@@ -162,8 +168,7 @@ class MiningTimerFragment : Fragment() {
             AnalyticsUtil.sendEvent("MiningTargetData", "MiningTargetButton", "Clicked")
         }
 
-        val cargoHoldProgressView = view.
-                findViewById<ConstraintLayout>(R.id.cargoHoldProgressView)
+        val cargoHoldProgressView = view.findViewById<ConstraintLayout>(R.id.cargoHoldProgressView)
         cargoHoldProgressView.setOnClickListener {
             Log.d(TAG, "Cargo Hold Tapped")
             setupCargoHoldManagerDialog()
@@ -225,7 +230,8 @@ class MiningTimerFragment : Fragment() {
                 val currentTime = System.currentTimeMillis()
                 if (currentTime > timerFinishDateTime) {
                     isTimerRunning = false
-                    currentCargoHoldUsage = sharedViewModel.currentShipData.value?.cargoHoldVolume ?: 0
+                    currentCargoHoldUsage =
+                        sharedViewModel.currentShipData.value?.cargoHoldVolume ?: 0
                     progressHoldPercentage.progress = currentCargoHoldUsage
                     updateButtons()
                     PrefUtil.setTimerFinishDateTime(0, it)
@@ -235,8 +241,8 @@ class MiningTimerFragment : Fragment() {
                     // TODO: Calculate the Cargo hold usage
                     Log.d(TAG, "ShipData: ${sharedViewModel.currentShipData.value}")
                     currentCargoHoldUsage = sharedViewModel.calculateCargoHoldUsage(
-                            currentTime,
-                            timerFinishDateTime
+                        currentTime,
+                        timerFinishDateTime
                     )
                     // Allow other systems to set the values correctly
                     progressHoldPercentage.progress = 0
@@ -254,9 +260,11 @@ class MiningTimerFragment : Fragment() {
         if (currentMiningLaserCycleTime == 0L) {
             Log.d(TAG, "Timing Problem")
             context?.let {
-                val currentRemainingTime = PrefUtil.getTimerFinishDateTime(it) - System.currentTimeMillis()
+                val currentRemainingTime =
+                    PrefUtil.getTimerFinishDateTime(it) - System.currentTimeMillis()
                 val offsetPartialSecond = currentRemainingTime % 1000L
-                currentMiningLaserCycleTime = (currentRemainingTime - offsetPartialSecond) % calculateLongestMiningCycleTime()
+                currentMiningLaserCycleTime =
+                    (currentRemainingTime - offsetPartialSecond) % calculateLongestMiningCycleTime()
                 Log.d(TAG, "Problem: $currentMiningLaserCycleTime")
             }
         }
@@ -266,8 +274,12 @@ class MiningTimerFragment : Fragment() {
             NotificationUtil.hideTimerNotification(it)
         }
         tvHoldPercentage.text = getString(R.string.d_percent, calculateHoldPercentage())
-        Log.d(TAG, "Progress: " + progressHoldPercentage.progress + " Max: " + progressHoldPercentage.max)
-        isCheckingMiningTargetCapacity = context?.let { PrefUtil.isMiningTargetCapacityCheck(it) } ?: false
+        Log.d(
+            TAG,
+            "Progress: " + progressHoldPercentage.progress + " Max: " + progressHoldPercentage.max
+        )
+        isCheckingMiningTargetCapacity =
+            context?.let { PrefUtil.isMiningTargetCapacityCheck(it) } ?: false
 
         // Notification
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -288,15 +300,15 @@ class MiningTimerFragment : Fragment() {
             activity?.let { activityContext: Context ->
                 val wakeUpTime = activityContext.applicationContext?.let {
                     SystemAlarmManager.setAlarm(
-                            it,
-                            SystemAlarmManager.getNowSeconds(),
-                            secondsRemaining
+                        it,
+                        SystemAlarmManager.getNowSeconds(),
+                        secondsRemaining
                     )
                 }
                 wakeUpTime?.let { time ->
                     NotificationUtil.showTimerRunning(
-                            activityContext,
-                            time
+                        activityContext,
+                        time
                     )
                 }
             }
@@ -308,7 +320,10 @@ class MiningTimerFragment : Fragment() {
             PrefUtil.setSecondsRemaining(it, secondsRemaining)
             PrefUtil.setTimerFinishDateTime(timerFinishDateTime, it)
         }
-        Log.d(TAG, "Bar: " + progressHoldPercentage.progress + " onTimerFinishedsaved: $currentCargoHoldUsage")
+        Log.d(
+            TAG,
+            "Bar: " + progressHoldPercentage.progress + " onTimerFinishedsaved: $currentCargoHoldUsage"
+        )
 
         // Notification
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -360,7 +375,7 @@ class MiningTimerFragment : Fragment() {
             Log.d(TAG, "Set New Timer")
             try {
                 setNewTimerLength()
-            } catch(ex : NullPointerException) {
+            } catch (ex: NullPointerException) {
                 AnalyticsUtil.sendEvent("New_Timer")
             }
         } else {
@@ -370,7 +385,10 @@ class MiningTimerFragment : Fragment() {
 
         secondsRemaining = if (isTimerRunning) {
             activity?.baseContext?.let {
-                Log.d(TAG, "Finish: " + PrefUtil.getTimerFinishDateTime(it) + " System: " + System.currentTimeMillis())
+                Log.d(
+                    TAG,
+                    "Finish: " + PrefUtil.getTimerFinishDateTime(it) + " System: " + System.currentTimeMillis()
+                )
                 (PrefUtil.getTimerFinishDateTime(it) - System.currentTimeMillis()) / TIME_INTERVAL
             } ?: 0L
         } else {
@@ -392,7 +410,10 @@ class MiningTimerFragment : Fragment() {
          * CountDownTimer amount is based on Time Remaining + LongestMiningCycleTime (To allow for an overflow)
          * + timerBufferAmount (Allow for Alarm to be heard)
          */
-        timerCountDown = object : CountDownTimer((secondsRemaining * 1000) + longestMiningCycleTime + timerBufferAmount, TIME_INTERVAL) {
+        timerCountDown = object : CountDownTimer(
+            (secondsRemaining * 1000) + longestMiningCycleTime + timerBufferAmount,
+            TIME_INTERVAL
+        ) {
             override fun onFinish() = onTimerFinished()
 
             override fun onTick(millisUntilFinished: Long) {
@@ -430,7 +451,8 @@ class MiningTimerFragment : Fragment() {
                         if (ringTone.isPlaying) {
                             stopAlarmSound()
                         }
-                        secondsRemaining = (millisUntilFinished - longestMiningCycleTime - timerBufferAmount) / 1000
+                        secondsRemaining =
+                            (millisUntilFinished - longestMiningCycleTime - timerBufferAmount) / 1000
                         updateCountdownUI()
                     }
                     if (shipData.laserCount > 0) {
@@ -440,7 +462,10 @@ class MiningTimerFragment : Fragment() {
                             // Reset the currentMiningLaserCycleTime
                             currentMiningLaserCycleTime = shipData.laserCycleTime
                             // Add to Cargohold based on Target Data
-                            calculateMiningCollectionOnCycle(individualMiningCycleYield, shipData.getMiningLaserTotalYield())
+                            calculateMiningCollectionOnCycle(
+                                individualMiningCycleYield,
+                                shipData.getMiningLaserTotalYield()
+                            )
                             if (currentMiningTarget.targetCurrentCapacity < 1) {
                                 isAlarming = true
                             }
@@ -454,9 +479,14 @@ class MiningTimerFragment : Fragment() {
                         if (currentMiningDroneCycleTime <= 0) {
                             Log.d(TAG, "Current Cargo Hold: $currentCargoHoldUsage")
                             // Reset the currentMiningLaserCycleTime
-                            currentMiningDroneCycleTime += shipData.droneData?.calculateTrueCycleTime(currentMiningTarget) ?: 0L
+                            currentMiningDroneCycleTime += shipData.droneData?.calculateTrueCycleTime(
+                                currentMiningTarget
+                            ) ?: 0L
                             // Add to Cargohold based on Target Data
-                            calculateMiningCollectionOnCycle(individualMiningDroneCycleYield, totalMiningDroneCycleYield)
+                            calculateMiningCollectionOnCycle(
+                                individualMiningDroneCycleYield,
+                                totalMiningDroneCycleYield
+                            )
                             if (currentMiningTarget.targetCurrentCapacity < 1) {
                                 isAlarming = true
                             }
@@ -477,7 +507,7 @@ class MiningTimerFragment : Fragment() {
         if (ringTone.isPlaying) {
             stopAlarmSound()
         }
-        context?.run { PrefUtil.setTimerFinishDateTime(0,this) }
+        context?.run { PrefUtil.setTimerFinishDateTime(0, this) }
         if (isUIReset) {
             //if the length was changed when the timer was running
             setNewTimerLength()
@@ -511,14 +541,23 @@ class MiningTimerFragment : Fragment() {
 
     private fun setNewTimerLength() {
         timerLengthMilliSeconds = sharedViewModel.calculateMiningTimerLength()
-        miningLaserCycleTime = if (shipData.laserCount > 0) { shipData.laserCycleTime } else { 0 }
+        miningLaserCycleTime = if (shipData.laserCount > 0) {
+            shipData.laserCycleTime
+        } else {
+            0
+        }
         longestMiningCycleTime = calculateLongestMiningCycleTime()
         currentMiningLaserCycleTime = miningLaserCycleTime
         if (shipData.isDroneMining && shipData.droneCount > 0) {
-            currentMiningDroneCycleTime = shipData.droneData?.calculateTrueCycleTime(currentMiningTarget) ?: 0
+            currentMiningDroneCycleTime =
+                shipData.droneData?.calculateTrueCycleTime(currentMiningTarget) ?: 0
         }
         loadProgressCountDown()
-        AnalyticsUtil.sendEvent("Timer", "Length", (timerLengthMilliSeconds / progressCountdown.getSections() / 1000).toString())
+        AnalyticsUtil.sendEvent(
+            "Timer",
+            "Length",
+            (timerLengthMilliSeconds / progressCountdown.getSections() / 1000).toString()
+        )
     }
 
     private fun setPreviousTimerLength() {
@@ -531,7 +570,7 @@ class MiningTimerFragment : Fragment() {
 
     private fun updateCountdownUI(isFinalCycle: Boolean = false) {
         updateCountDownLabel()
-        val progressValue= (timerLengthMilliSeconds / 1000 - secondsRemaining).toInt()
+        val progressValue = (timerLengthMilliSeconds / 1000 - secondsRemaining).toInt()
         if (isFinalCycle) {
             progressCountdown?.setSecondaryProgress(progressValue)
 //        progress_countdown.progress = ((timerLengthMilliSeconds / (miningLaserCycleTime / 1000L)) * cargoHoldTimeRemaining / 1000).toInt()
@@ -545,7 +584,8 @@ class MiningTimerFragment : Fragment() {
         val secondsInMinuteUntilFinished = secondsRemaining - minutesUntilFinished * 60
         val secondsStr = secondsInMinuteUntilFinished.toString()
         val secondsAsString = if (secondsStr.length == 2) secondsStr else "0$secondsStr"
-        tvCountDown?.text = getString(R.string.xx_colon_yy_time, minutesUntilFinished, secondsAsString)
+        tvCountDown?.text =
+            getString(R.string.xx_colon_yy_time, minutesUntilFinished, secondsAsString)
     }
 
     /**
@@ -631,12 +671,17 @@ class MiningTimerFragment : Fragment() {
             currentCargoHoldUsage = shipData.cargoHoldVolume
         }
         if (isCheckingMiningTargetCapacity && currentMiningTarget.targetCurrentCapacity <= 0) {
-            view?.let { Snackbar.make(it, R.string.mining_target_empty, Snackbar.LENGTH_LONG).show() }
+            view?.let {
+                Snackbar.make(it, R.string.mining_target_empty, Snackbar.LENGTH_LONG).show()
+            }
         }
         Log.d(TAG, "Updated Cargo Hold: $currentCargoHoldUsage")
         progressHoldPercentage?.progress = currentCargoHoldUsage
         val holdPercentage: Int = calculateHoldPercentage()
-        Log.d(TAG, "Hold %: $holdPercentage progress: " + progressHoldPercentage?.progress + " & max: " + progressHoldPercentage.max)
+        Log.d(
+            TAG,
+            "Hold %: $holdPercentage progress: " + progressHoldPercentage?.progress + " & max: " + progressHoldPercentage.max
+        )
         tvHoldPercentage.text = getString(R.string.d_percent, holdPercentage)
     }
 
@@ -704,34 +749,45 @@ class MiningTimerFragment : Fragment() {
                     val customView = CargoHoldManagementView(it, shipData)
                     customView.setCurrentVolume(currentCargoHoldUsage)
                     // Setup Empty Option
-                    val neutralButtonListener = { dialog: DialogInterface, which: Int ->
+                    val neutralButtonListener = { _: DialogInterface, _: Int ->
                         currentCargoHoldUsage = 0
                         progressHoldPercentage.progress = currentCargoHoldUsage
-                        val holdValue = (currentCargoHoldUsage / progressHoldPercentage.max.toDouble() * 100).toInt()
+                        val holdValue =
+                            (currentCargoHoldUsage / progressHoldPercentage.max.toDouble() * 100).toInt()
                         Log.d(TAG, "Percentage: $holdValue")
                         tvHoldPercentage.text = getString(R.string.d_percent, holdValue)
                     }
-                    val positiveButtonListener = { dialog: DialogInterface, which: Int ->
+                    val positiveButtonListener = { _: DialogInterface, _: Int ->
                         AnalyticsUtil.sendEvent("CargoHoldUpdate", "Update", "Clicked")
                         customView.setUpdatedVolume(-1)
                         if (customView.isValidate()) {
                             // TODO: Look at refactoring the follow cargohold process into a fun
                             currentCargoHoldUsage = customView.getUpdatedVolume()
                             progressHoldPercentage.progress = currentCargoHoldUsage
-                            val holdValue = (currentCargoHoldUsage / progressHoldPercentage.max.toDouble() * 100).toInt()
+                            val holdValue =
+                                (currentCargoHoldUsage / progressHoldPercentage.max.toDouble() * 100).toInt()
                             Log.d(TAG, "Percentage: $holdValue")
                             tvHoldPercentage.text = getString(R.string.d_percent, holdValue)
                             // TODO: Look at updating Timer
                         }
                     }
-                    DialogUtil.createAlertDialog3OptionCustomView(it, R.string.cargo_hold_management, customView,
-                            R.string.empty, neutralButtonListener, R.string.update, positiveButtonListener)
+                    DialogUtil.createAlertDialog3OptionCustomView(
+                        it,
+                        R.string.cargo_hold_management,
+                        customView,
+                        R.string.empty,
+                        neutralButtonListener,
+                        R.string.update,
+                        positiveButtonListener
+                    )
                 }
             }
         } else {
             if (progressHoldPercentage.progress == 0) {
                 Log.d(TAG, "Cargohold Reset on Set true and Cargohold empty")
-                view?.let { Snackbar.make(it, R.string.empty_cargo_hold, Snackbar.LENGTH_LONG).show() }
+                view?.let {
+                    Snackbar.make(it, R.string.empty_cargo_hold, Snackbar.LENGTH_LONG).show()
+                }
                 AnalyticsUtil.sendEvent("Cargo hold Management", "Volume", "Empty")
             } else {
                 Log.d(TAG, "Cargohold Reset on Set true and NOT Cargohold empty")
@@ -755,13 +811,15 @@ class MiningTimerFragment : Fragment() {
         }
         customView.tvTargetCapacityCheckWarning.isVisible = !isCheckingMiningTargetCapacity
 
-        val positiveButtonListener = { dialog: DialogInterface, which: Int ->
+        val positiveButtonListener = { _: DialogInterface, _: Int ->
             AnalyticsUtil.sendEvent("MiningTargetUpdate", "Update", "Clicked")
-            val miningTargetInfo = context?.let { PrefUtil.getMiningTargetData(it) } ?: MiningTarget()
+            val miningTargetInfo =
+                context?.let { PrefUtil.getMiningTargetData(it) } ?: MiningTarget()
             miningTargetInfo.targetId = 0
             miningTargetInfo.targetCapacity = customView.etTargetCapacity.getIntValue()
             if (customView.etTargetCurrentCapacity.isVisible) {
-                miningTargetInfo.targetCurrentCapacity = customView.etTargetCurrentCapacity.getIntValue()
+                miningTargetInfo.targetCurrentCapacity =
+                    customView.etTargetCurrentCapacity.getIntValue()
             } else {
                 miningTargetInfo.targetCurrentCapacity = miningTargetInfo.targetCapacity
             }
@@ -774,7 +832,17 @@ class MiningTimerFragment : Fragment() {
             }
             onTimerFinished()
         }
-        context?.let { DialogUtil.createAlertDialogCustomView(it, titleStringId, customView, R.string.update, positiveButtonListener) }
+        context?.let {
+            DialogUtil.createAlertDialog3OptionCustomView(
+                it,
+                titleStringId,
+                customView,
+                R.string.action_settings,
+                { _: DialogInterface, _: Int -> findNavController().navigate(R.id.settings_fragment) },
+                R.string.update,
+                positiveButtonListener
+            )
+        }
     }
 
     private fun setupMiningDroneDialog() {
@@ -782,20 +850,20 @@ class MiningTimerFragment : Fragment() {
             val customView = layoutInflater.inflate(R.layout.mining_drone_info, null)
             // TODO: Update Radius Value based on Mining Target
             val updateDialog = AlertDialog.Builder(it)
-                    .setTitle(R.string.update_drones)
-                    .setView(customView)
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .setPositiveButton(R.string.update) { dialog, which ->
-                        AnalyticsUtil.sendEvent("TimerDroneUpdate", "Update", "Clicked")
-                        currentMiningTarget.targetRadiusSize = customView.etRockRadius.getIntValue()
-                        currentMiningTarget.targetDistance = customView.etTargetDistance.getIntValue()
-                        PrefUtil.setMiningTargetData(currentMiningTarget, it)
-                        if (isTimerRunning) {
-                            timerCountDown.cancel()
-                        }
-                        onTimerFinished()
+                .setTitle(R.string.update_drones)
+                .setView(customView)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.update) { dialog, which ->
+                    AnalyticsUtil.sendEvent("TimerDroneUpdate", "Update", "Clicked")
+                    currentMiningTarget.targetRadiusSize = customView.etRockRadius.getIntValue()
+                    currentMiningTarget.targetDistance = customView.etTargetDistance.getIntValue()
+                    PrefUtil.setMiningTargetData(currentMiningTarget, it)
+                    if (isTimerRunning) {
+                        timerCountDown.cancel()
                     }
-                    .create()
+                    onTimerFinished()
+                }
+                .create()
             updateDialog.show()
         }
     }
