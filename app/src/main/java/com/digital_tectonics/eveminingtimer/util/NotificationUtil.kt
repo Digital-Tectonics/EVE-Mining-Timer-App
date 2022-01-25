@@ -130,7 +130,7 @@ class NotificationUtil {
             stackBuilder.addParentStack(javaClass)
             stackBuilder.addNextIntent(resultIntent)
 
-            return stackBuilder.getPendingIntent(0, PendingIntent.FLAG_UPDATE_CURRENT )
+            return stackBuilder.getPendingIntent(0, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         }
 
         private fun NotificationManager.createNotificationChannel(channelId: String, channelName: String, playSound: Boolean) {
