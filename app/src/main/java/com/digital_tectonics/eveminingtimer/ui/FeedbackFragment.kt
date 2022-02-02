@@ -18,13 +18,14 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.RecyclerView
-import com.digital_tectonics.about.utils.createEmailCompanyIntent
+import com.digital_tectonics.about.utils.launchEmailActivity
 import com.digital_tectonics.eveminingtimer.*
 import com.digital_tectonics.eveminingtimer.constant.INVALID_ACTIVITY
 import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
 import com.digital_tectonics.eveminingtimer.model.FeedbackOption
 import com.digital_tectonics.eveminingtimer.remote_config.FirebaseKey
 import com.digital_tectonics.eveminingtimer.ui.adapter.FeedbackAdapter
+import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
 import kotlinx.android.synthetic.main.fragment_feedback.*
 import java.lang.ref.WeakReference
@@ -50,11 +51,8 @@ class FeedbackFragment : Fragment() {
         val view = inflater.inflate(R.layout.fragment_feedback, container, false)
         view.findViewById<Button>(R.id.btnEmailFeedback)
             .setOnClickListener {
-                val emailIntent = createEmailCompanyIntent(
-                    getString(R.string.company_email),
-                    getString(R.string.about_email_intent),
-                )
-                startActivity(emailIntent)
+                launchEmailActivity(getString(R.string.company_email), getString(R.string.about_email_intent))
+                AnalyticsUtil.sendEvent("Email", "Feedback", "Tapped")
             }
         view.findViewById<Button>(R.id.btnReportIssueFeedback)
             .setOnClickListener {

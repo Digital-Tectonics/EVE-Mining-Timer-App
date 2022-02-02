@@ -34,7 +34,7 @@
 	<fragment
 		android:id="@+id/mining_timing_fragment"
 		android:name="com.digital_tectonics.eveminingtimer.ui.MiningTimerFragment"
-		android:label="mining_timing_fragment"
+		android:label="@string/action_timer"
 		tools:layout="@layout/fragment_mining_timer">
 
 		<action
