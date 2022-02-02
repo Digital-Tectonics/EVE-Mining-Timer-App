@@ -21,7 +21,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.digital_tectonics.about.utils.createEmailCompanyIntent
 import com.digital_tectonics.eveminingtimer.*
 import com.digital_tectonics.eveminingtimer.constant.INVALID_ACTIVITY
-import com.digital_tectonics.eveminingtimer.manager.CompanyDataManager
 import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
 import com.digital_tectonics.eveminingtimer.model.FeedbackOption
 import com.digital_tectonics.eveminingtimer.remote_config.FirebaseKey
@@ -59,9 +58,11 @@ class FeedbackFragment : Fragment() {
             }
         view.findViewById<Button>(R.id.btnReportIssueFeedback)
             .setOnClickListener {
-                val intent = Intent(context, WebActivity::class.java)
-                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                intent.putExtra(WebActivity.DESTINATION_KEY, WebActivity.ISSUE)
+                val intent = Intent(context, WebActivity::class.java).apply {
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    putExtra(WebActivity.DESTINATION_KEY, WebActivity.ISSUE)
+                }
+
                 startActivity(intent)
             }
         tvThankYou = view.findViewById(R.id.tvThankYou)
