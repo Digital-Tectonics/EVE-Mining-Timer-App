@@ -139,6 +139,7 @@ class MiningTimerFragment : Fragment() {
         fabStop = view.findViewById(R.id.fab_stop)
         fabStop.setOnClickListener {
             isTimerRunning = false
+            PrefUtil.setTimerFinishDateTime(0, requireContext() )
             sharedViewModel.stopTimer()
             timerCountDown.cancel()
             lockScreenState(false)

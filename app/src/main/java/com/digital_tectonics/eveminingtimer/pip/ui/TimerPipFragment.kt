@@ -1,4 +1,4 @@
-/**
+/*
  * Copyright (C) 2020 Digital Tectonics
  *
  * This application is the private property of Digital Tectonics

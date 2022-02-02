@@ -109,7 +109,13 @@ class TitledInputView(context: Context, attrs: AttributeSet?) : ConstraintLayout
             etInput.text.toString().toInt()
         } catch (exception: java.lang.Exception) {
             Log.d(TitledInputView::class.java.simpleName, "Exception: $exception")
-            etInput.text.toString().toFloat().toInt()
+            // TODO: Improve this check
+            // As some notation systems use commas check for them.
+            if (etInput.text.contains(',')) {
+                etInput.text.toString().replace(',', '.').toFloat().toInt()
+            } else {
+                etInput.text.toString().toFloat().toInt()
+            }
         }
     }
 
