@@ -13,7 +13,7 @@ android {
         applicationId "com.digital_tectonics.eveminingtimer"
         minSdkVersion 21
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 127
+        versionCode 128
         versionName "1.1.8.5"
         javaCompileOptions {
             annotationProcessorOptions {

@@ -158,6 +158,7 @@ class MiningTimerFragment : Fragment() {
 
         btnMiningSetup.setOnClickListener {
             findNavController().navigate(R.id.mining_setup_fragment)
+            AnalyticsUtil.sendEvent("MiningSetup")
         }
 
         val buttonMiningTarget = view.findViewById<ImageButton>(R.id.btnMiningTarget)
