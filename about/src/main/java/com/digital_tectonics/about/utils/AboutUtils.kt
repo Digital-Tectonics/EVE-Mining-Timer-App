@@ -7,9 +7,12 @@
 package com.digital_tectonics.about.utils
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.util.Log
+import androidx.fragment.app.Fragment
 import com.digital_tectonics.about.R
 
 /**
@@ -27,18 +30,30 @@ import com.digital_tectonics.about.R
  * @return [Intent]
  */
 fun createEmailCompanyIntent(companyEmail: String, emailSubject: String?): Intent {
-    val intent = Intent(Intent.ACTION_SENDTO,
-        Uri.parse("mailto:$companyEmail"))
-    intent.putExtra(Intent.EXTRA_SUBJECT, emailSubject)
-
-    return intent
+    return Intent(
+        Intent.ACTION_SENDTO,
+        Uri.parse("mailto:$companyEmail")
+    ).putExtra(Intent.EXTRA_SUBJECT, emailSubject)
 }
 
 fun Activity?.launchEmailActivity(companyEmail: String, emailSubject: String?) {
     this ?: return
-    val intent = createEmailCompanyIntent(companyEmail, emailSubject)
-    if (intent.resolveActivity(this.packageManager) != null) {
-        startActivity(intent)
+    try {
+        val intent = createEmailCompanyIntent(companyEmail, emailSubject)
+        if (intent.resolveActivity(this.packageManager) != null) {
+            startActivity(intent)
+        }
+    } catch (exception: ActivityNotFoundException) {
+        Log.e("Email", "No Activity Found", exception)
+    }
+}
+
+fun Fragment?.launchEmailActivity(companyEmail: String, emailSubject: String?) {
+    this ?: return
+    try {
+        this.startActivity(createEmailCompanyIntent(companyEmail, emailSubject))
+    } catch (exception: ActivityNotFoundException) {
+        Log.e("Email", "No Activity Found", exception)
     }
 }
 

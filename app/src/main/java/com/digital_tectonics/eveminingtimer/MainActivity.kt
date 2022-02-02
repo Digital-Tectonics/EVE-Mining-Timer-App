@@ -29,6 +29,7 @@ import com.digital_tectonics.about.data.AboutData
 import com.digital_tectonics.about.utils.AboutDataManager
 import com.digital_tectonics.about.utils.createEmailCompanyIntent
 import com.digital_tectonics.about.utils.getVersionName
+import com.digital_tectonics.about.utils.launchEmailActivity
 import com.digital_tectonics.adcontrol.util.OnFragmentInteractionListener
 import com.digital_tectonics.adcontrol.viewmodel.AdControllerViewModel
 import com.digital_tectonics.eveminingtimer.constant.*
@@ -98,11 +99,10 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         currentlySelectedMenuItemId = nav_view.menu.getItem(highlightOnStartMenuIndex).itemId
         nav_view.menu.getItem(highlightOnStartMenuIndex).isChecked = true
         nav_view.getHeaderView(0).setOnClickListener { _ ->
-            val emailIntent = createEmailCompanyIntent(
+            launchEmailActivity(
                 getString(R.string.company_email),
                 getString(R.string.about_email_intent),
             )
-            startActivity(emailIntent)
             AnalyticsUtil.sendEvent("Email", "Nav Header", "Tapped")
         }
 
@@ -367,8 +367,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
      * @param titleId [Int] optional
      */
     fun setNavBarTitle(titleId: Int?) {
-        val titleString = titleId?.let { getString(it) } ?: ""
-        setNavBarTitle(titleString)
+        setNavBarTitle(titleId?.let { getString(it) } ?: "")
     }
 
     private fun setNavBarTitle(titleText: String) {
@@ -503,9 +502,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     }
 
     private fun getVisibilityState(view: View): String =
-        if (view.visibility == 0) {
-            "VISIBLE"
-        } else "GONE"
+        if (view.visibility == 0) { "VISIBLE" } else "GONE"
 
     companion object {
         private val TAG: String = MainActivity::class.java.simpleName
