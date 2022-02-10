@@ -1,1 +1,3 @@
-include ':app', ':about' , ':adcontrol'
+include ':app',
+        ':about' ,
+        ':adcontrol'

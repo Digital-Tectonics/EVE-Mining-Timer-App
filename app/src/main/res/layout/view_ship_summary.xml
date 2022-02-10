@@ -106,6 +106,7 @@
 		android:padding="@dimen/dimen_common_small"
 		android:src="@drawable/ic_share_black_24dp"
 		android:visibility="gone"
+		android:contentDescription="@string/share"
 		app:layout_constraintBottom_toBottomOf="parent"
 		app:layout_constraintEnd_toEndOf="parent"
 		app:layout_constraintHorizontal_bias="0.5"

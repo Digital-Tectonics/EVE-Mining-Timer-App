@@ -64,7 +64,7 @@ abstract class LocalShipDb : RoomDatabase() {
                 isIceMining = true,
                 laserYieldVolume = 1000,
                 laserCycleTime = 60000,
-                cargoHoldVolume = 12000,
+                cargoHoldVolume = 16_500,
                 isDroneMining = false,
                 canDelete = false
             )
@@ -78,7 +78,7 @@ abstract class LocalShipDb : RoomDatabase() {
                 isIceMining = true,
                 laserYieldVolume = 1000,
                 laserCycleTime = 60000,
-                cargoHoldVolume = 22000,
+                cargoHoldVolume = 27_500,
                 isDroneMining = false,
                 canDelete = false
             )
@@ -93,7 +93,7 @@ abstract class LocalShipDb : RoomDatabase() {
                 isIceMining = true,
                 laserYieldVolume = 1000,
                 laserCycleTime = 60000,
-                cargoHoldVolume = 7000,
+                cargoHoldVolume = 9_000,
                 isDroneMining = false,
                 canDelete = false
             )
@@ -109,7 +109,7 @@ abstract class LocalShipDb : RoomDatabase() {
                 isIceMining = true,
                 laserYieldVolume = 1000,
                 laserCycleTime = 60000,
-                cargoHoldVolume = 15000,
+                cargoHoldVolume = 18_500,
                 isDroneMining = false,
                 canDelete = false
             )
@@ -125,7 +125,7 @@ abstract class LocalShipDb : RoomDatabase() {
                 isIceMining = true,
                 laserYieldVolume = 1000,
                 laserCycleTime = 60000,
-                cargoHoldVolume = 8500,
+                cargoHoldVolume = 11_500,
                 isDroneMining = false,
                 canDelete = false
             )
@@ -141,7 +141,7 @@ abstract class LocalShipDb : RoomDatabase() {
                 isIceMining = true,
                 laserYieldVolume = 1000,
                 laserCycleTime = 60000,
-                cargoHoldVolume = 28000,
+                cargoHoldVolume = 31_500,
                 isDroneMining = false,
                 canDelete = false
             )

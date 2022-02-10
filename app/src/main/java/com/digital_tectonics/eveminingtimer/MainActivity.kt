@@ -467,6 +467,8 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             config,
             baseContext.resources.displayMetrics
         )
+        // TODO: Determine how to use the following
+//        baseContext.createConfigurationContext(config)
         this.recreate()
     }
 
