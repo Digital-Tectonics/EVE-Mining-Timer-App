@@ -34,7 +34,6 @@ import com.digital_tectonics.eveminingtimer.viewmodels.SetupViewModel
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
 import com.google.android.material.snackbar.Snackbar
 import com.google.gson.Gson
-import kotlinx.android.synthetic.main.fragment_mining_setup.*
 
 /**
  * MiningSetupFragment
@@ -53,6 +52,16 @@ class MiningSetupFragment : Fragment() {
     private var isFirstResume = true
     private var warningColorId = R.color.red
     private lateinit var fragmentMiningSetupBinding: FragmentMiningSetupBinding
+    private val etCargoholdVolume get() = fragmentMiningSetupBinding.etCargoholdVolume
+    private val etDroneCount get() = fragmentMiningSetupBinding.etDroneCount
+    private val etDroneDuration get() = fragmentMiningSetupBinding.etDroneDuration
+    private val etDroneSpeed get() = fragmentMiningSetupBinding.etDroneSpeed
+    private val etDroneYield get() = fragmentMiningSetupBinding.etDroneYield
+    private val etMiningCycleTime get() = fragmentMiningSetupBinding.etMiningCycleTime
+    private val etMiningLaserCount get() = fragmentMiningSetupBinding.etMiningLaserCount
+    private val etMiningYield get() = fragmentMiningSetupBinding.etMiningYield
+    private val etTargetDistance get() = fragmentMiningSetupBinding.etTargetDistance
+    private val etTargetRadius get() = fragmentMiningSetupBinding.etTargetRadius
     private lateinit var cbLaserMining: CheckBox
     private lateinit var cbIceMining: CheckBox
     private lateinit var cbDroneMining: CheckBox

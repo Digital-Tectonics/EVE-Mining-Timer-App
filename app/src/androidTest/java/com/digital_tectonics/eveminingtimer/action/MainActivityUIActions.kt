@@ -83,7 +83,7 @@ class MainActivityUIActions {
         fun clickLeftHandNavItem(@StringRes itemTextId: Int) {
             Espresso.onView(
                     Matchers.allOf(
-                            ViewMatchers.withId(R.id.design_menu_item_text),
+                            ViewMatchers.withId(com.google.android.material.R.id.design_menu_item_text),
                             ViewMatchers.withText(itemTextId),
                             ViewMatchers.isDisplayed()
                     )

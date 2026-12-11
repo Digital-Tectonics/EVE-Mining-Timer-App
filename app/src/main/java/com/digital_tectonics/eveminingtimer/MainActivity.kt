@@ -6,19 +6,28 @@
  */
 package com.digital_tectonics.eveminingtimer
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.content.res.Resources
 import android.media.Ringtone
 import android.media.RingtoneManager
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.util.Log
 import android.view.MenuItem
 import android.view.View
 import android.view.WindowManager
+import androidx.activity.addCallback
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.content.ContextCompat
 import androidx.core.view.GravityCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
@@ -30,22 +39,23 @@ import com.digital_tectonics.about.utils.AboutDataManager
 import com.digital_tectonics.about.utils.createEmailCompanyIntent
 import com.digital_tectonics.about.utils.getVersionName
 import com.digital_tectonics.about.utils.launchEmailActivity
+import com.digital_tectonics.adcontrol.util.AdConsentManager
 import com.digital_tectonics.adcontrol.util.OnFragmentInteractionListener
 import com.digital_tectonics.adcontrol.viewmodel.AdControllerViewModel
 import com.digital_tectonics.eveminingtimer.constant.*
+import com.digital_tectonics.eveminingtimer.databinding.ActivityMainBinding
 import com.digital_tectonics.eveminingtimer.dialog.DialogUtil
 import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
+import com.digital_tectonics.eveminingtimer.manager.SystemAlarmManager
 import com.digital_tectonics.eveminingtimer.remote_config.FirebaseKey
 import com.digital_tectonics.eveminingtimer.ui.MiningTimerFragment
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
+import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
 import com.google.android.material.navigation.NavigationView
 import com.google.android.play.core.review.ReviewManagerFactory
-import com.google.firebase.dynamiclinks.ktx.dynamicLinks
-import com.google.firebase.ktx.Firebase
-import kotlinx.android.synthetic.main.activity_main.*
 import java.util.*
 
 /**
@@ -56,6 +66,12 @@ import java.util.*
 class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener,
     OnFragmentInteractionListener {
 
+    private lateinit var binding: ActivityMainBinding
+    private val drawer_layout get() = binding.drawerLayout
+    private val nav_view get() = binding.navView
+    private val mainAdView get() = binding.mainAdView
+    private val tvTitle get() = binding.tvTitle
+
     private lateinit var sharedViewModel: SharedViewModel
     private val adsViewModel by viewModels<AdControllerViewModel>()
     private lateinit var navController: NavController
@@ -64,6 +80,13 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     private lateinit var ringTone: Ringtone
     private var highlightOnStartMenuIndex: Int = 1
     private var currentlySelectedMenuItemId: Int = 0
+
+    private var isExactAlarmNeeded = false
+    private val notificationPermissionRequest =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
+            AnalyticsUtil.sendEvent("NotificationPermission", "Granted", isGranted.toString())
+            if (isExactAlarmNeeded) promptForExactAlarms()
+        }
 
     /* TODO: Refactor this out */
     private val viewAdsState = mapOf<Int, Boolean>(
@@ -85,7 +108,8 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         setTheme(R.style.AppTheme)
         RemoteConfigManager.fetchRemoteConfigData(this@MainActivity)
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
         val toolbar: androidx.appcompat.widget.Toolbar = findViewById(R.id.toolbar)
         setSupportActionBar(toolbar)
         toolbar.setNavigationOnClickListener {
@@ -142,26 +166,31 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             }
         }
 
-        adMobAdView = findViewById(R.id.adMobAdView)
+        setupBannerAd()
 
         sharedViewModel.fragmentId.observe(this, { fragmentId ->
             setFragmentForLeftHandNav(fragmentId)
         })
 
         adsViewModel.isShowingAds.observe(this, {
-            adMobAdView.isVisible = it
+            adMobAdView.isVisible = it && AdConsentManager.canRequestAds(this)
         })
 
-        getFirebaseDynamicLink(intent)
+        if (savedInstanceState == null) {
+            handleDeepLink(intent)
+        }
+        onBackPressedDispatcher.addCallback(this) { handleBack() }
+        gatherAdConsent()
+
         val languageCode = PrefUtil.getLanguageSelection(this)
         if (languageCode != null) {
             setDisplayLocal(languageCode)
         }
     }
 
-    override fun onNewIntent(intent: Intent?) {
+    override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        getFirebaseDynamicLink(intent)
+        handleDeepLink(intent)
     }
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
@@ -229,6 +258,11 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 }
                 R.id.nav_donation -> {
                     navController.navigate(R.id.donation_fragment)
+                }
+                R.id.nav_ad_privacy -> {
+                    drawer_layout.closeDrawers()
+                    AdConsentManager.showPrivacyOptions(this)
+                    hasSwitchFrag = false
                 }
                 R.id.nav_whats_new -> {
                     drawer_layout.closeDrawers()
@@ -314,25 +348,9 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         super.onDestroy()
         Log.d(TAG, "onDestroy")
         PrefUtil.setAdDisplayState(this, true)
-    }
-
-    override fun onBackPressed() {
-        Log.d(TAG, "BackStack Count: " + supportFragmentManager.backStackEntryCount)
-        if (supportFragmentManager.fragments.last() is MiningTimerFragment) {
-            super.onBackPressed()
-        } else {
-            Log.d(TAG, "Currently: ${navController.currentDestination}")
-            if (navController.currentDestination?.id != R.id.mining_timing_fragment) {
-                handleMainBannerAdViewDisplay(
-                    navController.currentDestination?.id ?: 0
-                )
-                findNavController(this, R.id.navHostFragment).navigate(R.id.mining_timing_fragment)
-                val menuItem = nav_view.menu.findItem(R.id.nav_timer)
-                menuItem.isChecked = true
-                currentlySelectedMenuItemId = menuItem.itemId
-            } else {
-                Log.d(TAG, "Already on the Timer Screen")
-            }
+        adsViewModel.cancelAdLoadTimer()
+        if (::adMobAdView.isInitialized) {
+            adMobAdView.destroy()
         }
     }
 
@@ -435,27 +453,110 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     }
 
     /**
-     * As there isn't a good way to Clear the DynamicLink
-     * This needs to be in the onCreate and onNewIntent
+     * The reward link is handled by the nav_graph
      */
-    private fun getFirebaseDynamicLink(intent: Intent?) {
-        intent?.let {
-            Firebase.dynamicLinks
-                .getDynamicLink(it)
-                .addOnSuccessListener(this) { pendingDynamicLinkData ->
-                    // Get deep link from result (may be null if no link is found)
-                    // Only assign pendingDynamicLinkData.link if NOT NULL
-                    if (pendingDynamicLinkData != null) {
-                        val deepLink: Uri? = pendingDynamicLinkData.link
-//                        when
-                        Log.d(TAG, "Deep Link: $deepLink")
-                        if (deepLink?.lastPathSegment?.equals(FEEDBACK) == true) {
-                            navController.navigate(R.id.feedback_fragment)
-                        }
-                    }
-                }
-                .addOnFailureListener(this) { e -> Log.w(TAG, "getDynamicLink:onFailure", e) }
+    private fun handleDeepLink(intent: Intent) {
+        Log.d(TAG, "Deep Link: ${intent.data}")
+        if (intent.data?.lastPathSegment == FEEDBACK) {
+            navController.navigate(R.id.feedback_fragment)
         }
+    }
+
+    /**
+     * Back closes the menu, then returns to the Timer, and then leaves the app
+     */
+    private fun handleBack() {
+        when {
+            drawer_layout.isDrawerOpen(GravityCompat.START) -> drawer_layout.closeDrawers()
+            navController.currentDestination?.id == R.id.mining_timing_fragment -> moveTaskToBack(true)
+            else -> {
+                navController.navigate(R.id.mining_timing_fragment)
+                nav_view.menu.findItem(R.id.nav_timer).isChecked = true
+                currentlySelectedMenuItemId = R.id.nav_timer
+                handleMainBannerAdViewDisplay(currentlySelectedMenuItemId)
+            }
+        }
+    }
+
+    private fun setupBannerAd() {
+        adMobAdView = AdView(this).apply {
+            isVisible = false
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            adUnitId = if (BuildConfig.DEBUG) BANNER_AD_UNIT_ID_TEST else BANNER_AD_UNIT_ID
+            setAdSize(
+                AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(
+                    this@MainActivity,
+                    resources.configuration.screenWidthDp,
+                )
+            )
+        }
+        mainAdView.addView(
+            adMobAdView,
+            ConstraintLayout.LayoutParams(
+                ConstraintLayout.LayoutParams.MATCH_PARENT,
+                ConstraintLayout.LayoutParams.WRAP_CONTENT,
+            ),
+        )
+    }
+
+    private fun gatherAdConsent() {
+        AdConsentManager.gatherConsent(
+            activity = this,
+            onAdsAllowed = { handleMainBannerAdViewDisplay(currentlySelectedMenuItemId) },
+            onFinished = { updateAdPrivacyMenuItem() },
+        )
+        updateAdPrivacyMenuItem()
+    }
+
+    private fun updateAdPrivacyMenuItem() {
+        nav_view.menu.findItem(R.id.nav_ad_privacy).isVisible =
+            AdConsentManager.isPrivacyOptionsRequired(this)
+    }
+
+    /**
+     * Ask for what is needed to tell the user that the timer is done while the app is closed
+     */
+    fun requestTimerPermissions() {
+        isExactAlarmNeeded = true
+        if (!requestNotificationPermission()) {
+            promptForExactAlarms()
+        }
+    }
+
+    /**
+     * @return true if the user is being asked
+     */
+    fun requestNotificationPermission(): Boolean {
+        val isNeeded = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) !=
+            PackageManager.PERMISSION_GRANTED
+        if (isNeeded) {
+            notificationPermissionRequest.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+        return isNeeded
+    }
+
+    private fun promptForExactAlarms() {
+        isExactAlarmNeeded = false
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
+            SystemAlarmManager.canScheduleExactAlarms(this) ||
+            PrefUtil.didPromptForExactAlarms(this)
+        ) return
+
+        PrefUtil.setPromptedForExactAlarms(this)
+        AlertDialog.Builder(this)
+            .setTitle(R.string.exact_alarm_title)
+            .setMessage(R.string.exact_alarm_message)
+            .setNegativeButton(R.string.not_now, null)
+            .setPositiveButton(R.string.action_settings) { _, _ ->
+                startActivity(
+                    Intent(
+                        Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+                        Uri.fromParts("package", packageName, null),
+                    )
+                )
+            }
+            .show()
     }
 
     private fun updateDisplayedLanguage(languageCode: String) {
@@ -493,7 +594,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                             adInterval = adRotationLength,
                         )
                     }
-                    adMobAdView.isVisible = true
+                    adMobAdView.isVisible = AdConsentManager.canRequestAds(this)
                 }
                 else -> {
                     adMobAdView.isVisible = false
@@ -510,5 +611,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         private val TAG: String = MainActivity::class.java.simpleName
 
         const val FEEDBACK = "Feedback"
+        private const val BANNER_AD_UNIT_ID = "ca-app-pub-2172108039355131/5284256123"
+        private const val BANNER_AD_UNIT_ID_TEST = "ca-app-pub-3940256099942544/9214589741"
     }
 }

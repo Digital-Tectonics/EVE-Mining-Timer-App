@@ -33,6 +33,7 @@ class PrefUtil {
         const val APP_RATING_PROMPT_DATE = "APP_RATING_PROMPT_DATE"
         const val APP_RATED_DATE = "APP_RATED_DATE"
         const val WHATS_NEW_PROMPT_VERSION = "WHATS_NEW_PROMPT_VERSION"
+        const val EXACT_ALARM_PROMPTED = "EXACT_ALARM_PROMPTED"
         const val APP_ENTITLEMENTS = "APP_ENTITLEMENTS"
         private const val TIMER_STATE_ID = "com.digital_tectonics.eveminingtimer.timer_state"
         private const val SECONDS_REMAINING_ID =
@@ -48,7 +49,7 @@ class PrefUtil {
                 val manager = context.packageManager
                 val info = manager.getPackageInfo(context.packageName, 0)
                 val version = info.versionName
-                context.getString(R.string.about_version, version)
+                context.getString(com.digital_tectonics.about.R.string.about_version, version)
             } catch (e: Exception) {
                 e.printStackTrace()
                 ""
@@ -133,6 +134,17 @@ class PrefUtil {
 
         fun getAppEntitlements(context: Context) : Boolean {
             return getSharedPreferences(context)?.getBoolean(APP_ENTITLEMENTS, false) ?: false
+        }
+
+        /**
+         * The user is only asked to allow exact alarms once
+         */
+        fun didPromptForExactAlarms(context: Context): Boolean {
+            return getSharedPreferences(context)?.getBoolean(EXACT_ALARM_PROMPTED, false) ?: false
+        }
+
+        fun setPromptedForExactAlarms(context: Context) {
+            getSharedPreferencesEditor(context)?.putBoolean(EXACT_ALARM_PROMPTED, true)?.apply()
         }
 
         /**
@@ -292,7 +304,10 @@ class PrefUtil {
 //            val storageIndex = preferences.getInt(CURRENT_SHIP_INDEX, 0)
             val json = preferences.getString(STORED_SHIP, "")
             return if (!json.isNullOrEmpty()) {
-                Gson().fromJson(json, ShipData::class.java)
+                Gson().fromJson(json, ShipData::class.java)?.apply {
+                    // Versions up to 1.1.8.6 could save the drones under a name that can't be read back
+                    if (isDroneMining && droneData == null) droneData = getDroneData(context)
+                }
             } else {
                 null
             }

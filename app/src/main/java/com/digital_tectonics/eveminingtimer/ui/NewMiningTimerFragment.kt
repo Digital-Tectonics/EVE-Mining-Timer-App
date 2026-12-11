@@ -12,10 +12,10 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import com.digital_tectonics.eveminingtimer.MainActivity
 import com.digital_tectonics.eveminingtimer.R
+import com.digital_tectonics.eveminingtimer.databinding.FragmentMiningTimerBinding
 import com.digital_tectonics.eveminingtimer.model.MiningTimerDisplay
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
-import kotlinx.android.synthetic.main.fragment_mining_timer.*
 
 /**
  * NewMiningTimerFragment
@@ -32,6 +32,7 @@ class NewMiningTimerFragment : Fragment() {
 
     private var isAlarming: Boolean = false
 
+    private lateinit var binding: FragmentMiningTimerBinding
     private lateinit var sharedViewModel: SharedViewModel
     private lateinit var miningTimerDisplay: MiningTimerDisplay
 
@@ -42,23 +43,23 @@ class NewMiningTimerFragment : Fragment() {
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        val view = inflater.inflate(R.layout.fragment_mining_timer, container, false)
+        binding = FragmentMiningTimerBinding.inflate(inflater, container, false)
         if (activity is MainActivity) {
             (activity as MainActivity).setNavBarTitle(R.string.action_timer)
         }
 
-        return view
+        return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         Log.d(TAG, "onViewCreated()")
-        include_TimerView.setOnClickListener { v ->
+        binding.includeTimerView.root.setOnClickListener { v ->
             Log.d(TAG, "OnClick: " + v::class.java.simpleName)
             AnalyticsUtil.sendEvent("TimerTapped", "AppUsage", "Terminated")
 //            onTapFunction(v)
         }
 
-        fab_stop.setOnClickListener {
+        binding.fabStop.setOnClickListener {
             sharedViewModel.stopTimer()
 //            lockScreenState(false)
             onTimerFinished()
@@ -66,22 +67,22 @@ class NewMiningTimerFragment : Fragment() {
         }
 
         if (miningTimerDisplay.shipData.isDroneMining) {
-            btnMiningDrone.visibility = View.VISIBLE
-            btnMiningDrone.setOnClickListener {
+            binding.btnMiningDrone.visibility = View.VISIBLE
+            binding.btnMiningDrone.setOnClickListener {
                 Log.d(TAG, "Mining Drone Update Tapped")
                 // TODO: Preset Dialog with current values and allow them to be updated
 //                setupMiningDroneDialog()
             }
         }
 
-        btnMiningTarget.setOnClickListener {
+        binding.btnMiningTarget.setOnClickListener {
             Log.d(TAG, "Mining Target Update Tapped")
             // TODO: Preset Dialog with current values and allow them to be updated
 //            setupMiningTargetDialog()
             AnalyticsUtil.sendEvent("MiningTargetData", "MiningTargetButton", "Clicked")
         }
 
-        progressHoldPercentage.setOnClickListener {
+        binding.progressHoldPercentage.setOnClickListener {
             Log.d(TAG, "Cargo Hold Tapped")
 //            setupCargoHoldManagerDialog()
 
@@ -89,7 +90,7 @@ class NewMiningTimerFragment : Fragment() {
             AnalyticsUtil.sendEvent("CargoHoldProgress", "Reset", "Clicked")
         }
 
-        progressHoldPercentage.max = miningTimerDisplay.shipData.cargoHoldVolume
+        binding.progressHoldPercentage.max = miningTimerDisplay.shipData.cargoHoldVolume
     }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {

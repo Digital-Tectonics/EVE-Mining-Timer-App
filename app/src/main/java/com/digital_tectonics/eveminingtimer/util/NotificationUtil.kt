@@ -17,7 +17,7 @@ import androidx.core.app.NotificationCompat
 import com.digital_tectonics.eveminingtimer.*
 import com.digital_tectonics.eveminingtimer.constant.ACTION_EMPTY
 import com.digital_tectonics.eveminingtimer.constant.ACTION_START
-import com.digital_tectonics.eveminingtimer.constant.APP_PACKAGE
+import com.digital_tectonics.eveminingtimer.constant.ACTION_STOP
 import com.digital_tectonics.eveminingtimer.notification.TimerNotificationActionReceiver
 import java.text.SimpleDateFormat
 import java.util.*
@@ -71,8 +71,7 @@ class NotificationUtil {
          */
         fun showTimerRunning(context: Context, wakeUpTime: Long) {
             val stopIntent = Intent(context, TimerNotificationActionReceiver::class.java).apply {
-//                action = AppConstants.ACTION_STOP
-                action = APP_PACKAGE
+                action = ACTION_STOP
                 flags = Intent.FLAG_INCLUDE_STOPPED_PACKAGES
                 putExtra(EXTRA_NOTIFICATION_ID, TIMER_ID)
             }

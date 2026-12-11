@@ -15,7 +15,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.EditText
 import com.digital_tectonics.eveminingtimer.R
-import kotlinx.android.synthetic.main.input_titled.view.*
+import com.digital_tectonics.eveminingtimer.databinding.InputTitledBinding
 
 /**
  * TitledInputView
@@ -24,13 +24,17 @@ import kotlinx.android.synthetic.main.input_titled.view.*
  */
 class TitledInputView(context: Context, attrs: AttributeSet?) : ConstraintLayout(context, attrs) {
 
+    private val binding = InputTitledBinding.inflate(LayoutInflater.from(context), this, true)
+    private val tvTitle get() = binding.tvTitle
+    private val etInput get() = binding.etInput
+    private val tvInputUnit get() = binding.tvInputUnit
+
     private val ZERO = "0"
     private var valueDefault: String
     private var textColor: Int = resources.getColor(R.color.white)
     private var valueCanBeZero: Boolean = false
 
     init {
-        LayoutInflater.from(context).inflate(R.layout.input_titled, this, true)
         val attrs = context.theme.obtainStyledAttributes(attrs, R.styleable.TitledInputView, 0, 0)
         try {
             val viewTitle = attrs.getString(R.styleable.TitledInputView_viewTitle)

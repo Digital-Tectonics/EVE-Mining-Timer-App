@@ -24,7 +24,7 @@ data class ShipData (
         @SerializedName(PrefUtil.CARGO_HOLD_VOLUME) var cargoHoldVolume: Int,
         @SerializedName(PrefUtil.DRONE_MINING) var isDroneMining: Boolean,
         @SerializedName(PrefUtil.DRONE_COUNT) var droneCount: Int = 0,
-        var droneData: DroneData?
+        @SerializedName("droneData") var droneData: DroneData?
 ) {
     fun getMiningLaserTotalYield(): Int {
         return laserCount * laserYieldVolume

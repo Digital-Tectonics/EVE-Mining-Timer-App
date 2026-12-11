@@ -37,7 +37,7 @@ import java.lang.ref.WeakReference
 class DockFragment : Fragment() {
     companion object {
         val TAG: String = DockFragment::class.java.simpleName
-        private val TITLE: Int? = R.string.action_dock
+        val TITLE: Int? = R.string.action_dock
     }
 
     private val sharedViewModel by activityViewModels<SharedViewModel>()

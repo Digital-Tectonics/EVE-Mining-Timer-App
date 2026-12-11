@@ -156,4 +156,7 @@
 	<string name="hello_blank_fragment">Hola fragment en blanco</string>
 	<string name="fun_products">Productos divertidios</string>
 	<string name="fun_subscriptions">Suscripciones divertidas</string>
+	<string name="action_ad_privacy">Privacidad de anuncios</string>
+	<string name="exact_alarm_title">Permite que el temporizador avise a tiempo</string>
+	<string name="exact_alarm_message">Android necesita tu permiso para las alarmas exactas. Sin él, el aviso de que el temporizador ha terminado puede llegar varios minutos tarde si la aplicación está cerrada.\n\nEn la siguiente pantalla, permite las alarmas y los recordatorios para esta aplicación.</string>
 </resources>

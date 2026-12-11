@@ -27,7 +27,6 @@ import com.digital_tectonics.eveminingtimer.remote_config.FirebaseKey
 import com.digital_tectonics.eveminingtimer.ui.adapter.FeedbackAdapter
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
-import kotlinx.android.synthetic.main.fragment_feedback.*
 import java.lang.ref.WeakReference
 
 /**
@@ -83,7 +82,7 @@ class FeedbackFragment : Fragment() {
             titleFeedbackList.isVisible = true
             feedbackList = view.findViewById(R.id.rcvFeedbackList)
             initFeedbackAdapter(generateFeedbackOptionList())
-            rcvFeedbackList.isVisible = true
+            feedbackList.isVisible = true
         } else {
             view.findViewById<TextView>(R.id.tvMissingSomething).isVisible = false
         }

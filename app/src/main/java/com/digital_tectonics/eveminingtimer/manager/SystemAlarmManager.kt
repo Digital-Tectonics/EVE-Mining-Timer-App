@@ -47,16 +47,29 @@ class SystemAlarmManager {
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
 
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
-                alarmManager.setExact(AlarmManager.RTC_WAKEUP, wakeupTime, pendingIntent)
-            } else {
+            if (canScheduleExactAlarms(appContext)) {
                 alarmManager.setExactAndAllowWhileIdle(
+                    AlarmManager.RTC_WAKEUP,
+                    wakeupTime,
+                    pendingIntent
+                )
+            } else {
+                // The alarm may be late, but asking for an exact one would throw a SecurityException
+                alarmManager.setAndAllowWhileIdle(
                     AlarmManager.RTC_WAKEUP,
                     wakeupTime,
                     pendingIntent
                 )
             }
             return wakeupTime
+        }
+
+        /**
+         * From Android 12 the user can refuse exact alarms, and from Android 14 they are refused by default
+         */
+        fun canScheduleExactAlarms(context: Context): Boolean {
+            return Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
+                (context.getSystemService(Context.ALARM_SERVICE) as AlarmManager).canScheduleExactAlarms()
         }
 
         /**

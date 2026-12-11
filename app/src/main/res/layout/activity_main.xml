@@ -5,7 +5,6 @@
  * Any distribution of this software is unlawful and prohibited.c
 -->
 <androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
-	xmlns:ads="http://schemas.android.com/apk/res-auto"
 	xmlns:app="http://schemas.android.com/apk/res-auto"
 	xmlns:tools="http://schemas.android.com/tools"
 	android:id="@+id/drawer_layout"
@@ -33,6 +32,7 @@
 			app:layout_constraintVertical_bias="1.0"
 			app:srcCompat="@drawable/background_amarr_720" />
 
+		<!-- The banner ad is added in code, as its size depends on the screen width -->
 		<androidx.constraintlayout.widget.ConstraintLayout
 			android:id="@+id/mainAdView"
 			android:layout_width="match_parent"
@@ -42,22 +42,7 @@
 			android:background="@android:color/transparent"
 			app:layout_constraintEnd_toEndOf="parent"
 			app:layout_constraintStart_toStartOf="parent"
-			app:layout_constraintTop_toTopOf="parent">
-
-			<com.google.android.gms.ads.AdView
-				android:id="@+id/adMobAdView"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:visibility="gone"
-				android:importantForAccessibility="no"
-				ads:adSize="SMART_BANNER"
-				ads:adUnitId="ca-app-pub-2172108039355131/5284256123"
-				app:layout_constraintEnd_toEndOf="parent"
-				app:layout_constraintStart_toStartOf="parent"
-				app:layout_constraintTop_toTopOf="parent"
-				tools:visibility="visible" />
-
-		</androidx.constraintlayout.widget.ConstraintLayout>
+			app:layout_constraintTop_toTopOf="parent" />
 
 		<androidx.appcompat.widget.Toolbar
 			android:id="@+id/toolbar"

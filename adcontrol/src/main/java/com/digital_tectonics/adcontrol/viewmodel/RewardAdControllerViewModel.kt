@@ -13,10 +13,14 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.digital_tectonics.adcontrol.AnalyticsEvent
 import com.digital_tectonics.adcontrol.REWARD_AD
+import com.digital_tectonics.adcontrol.util.AdConsentManager
+import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.MobileAds
-import com.google.android.gms.ads.reward.RewardedVideoAd
-import com.google.android.gms.ads.reward.RewardedVideoAdListener
+import com.google.android.gms.ads.FullScreenContentCallback
+import com.google.android.gms.ads.LoadAdError
+import com.google.android.gms.ads.rewarded.RewardItem
+import com.google.android.gms.ads.rewarded.RewardedAd
+import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 
 /**
  * RewardAdControllerViewModel
@@ -24,89 +28,99 @@ import com.google.android.gms.ads.reward.RewardedVideoAdListener
  * @author Daniel Randall on 2022-01-09.
  */
 class RewardAdControllerViewModel : ViewModel() {
-
     private val _isAdLoaded: MutableLiveData<Boolean> = MutableLiveData(false)
     val isAdLoaded: LiveData<Boolean> get() = _isAdLoaded
 
-    private lateinit var rewardedVideoAd: RewardedVideoAd
-    private lateinit var rewardedVideoAdListener: RewardedVideoAdListener
-
-    // TODO: Review handling Request reloads here
+    private var rewardedAd: RewardedAd? = null
+    private var isLoading = false
 
     // Optional Analytic
     private var analyticsEvent: AnalyticsEvent? = null
-
-    // TEST AD
-    private val TEST_AD_UNIT_ID = "ca-app-pub-3940256099942544/5224354917"
 
     /**
      * Request to load a Reward Ad
      * @see [RewardAd Docs](https://developers.google.com/admob/android/rewarded)
      *
-     * @param adId [String] default (DEBUG = "ca-app-pub-3940256099942544/5224354917")
+     * @param adId [String]
+     * @param isDebugBuild true to use Google's test ad in place of [adId]
+     * @param onFailed is given the ad error code
      */
     fun requestRewardAd(
-        activity: Activity?,
-        rewardedVideoAdListener: RewardedVideoAdListener,
-        adId: String = "ca-app-pub-2172108039355131/6105256159",
+        activity: Activity,
+        adId: String,
         analyticsCallback: AnalyticsEvent? = null,
         isDebugBuild: Boolean = false,
+        onFailed: (Int) -> Unit = {},
     ) {
-        Log.d(AdControllerViewModel.TAG, "requestRewardAd()")
-        rewardedVideoAd = MobileAds.getRewardedVideoAdInstance(activity)
-        this.rewardedVideoAdListener = rewardedVideoAdListener
-        rewardedVideoAd.rewardedVideoAdListener = this.rewardedVideoAdListener
-        var rewardedVideoAdId = adId
-        if (isDebugBuild) {
-            Log.d("RewardAdController", "Debug")
-            rewardedVideoAdId = TEST_AD_UNIT_ID
-        }
+        Log.d(TAG, "requestRewardAd()")
+        if (isLoading || rewardedAd != null || !AdConsentManager.canRequestAds(activity)) return
         analyticsEvent = analyticsCallback
-        rewardedVideoAd.loadAd(rewardedVideoAdId, AdRequest.Builder().build())
+        isLoading = true
+        sendEvent(REWARD_AD, "New Reward Request")
+        RewardedAd.load(
+            activity.applicationContext,
+            if (isDebugBuild) TEST_AD_UNIT_ID else adId,
+            AdRequest.Builder().build(),
+            object : RewardedAdLoadCallback() {
+                override fun onAdLoaded(ad: RewardedAd) {
+                    isLoading = false
+                    rewardedAd = ad
+                    _isAdLoaded.value = true
+                    sendEvent(REWARD_AD, "Ad Loaded")
+                }
 
-        if (analyticsEvent != null) {
-            sendEvent(REWARD_AD, "New Reward Request")
-        }
+                override fun onAdFailedToLoad(error: LoadAdError) {
+                    Log.w(TAG, "Failed to load: ${error.code} ${error.message}")
+                    isLoading = false
+                    _isAdLoaded.value = false
+                    onFailed(error.code)
+                }
+            },
+        )
     }
 
-    fun showRewardVideoAd() {
-        if (::rewardedVideoAd.isInitialized && rewardedVideoAd.isLoaded) {
-            rewardedVideoAd.show()
-        }
-    }
-
-    /* Reward Video Ad Lifecycle */
-    /*
-    Note: If your ad placement is configured for mediation, this context is passed to mediation
-        adapters, and several adapters require an Activity context to load ads.
+    /**
+     * Show the loaded ad, each ad can only be shown once
+     *
+     * @param onClosed is called when the ad is gone, whether or not the reward was earned
      */
+    fun showRewardAd(activity: Activity, onRewarded: (RewardItem) -> Unit, onClosed: () -> Unit) {
+        val ad = rewardedAd ?: return
+        ad.fullScreenContentCallback = object : FullScreenContentCallback() {
+            override fun onAdShowedFullScreenContent() = sendEvent(REWARD_AD, "VideoAdOpened")
 
-    fun resumeRewardVideoAd(activity: Activity?) {
-        activity ?: return
-        if (::rewardedVideoAd.isInitialized && rewardedVideoAd.isLoaded) {
-            rewardedVideoAd.resume(activity)
-        } else if (::rewardedVideoAdListener.isInitialized) {
-            requestRewardAd(activity, rewardedVideoAdListener)
+            override fun onAdDismissedFullScreenContent() {
+                sendEvent(REWARD_AD, "onRewardedVideoAdClosed")
+                clearAd()
+                onClosed()
+            }
+
+            override fun onAdFailedToShowFullScreenContent(error: AdError) {
+                Log.w(TAG, "Failed to show: ${error.code} ${error.message}")
+                clearAd()
+                onClosed()
+            }
         }
+        ad.show(activity) { onRewarded(it) }
     }
 
-    fun pauseRewardVideoAd(activity: Activity?) {
-        activity ?: return
-        if (::rewardedVideoAd.isInitialized) {
-            rewardedVideoAd.pause(activity)
-        }
+    override fun onCleared() {
+        clearAd()
+        super.onCleared()
     }
 
-    fun destroyRewardVideoAd(activity: Activity?) {
-        activity ?: return
-        if (::rewardedVideoAd.isInitialized) {
-            rewardedVideoAd.destroy(activity)
-        }
+    private fun clearAd() {
+        rewardedAd?.fullScreenContentCallback = null
+        rewardedAd = null
+        _isAdLoaded.value = false
     }
 
     private fun sendEvent(attrName: String = "", attrData: String = "") {
-        if (analyticsEvent != null) {
-            analyticsEvent?.invoke(REWARD_AD, attrName, attrData)
-        }
+        analyticsEvent?.invoke(REWARD_AD, attrName, attrData)
+    }
+
+    companion object {
+        private val TAG: String = RewardAdControllerViewModel::class.java.simpleName
+        private const val TEST_AD_UNIT_ID = "ca-app-pub-3940256099942544/5224354917"
     }
 }

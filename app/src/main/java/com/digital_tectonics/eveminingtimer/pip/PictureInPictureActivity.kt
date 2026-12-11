@@ -17,6 +17,7 @@ import android.util.Log
 import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.pip.ui.TimerPipFragment
 import com.digital_tectonics.eveminingtimer.pip.ui.base.BasePipFragment
@@ -73,7 +74,9 @@ class PictureInPictureActivity : AppCompatActivity() {
         newConfig: Configuration,
     ) {
         if (isInPictureInPictureMode) {
-            registerReceiver(inputReceiver, intentFilter)
+            ContextCompat.registerReceiver(
+                this, inputReceiver, intentFilter, ContextCompat.RECEIVER_NOT_EXPORTED
+            )
             // Hide the full-screen UI (controls, etc.) while in picture-in-picture mode.
         } else {
             if (::inputReceiver.isInitialized) {
@@ -92,10 +95,6 @@ class PictureInPictureActivity : AppCompatActivity() {
         if (userWantsToBeInPipModeNow()) {
             enterPictureInPictureMode()
         }
-    }
-
-    override fun onBackPressed() {
-        finish()
     }
 
     private fun userWantsToBeInPipModeNow(): Boolean {

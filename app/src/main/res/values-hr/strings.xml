@@ -155,4 +155,7 @@
 	<string name="fun_products">Zabavni Proizvodi</string>
 	<string name="fun_subscriptions">Zabavne Pretplate</string>
 	<string name="target_current_capacity">Trenutni Kapacitet</string>
+	<string name="action_ad_privacy">Privatnost oglasa</string>
+	<string name="exact_alarm_title">Dopustite da mjerač završi na vrijeme</string>
+	<string name="exact_alarm_message">Android treba vaše dopuštenje za točne alarme. Bez njega obavijest da je mjerač završio može kasniti nekoliko minuta kada je aplikacija zatvorena.\n\nNa sljedećem zaslonu dopustite alarme i podsjetnike za ovu aplikaciju.</string>
 </resources>

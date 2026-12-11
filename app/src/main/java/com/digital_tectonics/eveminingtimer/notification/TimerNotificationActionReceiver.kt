@@ -14,6 +14,7 @@ import com.digital_tectonics.eveminingtimer.constant.ACTION_STOP
 import com.digital_tectonics.eveminingtimer.manager.SystemAlarmManager
 import com.digital_tectonics.eveminingtimer.ui.MiningTimerFragment
 import com.digital_tectonics.eveminingtimer.util.NotificationUtil
+import com.digital_tectonics.eveminingtimer.util.PrefUtil
 
 /**
  * TimerNotificationActionReceiver
@@ -28,6 +29,8 @@ class TimerNotificationActionReceiver : BroadcastReceiver() {
             ACTION_STOP -> {
                 SystemAlarmManager.clearAlarm(context)
                 MiningTimerFragment.isTimerRunning = false
+                // Otherwise the timer is started again when the app is reopened
+                PrefUtil.setTimerFinishDateTime(0, context)
                 NotificationUtil.hideTimerNotification(context)
             }
             else -> Log.d(TAG, "Failed")

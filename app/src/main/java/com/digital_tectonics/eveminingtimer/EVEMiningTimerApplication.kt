@@ -13,7 +13,6 @@ import com.digital_tectonics.eveminingtimer.repo.LocalShipDb
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.NotificationUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
-import com.google.android.gms.ads.MobileAds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -35,13 +34,10 @@ class EVEMiningTimerApplication : Application() {
     override fun onCreate() {
         super.onCreate()
 
+        // The Ads SDK is started by AdConsentManager, once the user's consent is known
         if (BuildConfig.DEBUG) {
-            // AdMob Test app ID: ca-app-pub-3940256099942544~3347511713
-            MobileAds.initialize(this, "ca-app-pub-3940256099942544~3347511713")
             Log.d(TAG, "In Debug mode")
         } else {
-            // Actual ca-app-pub-2172108039355131~5570035461
-            MobileAds.initialize(this, "ca-app-pub-2172108039355131~5570035461")
             AnalyticsUtil.setFirebaseAnalyticsInstance(this)
 
             AnalyticsUtil.sendEvent("Opened App", "AppUsage", "Opened")

@@ -9,9 +9,8 @@ package com.digital_tectonics.eveminingtimer.ui.view
 import android.content.Context
 import android.view.LayoutInflater
 import androidx.constraintlayout.widget.ConstraintLayout
-import com.digital_tectonics.eveminingtimer.R
+import com.digital_tectonics.eveminingtimer.databinding.ViewCargoHoldManagementBinding
 import com.digital_tectonics.eveminingtimer.model.ShipData
-import kotlinx.android.synthetic.main.view_cargo_hold_management.view.*
 
 /**
  * CargoHoldManagementView
@@ -26,15 +25,15 @@ class CargoHoldManagementView(
         private val TAG: String = CargoHoldManagementView::class.java.simpleName
     }
 
+    private val binding = ViewCargoHoldManagementBinding.inflate(LayoutInflater.from(context), this, true)
     private var cargoHoldMaxVolume: Int = -1
     private var cargoHoldCurrentVolume: Int = -1
     private var cargoHoldUpdateVolume: Int = 0
 
     init {
-        LayoutInflater.from(context).inflate(R.layout.view_cargo_hold_management, this, true)
         // Switch this to use the [ShareViewModel] data
         cargoHoldMaxVolume = currentShipData.cargoHoldVolume
-        tvCargoHoldValue.text = cargoHoldMaxVolume.toString()
+        binding.tvCargoHoldValue.text = cargoHoldMaxVolume.toString()
 //        etUpdateHoldStorage.updateInputValue(currentShipData.)
 //        var editText = etUpdateHoldStorage.getEditText()
 //        editText.addTextChangedListener(TextWatcher())
@@ -42,7 +41,7 @@ class CargoHoldManagementView(
 
     fun setCurrentVolume(volume: Int) {
         cargoHoldCurrentVolume = volume
-        etUpdateHoldStorage.updateInputValue(cargoHoldCurrentVolume.toString())
+        binding.etUpdateHoldStorage.updateInputValue(cargoHoldCurrentVolume.toString())
     }
 
     /**
@@ -51,7 +50,7 @@ class CargoHoldManagementView(
      */
     fun setUpdatedVolume(volume: Int) {
         cargoHoldUpdateVolume = if (volume == -1) {
-            etUpdateHoldStorage.getIntValue()
+            binding.etUpdateHoldStorage.getIntValue()
         } else {
             volume
         }

@@ -14,10 +14,12 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.digital_tectonics.adcontrol.*
+import com.digital_tectonics.adcontrol.util.AdConsentManager
 import com.digital_tectonics.adcontrol.util.AdErrorCodeType
 import com.google.android.gms.ads.AdListener
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdView
+import com.google.android.gms.ads.LoadAdError
 
 /**
  * AdControllerViewModel
@@ -94,13 +96,15 @@ class AdControllerViewModel : ViewModel() {
      */
     fun loadAd(adView: AdView, adInterval: Long = adRotationInterval) {
         Log.d(TAG, "loadAd()")
+        // Ads must not be requested until the user's consent is known
+        if (!AdConsentManager.canRequestAds(adView.context)) return
         if (::adRequest.isInitialized) {
             adView.loadAd(adRequest)
 //        appLovinMainAdView.loadNextAd()
             startAdTimer(adView, adInterval)
         } else {
             Log.d(TAG, "PROBLEM")
-            adView.loadAd(requestAd())
+            requestAd()?.let { adView.loadAd(it) }
         }
     }
 
@@ -113,6 +117,8 @@ class AdControllerViewModel : ViewModel() {
         if (adRotationInterval != adInterval) {
             adRotationInterval = adInterval
         }
+        // Never leave a second timer running, it would request extra ads
+        cancelAdLoadTimer()
         timerCountDown = object : CountDownTimer(adInterval, TIME_INTERVAL) {
             override fun onFinish() = onAdTimerFinished(adView)
 
@@ -166,7 +172,8 @@ class AdControllerViewModel : ViewModel() {
                 }
             }
 
-            override fun onAdFailedToLoad(errorCode: Int) { // Code to be executed when an ad request fails.
+            override fun onAdFailedToLoad(error: LoadAdError) { // Code to be executed when an ad request fails.
+                val errorCode = error.code
                 val reasonString = AdErrorCodeType.from(errorCode).displayText
                 Log.e(TAG, "onAdFailedToLoad Error: $reasonString type: $errorCode")
                 sendEvent(ADMOB_AD, "FailedToLoad: $reasonString")
@@ -178,8 +185,6 @@ class AdControllerViewModel : ViewModel() {
             override fun onAdOpened() { // Code to be executed when an ad opens an overlay that covers the screen.
             }
 
-            override fun onAdLeftApplication() { // Code to be executed when the user has left the app.
-            }
 
             override fun onAdClosed() { // Code to be executed when when the user is about to return
                 // to the app after tapping on an ad.

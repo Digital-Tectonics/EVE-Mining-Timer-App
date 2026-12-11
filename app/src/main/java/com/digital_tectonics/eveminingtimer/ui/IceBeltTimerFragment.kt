@@ -34,7 +34,6 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.google.gson.Gson
-import kotlinx.android.synthetic.main.fragment_ice_belt_timer.*
 
 /**
  * IceBeltTimerFragment
@@ -46,6 +45,7 @@ class IceBeltTimerFragment : Fragment() {
     private lateinit var iceBeltTimerList: RecyclerView
     private lateinit var iceBeltTimerListAdapter: IceBeltTimerAdapter
     private lateinit var iceBeltTimerListProgressBar: ProgressBar
+    private lateinit var iceBeltListErrorMessage: TextView
     private lateinit var fabAdd: FloatingActionButton
     private lateinit var addNewIceBeltTimerDialog: AlertDialog
 
@@ -60,7 +60,12 @@ class IceBeltTimerFragment : Fragment() {
         val storeReminderList = ArrayList<IceBeltTimer>()
         val gson = Gson()
         storedIceBeltTimerHashSet.forEach {
-            storeReminderList.add(gson.fromJson(it, IceBeltTimer::class.java))
+            // Versions up to 1.1.8.6 could save reminders under names that can't be read back
+            val iceBeltTimer: IceBeltTimer? = gson.fromJson(it, IceBeltTimer::class.java)
+            @Suppress("SENSELESS_COMPARISON")
+            if (iceBeltTimer != null && iceBeltTimer.iceBeltSystemName != null) {
+                storeReminderList.add(iceBeltTimer)
+            }
         }
         iceBeltTimerListAdapter = IceBeltTimerAdapter(storeReminderList)
     }
@@ -74,7 +79,7 @@ class IceBeltTimerFragment : Fragment() {
         val view = inflater.inflate(R.layout.fragment_ice_belt_timer, container, false)
         iceBeltTimerList = view.findViewById(R.id.rcvIceBeltListView)
         iceBeltTimerListProgressBar = view.findViewById(R.id.iceBeltListProgressBar)
-        val iceBeltListErrorMessage = view.findViewById<TextView>(R.id.iceBeltListErrorMessage)
+        iceBeltListErrorMessage = view.findViewById<TextView>(R.id.iceBeltListErrorMessage)
         fabAdd = view.findViewById(R.id.iceBeltAddTimerFab)
 
         val addReminderInputListener = View.OnClickListener {
@@ -98,6 +103,7 @@ class IceBeltTimerFragment : Fragment() {
                         iceBeltListErrorMessage.isVisible = false
                     }
                     addNewIceBeltTimerDialog.dismiss()
+                    (activity as? MainActivity)?.requestNotificationPermission()
                 } else {
                     // TODO: Add some error info
                     Log.d(TAG, "No Name Input Found")

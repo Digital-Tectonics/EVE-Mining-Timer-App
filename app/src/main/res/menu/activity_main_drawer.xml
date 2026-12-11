@@ -72,6 +72,12 @@
 			android:id="@+id/nav_whats_new"
 			android:icon="@drawable/ic_whats_new"
 			android:title="@string/action_whats_new" />
+		<!-- Only shown to users who were asked for their ad consent -->
+		<item
+			android:id="@+id/nav_ad_privacy"
+			android:icon="@drawable/ic_settings"
+			android:title="@string/action_ad_privacy"
+			android:visible="false" />
 		<item
 			android:id="@+id/nav_about"
 			android:icon="@drawable/about_ic_about_default_black_24dp"

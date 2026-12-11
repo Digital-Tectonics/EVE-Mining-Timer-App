@@ -214,4 +214,7 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
 	<string name="fun_products">Fun Products</string>
 	<string name="fun_subscriptions">Fun Subscriptions</string>
+	<string name="action_ad_privacy">Ad Privacy</string>
+	<string name="exact_alarm_title">Let the timer finish on time</string>
+	<string name="exact_alarm_message">Android needs your permission for exact alarms. Without it, the alert that your timer is done can be several minutes late when the app is closed.\n\nOn the next screen, allow alarms and reminders for this app.</string>
 </resources>

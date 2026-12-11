@@ -1,65 +1,42 @@
-apply plugin: 'com.android.library'
-apply plugin: 'kotlin-android'
-apply plugin: 'kotlin-android-extensions'
-
-repositories {
-    mavenCentral()
+plugins {
+    id 'com.android.library'
+    id 'org.jetbrains.kotlin.android'
 }
 
 android {
-    compileSdkVersion 31
-
-//    packagingOptions {
-//        exclude 'META-INF/atomicfu.kotlin_module'
-//    }
+    namespace = 'com.digital_tectonics.adcontrol'
+    compileSdk = rootProject.ext.compileSdkVersion
 
     defaultConfig {
-        minSdkVersion 21
-        targetSdkVersion 31
-        versionCode 1
-        versionName "1.0"
-
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        minSdk = rootProject.ext.minSdkVersion
+        testInstrumentationRunner = 'androidx.test.runner.AndroidJUnitRunner'
     }
-
-    buildTypes {
-        debug {
-            minifyEnabled false
-        }
-        release {
-            // To allow for more detailed usage
-            minifyEnabled false
-//            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-        }
-    }
+    // Minification is done once by the app module, which can see what is used
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions {
-        jvmTarget = '1.8'
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
 }
 
 dependencies {
-
-    implementation 'androidx.core:core-ktx:1.7.0'
-    implementation 'androidx.appcompat:appcompat:1.4.0'
-    implementation 'com.google.android.material:material:1.4.0'
+    implementation "androidx.core:core-ktx:$rootProject.core"
+    implementation "androidx.appcompat:appcompat:$rootProject.appcompat"
+    implementation "androidx.lifecycle:lifecycle-livedata-ktx:$rootProject.lifecycle"
+    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:$rootProject.lifecycle"
 
     // Ads
-    implementation "com.google.android.gms:play-services-base:17.2.1"
-    implementation "com.google.android.gms:play-services-ads-identifier:17.0.0"
-    api 'com.google.android.gms:play-services-ads:19.1.0'
+    api "com.google.android.gms:play-services-ads:$rootProject.ads"
+    // Ad consent (GDPR)
+    implementation "com.google.android.ump:user-messaging-platform:$rootProject.ump"
     /* Testing */
-    testImplementation 'junit:junit:4.+'
-    androidTestImplementation 'androidx.test.ext:junit:1.1.3'
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.4.0'
-//    implementation 'com.adcolony:sdk:4.5.0'
-//    implementation 'com.applovin:applovin-sdk:9.11.5'
-//    implementation 'com.google.ads.mediation:applovin:9.2.1.1'
-//    implementation 'com.chartboost:chartboost-sdk:8.0.1'
-//    implementation 'com.google.ads.mediation:charboost:9.0.1'
-    // Ads Testing
-//    debugImplementation('com.google.android.ads:mediation-test-suite:1.3.0')
+    testImplementation "junit:junit:$rootProject.junit"
+    androidTestImplementation "androidx.test.ext:junit:$rootProject.junitExt"
+    androidTestImplementation "androidx.test:runner:$rootProject.testRunner"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$rootProject.espresso"
 }

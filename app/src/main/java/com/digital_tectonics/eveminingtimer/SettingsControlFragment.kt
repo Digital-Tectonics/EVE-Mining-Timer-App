@@ -38,7 +38,7 @@ class SettingsControlFragment : PreferenceFragmentCompat(), Preference.OnPrefere
         view.setBackgroundColor(resources.getColor(R.color.white))
     }
 
-    override fun onPreferenceChange(preference: Preference?, value: Any?): Boolean {
+    override fun onPreferenceChange(preference: Preference, value: Any?): Boolean {
         val stringValue = value.toString()
 
         if (preference is ListPreference) {
@@ -53,7 +53,7 @@ class SettingsControlFragment : PreferenceFragmentCompat(), Preference.OnPrefere
                 }
             }
         } else {
-            preference?.summary = stringValue
+            preference.summary = stringValue
         }
         return true
     }
@@ -71,13 +71,14 @@ class SettingsControlFragment : PreferenceFragmentCompat(), Preference.OnPrefere
     }
 
     private fun bindPreferenceSummaryToValue(preference: Preference?) {
-        preference?.onPreferenceChangeListener = this
+        preference ?: return
+        preference.onPreferenceChangeListener = this
 
         onPreferenceChange(
                 preference,
                 PreferenceManager
-                        .getDefaultSharedPreferences(preference?.context)
-                        .getString(preference?.key, "")
+                        .getDefaultSharedPreferences(preference.context)
+                        .getString(preference.key, "")
         )
     }
 

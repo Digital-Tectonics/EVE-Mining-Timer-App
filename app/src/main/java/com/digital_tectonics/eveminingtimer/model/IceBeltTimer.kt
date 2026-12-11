@@ -7,6 +7,7 @@
 package com.digital_tectonics.eveminingtimer.model
 
 import com.google.gson.Gson
+import com.google.gson.annotations.SerializedName
 
 /**
  * IceBeltTimer
@@ -14,9 +15,9 @@ import com.google.gson.Gson
  * @author Daniel Randall on 9/5/2020
  */
 data class IceBeltTimer (
-        val iceBeltSystemName: String,
-        val iceBeltTimerBeltNumber: Int,
-        val iceBeltAlarmDate: Long,
+        @SerializedName("iceBeltSystemName") val iceBeltSystemName: String,
+        @SerializedName("iceBeltTimerBeltNumber") val iceBeltTimerBeltNumber: Int,
+        @SerializedName("iceBeltAlarmDate") val iceBeltAlarmDate: Long,
 ) {
     // Allow this to be stored in a HashSet<String>
     override fun toString(): String {

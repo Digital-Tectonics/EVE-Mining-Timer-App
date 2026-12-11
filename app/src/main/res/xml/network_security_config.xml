@@ -5,13 +5,8 @@
  * Any distribution of this software is unlawful and prohibited.
 -->
 <network-security-config>
-	<base-config cleartextTrafficPermitted="true">
-		<trust-anchors>
-			<certificates src="system" />
-		</trust-anchors>
-	</base-config>
-
+	<!-- The privacy policy is only available over http. Remove this once the website supports https -->
 	<domain-config cleartextTrafficPermitted="true">
-		<domain includeSubdomains="true">digital-tectonics.com/</domain>
+		<domain includeSubdomains="true">digital-tectonics.com</domain>
 	</domain-config>
 </network-security-config>

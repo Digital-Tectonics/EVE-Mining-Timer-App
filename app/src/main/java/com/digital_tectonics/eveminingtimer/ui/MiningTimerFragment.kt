@@ -9,7 +9,6 @@ package com.digital_tectonics.eveminingtimer.ui
 import android.annotation.SuppressLint
 import android.content.*
 import android.media.Ringtone
-import android.os.Build
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.util.Log
@@ -20,17 +19,17 @@ import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
-import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.fragment.findNavController
 import com.digital_tectonics.eveminingtimer.MainActivity
-import com.digital_tectonics.eveminingtimer.constant.APP_PACKAGE
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.constant.TIME_INTERVAL
+import com.digital_tectonics.eveminingtimer.databinding.FragmentMiningTimerBinding
+import com.digital_tectonics.eveminingtimer.databinding.MiningDroneInfoBinding
+import com.digital_tectonics.eveminingtimer.databinding.MiningTargetInfoBinding
 import com.digital_tectonics.eveminingtimer.dialog.DialogUtil
 import com.digital_tectonics.eveminingtimer.manager.SystemAlarmManager
 import com.digital_tectonics.eveminingtimer.model.MiningTarget
 import com.digital_tectonics.eveminingtimer.model.ShipData
-import com.digital_tectonics.eveminingtimer.notification.TimerNotificationActionReceiver
 import com.digital_tectonics.eveminingtimer.pip.PictureInPictureActivity
 import com.digital_tectonics.eveminingtimer.ui.view.CargoHoldManagementView
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
@@ -39,10 +38,6 @@ import com.digital_tectonics.eveminingtimer.util.PrefUtil
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.snackbar.Snackbar
-import kotlinx.android.synthetic.main.fragment_mining_timer.*
-import kotlinx.android.synthetic.main.mining_drone_info.view.*
-import kotlinx.android.synthetic.main.mining_target_info.view.*
-import kotlinx.android.synthetic.main.view_timer.*
 
 /**
  * MiningTimerFragment
@@ -76,6 +71,18 @@ class MiningTimerFragment : Fragment() {
 //            ownerProducer = { activity as FragmentActivity },
 //            factoryProducer = { viewModelFactory }
 //    )
+
+    private lateinit var binding: FragmentMiningTimerBinding
+    private val btnMiningSetup get() = binding.btnMiningSetup
+    private val btnMiningDrone get() = binding.btnMiningDrone
+    private val progressHoldPercentage get() = binding.progressHoldPercentage
+    private val tvHoldPercentage get() = binding.tvHoldPercentage
+    private val timerView get() = binding.includeTimerView.root
+    private val progressCountdown get() = binding.includeTimerView.progressCountdown
+    private val tvCountDown get() = binding.includeTimerView.tvCountDown
+    private val tvCycleName get() = binding.includeTimerView.tvCycleName
+    private val tvTimerTitle get() = binding.includeTimerView.tvTimerTitle
+    private val tvTimerInstructions get() = binding.includeTimerView.tvTimerInstructions
 
     private lateinit var sharedViewModel: SharedViewModel
     private lateinit var timerCountDown: CountDownTimer
@@ -115,16 +122,16 @@ class MiningTimerFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         (activity as? MainActivity)?.setNavBarTitle(TITLE)
-        val view = inflater.inflate(R.layout.fragment_mining_timer, container, false)
+        binding = FragmentMiningTimerBinding.inflate(inflater, container, false)
         defaultTextColor = resources.getColor(R.color.white)
         alertTextColor = resources.getColor(R.color.red)
 
-        return view
+        return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         Log.d(TAG, "onViewCreated()")
-        include_TimerView.setOnClickListener { v ->
+        timerView.setOnClickListener { v ->
             Log.d(TAG, "OnClick: " + v::class.java.simpleName)
             AnalyticsUtil.sendEvent("TimerTapped", "AppUsage", "Terminated")
             onTapFunction(v)
@@ -282,13 +289,6 @@ class MiningTimerFragment : Fragment() {
         )
         isCheckingMiningTargetCapacity =
             context?.let { PrefUtil.isMiningTargetCapacityCheck(it) } ?: false
-
-        // Notification
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            context?.let {
-//                LocalBroadcastManager.getInstance(it).unregisterReceiver(broadcastReceiver)
-            }
-        }
     }
 
     override fun onPause() {
@@ -326,17 +326,6 @@ class MiningTimerFragment : Fragment() {
             TAG,
             "Bar: " + progressHoldPercentage.progress + " onTimerFinishedsaved: $currentCargoHoldUsage"
         )
-
-        // Notification
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val broadcastReceiver: BroadcastReceiver = TimerNotificationActionReceiver()
-            val filter = IntentFilter().apply {
-                addAction(APP_PACKAGE)
-            }
-            context?.let {
-                LocalBroadcastManager.getInstance(it).registerReceiver(broadcastReceiver, filter)
-            }
-        }
     }
 
     override fun onSaveInstanceState(state: Bundle) {
@@ -530,14 +519,12 @@ class MiningTimerFragment : Fragment() {
         if (longestMiningCycleTime <= 0) {
             longestMiningCycleTime = calculateLongestMiningCycleTime()
         }
-        if (progressCountdown != null) {
-            progressCountdown.setMaxValue(timerLengthMilliSeconds)
-            // TimerData used the information needed
-            val sectionCount = (timerLengthMilliSeconds / longestMiningCycleTime).toInt()
-            Log.d(TAG, "Section Count: $sectionCount")
-            if (longestMiningCycleTime > 0) {
-                progressCountdown.setSections(sectionCount)
-            }
+        progressCountdown.setMaxValue(timerLengthMilliSeconds)
+        // TimerData used the information needed
+        val sectionCount = (timerLengthMilliSeconds / longestMiningCycleTime).toInt()
+        Log.d(TAG, "Section Count: $sectionCount")
+        if (longestMiningCycleTime > 0) {
+            progressCountdown.setSections(sectionCount)
         }
     }
 
@@ -574,10 +561,10 @@ class MiningTimerFragment : Fragment() {
         updateCountDownLabel()
         val progressValue = (timerLengthMilliSeconds / 1000 - secondsRemaining).toInt()
         if (isFinalCycle) {
-            progressCountdown?.setSecondaryProgress(progressValue)
+            progressCountdown.setSecondaryProgress(progressValue)
 //        progress_countdown.progress = ((timerLengthMilliSeconds / (miningLaserCycleTime / 1000L)) * cargoHoldTimeRemaining / 1000).toInt()
         } else {
-            progressCountdown?.setProgress(progressValue)
+            progressCountdown.setProgress(progressValue)
         }
     }
 
@@ -586,7 +573,7 @@ class MiningTimerFragment : Fragment() {
         val secondsInMinuteUntilFinished = secondsRemaining - minutesUntilFinished * 60
         val secondsStr = secondsInMinuteUntilFinished.toString()
         val secondsAsString = if (secondsStr.length == 2) secondsStr else "0$secondsStr"
-        tvCountDown?.text =
+        tvCountDown.text =
             getString(R.string.xx_colon_yy_time, minutesUntilFinished, secondsAsString)
     }
 
@@ -613,6 +600,7 @@ class MiningTimerFragment : Fragment() {
             timerCountDown.cancel()
             onTimerFinished()
         } else {
+            (activity as? MainActivity)?.requestTimerPermissions()
             timerFinishDateTime = System.currentTimeMillis() + timerLengthMilliSeconds
             Log.d(TAG, "Finish Time: $timerFinishDateTime")
             // TODO: Move this to the end of the fun and record starts and stops, maybe refresh
@@ -641,7 +629,7 @@ class MiningTimerFragment : Fragment() {
             fabStop.visibility = View.INVISIBLE
             fabPause.visibility = View.GONE
         }
-        include_TimerView.isEnabled = true
+        timerView.isEnabled = true
     }
 
     /**
@@ -678,11 +666,11 @@ class MiningTimerFragment : Fragment() {
             }
         }
         Log.d(TAG, "Updated Cargo Hold: $currentCargoHoldUsage")
-        progressHoldPercentage?.progress = currentCargoHoldUsage
+        progressHoldPercentage.progress = currentCargoHoldUsage
         val holdPercentage: Int = calculateHoldPercentage()
         Log.d(
             TAG,
-            "Hold %: $holdPercentage progress: " + progressHoldPercentage?.progress + " & max: " + progressHoldPercentage.max
+            "Hold %: $holdPercentage progress: " + progressHoldPercentage.progress + " & max: " + progressHoldPercentage.max
         )
         tvHoldPercentage.text = getString(R.string.d_percent, holdPercentage)
     }
@@ -801,7 +789,7 @@ class MiningTimerFragment : Fragment() {
     }
 
     private fun setupMiningTargetDialog() {
-        val customView = layoutInflater.inflate(R.layout.mining_target_info, null)
+        val customView = MiningTargetInfoBinding.inflate(layoutInflater)
         var titleStringId = R.string.add_target
         if (currentMiningTarget.targetId != -1) {
             titleStringId = R.string.update_target
@@ -838,7 +826,7 @@ class MiningTimerFragment : Fragment() {
             DialogUtil.createAlertDialog3OptionCustomView(
                 it,
                 titleStringId,
-                customView,
+                customView.root,
                 R.string.action_settings,
                 { _: DialogInterface, _: Int -> findNavController().navigate(R.id.settings_fragment) },
                 R.string.update,
@@ -849,11 +837,11 @@ class MiningTimerFragment : Fragment() {
 
     private fun setupMiningDroneDialog() {
         context?.let {
-            val customView = layoutInflater.inflate(R.layout.mining_drone_info, null)
+            val customView = MiningDroneInfoBinding.inflate(layoutInflater)
             // TODO: Update Radius Value based on Mining Target
             val updateDialog = AlertDialog.Builder(it)
                 .setTitle(R.string.update_drones)
-                .setView(customView)
+                .setView(customView.root)
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(R.string.update) { dialog, which ->
                     AnalyticsUtil.sendEvent("TimerDroneUpdate", "Update", "Clicked")

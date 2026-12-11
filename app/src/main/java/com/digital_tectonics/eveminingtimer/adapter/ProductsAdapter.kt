@@ -10,7 +10,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.android.billingclient.api.SkuDetails
+import com.android.billingclient.api.ProductDetails
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.inflate
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
@@ -20,8 +20,8 @@ import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
  *
  * @author Daniel Randall on 5/11/2019
  */
-class ProductsAdapter(private val onProductClicked: (SkuDetails) -> Unit) :
-    ListAdapter<SkuDetails, ProductsAdapter.RowHolder>(DiffCallback) {
+class ProductsAdapter(private val onProductClicked: (ProductDetails) -> Unit) :
+    ListAdapter<ProductDetails, ProductsAdapter.RowHolder>(DiffCallback) {
 
     companion object {
         val TAG: String = ProductsAdapter::class.java.simpleName
@@ -34,12 +34,12 @@ class ProductsAdapter(private val onProductClicked: (SkuDetails) -> Unit) :
     override fun onBindViewHolder(holder: RowHolder, position: Int) =
         holder.bindData(getItem(position))
 
-    private object DiffCallback : DiffUtil.ItemCallback<SkuDetails>() {
-        override fun areItemsTheSame(oldItem: SkuDetails, newItem: SkuDetails): Boolean {
-            return oldItem.sku == newItem.sku
+    private object DiffCallback : DiffUtil.ItemCallback<ProductDetails>() {
+        override fun areItemsTheSame(oldItem: ProductDetails, newItem: ProductDetails): Boolean {
+            return oldItem.productId == newItem.productId
         }
 
-        override fun areContentsTheSame(oldItem: SkuDetails, newItem: SkuDetails): Boolean {
+        override fun areContentsTheSame(oldItem: ProductDetails, newItem: ProductDetails): Boolean {
             return oldItem == newItem
         }
     }
@@ -48,14 +48,14 @@ class ProductsAdapter(private val onProductClicked: (SkuDetails) -> Unit) :
         private val iapName: TextView = view.findViewById(R.id.tvIAPName)
         private val iapPrice: TextView = view.findViewById(R.id.tvIAPPrice)
 
-        fun bindData(skuDetails: SkuDetails) {
-            Log.d("RowHolder", "SkuDetails: $skuDetails")
+        fun bindData(productDetails: ProductDetails) {
+            Log.d("RowHolder", "ProductDetails: $productDetails")
             iapName.setText(R.string.donation)
-            iapPrice.text = skuDetails.price
+            iapPrice.text = productDetails.oneTimePurchaseOfferDetails?.formattedPrice
 
             itemView.setOnClickListener {
-                onProductClicked(skuDetails)
-                AnalyticsUtil.sendEvent("Donation", "Clicked", skuDetails.title)
+                onProductClicked(productDetails)
+                AnalyticsUtil.sendEvent("Donation", "Clicked", productDetails.title)
             }
         }
     }
