@@ -21,7 +21,7 @@ import com.digital_tectonics.eveminingtimer.BuildConfig
 import com.digital_tectonics.eveminingtimer.constant.INVALID_ACTIVITY
 import com.digital_tectonics.eveminingtimer.MainActivity
 import com.digital_tectonics.eveminingtimer.R
-import com.digital_tectonics.eveminingtimer.constant.FOUR_HOURS
+import com.digital_tectonics.eveminingtimer.constant.ICE_BELT_RESPAWN_TIME
 import com.digital_tectonics.eveminingtimer.constant.ONE_SECOND
 import com.digital_tectonics.eveminingtimer.dialog.DialogUtil
 import com.digital_tectonics.eveminingtimer.model.IceBeltTimer
@@ -95,7 +95,7 @@ class IceBeltTimerFragment : Fragment() {
                             timeInterval = if (BuildConfig.DEBUG) {
                                 30 * ONE_SECOND
                             } else {
-                                FOUR_HOURS
+                                ICE_BELT_RESPAWN_TIME
                             }
                         )
                     )

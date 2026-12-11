@@ -6,8 +6,7 @@
  */
 package com.digital_tectonics.eveminingtimer.model
 
-import com.digital_tectonics.eveminingtimer.util.DRONE_FLIGHT_RADIUS
-import com.digital_tectonics.eveminingtimer.util.TARGET_DISTANCE_ROUND_TRIP_FACTOR
+import com.digital_tectonics.eveminingtimer.util.getDroneCycleTime
 import com.google.gson.annotations.SerializedName
 
 /**
@@ -20,7 +19,13 @@ data class DroneData(
     @SerializedName("droneYieldSize") var droneYieldSize: Float = 1000f,
     @SerializedName("droneSpeed") var droneSpeed: Int = 200,
 ) {
-    fun calculateTrueCycleTime(miningTarget: MiningTarget): Long? {
-        return (droneCycleTime + (1000L * ((miningTarget.targetDistance - DRONE_FLIGHT_RADIUS + (3.14 * TARGET_DISTANCE_ROUND_TRIP_FACTOR * miningTarget.targetRadiusSize)) / droneSpeed))).toLong()
-    }
+    /**
+     * The time between deliveries, including the flight to the target and back
+     */
+    fun calculateTrueCycleTime(miningTarget: MiningTarget): Long = getDroneCycleTime(
+        droneCycleTime,
+        miningTarget.targetDistance,
+        miningTarget.targetRadiusSize,
+        droneSpeed,
+    )
 }

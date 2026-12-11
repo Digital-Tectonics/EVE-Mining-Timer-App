@@ -17,6 +17,7 @@ import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.manager.RemoteConfigManager
 import com.digital_tectonics.eveminingtimer.model.DroneData
 import com.digital_tectonics.eveminingtimer.model.IceBeltTimer
+import com.digital_tectonics.eveminingtimer.model.MiningRun
 import com.digital_tectonics.eveminingtimer.model.MiningTarget
 import com.digital_tectonics.eveminingtimer.model.ShipData
 import com.google.gson.Gson
@@ -76,6 +77,7 @@ class PrefUtil {
         const val LASER_YIELD_VOLUME = "LASER_YIELD_VOLUME"
         const val LASER_CYCLE_TIME = "LASER_CYCLE_TIME"
         const val CARGO_HOLD_USAGE = "CARGO_HOLD_USAGE"
+        const val MINING_RUN = "MINING_RUN"
 
         // Timed States
         const val DOCK_INSTRUCTION_TEXT = "DOCK_INSTRUCTION_TEXT"
@@ -219,30 +221,17 @@ class PrefUtil {
             return arrayOf(miningLaserCount, miningLaserYield, spaceCargoHold)
         }
 
-        fun getMiningRunLength(context: Context): Array<Long> {
-            return getTimerLength(context)
+        /**
+         * @return the running timer, or null if there is none
+         */
+        fun getMiningRun(context: Context): MiningRun? {
+            val json = getSharedPreferences(context)?.getString(MINING_RUN, null) ?: return null
+            return Gson().fromJson(json, MiningRun::class.java)
         }
 
-        fun getTimerLength(context: Context): Array<Long> {
-            val preferences = PreferenceManager.getDefaultSharedPreferences(context)
-            val miningOutputVolume: Int =
-                if (!preferences.getString(MINING_TARGET_DATA, "").isNullOrEmpty()) {
-                    val miningTargetInfo = getMiningTargetData(context)
-                    miningTargetInfo.targetCapacity
-                } else {
-                    preferences.getInt(CARGO_HOLD_VOLUME, 5000)
-                }
-            val miningLaserCount: Int = preferences.getInt(LASER_COUNT, 2)
-            val miningLaserYield: Int = preferences.getInt(LASER_YIELD_VOLUME, 1000)
-            val miningLaserCycleTime: Long = preferences.getLong(LASER_CYCLE_TIME, 200000)
-            val nonFullCycleCount: Int =
-                if (miningOutputVolume / (miningLaserCount * miningLaserYield) < 1) {
-                    1
-                } else {
-                    (miningOutputVolume / (miningLaserCount * miningLaserYield))
-                }
-            Log.d(TAG, nonFullCycleCount.toString())
-            return arrayOf((miningLaserCycleTime * nonFullCycleCount), miningLaserCycleTime)
+        fun setMiningRun(context: Context, miningRun: MiningRun?) {
+            getSharedPreferencesEditor(context)
+                ?.putString(MINING_RUN, miningRun?.let { Gson().toJson(it) })?.apply()
         }
 
         fun getTimerFinishDateTime(context: Context): Long {
@@ -307,6 +296,13 @@ class PrefUtil {
                 Gson().fromJson(json, ShipData::class.java)?.apply {
                     // Versions up to 1.1.8.6 could save the drones under a name that can't be read back
                     if (isDroneMining && droneData == null) droneData = getDroneData(context)
+                    // They also had the yield and cycle time of the Porpoise and Orca swapped
+                    droneData?.run {
+                        if (droneCycleTime == 33_000L && droneYieldSize == 60f) {
+                            droneCycleTime = 60_000L
+                            droneYieldSize = 33f
+                        }
+                    }
                 }
             } else {
                 null
@@ -319,7 +315,7 @@ class PrefUtil {
         fun setShipData(context: Context, shipData: ShipData?) {
             val editor = getSharedPreferencesEditor(context)
             editor?.putString(
-                STORED_SHIP, if (shipData == null) {
+                STORED_SHIP, if (shipData != null) {
                     Gson().toJson(shipData)
                 } else {
                     null
@@ -368,7 +364,7 @@ class PrefUtil {
                 editor.apply()
                 // Setup MiningTarget Data
                 val targetVolume = preferences.getInt(CARGO_HOLD_VOLUME, 5000)
-                MiningTarget(-1, 1, targetVolume, targetVolume, 100, 1000)
+                MiningTarget(-1, 1, targetVolume, targetVolume.toFloat(), 100, 1000)
             } else {
                 Gson().fromJson(json, MiningTarget::class.java)
             }

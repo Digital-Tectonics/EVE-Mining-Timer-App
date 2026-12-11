@@ -11,6 +11,9 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
+import com.digital_tectonics.eveminingtimer.data.EVEShipType
+import com.digital_tectonics.eveminingtimer.model.DroneData
+import com.digital_tectonics.eveminingtimer.model.ShipData
 
 /**
  * ShipEntity
@@ -38,7 +41,22 @@ data class ShipEntity(
     @ColumnInfo var droneMiningOnly: Boolean = false,
     @ColumnInfo var canDelete: Boolean = true,
     @ColumnInfo var isBookmarked: Boolean = false
-)
+) {
+    fun toShipData(): ShipData {
+        val cycleTime = droneCycleTime
+        val yieldSize = droneYieldSize
+        val speed = droneSpeed
+        val droneData = if (isDroneMining && cycleTime != null && yieldSize != null && speed != null) {
+            DroneData(cycleTime, yieldSize, speed)
+        } else {
+            null
+        }
+        return ShipData(
+            itemId, shipName, laserCount, isIceMining, laserYieldVolume.toFloat(), laserCycleTime,
+            cargoHoldVolume, isDroneMining, droneCount, droneData,
+        )
+    }
+}
 
 // Migration from version 1 to 2
 val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -62,4 +80,34 @@ val MIGRATION_1_2 = object : Migration(1, 2) {
         database.execSQL("DROP TABLE ship_data")
         database.execSQL("ALTER TABLE new_ship_data RENAME TO ship_data")
     }
+}
+
+/**
+ * Migration from version 2 to 3
+ *
+ * The tables are the same. This updates the ships that came with the app to EVE's current values,
+ * bookmarks are kept.
+ */
+val MIGRATION_2_3 = object : Migration(2, 3) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        EVEShipType.entries.map { it.toShipEntity() }.forEach { ship ->
+            db.execSQL(
+                """
+                UPDATE ${ShipsDao.SHIPS_TABLE}
+                SET techLevel = ?, laserCount = ?, isIceMining = ?, laserYieldVolume = ?,
+                laserCycleTime = ?, cargoHoldVolume = ?, isDroneMining = ?, droneCount = ?,
+                droneCycleTime = ?, droneYieldSize = ?, droneSpeed = ?, droneMiningOnly = ?
+                WHERE itemId = ? AND canDelete = 0
+                """.trimIndent(),
+                arrayOf<Any?>(
+                    ship.techLevel, ship.laserCount, ship.isIceMining.toInt(), ship.laserYieldVolume,
+                    ship.laserCycleTime, ship.cargoHoldVolume, ship.isDroneMining.toInt(), ship.droneCount,
+                    ship.droneCycleTime, ship.droneYieldSize, ship.droneSpeed, ship.droneMiningOnly.toInt(),
+                    ship.itemId,
+                )
+            )
+        }
+    }
+
+    private fun Boolean.toInt(): Int = if (this) 1 else 0
 }

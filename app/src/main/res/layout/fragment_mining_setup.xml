@@ -81,7 +81,8 @@
 				app:layout_constraintTop_toBottomOf="@+id/etMiningCycleTime"
 				custom:valueDefault="1000"
 				custom:valueUnit="@string/m3"
-				custom:viewTitle="@string/laser_yield" />
+				custom:viewTitle="@string/laser_yield"
+				custom:wholeNumbers="false" />
 
 			<CheckBox
 				android:id="@+id/cbIceMining"
@@ -137,9 +138,10 @@
 				app:layout_constraintHorizontal_bias="0.0"
 				app:layout_constraintStart_toStartOf="parent"
 				app:layout_constraintTop_toBottomOf="@+id/etDroneCount"
-				custom:valueDefault="330"
+				custom:valueDefault="360"
 				custom:valueUnit="@string/sec"
-				custom:viewTitle="@string/drone_duration" />
+				custom:viewTitle="@string/drone_duration"
+				custom:wholeNumbers="false" />
 
 			<com.digital_tectonics.eveminingtimer.ui.view.TitledInputView
 				android:id="@+id/etDroneYield"
@@ -153,7 +155,8 @@
 				app:layout_constraintTop_toBottomOf="@+id/etDroneDuration"
 				custom:valueDefault="1000"
 				custom:valueUnit="@string/m3"
-				custom:viewTitle="@string/drone_yield" />
+				custom:viewTitle="@string/drone_yield"
+				custom:wholeNumbers="false" />
 
 			<com.digital_tectonics.eveminingtimer.ui.view.TitledInputView
 				android:id="@+id/etDroneSpeed"

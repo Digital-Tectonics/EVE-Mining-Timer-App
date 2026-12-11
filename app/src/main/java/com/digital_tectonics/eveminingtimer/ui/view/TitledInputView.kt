@@ -10,12 +10,12 @@ import android.content.Context
 import androidx.constraintlayout.widget.ConstraintLayout
 import android.text.InputType
 import android.util.AttributeSet
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.EditText
 import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.databinding.InputTitledBinding
+import com.digital_tectonics.eveminingtimer.util.InputFormat
 
 /**
  * TitledInputView
@@ -29,7 +29,6 @@ class TitledInputView(context: Context, attrs: AttributeSet?) : ConstraintLayout
     private val etInput get() = binding.etInput
     private val tvInputUnit get() = binding.tvInputUnit
 
-    private val ZERO = "0"
     private var valueDefault: String
     private var textColor: Int = resources.getColor(R.color.white)
     private var valueCanBeZero: Boolean = false
@@ -84,14 +83,10 @@ class TitledInputView(context: Context, attrs: AttributeSet?) : ConstraintLayout
     }
 
     /**
-     * For [Long] the display will be divided by 1000L to display seconds
+     * For [Long] the display will be in seconds
      */
     fun updateInputValue(value: Any) {
-        if (value is Long) {
-            etInput.setText((value / 1000L).toString())
-        } else {
-            etInput.setText(value.toString())
-        }
+        etInput.setText(InputFormat.toDisplay(value))
     }
 
     fun setTitleColor(colorId: Int) {
@@ -108,31 +103,34 @@ class TitledInputView(context: Context, attrs: AttributeSet?) : ConstraintLayout
     }
 
     fun getIntValue(): Int {
-        validateValue()
-        return try {
-            etInput.text.toString().toInt()
-        } catch (exception: java.lang.Exception) {
-            Log.d(TitledInputView::class.java.simpleName, "Exception: $exception")
-            // TODO: Improve this check
-            // As some notation systems use commas check for them.
-            if (etInput.text.contains(',')) {
-                etInput.text.toString().replace(',', '.').toFloat().toInt()
-            } else {
-                etInput.text.toString().toFloat().toInt()
-            }
-        }
+        return getDoubleValue().toInt()
     }
 
+    fun getFloatValue(): Float {
+        return getDoubleValue().toFloat()
+    }
+
+    /**
+     * @return the input as milliseconds
+     */
     fun getLongValue(): Long {
         validateValue()
-        return (etInput.text.toString().toFloat() * 1000L).toLong()
+        return InputFormat.secondsToMilliseconds(etInput.text.toString()) ?: 0L
+    }
+
+    private fun getDoubleValue(): Double {
+        validateValue()
+        return InputFormat.toDouble(etInput.text.toString()) ?: 0.0
     }
 
     private fun validateValue() {
-        if (etInput.text.toString() == ZERO || etInput.text.toString()
-                .isEmpty() || etInput.text.length > 6
-        ) {
+        val value = InputFormat.toDouble(etInput.text.toString())
+        if (value == null || (value == 0.0 && !valueCanBeZero) || etInput.text.length > MAX_LENGTH) {
             etInput.setText(valueDefault)
         }
+    }
+
+    companion object {
+        private const val MAX_LENGTH = 9
     }
 }

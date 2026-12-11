@@ -17,7 +17,7 @@ data class MiningTarget (
     @SerializedName("targetId") var targetId: Int = -1,
     @SerializedName("materialType") var materialType: Int = -1,
     @SerializedName("targetCapacity") var targetCapacity: Int = 22000,
-    @SerializedName("targetCurrentCapacity") var targetCurrentCapacity: Int = 22000,
+    @SerializedName("targetCurrentCapacity") var targetCurrentCapacity: Float = 22000f,
     @SerializedName("targetRadiusSize") var targetRadiusSize: Int = 100,
     @SerializedName("targetDistance") var targetDistance: Int = 1000
 )

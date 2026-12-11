@@ -24,12 +24,14 @@ const val ONE_SECOND: Long = 1_000L
 const val ONE_MINUTES: Long = 60 * ONE_SECOND
 const val FIVE_MINUTES: Long = ONE_SECOND * 300
 const val ONE_HOUR: Long = ONE_SECOND * 3600
-const val FOUR_HOURS: Long = 4 * ONE_HOUR
+// An ice belt comes back this long after it was mined out
+const val ICE_BELT_RESPAWN_TIME: Long = 6 * ONE_HOUR
 const val TIME_INTERVAL: Long = ONE_SECOND
 
 // Ship Data
 const val MAX_MINING_LASERS = 8
-const val MAX_MINING_LASER_CYCLE_TIME = 200_000L
+// The slowest is the Ice Mining Laser I at 360 seconds
+const val MAX_MINING_LASER_CYCLE_TIME = 400_000L
 const val MIN_MINING_LASER_CYCLE_TIME = 2_000L
 const val MIN_MINING_LASER_YIELD = 10
 const val MAX_CARGO_HOLD_VOLUME = 2_100_000

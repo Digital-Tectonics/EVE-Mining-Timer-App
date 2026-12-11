@@ -29,6 +29,12 @@ class TimerNotificationActionReceiver : BroadcastReceiver() {
             ACTION_STOP -> {
                 SystemAlarmManager.clearAlarm(context)
                 MiningTimerFragment.isTimerRunning = false
+                // The timer screen continues with the ore that was mined up to now
+                PrefUtil.getMiningRun(context)?.let {
+                    PrefUtil.setCargoHoldUsage(
+                        it.getHoldUsage(System.currentTimeMillis()).toInt(), context
+                    )
+                }
                 // Otherwise the timer is started again when the app is reopened
                 PrefUtil.setTimerFinishDateTime(0, context)
                 NotificationUtil.hideTimerNotification(context)

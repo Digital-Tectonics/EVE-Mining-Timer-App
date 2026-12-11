@@ -17,7 +17,7 @@ import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat.getDrawable
 import androidx.recyclerview.widget.RecyclerView
 import com.digital_tectonics.eveminingtimer.R
-import com.digital_tectonics.eveminingtimer.constant.FOUR_HOURS
+import com.digital_tectonics.eveminingtimer.constant.ICE_BELT_RESPAWN_TIME
 import com.digital_tectonics.eveminingtimer.constant.ONE_MINUTES
 import com.digital_tectonics.eveminingtimer.dialog.DialogUtil
 import com.digital_tectonics.eveminingtimer.extension.generateFormattedTimeString
@@ -77,7 +77,7 @@ class IceBeltTimerAdapter(
             view.findViewById<TextView>(R.id.reminderSystemNameLabel)
         private val reminderTimeDisplay = view.findViewById<TextView>(R.id.reminderTimeDisplay)
         private lateinit var updateIceBeltTimerDialog: AlertDialog
-        private var inputViewValue: Long = FOUR_HOURS
+        private var inputViewValue: Long = ICE_BELT_RESPAWN_TIME
 
         fun setContent(iceBeltTimer: IceBeltTimer) {
 //            val iconId = when (reminder.reminderType) {
@@ -131,7 +131,7 @@ class IceBeltTimerAdapter(
                     updateIceBeltTimerDialog.findViewById<TextView>(R.id.reminderTimeDisplay)
                 lengthDisplay?.text = reminderTimeDisplay.text
                 updateIceBeltTimerDialog.findViewById<SeekBar>(R.id.seekBarTimeLength)?.apply {
-                        progress = ((remainingTime.toFloat() / FOUR_HOURS.toFloat()) * 100).toInt()
+                        progress = ((remainingTime.toFloat() / ICE_BELT_RESPAWN_TIME.toFloat()) * 100).toInt()
                         setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
                             override fun onProgressChanged(
                                 seekBar: SeekBar?,
@@ -141,7 +141,7 @@ class IceBeltTimerAdapter(
                                 inputViewValue = if (progress <= 0) {
                                     0L
                                 } else {
-                                    FOUR_HOURS * progress / 100
+                                    ICE_BELT_RESPAWN_TIME * progress / 100
                                 }
                                 lengthDisplay?.text = inputViewValue.generateFormattedTimeString()
                             }

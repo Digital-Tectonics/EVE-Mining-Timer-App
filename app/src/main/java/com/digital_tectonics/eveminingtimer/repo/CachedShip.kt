@@ -10,7 +10,6 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 import androidx.room.TypeConverter
 import androidx.room.TypeConverters
-import com.digital_tectonics.eveminingtimer.model.DroneData
 import com.digital_tectonics.eveminingtimer.model.ShipData
 
 /**
@@ -31,17 +30,5 @@ class ShipDataConverter {
     fun toString(shipData: ShipData): String = "ShipData.shipItemId"
 
     @TypeConverter
-    fun toShipData(ship: ShipEntity): ShipData {
-        val droneData = if (ship.isDroneMining && ship.droneCycleTime != null &&
-                ship.droneYieldSize != null && ship.droneSpeed != null) {
-            DroneData(ship.droneCycleTime!!, ship.droneYieldSize!!, ship.droneSpeed!!)
-        } else {
-            null
-        }
-
-        return ShipData(ship.itemId, ship.shipName, ship.laserCount,
-                ship.isIceMining, ship.laserYieldVolume, ship.laserCycleTime,
-                ship.cargoHoldVolume, ship.isDroneMining, ship.droneCount,
-                droneData)
-    }
+    fun toShipData(ship: ShipEntity): ShipData = ship.toShipData()
 }

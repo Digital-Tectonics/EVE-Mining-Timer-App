@@ -1,0 +1,130 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 3,
+    "identityHash": "e731af2096b8b1d9eabbcee02cf53100",
+    "entities": [
+      {
+        "tableName": "ship_data",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`shipId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `itemId` INTEGER NOT NULL, `shipName` TEXT NOT NULL, `hullType` TEXT NOT NULL, `techLevel` INTEGER NOT NULL, `laserCount` INTEGER NOT NULL, `isIceMining` INTEGER NOT NULL, `laserYieldVolume` INTEGER NOT NULL, `laserCycleTime` INTEGER NOT NULL, `cargoHoldVolume` INTEGER NOT NULL, `isDroneMining` INTEGER NOT NULL, `droneCount` INTEGER NOT NULL, `droneCycleTime` INTEGER, `droneYieldSize` REAL, `droneSpeed` INTEGER, `droneMiningOnly` INTEGER NOT NULL, `canDelete` INTEGER NOT NULL, `isBookmarked` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "shipId",
+            "columnName": "shipId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "itemId",
+            "columnName": "itemId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "shipName",
+            "columnName": "shipName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hullType",
+            "columnName": "hullType",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "techLevel",
+            "columnName": "techLevel",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "laserCount",
+            "columnName": "laserCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isIceMining",
+            "columnName": "isIceMining",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "laserYieldVolume",
+            "columnName": "laserYieldVolume",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "laserCycleTime",
+            "columnName": "laserCycleTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cargoHoldVolume",
+            "columnName": "cargoHoldVolume",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isDroneMining",
+            "columnName": "isDroneMining",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "droneCount",
+            "columnName": "droneCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "droneCycleTime",
+            "columnName": "droneCycleTime",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "droneYieldSize",
+            "columnName": "droneYieldSize",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "droneSpeed",
+            "columnName": "droneSpeed",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "droneMiningOnly",
+            "columnName": "droneMiningOnly",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "canDelete",
+            "columnName": "canDelete",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isBookmarked",
+            "columnName": "isBookmarked",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "shipId"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'e731af2096b8b1d9eabbcee02cf53100')"
+    ]
+  }
+}

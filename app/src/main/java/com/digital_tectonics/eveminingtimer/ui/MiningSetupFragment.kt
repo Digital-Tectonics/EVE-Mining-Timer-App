@@ -29,7 +29,6 @@ import com.digital_tectonics.eveminingtimer.model.MiningTarget
 import com.digital_tectonics.eveminingtimer.model.ShipData
 import com.digital_tectonics.eveminingtimer.util.AnalyticsUtil
 import com.digital_tectonics.eveminingtimer.util.PrefUtil
-import com.digital_tectonics.eveminingtimer.util.getDroneCycleTime
 import com.digital_tectonics.eveminingtimer.viewmodels.SetupViewModel
 import com.digital_tectonics.eveminingtimer.viewmodels.SharedViewModel
 import com.google.android.material.snackbar.Snackbar
@@ -49,7 +48,6 @@ class MiningSetupFragment : Fragment() {
 
     private val sharedViewModel by activityViewModels<SharedViewModel>()
     private val setupViewModel by viewModels<SetupViewModel>()
-    private var isFirstResume = true
     private var warningColorId = R.color.red
     private lateinit var fragmentMiningSetupBinding: FragmentMiningSetupBinding
     private val etCargoholdVolume get() = fragmentMiningSetupBinding.etCargoholdVolume
@@ -88,6 +86,10 @@ class MiningSetupFragment : Fragment() {
                 updateDroneData(this.droneData)
             }
         }
+        context?.let { PrefUtil.getMiningTargetData(it) }?.apply {
+            fragmentMiningSetupBinding.etTargetRadius.updateInputValue(this.targetRadiusSize)
+            fragmentMiningSetupBinding.etTargetDistance.updateInputValue(this.targetDistance)
+        }
 
         return fragmentMiningSetupBinding.root
     }
@@ -109,16 +111,22 @@ class MiningSetupFragment : Fragment() {
                 etMiningYield.isEnabled = false
                 etMiningYield.isVisible = false
                 etDroneYield.isVisible = false
-                etDroneCount.updateInputValue("1")
-                etDroneYield.updateInputValue("1000")
-                etDroneDuration.updateInputValue("330")
-                etDroneSpeed.updateInputValue("200")
+                val ship = setupViewModel.shipData.value
+                if (ship?.isIceMining == true && ship.isDroneMining) {
+                    updateDroneData(ship.droneData)
+                } else { // Ice Harvesting Drone I
+                    etDroneCount.updateInputValue("1")
+                    etDroneYield.updateInputValue("1000")
+                    etDroneDuration.updateInputValue("360")
+                    etDroneSpeed.updateInputValue("200")
+                }
             } else {
-                etMiningYield.isVisible = cbLaserMining.isChecked
-                etMiningYield.isEnabled = cbLaserMining.isChecked
+                // The checkboxes are not filled in yet when the screen opens
+                etMiningYield.isVisible = setupViewModel.laserMiningState.value == true
+                etMiningYield.isEnabled = true
 
                 updateDroneData(setupViewModel.shipData.value?.droneData)
-                etDroneYield.isVisible = cbDroneMining.isChecked
+                etDroneYield.isVisible = setupViewModel.droneMiningState.value == true
             }
         })
 
@@ -130,12 +138,6 @@ class MiningSetupFragment : Fragment() {
         Log.d(TAG, "ShipData: " + setupViewModel.shipData.value?.laserCount)
 
         Log.d(TAG, "Mining Laser: " + cbLaserMining.isChecked)
-        // Check if there is saved data for Drone Mining
-        if (cbDroneMining.isChecked) {
-            val droneInfo = context?.let { PrefUtil.getDroneData(it) } ?: DroneData()
-            etDroneDuration.updateInputValue(droneInfo.droneCycleTime)
-            etDroneSpeed.updateInputValue(droneInfo.droneSpeed)
-        }
 
         fragmentMiningSetupBinding.saveBtn.setOnClickListener {
             AnalyticsUtil.sendEvent("Calculate Button", "Calculate Button Tapped", view::class.java.simpleName)
@@ -148,18 +150,17 @@ class MiningSetupFragment : Fragment() {
                     shipLaserCount = 0
                 }
                 if (cbDroneMining.isChecked) {
-                    Log.d(TAG, (getDroneCycleTime(etDroneDuration.getLongValue(), etTargetDistance.getIntValue(), etTargetRadius.getIntValue(), etDroneSpeed.getIntValue()).toString()))
-                    droneInfo = DroneData(etDroneDuration.getLongValue(), etDroneYield.getText().toFloat(), etDroneSpeed.getIntValue())
+                    droneInfo = DroneData(etDroneDuration.getLongValue(), etDroneYield.getFloatValue(), etDroneSpeed.getIntValue())
                     // TODO: Allow for Target Volumes to be added
-                    val miningTarget = MiningTarget(-1,-1, etCargoholdVolume.getIntValue(), etCargoholdVolume.getIntValue(), etTargetRadius.getIntValue(), etTargetDistance.getIntValue())
+                    val miningTarget = MiningTarget(-1,-1, etCargoholdVolume.getIntValue(), etCargoholdVolume.getFloatValue(), etTargetRadius.getIntValue(), etTargetDistance.getIntValue())
                     editor.putString(PrefUtil.DRONE_DATA, Gson().toJson(droneInfo))
                     editor.putString(PrefUtil.MINING_TARGET_DATA, Gson().toJson(miningTarget))
                 } else {
                     shipMiningCycleTime = etMiningCycleTime.getLongValue()
                 }
                 editor.putLong(PrefUtil.LASER_CYCLE_TIME, shipMiningCycleTime)
-                val shipMiningYield = if (cbIceMining.isChecked) { 1000 } else {
-                    etMiningYield.getIntValue()
+                val shipMiningYield = if (cbIceMining.isChecked) { 1000f } else {
+                    etMiningYield.getFloatValue()
                 }
                 // All Ship Stats
                 val shipSetupInfo = ShipData(0,"", shipLaserCount, cbIceMining.isChecked, shipMiningYield, shipMiningCycleTime,
@@ -178,26 +179,6 @@ class MiningSetupFragment : Fragment() {
                 val snackbar = Snackbar.make(view, R.string.something_is_off_check_your_setup, Snackbar.LENGTH_LONG)
                 snackbar.show()
                 AnalyticsUtil.sendEvent("Mining Setup", "Setup Problem", "Yes")
-            }
-        }
-    }
-
-    override fun onResume() {
-        super.onResume()
-        if (isFirstResume) {
-            isFirstResume = false
-        } else {
-            // TODO: Update this to use the [ShipData]
-            val preferences = PreferenceManager.getDefaultSharedPreferences(context)
-            // TODO: Get Saved State of all Checkboxes
-            if (preferences.contains(PrefUtil.LASER_CYCLE_TIME)) {
-                etMiningCycleTime.updateInputValue(preferences.getLong(PrefUtil.LASER_CYCLE_TIME, 200000))
-            }
-            if (preferences.contains(PrefUtil.LASER_YIELD_VOLUME)) {
-                etMiningYield.updateInputValue(preferences.getInt(PrefUtil.LASER_YIELD_VOLUME, 1000))
-            }
-            if (preferences.contains(PrefUtil.CARGO_HOLD_VOLUME)) {
-                etCargoholdVolume.updateInputValue(preferences.getInt(PrefUtil.CARGO_HOLD_VOLUME, 5000))
             }
         }
     }
@@ -239,7 +220,7 @@ class MiningSetupFragment : Fragment() {
                 etMiningCycleTime.setTitleColor(warningColorId)
                 return false
             }
-            if (etMiningYield.getIntValue() < MIN_MINING_LASER_YIELD) {
+            if (etMiningYield.getFloatValue() < MIN_MINING_LASER_YIELD) {
                 etMiningYield.setTitleColor(warningColorId)
                 return false
             }
@@ -255,7 +236,7 @@ class MiningSetupFragment : Fragment() {
                 return false
             }
         } else if (cbLaserMining.isChecked) {
-            if ((etMiningLaserCount.getIntValue() * etMiningYield.getIntValue()) > etCargoholdVolume.getIntValue()) {
+            if ((etMiningLaserCount.getIntValue() * etMiningYield.getFloatValue()) > etCargoholdVolume.getIntValue()) {
                 return false
             }
         }
