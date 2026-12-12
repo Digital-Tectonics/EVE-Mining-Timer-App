@@ -11,6 +11,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.content.res.Resources
+import android.graphics.Color
 import android.media.Ringtone
 import android.media.RingtoneManager
 import android.net.Uri
@@ -20,8 +21,11 @@ import android.provider.Settings
 import android.util.Log
 import android.view.MenuItem
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowManager
+import androidx.activity.SystemBarStyle
 import androidx.activity.addCallback
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
@@ -29,6 +33,10 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.core.view.GravityCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updateLayoutParams
+import androidx.core.view.updatePadding
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.NavController
@@ -108,8 +116,14 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         setTheme(R.style.AppTheme)
         RemoteConfigManager.fetchRemoteConfigData(this@MainActivity)
         super.onCreate(savedInstanceState)
+        // Light system bar icons over the dark background art, on every Android version
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+        )
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        applySystemBarInsets()
         val toolbar: androidx.appcompat.widget.Toolbar = findViewById(R.id.toolbar)
         setSupportActionBar(toolbar)
         toolbar.setNavigationOnClickListener {
@@ -139,7 +153,11 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         getNavController()
 
         val storedShipData = this.let { PrefUtil.getShipData(it) }
-        if (storedShipData == null) {
+        if (storedShipData != null) {
+            sharedViewModel.setShipData(shipData = storedShipData)
+        } else if (savedInstanceState == null) {
+            // Only on a fresh start: when recreated (e.g. rotated on a tablet) the nav host has
+            // already restored the screen the user was on
             val isDockShown = RemoteConfigManager.getBoolean(FirebaseKey.DOCK_SHOWN)
             // TODO: Handle Deeplink navigation as this currently will override it
             if (isDockShown) {
@@ -151,8 +169,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 currentlySelectedMenuItemId = nav_view.menu.findItem(R.id.nav_timer_setup).itemId
                 nav_view.menu.findItem(R.id.nav_timer_setup).isChecked = true
             }
-        } else {
-            sharedViewModel.setShipData(shipData = storedShipData)
         }
 
         // For users that open the app second time
@@ -475,6 +491,37 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 currentlySelectedMenuItemId = R.id.nav_timer
                 handleMainBannerAdViewDisplay(currentlySelectedMenuItemId)
             }
+        }
+    }
+
+    /**
+     * The background art is drawn behind the status and navigation bars, while the ad, toolbar,
+     * screens and drawer header are kept clear of them (and of any display cutout).
+     */
+    private fun applySystemBarInsets() {
+        val navHeader = nav_view.getHeaderView(0)
+        val headerPaddingTop = navHeader.paddingTop
+        val headerHeight = navHeader.layoutParams.height
+        ViewCompat.setOnApplyWindowInsetsListener(binding.mainContent) { _, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            mainAdView.updatePadding(left = bars.left, top = bars.top, right = bars.right)
+            binding.toolbar.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                leftMargin = bars.left
+                rightMargin = bars.right
+            }
+            binding.navHostFragment.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                leftMargin = bars.left
+                rightMargin = bars.right
+                bottomMargin = bars.bottom
+            }
+            navHeader.updatePadding(top = headerPaddingTop + bars.top)
+            if (headerHeight > 0) {
+                navHeader.updateLayoutParams { height = headerHeight + bars.top }
+            }
+            // Left unconsumed so the navigation drawer still receives them
+            insets
         }
     }
 

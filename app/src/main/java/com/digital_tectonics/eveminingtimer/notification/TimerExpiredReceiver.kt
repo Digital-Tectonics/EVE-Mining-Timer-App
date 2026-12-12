@@ -36,7 +36,7 @@ class TimerExpiredReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
         Log.d(TAG, "Received")
         Toast.makeText(
-                context, "Mining Reminder",
+                context, context.getString(R.string.mining_reminder),
                 Toast.LENGTH_LONG
         ).show()
 
@@ -53,10 +53,11 @@ class TimerExpiredReceiver : BroadcastReceiver() {
 //                    "$charName - Planet(s) need to be checked."
 //                }
 //            }
-            val contentText = "$systemName - Ice belt $iceBeltNumber need to be checked."
+            val contentText =
+                context.getString(R.string.ice_belt_x_needs_checking, systemName, iceBeltNumber)
             val notifBuilder = NotificationCompat.Builder(context, CHANNEL_NAME_TIMER)
                     .setSmallIcon(notificationIconId)
-                    .setContentTitle("Reminder, Times Up")
+                    .setContentTitle(context.getString(R.string.reminder_times_up))
                     .setContentText(contentText)
                     .setContentIntent(NotificationUtil.getPendingIntentWithStack(context, MainActivity::class.java))
                     .setPriority(NotificationCompat.PRIORITY_DEFAULT)

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+ * Copyright (C) 2018 Digital Tectonics
+ *
+ * This application is the private property of Digital Tectonics
+ * Any distribution of this software is unlawful and prohibited.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/primaryTimerView"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:clickable="true"
+	android:focusable="true"
+	app:layout_behavior="@string/appbar_scrolling_view_behavior"
+	tools:context="com.digital_tectonics.eveminingtimer.MainActivity"
+	tools:showIn="@layout/fragment_mining_timer">
+
+	<!-- Landscape (e.g. tablets, which ignore the portrait lock from Android 16): the title and
+		instructions are pinned to the top and bottom, and the countdown ring is sized from the
+		height left between them so it always fits on screen -->
+
+	<TextView
+		android:id="@+id/tvTimerTitle"
+		style="@style/StandardLargeBoldText"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_marginStart="@dimen/dimen_common_small"
+		android:layout_marginTop="@dimen/dimen_common_small"
+		android:layout_marginEnd="@dimen/dimen_common_small"
+		android:text="@string/time_until_final_cycle"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintTop_toTopOf="parent" />
+
+	<com.digital_tectonics.eveminingtimer.ui.view.CircleProgressView
+		android:id="@+id/progressCountdown"
+		android:layout_width="0dp"
+		android:layout_height="0dp"
+		android:layout_margin="@dimen/view_timer_margin"
+		android:importantForAccessibility="no"
+		app:layout_constraintBottom_toTopOf="@+id/tvTimerInstructions"
+		app:layout_constraintDimensionRatio="W,1:1"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintTop_toBottomOf="@+id/tvTimerTitle" />
+
+	<TextView
+		android:id="@+id/tvCountDown"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_margin="@dimen/dimen_common_small"
+		android:textAppearance="@style/Base.TextAppearance.AppCompat.Large"
+		android:textColor="@android:color/white"
+		android:textSize="70sp"
+		app:layout_constraintBottom_toTopOf="@+id/progressCountdown"
+		app:layout_constraintEnd_toEndOf="@+id/progressCountdown"
+		app:layout_constraintStart_toStartOf="@+id/progressCountdown"
+		app:layout_constraintTop_toBottomOf="@+id/progressCountdown"
+		tools:text="10:00" />
+
+	<TextView
+		android:id="@+id/tvCycleName"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_marginStart="@dimen/dimen_common_small"
+		android:layout_marginEnd="@dimen/dimen_common_small"
+		android:text="@string/final_cycle"
+		android:textAlignment="center"
+		android:textColor="@color/red"
+		android:visibility="gone"
+		app:layout_constraintBottom_toTopOf="@+id/tvCountDown"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintHorizontal_bias="0.5"
+		app:layout_constraintStart_toStartOf="parent" />
+
+	<TextView
+		android:id="@+id/tvTimerInstructions"
+		style="@style/GreenLargeBoldText"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_marginStart="@dimen/dimen_common_small"
+		android:layout_marginEnd="@dimen/dimen_common_small"
+		android:layout_marginBottom="@dimen/dimen_common_small"
+		android:text="@string/tap_to_start"
+		app:layout_constraintBottom_toBottomOf="parent"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintStart_toStartOf="parent" />
+
+	<androidx.constraintlayout.widget.Group
+		android:id="@+id/groupInstructionalText"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		app:constraint_referenced_ids="tvTimerInstructions" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

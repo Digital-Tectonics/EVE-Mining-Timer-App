@@ -21,6 +21,7 @@
 
 		<ImageView
 			android:id="@+id/imgCardAbout"
+			android:importantForAccessibility="no"
 			android:layout_width="64dp"
 			android:layout_height="128dp"
 			android:background="@color/gray_very_light"

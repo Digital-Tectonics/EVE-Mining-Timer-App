@@ -10,10 +10,11 @@
 	android:id="@+id/drawer_layout"
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
-	android:fitsSystemWindows="true"
 	tools:openDrawer="start">
 
+	<!-- Drawn edge-to-edge: MainActivity keeps the ad, toolbar and screens clear of the system bars -->
 	<androidx.constraintlayout.widget.ConstraintLayout
+		android:id="@+id/mainContent"
 		android:layout_width="match_parent"
 		android:layout_height="match_parent">
 
@@ -23,7 +24,8 @@
 			android:layout_height="0dp"
 			android:adjustViewBounds="true"
 			android:scaleType="centerCrop"
-			android:contentDescription="@string/background_image"
+			android:contentDescription="@null"
+			android:importantForAccessibility="no"
 			app:layout_constraintBottom_toBottomOf="parent"
 			app:layout_constraintEnd_toEndOf="parent"
 			app:layout_constraintHorizontal_bias="0.5"

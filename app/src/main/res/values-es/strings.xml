@@ -114,7 +114,6 @@
 
 	<!-- String related to About -->
 	<string name="title_activity_about">Acerca de</string>
-	<string name="about_version">Versión: %s</string>
 	<string name="about_email_intent">Comentarios: Mercado minero</string>
 	<string name="about_not_found_email">Aplicación de correo electrónico no encontrada</string>
 	<string name="about_card1_title">Mercado minero</string>
@@ -127,14 +126,14 @@
 	<string name="about_source_licenses">Licencias Open source</string>
 
 	<!-- Preferences (Needs to be Localized) -->
-	<string name="alert_on_cycle">Alert on Cycle</string>
-	<string name="alert_on_cycle_desc">Check if after each Cycle to alarm.</string>
-	<string name="mining_target_capacity_check">Check Mining Target Capacity</string>
-	<string name="mining_target_capacity_check_desc">Check Capacity of Mining Target while mining.</string>
-	<string name="cargo_reset_on_stop">Cargo Hold Reset</string>
-	<string name="cargo_reset_on_stop_desc">Check if on timer reset empty cargo hold.</string>
+	<string name="alert_on_cycle">Alerta en cada ciclo</string>
+	<string name="alert_on_cycle_desc">Marca para que suene la alarma después de cada ciclo.</string>
+	<string name="mining_target_capacity_check">Comprobar capacidad del objetivo de minería</string>
+	<string name="mining_target_capacity_check_desc">Comprueba la capacidad del objetivo de minería mientras minas.</string>
+	<string name="cargo_reset_on_stop">Vaciar bodega al reiniciar</string>
+	<string name="cargo_reset_on_stop_desc">Marca para vaciar la bodega de carga al reiniciar el temporizador.</string>
 	<string name="instruction_text">Texto Instructivo</string>
-	<string name="instruction_text_desc">Check if you want instructional text for countdown displayed.</string>
+	<string name="instruction_text_desc">Marca si quieres ver el texto de instrucciones durante la cuenta atrás.</string>
 	<string name="select_language">Seleccione el Idioma</string>
 
 	<!-- ContentDescription -->
@@ -144,7 +143,7 @@
 	<string name="donation">Donacion</string>
 	<string name="empty_cargo_hold">Vaciar bodega de carga</string>
 	<string name="drone_duration">Duración</string>
-	<string name="using_mining_lasers">Using Mining Lasers</string>
+	<string name="using_mining_lasers">Usando láseres de minería</string>
 	<string name="action_dock">Muelle</string>
 	<string name="action_support">Apoyo</string>
 	<string name="feedback_poll">Retroalimentación</string>
@@ -159,4 +158,52 @@
 	<string name="action_ad_privacy">Privacidad de anuncios</string>
 	<string name="exact_alarm_title">Permite que el temporizador avise a tiempo</string>
 	<string name="exact_alarm_message">Android necesita tu permiso para las alarmas exactas. Sin él, el aviso de que el temporizador ha terminado puede llegar varios minutos tarde si la aplicación está cerrada.\n\nEn la siguiente pantalla, permite las alarmas y los recordatorios para esta aplicación.</string>
+
+	<!-- Added in 1.2.0: strings that were English-only, accessibility labels, notifications -->
+	<string name="pause_timer">Pausar temporizador</string>
+	<string name="stop_timer">Detener temporizador</string>
+	<string name="edit">Editar</string>
+	<string name="bookmark">Marcar</string>
+	<string name="delete">Eliminar</string>
+	<string name="action_market">Mercado</string>
+	<string name="action_ice_belt_timer">Temporizador de hielo</string>
+	<string name="action_whats_new">Novedades</string>
+	<string name="picture_in_picture">Imagen en imagen</string>
+	<string name="huge_view">Vista grande</string>
+	<string name="grid_view">Vista de cuadrícula</string>
+	<string name="clear_reminders">Borrar recordatorios</string>
+	<string name="got_it">Entendido</string>
+	<string name="add_ship">Añadir nave</string>
+	<string name="mining_target_capacity_check_warning">La comprobación de capacidad del objetivo de minería está DESACTIVADA</string>
+	<string name="missing_something_text">¿Echas algo en falta? Contáctanos por correo electrónico o con una reseña en Play Store</string>
+	<string name="no_ice_belt_timers_found">No hay temporizadores de hielo</string>
+	<string name="new_timer">Nuevo temporizador</string>
+	<string name="okay">Aceptar</string>
+	<string name="set_a_reminder">Crear un recordatorio</string>
+	<string name="system_s_name">Nombre del sistema</string>
+	<string name="set">Establecer</string>
+	<string name="no_reminders_set">No hay recordatorios</string>
+	<string name="you_need_to_enter_a_name">Debes introducir un nombre</string>
+	<string name="version_colon">Versión:</string>
+	<string name="report_issue">Informar de un problema</string>
+	<string name="go_picture_in_picture">Ver en imagen en imagen</string>
+	<string name="add_ice_belt_timer">Añadir temporizador de hielo</string>
+	<string name="start_timer">Iniciar temporizador</string>
+	<string name="edit_mining_setup">Editar configuración de minería</string>
+	<string name="edit_ship_x">Editar %1$s</string>
+	<string name="bookmark_ship_x">Marcar %1$s</string>
+	<string name="remove_bookmark_ship_x">Quitar marcador de %1$s</string>
+	<string name="delete_ship_x">Eliminar %1$s</string>
+	<string name="language">Idioma</string>
+	<string name="send">Enviar</string>
+	<string name="timer_is_running">El temporizador está en marcha</string>
+	<string name="timer_ends_at_x">Termina: %1$s</string>
+	<string name="mining_reminder">Recordatorio de minería</string>
+	<string name="reminder_times_up">Recordatorio: se acabó el tiempo</string>
+	<string name="ice_belt_x_needs_checking">%1$s - Hay que revisar el cinturón de hielo %2$d.</string>
+	<string name="notification_channel_reminder">Recordatorio</string>
+	<string name="notification_channel_reminder_desc">Notificaciones de la aplicación.</string>
+	<string name="ice_belt_x">Cinturón de hielo %1$d</string>
+	<string name="x_hours_y_minutes">%1$d h %2$d min</string>
+	<string name="notification_will_be_sent_in_x">La notificación se enviará en %1$s</string>
 </resources>

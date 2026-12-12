@@ -38,6 +38,9 @@ class DockFragment : Fragment() {
     companion object {
         val TAG: String = DockFragment::class.java.simpleName
         val TITLE: Int? = R.string.action_dock
+
+        /** Window width (dp) that holds one set of the user's chosen dock columns */
+        private const val PHONE_WIDTH_DP = 360
     }
 
     private val sharedViewModel by activityViewModels<SharedViewModel>()
@@ -73,7 +76,7 @@ class DockFragment : Fragment() {
         if (columnCount == -1) {
             columnCount = 2
         }
-        shipsList.layoutManager = GridLayoutManager(context, columnCount)
+        shipsList.layoutManager = GridLayoutManager(context, scaledColumns(columnCount))
 
         val instructionLabel = view.findViewById<TextView>(R.id.instructionLabel)
         context?.let {
@@ -142,8 +145,17 @@ class DockFragment : Fragment() {
     }
 
     private fun updateLayoutManagerColumns(columns: Int) {
-        shipsList.layoutManager = GridLayoutManager(context, columns)
+        shipsList.layoutManager = GridLayoutManager(context, scaledColumns(columns))
         AnalyticsUtil.sendEvent("Column $columns")
         PrefUtil.setDockDisplay(context, columns)
+    }
+
+    /**
+     * The stored dock display is the column count for a phone-width window (1 = huge, 2 = grid).
+     * Wider windows (tablets, landscape, foldables) repeat it so the ship cards stay a similar size.
+     */
+    private fun scaledColumns(phoneColumns: Int): Int {
+        val widthMultiplier = (resources.configuration.screenWidthDp / PHONE_WIDTH_DP).coerceAtLeast(1)
+        return phoneColumns * widthMultiplier
     }
 }

@@ -6,7 +6,9 @@
  */
 package com.digital_tectonics.eveminingtimer.extension
 
+import android.content.Context
 import android.util.Log
+import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.constant.ONE_SECOND
 import com.digital_tectonics.eveminingtimer.ui.adapter.IceBeltTimerAdapter
 
@@ -43,7 +45,10 @@ fun Long.generateFormattedTimeString(): String {
     return "${hoursUntilFinished.longAsString()}:${minutesUntilFinished.longAsString()}"
 }
 
-fun Long.generateTimeAsWordsString(): String {
+/**
+ * The time left in this many milliseconds, as a localized "x h y min" phrase for the user
+ */
+fun Long.generateTimeAsWordsString(context: Context): String {
     val secondsRemaining = this / ONE_SECOND
     val hoursUntilFinished = if (secondsRemaining < 3600) {
         0
@@ -56,7 +61,11 @@ fun Long.generateTimeAsWordsString(): String {
         (secondsRemaining % 3600 / 60)
     }
 
-    return "$hoursUntilFinished hours and $minutesUntilFinished minutes"
+    return context.getString(
+        R.string.x_hours_y_minutes,
+        hoursUntilFinished.toInt(),
+        minutesUntilFinished.toInt(),
+    )
 }
 
 fun Long.longAsString(): String {

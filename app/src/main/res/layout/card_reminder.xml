@@ -23,6 +23,7 @@
 
         <ImageView
             android:id="@+id/reminderTypeImage"
+            android:importantForAccessibility="no"
             android:layout_width="wrap_content"
             android:layout_height="0dp"
             android:layout_margin="@dimen/dimen_common_very_small"
@@ -50,7 +51,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/margin_std"
-            android:text="Ice Belt 1"
+            tools:text="Ice Belt 1"
             android:textColor="@color/light_gray"
             android:textSize="14sp"
             app:layout_constraintEnd_toStartOf="@+id/reminderTimeDisplay"

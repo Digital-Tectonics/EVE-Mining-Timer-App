@@ -12,6 +12,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.widget.Toast
+import com.digital_tectonics.eveminingtimer.R
 import com.digital_tectonics.eveminingtimer.constant.ICE_BELT_RESPAWN_TIME
 import com.digital_tectonics.eveminingtimer.extension.generateTimeAsWordsString
 import com.digital_tectonics.eveminingtimer.model.IceBeltTimer
@@ -69,10 +70,16 @@ class RemindersUtil {
             PrefUtil.updateIceBeltTimerList(context, newIceBeltTimer)
 
             AnalyticsUtil.sendEvent("IceBeltTimerSet", "System", systemName)
-            Toast.makeText(
-                    context, "Notification will be sent in ${timeInterval.generateTimeAsWordsString()}",
-                    Toast.LENGTH_SHORT
-            ).show()
+            context?.let {
+                Toast.makeText(
+                        it,
+                        it.getString(
+                            R.string.notification_will_be_sent_in_x,
+                            timeInterval.generateTimeAsWordsString(it),
+                        ),
+                        Toast.LENGTH_SHORT
+                ).show()
+            }
 
             return newIceBeltTimer
         }

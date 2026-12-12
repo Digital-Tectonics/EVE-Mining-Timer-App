@@ -5,10 +5,11 @@
  * Any distribution of this software is unlawful and prohibited.c
 -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="ExtraTranslation">
-	<string-array name="language_options_array">
+	<!-- Each language is shown in its own language, so it can be found whatever the current one is -->
+	<string-array name="language_options_array" translatable="false">
 		<item>English</item>
-		<item>Spanish</item>
-		<item>Croatian</item>
+		<item>Español</item>
+		<item>Hrvatski</item>
 	</string-array>
 
 	<string-array name="language_code_options_array">

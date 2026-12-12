@@ -107,7 +107,7 @@
 	<!-- Settings -->
 	<string name="select_language">Izaberi Jezik</string>
 	<string name="clear_all">Očisti Sve Postavke Aplikacije</string>
-	<string name="reset">Reset</string>
+	<string name="reset">Resetiraj</string>
 
 	<!-- Snackbar Message -->
 	<string name="something_is_off_check_your_setup">Nešto je isključeno, provjeri svoje postavke</string>
@@ -125,7 +125,6 @@
 
 	<!-- String related to About -->
 	<string name="title_activity_about">U vezi sa</string>
-	<string name="about_version">Verzija: %s</string>
 	<string name="about_email_intent">Povratna Informacija: EVE Mining Timer</string>
 	<string name="about_not_found_email">Nije pronađena email aplikacija</string>
 	<string name="about_card1_title">Pomoćnik za Mining Market </string>
@@ -138,14 +137,14 @@
 	<string name="about_source_licenses">Otvori izvorne licence</string>
 
 	<!-- Preferences (Needs to be Localized) -->
-	<string name="alert_on_cycle">Alert on Cycle</string>
-	<string name="alert_on_cycle_desc">Check if after each Cycle to alarm.</string>
-	<string name="mining_target_capacity_check">Check Mining Target Capacity</string>
-	<string name="mining_target_capacity_check_desc">Check Capacity of Mining Target while mining.</string>
-	<string name="cargo_reset_on_stop">Cargo Hold Reset</string>
-	<string name="cargo_reset_on_stop_desc">Check if on timer reset empty cargo hold.</string>
-	<string name="instruction_text">Instructional Text</string>
-	<string name="instruction_text_desc">Check if you want instructional text for countdown displayed.</string>
+	<string name="alert_on_cycle">Upozorenje na svaki ciklus</string>
+	<string name="alert_on_cycle_desc">Označi za alarm nakon svakog ciklusa.</string>
+	<string name="mining_target_capacity_check">Provjeri kapacitet cilja rudarenja</string>
+	<string name="mining_target_capacity_check_desc">Provjerava kapacitet cilja rudarenja tijekom rudarenja.</string>
+	<string name="cargo_reset_on_stop">Pražnjenje skladišta pri resetiranju</string>
+	<string name="cargo_reset_on_stop_desc">Označi za pražnjenje skladišta tereta pri resetiranju brojača.</string>
+	<string name="instruction_text">Tekst s uputama</string>
+	<string name="instruction_text_desc">Označi ako želiš prikaz teksta s uputama tijekom odbrojavanja.</string>
 
 	<!-- ContentDescription -->
 	<string name="mining_target_desc">Cilj za Rudarske Lasere ili Dronove</string>
@@ -158,4 +157,52 @@
 	<string name="action_ad_privacy">Privatnost oglasa</string>
 	<string name="exact_alarm_title">Dopustite da mjerač završi na vrijeme</string>
 	<string name="exact_alarm_message">Android treba vaše dopuštenje za točne alarme. Bez njega obavijest da je mjerač završio može kasniti nekoliko minuta kada je aplikacija zatvorena.\n\nNa sljedećem zaslonu dopustite alarme i podsjetnike za ovu aplikaciju.</string>
+
+	<!-- Added in 1.2.0: strings that were English-only, accessibility labels, notifications -->
+	<string name="pause_timer">Pauziraj brojač</string>
+	<string name="stop_timer">Zaustavi brojač</string>
+	<string name="edit">Uredi</string>
+	<string name="bookmark">Označi</string>
+	<string name="delete">Izbriši</string>
+	<string name="action_market">Tržište</string>
+	<string name="action_ice_belt_timer">Brojač ledenog pojasa</string>
+	<string name="action_whats_new">Što je novo</string>
+	<string name="picture_in_picture">Slika u slici</string>
+	<string name="huge_view">Veliki prikaz</string>
+	<string name="grid_view">Prikaz mreže</string>
+	<string name="clear_reminders">Očisti podsjetnike</string>
+	<string name="got_it">Razumijem</string>
+	<string name="add_ship">Dodaj brod</string>
+	<string name="mining_target_capacity_check_warning">Provjera kapaciteta cilja rudarenja je ISKLJUČENA</string>
+	<string name="missing_something_text">Nedostaje li nešto? Javite nam se e-poštom ili recenzijom na Trgovini Play</string>
+	<string name="no_ice_belt_timers_found">Nema brojača ledenih pojaseva</string>
+	<string name="new_timer">Novi brojač</string>
+	<string name="okay">U redu</string>
+	<string name="set_a_reminder">Postavi podsjetnik</string>
+	<string name="system_s_name">Naziv sustava</string>
+	<string name="set">Postavi</string>
+	<string name="no_reminders_set">Nema postavljenih podsjetnika</string>
+	<string name="you_need_to_enter_a_name">Morate unijeti naziv</string>
+	<string name="version_colon">Verzija:</string>
+	<string name="report_issue">Prijavi problem</string>
+	<string name="go_picture_in_picture">Prijeđi na sliku u slici</string>
+	<string name="add_ice_belt_timer">Dodaj brojač ledenog pojasa</string>
+	<string name="start_timer">Pokreni brojač</string>
+	<string name="edit_mining_setup">Uredi postavke rudarenja</string>
+	<string name="edit_ship_x">Uredi: %1$s</string>
+	<string name="bookmark_ship_x">Označi: %1$s</string>
+	<string name="remove_bookmark_ship_x">Ukloni oznaku: %1$s</string>
+	<string name="delete_ship_x">Izbriši: %1$s</string>
+	<string name="language">Jezik</string>
+	<string name="send">Pošalji</string>
+	<string name="timer_is_running">Brojač je pokrenut</string>
+	<string name="timer_ends_at_x">Završava: %1$s</string>
+	<string name="mining_reminder">Podsjetnik za rudarenje</string>
+	<string name="reminder_times_up">Podsjetnik: vrijeme je isteklo</string>
+	<string name="ice_belt_x_needs_checking">%1$s - Potrebno je provjeriti ledeni pojas %2$d.</string>
+	<string name="notification_channel_reminder">Podsjetnik</string>
+	<string name="notification_channel_reminder_desc">Obavijesti aplikacije.</string>
+	<string name="ice_belt_x">Ledeni pojas %1$d</string>
+	<string name="x_hours_y_minutes">%1$d h %2$d min</string>
+	<string name="notification_will_be_sent_in_x">Obavijest će biti poslana za %1$s</string>
 </resources>

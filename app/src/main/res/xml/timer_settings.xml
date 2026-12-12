@@ -4,28 +4,33 @@
  * This application is the private property of Digital Tectonics
  * Any distribution of this software is unlawful and prohibited.
 -->
-<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto">
 	<CheckBoxPreference
+		app:singleLineTitle="false"
 		android:defaultValue="false"
 		android:key="ALERT_ON_CYCLE"
 		android:summary="@string/alert_on_cycle_desc"
 		android:title="@string/alert_on_cycle" />
 	<CheckBoxPreference
+		app:singleLineTitle="false"
 		android:defaultValue="false"
 		android:key="MINING_TARGET_CAPACITY_CHECK"
 		android:summary="@string/mining_target_capacity_check_desc"
 		android:title="@string/mining_target_capacity_check" />
 	<CheckBoxPreference
+		app:singleLineTitle="false"
 		android:defaultValue="false"
 		android:key="CARGO_RESET_ON_STOP"
 		android:summary="@string/cargo_reset_on_stop_desc"
 		android:title="@string/cargo_reset_on_stop" />
 	<CheckBoxPreference
+		app:singleLineTitle="false"
 		android:defaultValue="true"
 		android:key="INSTRUCTION_TEXT"
 		android:summary="@string/instruction_text_desc"
 		android:title="@string/instruction_text" />
-	<PreferenceCategory android:title="Language">
+	<PreferenceCategory android:title="@string/language">
 		<ListPreference
 			android:defaultValue="en"
 			android:entries="@array/language_options_array"

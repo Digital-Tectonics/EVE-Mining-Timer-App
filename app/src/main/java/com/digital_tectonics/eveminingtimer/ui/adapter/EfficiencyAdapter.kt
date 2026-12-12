@@ -74,6 +74,8 @@ class EfficiencyAdapter(
         }
 
         fun setSelectedStatus(isSelected: Boolean) {
+            // Lets TalkBack announce the selected ore, as the check mark is only visual
+            view.isSelected = isSelected
             if (isSelected) {
                 view.findViewById<ImageView>(R.id.ivSelected).visibility = View.VISIBLE
             } else {

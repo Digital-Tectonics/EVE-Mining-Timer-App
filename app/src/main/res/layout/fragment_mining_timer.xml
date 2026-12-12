@@ -32,7 +32,7 @@
         android:layout_marginTop="@dimen/dimen_common"
         android:adjustViewBounds="true"
         android:background="@drawable/round_background"
-        android:contentDescription="@string/mining_target_desc"
+        android:contentDescription="@string/edit_mining_setup"
         android:src="@drawable/ic_setup_32dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -72,7 +72,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="@dimen/margin_std"
-        android:contentDescription="@string/tap_to_start"
+        android:contentDescription="@string/start_timer"
         app:layout_constraintBottom_toBottomOf="@+id/include_TimerView"
         app:layout_constraintEnd_toEndOf="parent"
         tools:ignore="DuplicateClickableBoundsCheck" />

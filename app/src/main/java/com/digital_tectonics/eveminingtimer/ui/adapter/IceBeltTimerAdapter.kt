@@ -90,6 +90,11 @@ class IceBeltTimerAdapter(
 //            }
             reminderTypeImage.setImageResource(R.drawable.ic_iceberg_24dp)
             reminderCharacterNameLabel.text = iceBeltTimer.iceBeltSystemName
+            itemView.findViewById<TextView>(R.id.reminderMiningLocationLabel).text =
+                itemView.context.getString(
+                    R.string.ice_belt_x,
+                    iceBeltTimer.iceBeltTimerBeltNumber.coerceAtLeast(1),
+                )
             val remainingTime = iceBeltTimer.iceBeltAlarmDate - System.currentTimeMillis()
             reminderTimeDisplay.text = remainingTime.generateFormattedTimeString()
 

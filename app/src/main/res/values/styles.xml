@@ -185,21 +185,21 @@
 		<item name="backgroundTint">@color/darker_green</item>
 		<item name="srcCompat">@drawable/ic_play_arrow</item>
 		<item name="tint">@color/white</item>
-		<item name="contentDescription">@string/stop</item>
+		<item name="contentDescription">@string/start_timer</item>
 	</style>
 
 	<style name="StopFAB">
 		<item name="backgroundTint">@color/red</item>
 		<item name="srcCompat">@drawable/ic_stop</item>
 		<item name="tint">@color/white</item>
-		<item name="contentDescription">@string/stop</item>
+		<item name="contentDescription">@string/stop_timer</item>
 	</style>
 
 	<style name="PauseFAB">
 		<item name="backgroundTint">@color/orange</item>
 		<item name="srcCompat">@drawable/ic_pause</item>
 		<item name="tint">@color/white</item>
-		<item name="contentDescription">@string/stop</item>
+		<item name="contentDescription">@string/pause_timer</item>
 	</style>
 
 	<style name="AddFAB">

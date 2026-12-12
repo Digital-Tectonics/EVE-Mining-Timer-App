@@ -98,8 +98,12 @@ class ShipSummaryView : ConstraintLayout {
                 // TODO: Allow for deleting ships
                 deleteButton.isVisible = true
             }
+            deleteButton.contentDescription =
+                context.getString(R.string.delete_ship_x, shipEntity.shipName)
             // Edit Button Setup
             val buttonEdit = findViewById<ImageView>(R.id.imgEdit)
+            buttonEdit.contentDescription =
+                context.getString(R.string.edit_ship_x, shipEntity.shipName)
             if (editShipLister != null) {
                 buttonEdit.setOnClickListener(editShipLister)
             } else {
@@ -122,17 +126,20 @@ class ShipSummaryView : ConstraintLayout {
                     updateBookmarkStateDisplay()
                 }
             }
-            if (shipEntity.isBookmarked) {
-                updateBookmarkStateDisplay()
-            }
+            // Always refresh, as a recycled card may still show the previous ship's bookmark
+            updateBookmarkStateDisplay()
         }
     }
 
     private fun updateBookmarkStateDisplay() {
         if (shipEntity.isBookmarked) {
             bookmarkButton.setImageResource(R.drawable.ic_bookmark_black_24dp)
+            bookmarkButton.contentDescription =
+                context.getString(R.string.remove_bookmark_ship_x, shipEntity.shipName)
         } else {
             bookmarkButton.setImageResource(R.drawable.ic_bookmark_border_black_24dp)
+            bookmarkButton.contentDescription =
+                context.getString(R.string.bookmark_ship_x, shipEntity.shipName)
         }
     }
 }

@@ -65,7 +65,8 @@ class EVEMiningTimerApplication : Application() {
 
         NotificationUtil.createNotificationChannel(this,
                 NotificationManagerCompat.IMPORTANCE_DEFAULT, false,
-                "Reminder", "App notification channel.")
+                getString(R.string.notification_channel_reminder),
+                getString(R.string.notification_channel_reminder_desc))
     }
 
     override fun onTerminate() {

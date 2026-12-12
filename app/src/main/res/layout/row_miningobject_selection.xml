@@ -12,7 +12,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="4dp"
-        android:text="TextView"
+        tools:text="Veldspar"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/tvMiningObjectSize"
         app:layout_constraintStart_toStartOf="parent"
@@ -23,13 +23,14 @@
 	    style="@style/RowText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="TextView"
+        tools:text="0.1 m3"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/ivSelected"
         app:layout_constraintTop_toTopOf="parent" />
 
 	<ImageView
 		android:id="@+id/ivSelected"
+		android:importantForAccessibility="no"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:layout_marginTop="4dp"

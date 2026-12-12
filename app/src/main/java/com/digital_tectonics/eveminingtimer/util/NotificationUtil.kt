@@ -87,8 +87,10 @@ class NotificationUtil {
             val dateFormat = SimpleDateFormat.getTimeInstance(SimpleDateFormat.SHORT)
 
             val notifBuilder = getBasicNotificationBuilder(context, CHANNEL_ID_TIMER, true)
-            notifBuilder.setContentTitle("Timer is Running.")
-                    .setContentText("End: ${dateFormat.format(Date(wakeUpTime))}")
+            notifBuilder.setContentTitle(context.getString(R.string.timer_is_running))
+                    .setContentText(
+                        context.getString(R.string.timer_ends_at_x, dateFormat.format(Date(wakeUpTime)))
+                    )
                     .setContentIntent(getPendingIntentWithStack(context, MainActivity::class.java))
                     .setOngoing(true)
                     .addAction(R.drawable.ic_stop, context.getString(R.string.stop), stopPendingIntent)
